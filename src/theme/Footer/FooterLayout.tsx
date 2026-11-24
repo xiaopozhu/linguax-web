@@ -27,23 +27,40 @@ const FooterLayout = ({ links, logo, copyright, showLaunchpadlyBadge = false }: 
           <div className={clsx(styles.logoRow, showLaunchpadlyBadge && styles.homeBrandRow)}>
             {logo && <img src={logo.src} alt={logo.alt} />}
             {showLaunchpadlyBadge && (
-              <a
-                className={styles.launchpadlyBadge}
-                href="https://launchpadly.co/startup/linguax?ref=badge"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-launchpadly-badge="linguax"
-                data-launchpadly-badge-variant="light"
-              >
-                <img
-                  src="https://launchpadly.co/embed/badges/startup/linguax.svg?variant=light"
-                  alt="Launchpadly Startup Directory"
-                  width="220"
-                  height="48"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
+              <div className={styles.directoryBadges}>
+                <a
+                  className={styles.launchpadlyBadge}
+                  href="https://launchpadly.co/startup/linguax?ref=badge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-launchpadly-badge="linguax"
+                  data-launchpadly-badge-variant="light"
+                >
+                  <img
+                    src="https://launchpadly.co/embed/badges/startup/linguax.svg?variant=light"
+                    alt="Launchpadly Startup Directory"
+                    width="220"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <a
+                  className={styles.macpipBadge}
+                  href="https://macpip.com/apps/linguax?ref=badge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src="https://macpip.com/badge-listed.svg"
+                    width="190"
+                    height="52"
+                    alt="Listed on MacPip"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </div>
             )}
           </div>
         )}

@@ -58,6 +58,24 @@
   color: #898c8c;
 }
 
+.directoryBadges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.homeBrandRow .macpipBadge {
+  display: inline-flex;
+
+  img {
+    display: block;
+    width: auto;
+    height: 38.4px;
+    max-width: 100%;
+  }
+}
+
 .linkRows {
   display: flex;
   flex-direction: column;
@@ -99,6 +117,10 @@
 @media (max-width: 997px) {
   .homeBrandRow .launchpadlyBadge img {
     width: 154px;
+  }
+
+  .homeBrandRow .macpipBadge img {
+    height: 33.6px;
   }
 
   .footer {
