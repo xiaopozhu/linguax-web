@@ -12,6 +12,24 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6026
+
+_Summary: This beta adds DPI adjustment for compatible wired Logitech G mice, improves wheel tilt and thumbwheel controls, and refines license feedback and AIx._
+
+### Improvements
+
+- **Wired Logitech G DPI adjustment:** Adjust pointer sensitivity on compatible wired Logitech G mice, with more reliable DPI recovery after waking your Mac.
+- **Wheel tilt and thumbwheel controls:** Use horizontal scrolling and mapped gestures on compatible Logitech mice, with smoother horizontal scrolling. Holding wheel tilt continues scrolling when that direction has no custom action mapped.
+- **Clearer license feedback:** Activation status, license reminders, and purchase or renewal options are more consistent and easier to understand.
+- **Refined AIx result display:** Updated the display of formatted AIx responses, including headings, lists, code blocks, and tables.
+
+### Fixes
+
+- Improved mouse-button and combined-gesture reliability when reconnecting or switching between native controls and custom mappings.
+- Improved horizontal-scroll direction and responsiveness, including thumbwheel direction on compatible mice.
+- Improved how saved keyboard mappings take effect after edits or synchronization.
+- Fixed overlapping AIx requests during service-status refreshes.
+
 ## 2025.12.6020
 
 _Summary: This beta adds Logitech M850 L support and left/right modifier choices, improves side-button scrolling on compatible Logitech mice, and makes AIx selection-menu settings clearer._
