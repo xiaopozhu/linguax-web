@@ -12,6 +12,16 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6027
+
+_Summary: This beta fixes modifier-key state after shortcuts and preset-text pasting, and improves how compatible Logitech mouse controls become available._
+
+### Fixes
+
+- **Shortcut modifier keys:** Fixed cases where running a recorded or system shortcut could leave Command, Shift, or other modifiers treated as held, causing subsequent mouse clicks or mapped gestures to behave incorrectly.
+- **Preset-text pasting:** Fixed Command-key state after pasting preset text so subsequent input is not affected.
+- **Logitech mouse controls:** An unavailable button or wheel feature no longer prevents other available controls on the same connection from working. Temporarily unavailable features are retried without interrupting controls that are already active.
+
 ## 2025.12.6026
 
 _Summary: This beta adds DPI adjustment for compatible wired Logitech G mice, improves wheel tilt and thumbwheel controls, and refines license feedback and AIx._
