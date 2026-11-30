@@ -51,6 +51,10 @@ flowchart TD
 
 輔助使用權限用於滑鼠事件處理與網站網域規則；輸入監控權限用於 HID 裝置管理。依 App 自動切換輸入法本身不需要輔助使用權限。
 
+:::note macOS 27.3 及更新版本
+在 macOS 27.3 上，LinguaX 的輔助使用權限需在「**系統設定 → 隱私權與安全性 → 系統與 App 保護覆寫**」（System & App Protection Override）中授予：按一下 **+** 選擇 **LinguaX.app**，並選擇「**覆寫系統保護**」（Override System Protections），不要選「**選擇 App**」。詳見 [macOS 權限](/zh-Hant/docs/troubleshooting/permissions-on-macos#macos-27-3)。
+:::
+
 <ThemedImage
   alt={"LinguaX Settings 頁面，兩項 Permission: Accessibility 與 Permission: Input Monitoring 均已勾選；點選各項可開啟對應的 macOS 系統設定"}
   sources={{

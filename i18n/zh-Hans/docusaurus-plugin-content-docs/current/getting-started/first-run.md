@@ -51,6 +51,10 @@ flowchart TD
 
 Accessibility 用于鼠标事件、平滑滚动、指针速度以及读取浏览器 URL；Input Monitoring 用于 HID 设备管理。仅按应用切换输入法无需 Accessibility，按网站域名切换则需要。
 
+:::note macOS 27.3 及更高版本
+在 macOS 27.3 上，LinguaX 的辅助功能权限需在「**系统设置 → 隐私与安全性 → 系统与应用保护覆盖**」（System & App Protection Override）中授予：点击 **+** 选择 **LinguaX.app**，并选择「**覆盖系统保护**」（Override System Protections），不要选「**选择 App**」。详见 [macOS 权限设置](/zh-Hans/docs/troubleshooting/permissions-on-macos#macos-27-3)。
+:::
+
 <ThemedImage
   alt={"LinguaX Settings 中已勾选 Permission: Accessibility 和 Permission: Input Monitoring；勾选后会打开对应的 macOS 系统设置页面"}
   sources={{

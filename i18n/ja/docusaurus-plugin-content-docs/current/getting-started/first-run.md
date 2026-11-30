@@ -51,6 +51,10 @@ flowchart TD
 
 Accessibility（アクセシビリティ）はマウス機能やWebサイトのドメイン検出に、Input Monitoring（入力監視）はHIDデバイスの管理に使います。アプリ単位の入力ソース切り替えにはAccessibilityは不要です。
 
+:::note macOS 27.3以降
+macOS 27.3では、LinguaXのAccessibility権限は**システム設定 → プライバシーとセキュリティ → System & App Protection Override**で許可します。**+**をクリックして**LinguaX.app**を選び、**Choose Apps**ではなく**Override System Protections**を選択してください。詳しくは[macOSの権限](/ja/docs/troubleshooting/permissions-on-macos#macos-27-3)をご覧ください。
+:::
+
 <ThemedImage
   alt={"LinguaXのSettings画面でPermission: AccessibilityとPermission: Input Monitoringが許可済みの状態。各項目からmacOSの対応する設定画面を開けます"}
   sources={{

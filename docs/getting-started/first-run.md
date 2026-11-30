@@ -51,6 +51,10 @@ The next five sections walk each step in detail.
 
 Accessibility enables mouse event handling and browser domain rules; Input Monitoring enables HID device management. App-level input-source switching works without Accessibility permission.
 
+:::note macOS 27.3 and later
+On macOS 27.3, Accessibility for LinguaX is granted under **System Settings → Privacy & Security → System & App Protection Override**. Click **+**, select **LinguaX.app**, and choose **Override System Protections** (not **Choose Apps**). See [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3) for details.
+:::
+
 <ThemedImage
   alt={"LinguaX Settings tab with Permission: Accessibility and Permission: Input Monitoring both checked — ticking each opens the corresponding macOS System Settings pane"}
   sources={{
