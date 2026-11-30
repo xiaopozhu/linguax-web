@@ -37,8 +37,8 @@ flowchart LR
 <ThemedImage
   alt={"LinguaX Mouse+ 面板：MX Master 3S，上方為 App 範圍切換器，下方滑鼠示意圖可點選以設定按鍵"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />

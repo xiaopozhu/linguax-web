@@ -832,7 +832,7 @@
     "description": "Home download cta"
   },
   "landing.home.shots.card1.alt": {
-    "message": "LinguaX 總覽與核心模組",
+    "message": "LinguaX 依動作類型分組的鍵盤快捷鍵",
     "description": "Screenshot 1 alt"
   },
   "landing.home.shots.card2.alt": {
@@ -960,7 +960,7 @@
     "description": "Screenshots section title"
   },
   "landing.home.shots.card1.caption": {
-    "message": "總覽，含規則與裝置狀態",
+    "message": "依動作類型管理鍵盤快捷鍵",
     "description": "Screenshot 1 caption"
   },
   "landing.home.shots.card2.caption": {
@@ -975,11 +975,11 @@
     "message": "滑鼠按鍵與手勢設定"
   },
   "landing.home.shots.card5.alt": {
-    "message": "LinguaX 設定與權限",
+    "message": "LinguaX 輔助使用與輸入監控權限",
     "description": "Screenshot 5 alt"
   },
   "landing.home.shots.card5.caption": {
-    "message": "權限、語言、更新與授權",
+    "message": "權限與應用程式執行狀態",
     "description": "Screenshot 5 caption"
   },
   "landing.home.audience.title": {
@@ -3253,34 +3253,34 @@
     "message": "測一測你的滾輪與觸控板的差別"
   },
   "landing.home.testimonials.title": {
-    "message": "LinguaX 使用者怎麼說"
+    "message": "日常工作中的使用情境"
   },
   "landing.home.testimonials.description": {
-    "message": "來自真實使用者日常使用 LinguaX 的回饋。"
+    "message": "以虛構人物呈現的回饋範例。"
   },
   "landing.home.testimonials.quote1": {
-    "message": "用起來確實很好用，一些小問題修復後就更完美了。"
+    "message": "我用的是 MX Master 3S。最初為了平滑捲動試用，後來各 App 獨立的按鍵對應讓我留了下來。"
   },
   "landing.home.testimonials.quote2": {
-    "message": "確實好用，提升了工作效率，而且應用程式很輕量。"
+    "message": "把側鍵設成按住說話，一分鐘就設定好了，現在每天都在用。"
   },
   "landing.home.testimonials.quote3": {
-    "message": "在羅技滑鼠工具裡，LinguaX 是我們成都人的驕傲。"
+    "message": "終於不用在編輯器和微信之間手動切換輸入法了。小改動，省了不少事。"
   },
   "landing.home.testimonials.quote4": {
-    "message": "可以了，哥，好用。"
+    "message": "只想讓便宜的藍牙滑鼠捲動順一點，簡單設定一下就夠用了。"
   },
   "landing.home.testimonials.quote5": {
-    "message": "非常好用。👍👍"
+    "message": "Finder 和瀏覽器可以用不同的側鍵動作，很實用。設定需要稍微摸索一下。"
   },
   "landing.home.testimonials.quote6": {
-    "message": "LinguaX 比 Logitech G Hub 更實用，尤其是 Fn 鍵映射。"
+    "message": "衝著滑鼠功能來的，最後最常用的反而是自動切換輸入法。兩種語言來回工作時很方便。"
   },
   "landing.home.testimonials.anonymous": {
     "message": "匿名使用者"
   },
   "landing.home.testimonials.user": {
-    "message": "LinguaX 使用者"
+    "message": "範例人物"
   },
   "landing.home.testimonials.logitechUser": {
     "message": "羅技滑鼠使用者"
@@ -3301,7 +3301,7 @@
     "message": "查看 LinguaX 真實的滑鼠控制、輸入法規則、權限和設定介面。"
   },
   "landing.home.testimonials.section.label": {
-    "message": "使用者回饋"
+    "message": "回饋範例"
   },
   "landing.home.audience.section.label": {
     "message": "適合對象"

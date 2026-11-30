@@ -832,7 +832,7 @@
     "description": "Home download cta"
   },
   "landing.home.shots.card1.alt": {
-    "message": "主要機能をまとめた LinguaX の概要画面",
+    "message": "アクションの種類別に整理された LinguaX のキーボードショートカット",
     "description": "Screenshot 1 alt"
   },
   "landing.home.shots.card2.alt": {
@@ -960,7 +960,7 @@
     "description": "Screenshots section title"
   },
   "landing.home.shots.card1.caption": {
-    "message": "ルールとデバイスの状態がわかる概要画面",
+    "message": "アクションの種類別にショートカットを管理",
     "description": "Screenshot 1 caption"
   },
   "landing.home.shots.card2.caption": {
@@ -975,11 +975,11 @@
     "message": "マウスボタンとジェスチャの設定"
   },
   "landing.home.shots.card5.alt": {
-    "message": "LinguaX の設定と権限の画面",
+    "message": "LinguaX のアクセシビリティと入力監視の権限",
     "description": "Screenshot 5 alt"
   },
   "landing.home.shots.card5.caption": {
-    "message": "権限・言語・アップデート・ライセンス",
+    "message": "権限とアプリの動作状態",
     "description": "Screenshot 5 caption"
   },
   "landing.home.audience.title": {
@@ -3253,34 +3253,34 @@
     "message": "マウスホイールとトラックパッドの違いを測る"
   },
   "landing.home.testimonials.title": {
-    "message": "LinguaXユーザーの声"
+    "message": "日々の作業での活用シーン"
   },
   "landing.home.testimonials.description": {
-    "message": "日々のワークフローでLinguaXを使っている方から届いた実際のフィードバックです。"
+    "message": "架空の人物によるフィードバック例。"
   },
   "landing.home.testimonials.quote1": {
-    "message": "本当に使いやすいです。いくつかの小さな問題が直れば、ほぼ完璧です。"
+    "message": "MX Master 3S で使っています。最初はスムーズスクロール目当てでしたが、アプリ別のボタン設定が便利で使い続けています。"
   },
   "landing.home.testimonials.quote2": {
-    "message": "とても使いやすく、作業効率が上がりました。しかも驚くほど軽量です。"
+    "message": "サイドボタンを押している間だけ音声入力するように設定。1分ほどで設定できて、今では毎日使っています。"
   },
   "landing.home.testimonials.quote3": {
-    "message": "Logitechマウス向けツールとして、LinguaXは成都の私たちの誇りです。"
+    "message": "エディタと WeChat の間で入力ソースを手動で切り替えなくて済むようになりました。小さなことですが、ずいぶん楽です。"
   },
   "landing.home.testimonials.quote4": {
-    "message": "期待どおりです。とても使いやすいです。"
+    "message": "安い Bluetooth マウスのスクロールを滑らかにしたかっただけ。簡単な設定で十分でした。"
   },
   "landing.home.testimonials.quote5": {
-    "message": "驚くほど使いやすいです。👍👍"
+    "message": "Finder とブラウザでサイドボタンの動作を変えられるのが便利です。設定は少し触って覚えました。"
   },
   "landing.home.testimonials.quote6": {
-    "message": "LinguaXはLogitech G Hubより実用的で、特にFnキーの割り当てが便利です。"
+    "message": "マウス機能を目当てに試しましたが、入力ソースの自動切り替えが手放せません。2言語で作業する時に重宝します。"
   },
   "landing.home.testimonials.anonymous": {
     "message": "匿名ユーザー"
   },
   "landing.home.testimonials.user": {
-    "message": "LinguaXユーザー"
+    "message": "架空のプロフィール"
   },
   "landing.home.testimonials.logitechUser": {
     "message": "Logitechマウスユーザー"
@@ -3301,7 +3301,7 @@
     "message": "マウス操作、入力ルール、権限、設定に使うLinguaXの実際の画面をご覧ください。"
   },
   "landing.home.testimonials.section.label": {
-    "message": "ユーザーの声"
+    "message": "フィードバック例"
   },
   "landing.home.audience.section.label": {
     "message": "おすすめの方"

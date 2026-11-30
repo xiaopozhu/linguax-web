@@ -73,8 +73,8 @@ macOS 27.3では、LinguaXのAccessibility権限は**システム設定 → プ�
 <ThemedImage
   alt={"接続中のデバイスと、クリックして設定できるボタン図を表示するLinguaX Mouse+画面"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />

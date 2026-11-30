@@ -77,8 +77,8 @@ A mouse side button can hold the Fn (Globe) key — a physical push-to-talk swit
 <ThemedImage
   alt={"LinguaX Mouse+ panel with device and button mapping"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />

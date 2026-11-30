@@ -73,8 +73,8 @@ flowchart TD
 <ThemedImage
   alt={"LinguaX Mouse+ 頁面，顯示目前裝置與可點選的按鍵映射圖"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />

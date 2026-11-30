@@ -832,7 +832,7 @@
     "description": "Home download cta"
   },
   "landing.home.shots.card1.alt": {
-    "message": "LinguaX overview with key modules",
+    "message": "LinguaX keyboard shortcuts grouped by action type",
     "description": "Screenshot 1 alt"
   },
   "landing.home.shots.card2.alt": {
@@ -960,7 +960,7 @@
     "description": "Screenshots section title"
   },
   "landing.home.shots.card1.caption": {
-    "message": "Overview with rule and device status",
+    "message": "Keyboard shortcuts by action type",
     "description": "Screenshot 1 caption"
   },
   "landing.home.shots.card2.caption": {
@@ -975,11 +975,11 @@
     "message": "Mouse button and gesture config"
   },
   "landing.home.shots.card5.alt": {
-    "message": "LinguaX settings and permissions",
+    "message": "LinguaX Accessibility and Input Monitoring permissions",
     "description": "Screenshot 5 alt"
   },
   "landing.home.shots.card5.caption": {
-    "message": "Permissions, language, updates, and license",
+    "message": "Permissions and app readiness",
     "description": "Screenshot 5 caption"
   },
   "landing.home.audience.title": {
@@ -3257,19 +3257,19 @@
     "description": "Anonymous testimonial author label"
   },
   "landing.home.testimonials.quote1": {
-    "message": "It is genuinely great to use. Fixing a few small issues would make it nearly perfect.",
+    "message": "Using an MX Master 3S. Smooth scrolling was the main reason I tried it, but the per-app button mappings made me keep it.",
     "description": "First testimonial quote"
   },
   "landing.home.testimonials.user": {
-    "message": "LinguaX user",
+    "message": "Example profile",
     "description": "General testimonial user type"
   },
   "landing.home.testimonials.quote2": {
-    "message": "It works really well, makes me more efficient, and stays refreshingly lightweight.",
+    "message": "Set my side button to push-to-talk. Took a minute to configure and now I use it every day.",
     "description": "Second testimonial quote"
   },
   "landing.home.testimonials.quote3": {
-    "message": "For Logitech mouse tools, LinguaX makes us proud here in Chengdu.",
+    "message": "Finally stopped manually switching input sources between my editor and WeChat. Small thing, huge difference.",
     "description": "Third testimonial quote"
   },
   "landing.home.testimonials.logitechUser": {
@@ -3277,23 +3277,23 @@
     "description": "Logitech mouse testimonial user type"
   },
   "landing.home.testimonials.quote4": {
-    "message": "You nailed it. It works great.",
+    "message": "I only needed smoother scrolling with my cheap Bluetooth mouse. This does the job without much setup.",
     "description": "Fourth testimonial quote"
   },
   "landing.home.testimonials.quote5": {
-    "message": "Works incredibly well. 👍👍",
+    "message": "Having different side-button actions in Finder and my browser is really useful. The settings took a little exploring.",
     "description": "Fifth testimonial quote"
   },
   "landing.home.testimonials.quote6": {
-    "message": "LinguaX feels more practical than Logitech G Hub, especially for mapping the Fn key.",
+    "message": "Tried it for the mouse features, stayed for the automatic language switching. Pretty handy when working in two languages.",
     "description": "Sixth testimonial quote"
   },
   "landing.home.testimonials.title": {
-    "message": "What LinguaX users are saying",
+    "message": "Everyday workflow stories",
     "description": "Testimonials section title"
   },
   "landing.home.testimonials.description": {
-    "message": "Real feedback from people using LinguaX in their everyday workflows.",
+    "message": "Illustrative feedback from fictional profiles.",
     "description": "Testimonials section description"
   },
   "landing.home.pain.description": {
@@ -3312,7 +3312,7 @@
     "message": "See the real LinguaX interface for mouse controls, input rules, permissions, and settings."
   },
   "landing.home.testimonials.section.label": {
-    "message": "User feedback"
+    "message": "Sample feedback"
   },
   "landing.home.audience.section.label": {
     "message": "Best fit"

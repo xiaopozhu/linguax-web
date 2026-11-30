@@ -38,8 +38,8 @@ flowchart TD
 <ThemedImage
   alt={"LinguaX Side 2 手勢選擇器：同一按鍵可設定 Click、Double-Click、四個方向的 Drag、Long Press 與 Modifier Hold"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />

@@ -73,8 +73,8 @@ On macOS 27.3, Accessibility for LinguaX is granted under **System Settings → 
 <ThemedImage
   alt={"LinguaX Mouse+ tab showing the current device and clickable button map"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />

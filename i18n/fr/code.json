@@ -832,7 +832,7 @@
     "description": "Home download cta"
   },
   "landing.home.shots.card1.alt": {
-    "message": "Vue d'ensemble de LinguaX et de ses principaux modules",
+    "message": "Raccourcis clavier LinguaX regroupés par type d’action",
     "description": "Screenshot 1 alt"
   },
   "landing.home.shots.card2.alt": {
@@ -960,7 +960,7 @@
     "description": "Screenshots section title"
   },
   "landing.home.shots.card1.caption": {
-    "message": "Vue d'ensemble : état des règles et des appareils",
+    "message": "Raccourcis clavier par type d’action",
     "description": "Screenshot 1 caption"
   },
   "landing.home.shots.card2.caption": {
@@ -975,11 +975,11 @@
     "message": "Configuration des boutons et des gestes"
   },
   "landing.home.shots.card5.alt": {
-    "message": "Réglages et autorisations de LinguaX",
+    "message": "Autorisations d’accessibilité et de surveillance de l’entrée de LinguaX",
     "description": "Screenshot 5 alt"
   },
   "landing.home.shots.card5.caption": {
-    "message": "Autorisations, langue, mises à jour et licence",
+    "message": "Autorisations et état de l’application",
     "description": "Screenshot 5 caption"
   },
   "landing.home.audience.title": {
@@ -3253,34 +3253,34 @@
     "message": "Comparer votre molette et votre pavé tactile"
   },
   "landing.home.testimonials.title": {
-    "message": "Ce que disent les utilisateurs de LinguaX"
+    "message": "Des usages au quotidien"
   },
   "landing.home.testimonials.description": {
-    "message": "Des retours authentiques de personnes qui utilisent LinguaX au quotidien."
+    "message": "Exemples de retours de personnages fictifs."
   },
   "landing.home.testimonials.quote1": {
-    "message": "C'est vraiment très agréable à utiliser. Une fois quelques petits problèmes corrigés, ce sera presque parfait."
+    "message": "Je l’utilise avec une MX Master 3S. Je voulais surtout un défilement fluide, mais les boutons configurables par app m’ont convaincu de le garder."
   },
   "landing.home.testimonials.quote2": {
-    "message": "Cela fonctionne très bien, me rend plus efficace et reste étonnamment léger."
+    "message": "J’ai réglé mon bouton latéral pour la dictée en maintenant le bouton. Une minute de configuration, et je m’en sers tous les jours."
   },
   "landing.home.testimonials.quote3": {
-    "message": "Parmi les outils pour souris Logitech, LinguaX fait notre fierté ici à Chengdu."
+    "message": "Plus besoin de changer manuellement de source de saisie entre mon éditeur et WeChat. Un petit détail qui change beaucoup."
   },
   "landing.home.testimonials.quote4": {
-    "message": "C'est réussi. Cela fonctionne très bien."
+    "message": "Je voulais juste un défilement plus fluide avec ma petite souris Bluetooth. Ça fait le travail sans réglages compliqués."
   },
   "landing.home.testimonials.quote5": {
-    "message": "Cela fonctionne incroyablement bien. 👍👍"
+    "message": "Avoir des actions différentes pour les boutons latéraux dans Finder et le navigateur est très pratique. Il faut explorer un peu les réglages."
   },
   "landing.home.testimonials.quote6": {
-    "message": "LinguaX est plus pratique que Logitech G Hub, surtout pour assigner la touche Fn."
+    "message": "Essayé pour les fonctions souris, gardé pour le changement automatique de langue. Bien pratique quand on travaille dans deux langues."
   },
   "landing.home.testimonials.anonymous": {
     "message": "Utilisateur anonyme"
   },
   "landing.home.testimonials.user": {
-    "message": "Utilisateur de LinguaX"
+    "message": "Profil fictif"
   },
   "landing.home.testimonials.logitechUser": {
     "message": "Utilisateur d'une souris Logitech"
@@ -3301,7 +3301,7 @@
     "message": "Découvrez la véritable interface de LinguaX pour les commandes de souris, les règles de saisie, les autorisations et les réglages."
   },
   "landing.home.testimonials.section.label": {
-    "message": "Avis utilisateurs"
+    "message": "Exemples de retours"
   },
   "landing.home.audience.section.label": {
     "message": "Pour qui"

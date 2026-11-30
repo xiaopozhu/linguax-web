@@ -3,7 +3,7 @@ slug: ultimate-guide-macos-input-method-switching
 title: "Mac Input Method Switching: Complete Guide"
 authors: [deepzz0]
 tags: [macos, input-method, guide]
-image: /img/linguax-about.png
+image: /img/linguax-input-method-app-mapping.png
 keywords: [how to automatically switch input methods on mac, macOS input method keeps switching back, automatic keyboard language switching mac, switch input method based on application, mac input source not staying]
 description: "Master input method switching on macOS: automatic switching, fixes for common problems, and expert tips to boost multilingual productivity."
 ---

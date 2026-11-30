@@ -832,7 +832,7 @@
     "description": "Home download cta"
   },
   "landing.home.shots.card1.alt": {
-    "message": "Tampilan ringkas LinguaX beserta modul utamanya",
+    "message": "Pintasan keyboard LinguaX berdasarkan jenis tindakan",
     "description": "Screenshot 1 alt"
   },
   "landing.home.shots.card2.alt": {
@@ -960,7 +960,7 @@
     "description": "Screenshots section title"
   },
   "landing.home.shots.card1.caption": {
-    "message": "Ringkasan beserta status aturan dan perangkat",
+    "message": "Pintasan keyboard berdasarkan jenis tindakan",
     "description": "Screenshot 1 caption"
   },
   "landing.home.shots.card2.caption": {
@@ -975,11 +975,11 @@
     "message": "Konfigurasi tombol dan gestur mouse"
   },
   "landing.home.shots.card5.alt": {
-    "message": "Pengaturan dan izin LinguaX",
+    "message": "Izin Aksesibilitas dan Pemantauan Input LinguaX",
     "description": "Screenshot 5 alt"
   },
   "landing.home.shots.card5.caption": {
-    "message": "Izin, bahasa, pembaruan, dan lisensi",
+    "message": "Izin dan kesiapan aplikasi",
     "description": "Screenshot 5 caption"
   },
   "landing.home.audience.title": {
@@ -3253,34 +3253,34 @@
     "message": "Ukur roda mouse Anda terhadap trackpad"
   },
   "landing.home.testimonials.title": {
-    "message": "Pendapat pengguna LinguaX"
+    "message": "Cerita alur kerja sehari-hari"
   },
   "landing.home.testimonials.description": {
-    "message": "Masukan nyata dari orang yang menggunakan LinguaX dalam aktivitas sehari-hari."
+    "message": "Contoh masukan dari profil fiktif."
   },
   "landing.home.testimonials.quote1": {
-    "message": "Benar-benar nyaman digunakan. Setelah beberapa masalah kecil diperbaiki, hasilnya akan nyaris sempurna."
+    "message": "Saya pakai MX Master 3S. Awalnya mencoba karena gulir halus, tetapi pemetaan tombol per aplikasi membuat saya terus memakainya."
   },
   "landing.home.testimonials.quote2": {
-    "message": "Bekerja sangat baik, membuat saya lebih efisien, dan tetap terasa sangat ringan."
+    "message": "Tombol samping saya atur untuk tekan dan bicara. Pengaturannya sekitar semenit dan sekarang saya pakai setiap hari."
   },
   "landing.home.testimonials.quote3": {
-    "message": "Untuk alat mouse Logitech, LinguaX membuat kami bangga di Chengdu."
+    "message": "Akhirnya tidak perlu mengganti sumber input secara manual antara editor dan WeChat. Hal kecil yang terasa sekali bedanya."
   },
   "landing.home.testimonials.quote4": {
-    "message": "Anda berhasil membuatnya dengan baik. Aplikasinya bekerja hebat."
+    "message": "Saya hanya ingin gulir lebih halus dengan mouse Bluetooth murah. Cukup sedikit pengaturan dan langsung beres."
   },
   "landing.home.testimonials.quote5": {
-    "message": "Bekerja dengan sangat baik. 👍👍"
+    "message": "Aksi tombol samping yang berbeda di Finder dan browser sangat berguna. Pengaturannya memang perlu sedikit dipelajari."
   },
   "landing.home.testimonials.quote6": {
-    "message": "LinguaX terasa lebih praktis daripada Logitech G Hub, terutama untuk memetakan tombol Fn."
+    "message": "Mencoba karena fitur mouse, bertahan karena pergantian bahasa otomatis. Praktis saat bekerja dalam dua bahasa."
   },
   "landing.home.testimonials.anonymous": {
     "message": "Pengguna anonim"
   },
   "landing.home.testimonials.user": {
-    "message": "Pengguna LinguaX"
+    "message": "Profil contoh"
   },
   "landing.home.testimonials.logitechUser": {
     "message": "Pengguna mouse Logitech"
@@ -3301,7 +3301,7 @@
     "message": "Lihat antarmuka LinguaX yang sebenarnya untuk kontrol mouse, aturan input, izin, dan pengaturan."
   },
   "landing.home.testimonials.section.label": {
-    "message": "Masukan pengguna"
+    "message": "Contoh masukan"
   },
   "landing.home.audience.section.label": {
     "message": "Cocok untuk"

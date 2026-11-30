@@ -3,7 +3,7 @@ slug: macos-mouse-smooth-scroll-enhancement
 title: "Fix Jittery Mac Mouse Scrolling with LinguaX"
 authors: [deepzz0]
 tags: [linguax, macos, mouse, productivity]
-image: /img/linguax-mouse-enhancement.png
+image: /img/linguax-mouse.png
 keywords: [macOS smooth scrolling, Mac third-party mouse optimization, Logi Options alternative, mouse scroll enhancement, Mac reverse scrolling, MOS alternative, MouseFix alternative, SteerMouse alternative, macOS scroll direction]
 description: "Mouse Enhancement adds smooth scrolling and independent reverse direction for third-party mice — a reliable fallback when Logi Options+ fails. Free trial."
 ---

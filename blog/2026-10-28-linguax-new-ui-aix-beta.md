@@ -69,7 +69,7 @@ Selection access depends on the app and its permissions. AIx reads through Acces
 The **Actions** page puts built-in and custom actions in one list. Pin the ones you use most and arrange their order in the quick-action menu.
 
 <figure>
-  <img src="/img/linguax-aix-actions.jpg" alt="AIx Actions page showing six built-in text actions, automatic translation language selection, and pinned Translate and Summarize actions" width="1760" height="1168" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
+  <img src="/img/linguax-aix-actions.png" alt="AIx Actions page showing six built-in text actions, automatic translation language selection, and pinned Translate and Summarize actions" width="992" height="696" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
   <figcaption style={{fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', marginTop: '0.5rem'}}>Translate can use an explicit target language or Automatic. Pinned actions appear in your chosen order.</figcaption>
 </figure>
 

@@ -3,7 +3,7 @@ slug: top-macos-productivity-tools-multilingual
 title: "5 Mac Productivity Tools for Multilingual Users"
 authors: [deepzz0]
 tags: [productivity, macos, tools]
-image: /img/linguax-home.png
+image: /img/linguax-mouse.png
 keywords: [macOS productivity tools for multilingual users, best menu bar apps mac, multilingual workflow macOS, macOS mouse enhancement, productivity apps for international teams, macOS tools for global users]
 description: "The essential macOS productivity tools for multilingual users — from native mouse enhancement with input-source switching to translation and clipboard tools."
 ---

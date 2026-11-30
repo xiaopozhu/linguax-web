@@ -832,7 +832,7 @@
     "description": "Home download cta"
   },
   "landing.home.shots.card1.alt": {
-    "message": "주요 기능을 한눈에 보여주는 LinguaX 개요 화면",
+    "message": "동작 유형별로 분류된 LinguaX 키보드 단축키",
     "description": "Screenshot 1 alt"
   },
   "landing.home.shots.card2.alt": {
@@ -960,7 +960,7 @@
     "description": "Screenshots section title"
   },
   "landing.home.shots.card1.caption": {
-    "message": "규칙과 기기 상태가 보이는 개요",
+    "message": "동작 유형별 키보드 단축키 관리",
     "description": "Screenshot 1 caption"
   },
   "landing.home.shots.card2.caption": {
@@ -975,11 +975,11 @@
     "message": "마우스 버튼·제스처 구성"
   },
   "landing.home.shots.card5.alt": {
-    "message": "LinguaX 설정 및 권한 화면",
+    "message": "LinguaX 손쉬운 사용 및 입력 모니터링 권한",
     "description": "Screenshot 5 alt"
   },
   "landing.home.shots.card5.caption": {
-    "message": "권한, 언어, 업데이트, 라이선스",
+    "message": "권한 및 앱 작동 상태",
     "description": "Screenshot 5 caption"
   },
   "landing.home.audience.title": {
@@ -3253,34 +3253,34 @@
     "message": "마우스 휠과 트랙패드의 차이를 측정하기"
   },
   "landing.home.testimonials.title": {
-    "message": "LinguaX 사용자 후기"
+    "message": "일상 업무 속 활용 이야기"
   },
   "landing.home.testimonials.description": {
-    "message": "일상적인 작업에 LinguaX를 사용하는 분들의 실제 피드백입니다."
+    "message": "가상의 인물로 구성한 피드백 예시입니다."
   },
   "landing.home.testimonials.quote1": {
-    "message": "정말 사용하기 좋습니다. 몇 가지 작은 문제만 해결되면 거의 완벽할 것 같아요."
+    "message": "MX Master 3S를 쓰고 있어요. 부드러운 스크롤 때문에 써 봤는데 앱별 버튼 설정이 편해서 계속 사용 중입니다."
   },
   "landing.home.testimonials.quote2": {
-    "message": "정말 잘 작동하고 업무 효율이 높아졌으며, 앱도 놀랄 만큼 가볍습니다."
+    "message": "측면 버튼을 누르는 동안 음성 입력이 되도록 설정했어요. 1분 정도 걸렸고 이제 매일 씁니다."
   },
   "landing.home.testimonials.quote3": {
-    "message": "Logitech 마우스 도구로서 LinguaX는 청두에 있는 저희에게 자랑스러운 제품입니다."
+    "message": "편집기와 WeChat 사이에서 입력 소스를 직접 바꿀 필요가 없어졌어요. 작은 변화인데 훨씬 편합니다."
   },
   "landing.home.testimonials.quote4": {
-    "message": "제대로 만들었네요. 정말 잘 작동합니다."
+    "message": "저렴한 블루투스 마우스의 스크롤만 부드러워지면 됐어요. 간단한 설정으로 충분했습니다."
   },
   "landing.home.testimonials.quote5": {
-    "message": "정말 놀라울 만큼 잘 작동합니다. 👍👍"
+    "message": "Finder와 브라우저에서 측면 버튼을 다르게 쓸 수 있어 유용해요. 설정은 조금 살펴봐야 했습니다."
   },
   "landing.home.testimonials.quote6": {
-    "message": "LinguaX는 Logitech G Hub보다 실용적이며, 특히 Fn 키 매핑이 편리합니다."
+    "message": "마우스 기능 때문에 시작했는데 입력 소스 자동 전환 때문에 계속 씁니다. 두 언어로 작업할 때 꽤 편해요."
   },
   "landing.home.testimonials.anonymous": {
     "message": "익명 사용자"
   },
   "landing.home.testimonials.user": {
-    "message": "LinguaX 사용자"
+    "message": "예시 프로필"
   },
   "landing.home.testimonials.logitechUser": {
     "message": "Logitech 마우스 사용자"
@@ -3301,7 +3301,7 @@
     "message": "마우스 제어, 입력 규칙, 권한, 설정을 위한 LinguaX의 실제 화면을 확인하세요."
   },
   "landing.home.testimonials.section.label": {
-    "message": "사용자 피드백"
+    "message": "피드백 예시"
   },
   "landing.home.audience.section.label": {
     "message": "추천 대상"

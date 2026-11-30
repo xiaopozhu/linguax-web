@@ -10,7 +10,7 @@ const landingStyles = await readFile(new URL('src/css/landing.css', root), 'utf8
 const siteConfig = await readFile(new URL('docusaurus.config.ts', root), 'utf8');
 
 test('homepage routes every download entry point to the default download page', () => {
-  assert.match(homeSource, /const \{ releaseInfo, betaReleaseInfo \} = useDownload\(\)/);
+  assert.match(homeSource, /const \{[^}]*\bbetaReleaseInfo\b[^}]*\} = useDownload\(\)/);
   assert.match(homeSource, /siteConfig\.customFields\?\.macOSBetaDownloadEnabled/);
   assert.match(homeSource, /const downloadUrl = useBaseUrl\('\/download'\)/);
   assert.ok(!homeSource.includes(['channel', 'beta'].join('=')));
@@ -29,8 +29,8 @@ test('homepage product preview remains visible and themed across breakpoints', a
   const detailsPosition = homeSource.indexOf('className="lx-hero-details"');
 
   assert.ok(copyPosition < mediaPosition && mediaPosition < detailsPosition);
-  assert.match(homeSource, /linguax-beta-window\.png/);
-  assert.match(homeSource, /linguax-beta-window-dark\.png/);
+  assert.match(homeSource, /linguax-mouse\.png/);
+  assert.match(homeSource, /linguax-mouse-dark\.png/);
   assert.match(homeSource, /sources=\{\{[\s\S]*?light:\s*betaPreviewImageUrl,[\s\S]*?dark:\s*betaPreviewDarkImageUrl/);
   const betaPreviewRule = landingStyles.match(/\.lx-hero-beta-preview\s*\{([^}]*)\}/)?.[1];
   assert.ok(betaPreviewRule, 'the beta preview should have an explicit style rule');
@@ -44,8 +44,8 @@ test('homepage product preview remains visible and themed across breakpoints', a
   assert.match(landingStyles, /@media\s*\(max-width:\s*920px\)[\s\S]*?\.lx-home-hero > \.lx-hero-media\s*\{[\s\S]*?position:\s*relative[\s\S]*?transform:\s*none/);
   assert.doesNotMatch(landingStyles, /@media\s*\(max-width:\s*640px\)[\s\S]*?\.lx-hero-beta-preview\s*\{[^}]*display:\s*none/s);
 
-  const lightImage = await readFile(new URL('static/img/linguax-beta-window.png', root));
-  const darkImage = await readFile(new URL('static/img/linguax-beta-window-dark.png', root));
+  const lightImage = await readFile(new URL('static/img/linguax-mouse.png', root));
+  const darkImage = await readFile(new URL('static/img/linguax-mouse-dark.png', root));
   assert.ok(lightImage.length > 0);
   assert.ok(darkImage.length > 0);
 });

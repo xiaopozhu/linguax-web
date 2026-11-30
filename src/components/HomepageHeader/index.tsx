@@ -131,7 +131,7 @@ export default function HomepageHeader(): ReactNode {
               </div>
               
               <img
-                  src="/img/linguax-home.png" 
+                  src="/img/linguax-mouse.png"
                   alt={translate({
                     id: 'homepage.header.screenshot.alt',
                     message: 'LinguaX 应用界面截图',

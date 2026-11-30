@@ -3,7 +3,7 @@ slug: linguax-vs-input-source-pro
 title: "Input Source Pro Alternative for Mac"
 authors: [deepzz0]
 tags: [linguax, macos, productivity]
-image: /img/linguax-vs-input-source-pro.png
+image: /img/linguax-input-method-app-mapping.png
 keywords: [input source pro vs linguax, input source pro alternative, input source pro mac, inputsource pro, best input method switcher mac, macos input switching comparison, automatic input switcher comparison]
 description: "Input Source Pro alternative that also fixes your Mac mouse — smooth scrolling, side buttons, and gesture mapping in one native ~10MB app."
 ---

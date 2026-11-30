@@ -832,7 +832,7 @@
     "description": "Home download cta"
   },
   "landing.home.shots.card1.alt": {
-    "message": "LinguaX-Übersicht mit den wichtigsten Modulen",
+    "message": "LinguaX-Tastaturkurzbefehle nach Aktionstyp",
     "description": "Screenshot 1 alt"
   },
   "landing.home.shots.card2.alt": {
@@ -960,7 +960,7 @@
     "description": "Screenshots section title"
   },
   "landing.home.shots.card1.caption": {
-    "message": "Übersicht mit Regel- und Gerätestatus",
+    "message": "Tastaturkurzbefehle nach Aktionstyp",
     "description": "Screenshot 1 caption"
   },
   "landing.home.shots.card2.caption": {
@@ -975,11 +975,11 @@
     "message": "Konfiguration von Maustasten und Gesten"
   },
   "landing.home.shots.card5.alt": {
-    "message": "LinguaX – Einstellungen und Berechtigungen",
+    "message": "LinguaX-Berechtigungen für Bedienungshilfen und Eingabeüberwachung",
     "description": "Screenshot 5 alt"
   },
   "landing.home.shots.card5.caption": {
-    "message": "Berechtigungen, Sprache, Updates und Lizenz",
+    "message": "Berechtigungen und App-Status",
     "description": "Screenshot 5 caption"
   },
   "landing.home.audience.title": {
@@ -3253,34 +3253,34 @@
     "message": "Mausrad und Trackpad vergleichen"
   },
   "landing.home.testimonials.title": {
-    "message": "Das sagen LinguaX-Nutzer"
+    "message": "Geschichten aus dem Arbeitsalltag"
   },
   "landing.home.testimonials.description": {
-    "message": "Echtes Feedback von Menschen, die LinguaX täglich verwenden."
+    "message": "Beispielfeedback von fiktiven Personen."
   },
   "landing.home.testimonials.quote1": {
-    "message": "Die Nutzung ist wirklich angenehm. Wenn ein paar kleine Probleme behoben sind, ist es nahezu perfekt."
+    "message": "Ich nutze eine MX Master 3S. Zuerst ging es mir um flüssiges Scrollen, geblieben bin ich wegen der Tastenbelegung pro App."
   },
   "landing.home.testimonials.quote2": {
-    "message": "Es funktioniert sehr gut, macht mich effizienter und bleibt angenehm schlank."
+    "message": "Meine Seitentaste ist jetzt für Push-to-Talk eingerichtet. War in einer Minute erledigt und ich nutze es täglich."
   },
   "landing.home.testimonials.quote3": {
-    "message": "Unter den Tools für Logitech-Mäuse macht LinguaX uns hier in Chengdu stolz."
+    "message": "Endlich muss ich die Eingabequelle zwischen Editor und WeChat nicht mehr selbst wechseln. Eine Kleinigkeit, die viel ausmacht."
   },
   "landing.home.testimonials.quote4": {
-    "message": "Volltreffer. Es funktioniert großartig."
+    "message": "Ich wollte nur flüssigeres Scrollen mit meiner günstigen Bluetooth-Maus. Das klappt ohne großen Einrichtungsaufwand."
   },
   "landing.home.testimonials.quote5": {
-    "message": "Funktioniert unglaublich gut. 👍👍"
+    "message": "Unterschiedliche Seitentasten-Aktionen in Finder und Browser sind wirklich praktisch. In die Einstellungen musste ich mich kurz einarbeiten."
   },
   "landing.home.testimonials.quote6": {
-    "message": "LinguaX ist praktischer als Logitech G Hub, besonders bei der Belegung der Fn-Taste."
+    "message": "Wegen der Mausfunktionen ausprobiert, wegen des automatischen Sprachwechsels geblieben. Praktisch, wenn man in zwei Sprachen arbeitet."
   },
   "landing.home.testimonials.anonymous": {
     "message": "Anonymer Nutzer"
   },
   "landing.home.testimonials.user": {
-    "message": "LinguaX-Nutzer"
+    "message": "Beispielprofil"
   },
   "landing.home.testimonials.logitechUser": {
     "message": "Nutzer einer Logitech-Maus"
@@ -3301,7 +3301,7 @@
     "message": "Sieh dir die echte LinguaX-Oberfläche für Maussteuerung, Eingaberegeln, Berechtigungen und Einstellungen an."
   },
   "landing.home.testimonials.section.label": {
-    "message": "Nutzerfeedback"
+    "message": "Beispielfeedback"
   },
   "landing.home.audience.section.label": {
     "message": "Geeignet für"

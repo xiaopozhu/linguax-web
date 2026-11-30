@@ -37,8 +37,8 @@ flowchart LR
 <ThemedImage
   alt={"LinguaX Mouse+ panel: MX Master 3S with per-app scope switcher on top and mouse silhouette below for tap-to-configure any button"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />

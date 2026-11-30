@@ -3,7 +3,7 @@ slug: introducing-linguax-macos-input-method-switching
 title: "Introducing LinguaX: Native Mac Mouse Enhancement"
 authors: [deepzz0]
 tags: [linguax, macos, productivity]
-image: /img/linguax-home.png
+image: /img/linguax-mouse.png
 keywords: [macOS mouse enhancement, smooth scrolling mac, mouse button mapping macos, Logi Options+ alternative, mouse gesture mac, macOS input method switching, automatic input switcher, LinguaX macOS]
 description: "LinguaX is a native macOS mouse enhancer: smooth scrolling, side-button and gesture mapping, and input-source switching. ~10MB, no account, no telemetry."
 ---
@@ -27,7 +27,7 @@ macOS treats third-party mice as second-class citizens. The result is familiar t
 
 LinguaX solves these at the system level, in one small app.
 
-<img src="/img/linguax-home.png" alt="LinguaX macOS mouse enhancement interface" width="300" />
+<img src="/img/linguax-mouse.png" alt="LinguaX macOS mouse enhancement interface" width="300" />
 
 ## What LinguaX Does
 

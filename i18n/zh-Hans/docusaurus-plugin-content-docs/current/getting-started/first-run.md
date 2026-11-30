@@ -73,8 +73,8 @@ Accessibility 用于鼠标事件、平滑滚动、指针速度以及读取浏览
 <ThemedImage
   alt={"LinguaX Mouse+ 页面中的当前设备与可点击按键图"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />

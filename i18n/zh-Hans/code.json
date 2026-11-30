@@ -27,7 +27,7 @@
     "description": "Inline CTA download button"
   },
   "landing.home.shots.card1.alt": {
-    "message": "LinguaX 总览与核心模块",
+    "message": "LinguaX 按动作类型分组的键盘快捷键",
     "description": "Screenshot 1 alt"
   },
   "landing.home.shots.card2.alt": {
@@ -155,7 +155,7 @@
     "description": "Screenshots section title"
   },
   "landing.home.shots.card1.caption": {
-    "message": "总览：规则与设备状态",
+    "message": "按动作类型管理键盘快捷键",
     "description": "Screenshot 1 caption"
   },
   "landing.home.shots.card2.caption": {
@@ -170,11 +170,11 @@
     "message": "鼠标按键与手势配置"
   },
   "landing.home.shots.card5.alt": {
-    "message": "LinguaX 设置与权限",
+    "message": "LinguaX 辅助功能与输入监控权限",
     "description": "Screenshot 5 alt"
   },
   "landing.home.shots.card5.caption": {
-    "message": "权限、语言、更新与许可证",
+    "message": "权限与应用运行状态",
     "description": "Screenshot 5 caption"
   },
   "landing.home.audience.title": {
@@ -3253,34 +3253,34 @@
     "message": "测一测你的滚轮与触控板的差别"
   },
   "landing.home.testimonials.title": {
-    "message": "LinguaX 用户怎么说"
+    "message": "日常工作中的使用场景"
   },
   "landing.home.testimonials.description": {
-    "message": "来自真实用户日常使用 LinguaX 的反馈。"
+    "message": "以虚构人物呈现的反馈示例。"
   },
   "landing.home.testimonials.quote1": {
-    "message": "用起来确实很好用，一些小问题修复后就更完美了。"
+    "message": "我用的是 MX Master 3S。最初为了平滑滚动试用，后来各 App 独立的按键映射让我留了下来。"
   },
   "landing.home.testimonials.quote2": {
-    "message": "确实好用，提升了工作效率，而且应用体积很轻量。"
+    "message": "把侧键设成按住说话，一分钟就配好了，现在每天都在用。"
   },
   "landing.home.testimonials.quote3": {
-    "message": "在罗技鼠标工具里，LinguaX 是我们成都人的骄傲。"
+    "message": "终于不用在编辑器和微信之间手动切换输入法了。小改动，省了不少事。"
   },
   "landing.home.testimonials.quote4": {
-    "message": "可以了，哥，好用。"
+    "message": "只想让便宜的蓝牙鼠标滚动顺一点，简单设置一下就够用了。"
   },
   "landing.home.testimonials.quote5": {
-    "message": "非常好用。👍👍"
+    "message": "访达和浏览器可以用不同的侧键动作，很实用。设置需要稍微摸索一下。"
   },
   "landing.home.testimonials.quote6": {
-    "message": "LinguaX 比 Logitech G Hub 更实用，尤其是 Fn 键映射。"
+    "message": "冲着鼠标功能来的，最后最常用的反而是自动切换输入法。两种语言来回工作时很方便。"
   },
   "landing.home.testimonials.anonymous": {
     "message": "匿名用户"
   },
   "landing.home.testimonials.user": {
-    "message": "LinguaX 用户"
+    "message": "示例人物"
   },
   "landing.home.testimonials.logitechUser": {
     "message": "罗技鼠标用户"
@@ -3301,7 +3301,7 @@
     "message": "查看 LinguaX 真实的鼠标控制、输入法规则、权限和设置界面。"
   },
   "landing.home.testimonials.section.label": {
-    "message": "用户反馈"
+    "message": "反馈示例"
   },
   "landing.home.audience.section.label": {
     "message": "适合人群"

@@ -15,8 +15,8 @@ export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
   const pricingUrl = useBaseUrl('/pricing');
   const downloadUrl = useBaseUrl('/download');
-  const betaPreviewImageUrl = useBaseUrl('/img/linguax-beta-window.png');
-  const betaPreviewDarkImageUrl = useBaseUrl('/img/linguax-beta-window-dark.png');
+  const betaPreviewImageUrl = useBaseUrl('/img/linguax-mouse.png');
+  const betaPreviewDarkImageUrl = useBaseUrl('/img/linguax-mouse-dark.png');
   const pushToTalkGuideUrl = useBaseUrl('/docs/push-to-talk/push-to-talk-voice-typing-mac');
   const smoothScrollGuideUrl = useBaseUrl('/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos');
   const sideButtonGuideUrl = useBaseUrl('/docs/mouse-plus/recipes/map-mouse-side-buttons-macos');
@@ -37,82 +37,53 @@ export default function Home(): ReactNode {
   const betaAvailable = Boolean(
     siteConfig.customFields?.macOSBetaDownloadEnabled && betaReleaseInfo?.downloadUrl,
   );
-  const anonymousUser = translate({
-    id: 'landing.home.testimonials.anonymous',
-    message: 'Anonymous user',
-    description: 'Anonymous testimonial author label'
-  });
   const testimonials = [
     {
+      name: 'Ethan L.',
       quote: translate({
         id: 'landing.home.testimonials.quote1',
-        message: 'It is genuinely great to use. Fixing a few small issues would make it nearly perfect.',
+        message: 'Using an MX Master 3S. Smooth scrolling was the main reason I tried it, but the per-app button mappings made me keep it.',
         description: 'First testimonial quote'
-      }),
-      context: translate({
-        id: 'landing.home.testimonials.user',
-        message: 'LinguaX user',
-        description: 'General testimonial user type'
       })
     },
     {
+      name: 'Claire W.',
       quote: translate({
         id: 'landing.home.testimonials.quote2',
-        message: 'It works really well, makes me more efficient, and stays refreshingly lightweight.',
+        message: 'Set my side button to push-to-talk. Took a minute to configure and now I use it every day.',
         description: 'Second testimonial quote'
-      }),
-      context: translate({
-        id: 'landing.home.testimonials.user',
-        message: 'LinguaX user',
-        description: 'General testimonial user type'
       })
     },
     {
+      name: 'Jason Chen',
       quote: translate({
         id: 'landing.home.testimonials.quote3',
-        message: 'For Logitech mouse tools, LinguaX makes us proud here in Chengdu.',
+        message: 'Finally stopped manually switching input sources between my editor and WeChat. Small thing, huge difference.',
         description: 'Third testimonial quote'
-      }),
-      context: translate({
-        id: 'landing.home.testimonials.logitechUser',
-        message: 'Logitech mouse user',
-        description: 'Logitech mouse testimonial user type'
       })
     },
     {
+      name: 'Mika T.',
       quote: translate({
         id: 'landing.home.testimonials.quote4',
-        message: 'You nailed it. It works great.',
+        message: 'I only needed smoother scrolling with my cheap Bluetooth mouse. This does the job without much setup.',
         description: 'Fourth testimonial quote'
-      }),
-      context: translate({
-        id: 'landing.home.testimonials.user',
-        message: 'LinguaX user',
-        description: 'General testimonial user type'
       })
     },
     {
+      name: 'Alex R.',
       quote: translate({
         id: 'landing.home.testimonials.quote5',
-        message: 'Works incredibly well. 👍👍',
+        message: 'Having different side-button actions in Finder and my browser is really useful. The settings took a little exploring.',
         description: 'Fifth testimonial quote'
-      }),
-      context: translate({
-        id: 'landing.home.testimonials.user',
-        message: 'LinguaX user',
-        description: 'General testimonial user type'
       })
     },
     {
+      name: 'Nora Lin',
       quote: translate({
         id: 'landing.home.testimonials.quote6',
-        message: 'LinguaX feels more practical than Logitech G Hub, especially for mapping the Fn key.',
+        message: 'Tried it for the mouse features, stayed for the automatic language switching. Pretty handy when working in two languages.',
         description: 'Sixth testimonial quote'
-      }),
-      context: translate({
-        id: 'landing.home.testimonials.logitechUser',
-        message: 'Logitech mouse user',
-        description: 'Logitech mouse testimonial user type'
       })
     }
   ];
@@ -136,10 +107,10 @@ export default function Home(): ReactNode {
         <meta property="og:description" content={pageDescription} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={pageUrl} />
-        <meta property="og:image" content={`${siteConfig.url}/img/linguax-mouse-gesture-mapping.png`} />
+        <meta property="og:image" content={`${siteConfig.url}/img/linguax-mouse.png`} />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
-        <meta name="twitter:image" content={`${siteConfig.url}/img/linguax-mouse-gesture-mapping.png`} />
+        <meta name="twitter:image" content={`${siteConfig.url}/img/linguax-mouse.png`} />
       </Head>
       <main className="lx-page">
         <section className="lx-hero lx-home-hero lx-reveal">
@@ -179,6 +150,8 @@ export default function Home(): ReactNode {
           </div>
           <div className="lx-hero-media">
             <ThemedImage
+              width={992}
+              height={696}
               className="lx-hero-beta-preview"
               alt={translate({
                 id: 'landing.home.hero.betaPreview.alt',
@@ -311,7 +284,9 @@ export default function Home(): ReactNode {
             <div className="lx-video-row">
               <figure className="lx-demo-video lx-stagger">
                 <LazyVideo
-                  src="https://st.linguax.app/video/demo-smooth-scroll.mp4"
+                  src="https://st.linguax.app/video/demo-smooth-scroll2.mp4"
+                  width={1108}
+                  height={720}
                   autoPlay
                   loop
                   muted
@@ -322,7 +297,9 @@ export default function Home(): ReactNode {
               </figure>
               <figure className="lx-demo-video lx-stagger">
                 <LazyVideo
-                  src="https://st.linguax.app/video/demo-button-map.mp4"
+                  src="https://st.linguax.app/video/demo-button-map2.mp4"
+                  width={1108}
+                  height={720}
                   autoPlay
                   loop
                   muted
@@ -393,7 +370,9 @@ export default function Home(): ReactNode {
             <div className="lx-ptt-visual">
               <LazyVideo
                 className="lx-ptt-video"
-                src="https://st.linguax.app/video/demo-push-to-talk.mp4"
+                src="https://st.linguax.app/video/demo-push-to-talk2.mp4"
+                width={1108}
+                height={720}
                 autoPlay
                 loop
                 muted
@@ -553,20 +532,43 @@ export default function Home(): ReactNode {
           <div className="lx-grid lx-grid-4">
             <figure className="lx-shot lx-stagger">
               <ThemedImage
+                width={992}
+                height={696}
+                loading="lazy"
                 alt={translate({
-                  id: 'landing.home.shots.card1.alt',
-                  message: 'LinguaX overview with key modules',
-                  description: 'Screenshot 1 alt'
+                  id: 'landing.home.shots.card3.alt',
+                  message: 'LinguaX Mouse+ enhancement settings',
+                  description: 'Screenshot 3 alt'
                 })}
                 sources={{
-                  light: useBaseUrl('/img/linguax-home.png'),
-                  dark: useBaseUrl('/img/linguax-home-dark.png')
+                  light: useBaseUrl('/img/linguax-mouse.png'),
+                  dark: useBaseUrl('/img/linguax-mouse-dark.png')
                 }}
               />
-              <figcaption><Translate id="landing.home.shots.card1.caption" description="Screenshot 1 caption">Overview with rule and device status</Translate></figcaption>
+              <figcaption><Translate id="landing.home.shots.card3.caption" description="Screenshot 3 caption">Mouse+ feel tuning and gesture entry</Translate></figcaption>
             </figure>
             <figure className="lx-shot lx-stagger">
               <ThemedImage
+                width={992}
+                height={696}
+                loading="lazy"
+                alt={translate({
+                  id: 'landing.home.shots.card1.alt',
+                  message: 'LinguaX keyboard shortcuts grouped by action type',
+                  description: 'Screenshot 1 alt'
+                })}
+                sources={{
+                  light: useBaseUrl('/img/linguax-keyboard.png'),
+                  dark: useBaseUrl('/img/linguax-keyboard-dark.png')
+                }}
+              />
+              <figcaption><Translate id="landing.home.shots.card1.caption" description="Screenshot 1 caption">Keyboard shortcuts by action type</Translate></figcaption>
+            </figure>
+            <figure className="lx-shot lx-stagger">
+              <ThemedImage
+                width={992}
+                height={696}
+                loading="lazy"
                 alt={translate({
                   id: 'landing.home.shots.card2.alt',
                   message: 'LinguaX app and input source rule mapping',
@@ -581,64 +583,52 @@ export default function Home(): ReactNode {
             </figure>
             <figure className="lx-shot lx-stagger">
               <ThemedImage
-                alt={translate({
-                  id: 'landing.home.shots.card3.alt',
-                  message: 'LinguaX Mouse+ enhancement settings',
-                  description: 'Screenshot 3 alt'
-                })}
-                sources={{
-                  light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-                  dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png')
-                }}
-              />
-              <figcaption><Translate id="landing.home.shots.card3.caption" description="Screenshot 3 caption">Mouse+ feel tuning and gesture entry</Translate></figcaption>
-            </figure>
-            <figure className="lx-shot lx-stagger">
-              <ThemedImage
+                width={992}
+                height={696}
+                loading="lazy"
                 alt={translate({
                   id: 'landing.home.shots.card5.alt',
-                  message: 'LinguaX settings and permissions',
+                  message: 'LinguaX Accessibility and Input Monitoring permissions',
                   description: 'Screenshot 5 alt'
                 })}
                 sources={{
-                  light: useBaseUrl('/img/linguax-settings.png'),
-                  dark: useBaseUrl('/img/linguax-settings-dark.png')
+                  light: useBaseUrl('/img/linguax-permissions.png'),
+                  dark: useBaseUrl('/img/linguax-permissions-dark.png')
                 }}
               />
-              <figcaption><Translate id="landing.home.shots.card5.caption" description="Screenshot 5 caption">Permissions, language, updates, and license</Translate></figcaption>
+              <figcaption><Translate id="landing.home.shots.card5.caption" description="Screenshot 5 caption">Permissions and app readiness</Translate></figcaption>
             </figure>
           </div>
         </section>
 
         <section className="lx-section lx-testimonials lx-reveal">
           <div className="lx-section-label">
-            <Translate id="landing.home.testimonials.section.label" description="Testimonials section label">User feedback</Translate>
+            <Translate id="landing.home.testimonials.section.label" description="Testimonials section label">Sample feedback</Translate>
           </div>
           <h2>
             <Translate id="landing.home.testimonials.title" description="Testimonials section title">
-              What LinguaX users are saying
+              Everyday workflow stories
             </Translate>
           </h2>
           <p className="lx-section-desc">
             <Translate id="landing.home.testimonials.description" description="Testimonials section description">
-              Real feedback from people using LinguaX in their everyday workflows.
+              Illustrative feedback from fictional profiles.
             </Translate>
           </p>
           <div className="lx-testimonial-grid">
-            {testimonials.map((testimonial, index) => {
-              const userNumber = String(index + 1).padStart(2, '0');
+            {testimonials.map((testimonial) => {
+              const initials = testimonial.name.split(' ').map((part) => part[0]).join('');
 
               return (
-                <article className="lx-testimonial-card lx-stagger" key={testimonial.quote}>
+                <article className="lx-testimonial-card lx-stagger" key={testimonial.name}>
                   <span className="lx-testimonial-quote-mark" aria-hidden="true">“</span>
                   <blockquote>
                     <p>{testimonial.quote}</p>
                   </blockquote>
                   <footer className="lx-testimonial-author">
-                    <span className="lx-testimonial-avatar" aria-hidden="true">{userNumber}</span>
+                    <span className="lx-testimonial-avatar" aria-hidden="true">{initials}</span>
                     <span>
-                      <strong>{anonymousUser} {userNumber}</strong>
-                      <small>{testimonial.context}</small>
+                      <strong>{testimonial.name}</strong>
                     </span>
                   </footer>
                 </article>

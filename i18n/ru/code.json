@@ -830,7 +830,7 @@
     "description": "Inline CTA download button"
   },
   "landing.home.shots.card1.alt": {
-    "message": "Обзор LinguaX с основными модулями",
+    "message": "Сочетания клавиш LinguaX по типам действий",
     "description": "Screenshot 1 alt"
   },
   "landing.home.shots.card2.alt": {
@@ -958,7 +958,7 @@
     "description": "Screenshots section title"
   },
   "landing.home.shots.card1.caption": {
-    "message": "Обзор с состоянием правил и устройств",
+    "message": "Сочетания клавиш по типам действий",
     "description": "Screenshot 1 caption"
   },
   "landing.home.shots.card2.caption": {
@@ -973,11 +973,11 @@
     "message": "Настройка кнопок и жестов мыши"
   },
   "landing.home.shots.card5.alt": {
-    "message": "Настройки и разрешения LinguaX",
+    "message": "Разрешения LinguaX на универсальный доступ и мониторинг ввода",
     "description": "Screenshot 5 alt"
   },
   "landing.home.shots.card5.caption": {
-    "message": "Разрешения, язык, обновления и лицензия",
+    "message": "Разрешения и готовность приложения",
     "description": "Screenshot 5 caption"
   },
   "landing.home.audience.title": {
@@ -3253,34 +3253,34 @@
     "message": "Сравнить колесо мыши и трекпад"
   },
   "landing.home.testimonials.title": {
-    "message": "Что говорят пользователи LinguaX"
+    "message": "Истории о повседневной работе"
   },
   "landing.home.testimonials.description": {
-    "message": "Настоящие отзывы людей, которые используют LinguaX каждый день."
+    "message": "Примеры отзывов вымышленных пользователей."
   },
   "landing.home.testimonials.quote1": {
-    "message": "Пользоваться действительно очень удобно. После исправления нескольких мелочей будет почти идеально."
+    "message": "Пользуюсь MX Master 3S. Попробовал ради плавной прокрутки, а оставил из-за отдельных назначений кнопок для разных приложений."
   },
   "landing.home.testimonials.quote2": {
-    "message": "Всё отлично работает, помогает делать больше и при этом остаётся удивительно лёгким."
+    "message": "Настроила боковую кнопку для голосового ввода по удержанию. Заняло минуту, теперь пользуюсь каждый день."
   },
   "landing.home.testimonials.quote3": {
-    "message": "Среди инструментов для мышей Logitech LinguaX является нашей гордостью здесь, в Чэнду."
+    "message": "Наконец не нужно вручную переключать источник ввода между редактором и WeChat. Мелочь, а разница огромная."
   },
   "landing.home.testimonials.quote4": {
-    "message": "Вы отлично справились. Всё работает замечательно."
+    "message": "Мне нужна была только плавная прокрутка на недорогой Bluetooth-мыши. Здесь это работает без долгой настройки."
   },
   "landing.home.testimonials.quote5": {
-    "message": "Работает невероятно хорошо. 👍👍"
+    "message": "Разные действия боковых кнопок в Finder и браузере очень удобны. Правда, в настройках пришлось немного разобраться."
   },
   "landing.home.testimonials.quote6": {
-    "message": "LinguaX практичнее Logitech G Hub, особенно для назначения клавиши Fn."
+    "message": "Попробовала ради функций мыши, осталась ради автоматического переключения языка. Очень удобно при работе на двух языках."
   },
   "landing.home.testimonials.anonymous": {
     "message": "Анонимный пользователь"
   },
   "landing.home.testimonials.user": {
-    "message": "Пользователь LinguaX"
+    "message": "Вымышленный профиль"
   },
   "landing.home.testimonials.logitechUser": {
     "message": "Пользователь мыши Logitech"
@@ -3301,7 +3301,7 @@
     "message": "Посмотрите реальный интерфейс LinguaX для управления мышью, правил ввода, разрешений и настроек."
   },
   "landing.home.testimonials.section.label": {
-    "message": "Отзывы пользователей"
+    "message": "Примеры отзывов"
   },
   "landing.home.audience.section.label": {
     "message": "Для кого"

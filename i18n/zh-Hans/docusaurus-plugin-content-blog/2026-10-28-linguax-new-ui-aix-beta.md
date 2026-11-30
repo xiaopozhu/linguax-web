@@ -69,7 +69,7 @@ AIx 为可读取选区的应用提供六个内置动作：
 **Actions（动作）**页集中管理内置和自定义动作。你可以固定最常用的动作，再调整它们在快捷菜单中的顺序。
 
 <figure>
-  <img src="/img/linguax-aix-actions.jpg" alt="AIx 动作页：六个内置文字动作、自动翻译目标语言设置，以及已固定的翻译和总结动作" width="1760" height="1168" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
+  <img src="/img/linguax-aix-actions.png" alt="AIx 动作页：六个内置文字动作、自动翻译目标语言设置，以及已固定的翻译和总结动作" width="992" height="696" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
   <figcaption style={{fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', marginTop: '0.5rem'}}>翻译可指定目标语言，也可选择 Automatic；固定的动作按你设置的顺序显示。</figcaption>
 </figure>
 

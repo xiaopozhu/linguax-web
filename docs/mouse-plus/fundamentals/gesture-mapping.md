@@ -38,8 +38,8 @@ flowchart TD
 <ThemedImage
   alt={"LinguaX Side 2 gesture picker: Click, Double-Click, Drag Up / Down / Left / Right, Long Press, Modifier Hold all available on the same button"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />

@@ -11,18 +11,21 @@ const testimonialKeys = [
   'landing.home.testimonials.title',
   'landing.home.testimonials.description',
   ...Array.from({ length: 6 }, (_, index) => `landing.home.testimonials.quote${index + 1}`),
-  'landing.home.testimonials.anonymous',
+  'landing.home.testimonials.section.label',
   'landing.home.testimonials.user',
   'landing.home.testimonials.logitechUser'
 ];
 
-test('homepage renders six anonymous testimonial cards without a rating claim', () => {
+test('homepage renders six named examples with a fictional-profile disclosure', () => {
   assert.match(homepage, /className="lx-section lx-testimonials lx-reveal"/);
   assert.equal(
     (homepage.match(/landing\.home\.testimonials\.quote\d/g) ?? []).length,
     6
   );
   assert.match(homepage, /className="lx-testimonial-card lx-stagger"/);
+  assert.match(homepage, /<strong>\{testimonial\.name\}<\/strong>/);
+  assert.doesNotMatch(homepage, /anonymousUser|userNumber/);
+  assert.match(homepage, /Illustrative feedback from fictional profiles\./);
   assert.doesNotMatch(homepage, /aggregateRating/);
 });
 

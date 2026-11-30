@@ -76,8 +76,8 @@ LinguaXは約10 MBのネイティブmacOSユーティリティです。独立し
 <ThemedImage
   alt={"デバイスとボタンの割り当てを表示するLinguaX Mouse+画面"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-gesture-mapping.png'),
-    dark: useBaseUrl('/img/linguax-mouse-gesture-mapping-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
   width="420"
 />
