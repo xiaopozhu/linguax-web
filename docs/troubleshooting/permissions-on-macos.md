@@ -19,7 +19,7 @@ LinguaX uses exactly two macOS permissions:
 
 ## Required permissions
 
-- `Accessibility` (used for the mouse event tap, smooth scrolling, pointer speed, key simulation, and reading the front browser tab URL for website rules)
+- `Accessibility` (on macOS 27.3 and later, granted in **System & App Protection Override**; used for the mouse event tap, smooth scrolling, pointer speed, key simulation, and reading the front browser tab URL for website rules)
 - `Input Monitoring` (used for HID device management)
 
 > App-level input switching works without Accessibility; reading the browser URL for **website** (domain) rules requires Accessibility.
@@ -30,19 +30,30 @@ LinguaX uses exactly two macOS permissions:
 2. Open macOS **System Settings** and verify requested permissions are enabled.
 3. Relaunch LinguaX after permission changes.
 
-## macOS 27.3 beta 2
+## macOS 27.3 and later {#macos-27-3}
 
-macOS 27.3 beta 2 changes how some high-trust permissions are presented. Apple split the former **Device Control and Data Access** setting into **System & App Protection Override** and **Accessibility**, and can now limit access to selected apps or ask for approval each time. Existing permissions remain in effect, but new installations and new permission requests may use the updated flow. See the [macOS 27.3 beta 2 release notes](https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes).
+macOS 27.3 splits the former **Device Control and Data Access** setting into **System & App Protection Override** and **Accessibility**. The new **Accessibility** list is reserved for assistive technologies such as screen readers, so LinguaX does not appear there. On macOS 27.3, the permission LinguaX calls Accessibility is granted in **System & App Protection Override**. See the [macOS 27.3 release notes](https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes).
 
-LinguaX does not require Full Disk Access. Do not grant full-disk access to resolve a mouse, browser-context, or input-source issue. If macOS shows **System & App Protection Override** for an operation, grant LinguaX only the target app access required by that workflow.
+Permissions granted before you upgraded to macOS 27.3 remain in effect. If LinguaX already works, you do not need to change anything.
 
-If a feature stops working on the beta, check the permission that matches the symptom:
+For a new installation, or when the permission is missing:
 
-1. In **System Settings → Privacy & Security**, check **Accessibility** for mouse actions and website rules, and **Input Monitoring** for HID device access.
-2. If LinguaX is missing from the relevant list and the pane offers **+**, add the installed **LinguaX.app**. LinguaX runs these features in a single app process. If macOS directs you to **System & App Protection Override** for a cross-app action, select the target app if macOS offers that choice.
-3. Quit and reopen LinguaX, then retry the affected action.
+1. Open **System Settings → Privacy & Security → System & App Protection Override**.
+2. Scroll down, click **+**, and select the installed **LinguaX.app** (usually in the Applications folder). macOS no longer shows a request prompt for this setting, and dragging the app into the list does not work.
+3. Choose **Override System Protections**, not **Choose Apps**, and confirm the macOS prompts with your password.
+4. Return to LinguaX. The permission status updates on its own; if a feature still does not respond, quit and reopen LinguaX.
 
-Browser and script actions can also have separate Automation prompts for the target app. For the Logitech comparison and what has been confirmed on beta 2, see the [macOS 27.3 permissions blog post](/blog/macos-27-3-permissions-linguax).
+If you added LinguaX with **Choose Apps**, click **ⓘ** next to LinguaX and turn on **Control Your Entire Mac and All Apps**.
+
+**Why LinguaX needs full access:** mouse gestures, button mappings, smooth scrolling, and mapped shortcuts handle mouse and keyboard events system-wide, in whichever app is in front. A grant limited to chosen apps does not cover these system-wide events, so the features stop working even though LinguaX appears in the list.
+
+Also note:
+
+- While LinguaX uses this permission, macOS may show a blue indicator in the menu bar. This is expected.
+- **Input Monitoring** is still a separate permission. LinguaX does not need **Full Disk Access**; do not grant it to fix a mouse, browser-context, or input-source issue.
+- Apple's beta release notes list a known issue where apps using System & App Protection Override can have trouble interacting with Safari and other WebKit apps. If website rules misbehave only in Safari on macOS 27.3, test another supported browser and check for macOS updates.
+
+Browser and script actions can also have separate Automation prompts for the target app. For background on the change, see the [macOS 27.3 permissions blog post](/blog/macos-27-3-permissions-linguax).
 
 ```mermaid
 flowchart TD

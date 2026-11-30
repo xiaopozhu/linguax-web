@@ -30,6 +30,31 @@ LinguaXの主要な権限設定は、次の2つです。
 2. macOSの**システム設定**で、必要な権限が有効か確認します。
 3. 権限を変更したらLinguaXを再起動します。
 
+## macOS 27.3以降 {#macos-27-3}
+
+macOS 27.3では、従来の**Device Control and Data Access**が**System & App Protection Override**と**Accessibility**の2つに分かれました。新しい**Accessibility**の一覧はスクリーンリーダーなどの支援技術向けで、LinguaXは表示されません。macOS 27.3では、LinguaXがAccessibilityと呼んでいる権限は**System & App Protection Override**で許可します。
+
+macOS 27.3にアップグレードする前に許可した権限は引き続き有効です。LinguaXが正常に動作している場合、変更は不要です。
+
+新規インストール時や権限がない場合：
+
+1. **システム設定 → プライバシーとセキュリティ → System & App Protection Override**を開きます。
+2. 下にスクロールして**+**をクリックし、インストール済みの**LinguaX.app**（通常は「アプリケーション」フォルダ）を選択します。この設定では許可を求めるダイアログは表示されず、一覧へのドラッグ＆ドロップもできません。
+3. **Choose Apps**ではなく**Override System Protections**を選び、表示される確認画面でパスワードを入力します。
+4. LinguaXに戻ります。権限の状態は自動で更新されます。機能が反応しない場合は、LinguaXを終了して開き直します。
+
+**Choose Apps**で追加した場合は、LinguaXの横の**ⓘ**をクリックし、**Control Your Entire Mac and All Apps**をオンにします。
+
+**フルアクセスが必要な理由：**マウスジェスチャ、ボタン割り当て、スムーズスクロール、ショートカット割り当ては、前面にあるどのアプリでもシステム全体のマウス・キーボードイベントを処理します。選択したアプリだけの許可ではこれらのイベントが対象外となるため、一覧にLinguaXが表示されていても機能は動作しません。
+
+そのほかの注意点：
+
+- LinguaXがこの権限を使っている間、メニューバーに青いインジケータが表示されることがあります。これはmacOSの正常な動作です。
+- **Input Monitoring（入力監視）**は引き続き別の権限です。LinguaXに**フルディスクアクセス**は不要です。マウス、ブラウザURL、入力ソースの問題を解決する目的で許可しないでください。
+- Appleのベータ版リリースノートには、System & App Protection Overrideを使うアプリがSafariなどのWebKitアプリとうまく連携できない既知の問題が記載されています。macOS 27.3でSafariのWebサイトルールだけが不安定な場合は、ほかの対応ブラウザで確認し、macOSのアップデートを確認してください。
+
+背景については[macOS 27.3の権限に関するブログ記事](/blog/macos-27-3-permissions-linguax)をご覧ください。
+
 ```mermaid
 flowchart TD
     S(["どの機能が動かない？"]) --> AS["アプリ単位の入力切り替え"]

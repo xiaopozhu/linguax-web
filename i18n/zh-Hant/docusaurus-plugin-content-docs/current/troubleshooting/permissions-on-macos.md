@@ -30,6 +30,31 @@ LinguaX 設定頁面主要列出以下兩項 macOS 權限：
 2. 開啟 macOS「**系統設定**」，確認已啟用所需權限。
 3. 變更權限後重新啟動 LinguaX。
 
+## macOS 27.3 及更新版本 {#macos-27-3}
+
+macOS 27.3 將原本的 **Device Control and Data Access**（裝置控制與資料存取）拆分為 **System & App Protection Override**（系統與 App 保護覆寫）和 **Accessibility**（輔助使用）兩項。新的「輔助使用」列表只顯示螢幕閱讀器等輔助技術 App，LinguaX 不會出現在那裡。在 macOS 27.3 上，LinguaX 所說的輔助使用權限需要在「系統與 App 保護覆寫」中授予。
+
+升級到 macOS 27.3 之前已授予的權限會繼續有效。如果 LinguaX 運作正常，不需要做任何調整。
+
+全新安裝或權限缺少時：
+
+1. 開啟「**系統設定 → 隱私權與安全性 → 系統與 App 保護覆寫**」（System & App Protection Override）。
+2. 向下捲動，按一下 **+**，選擇已安裝的 **LinguaX.app**（通常位於「應用程式」檔案夾）。此設定不再顯示授權請求，也無法把 App 拖入列表。
+3. 選擇「**覆寫系統保護**」（Override System Protections），不要選擇「**選擇 App**」（Choose Apps），然後依提示輸入密碼確認。
+4. 回到 LinguaX，權限狀態會自動更新；若功能仍無回應，請結束並重新開啟 LinguaX。
+
+如果加入時選了「選擇 App」，請按一下 LinguaX 旁的 **ⓘ**，開啟「**控制整部 Mac 和所有 App**」（Control Your Entire Mac and All Apps）。
+
+**為什麼需要完整授權：**滑鼠手勢、按鍵映射、平滑捲動和快速鍵映射需要在前景的任何 App 中處理系統層級的滑鼠與鍵盤事件。只授權選定 App 時，這些系統層級事件不在授權範圍內，即使 LinguaX 出現在列表中，相關功能也無法運作。
+
+另外請注意：
+
+- LinguaX 使用此權限時，選單列可能顯示藍色指示器，這是系統的正常行為。
+- **Input Monitoring**（輸入監控）仍是獨立的權限。LinguaX 不需要「**完整磁碟取用權限**」，排解滑鼠、瀏覽器網址或輸入法問題時請勿授予。
+- Apple 的測試版發行說明列出一個已知問題：使用「系統與 App 保護覆寫」的 App 與 Safari 及其他 WebKit App 互動時可能出現問題。若在 macOS 27.3 上只有 Safari 的網站規則異常，可改用其他支援的瀏覽器測試，並留意 macOS 更新。
+
+更多背景請參閱 [macOS 27.3 權限部落格文章](/blog/macos-27-3-permissions-linguax)。
+
 ```mermaid
 flowchart TD
     S([哪個功能停止運作？]) --> AS[App 層級輸入法切換]
