@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, { translate } from '@docusaurus/Translate';
 import data from '@site/src/data/mouse-compatibility.json';
+import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import styles from './MouseCompatTable.module.css';
 
 /**
@@ -29,6 +31,7 @@ const SLOT_ORDER = data.slotOrder as string[];
 const ALL = '__all__';
 
 export default function MouseCompatTable() {
+  const downloadUrl = useBaseUrl('/download');
   const [brand, setBrand] = useState<string>(ALL);
 
   const brands = useMemo(() => Array.from(new Set(DEVICES.map((d) => d.brand))), []);
@@ -163,6 +166,54 @@ export default function MouseCompatTable() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className={styles.tableCta}>
+        <div className={styles.tableCtaText}>
+          <strong>
+            {brand === ALL ? (
+              <Translate
+                id="compatTable.cta.headlineAll"
+                description="Inline CTA headline directly below compatibility table when all brands are shown"
+              >
+                Found your mouse? Put those buttons to work on macOS.
+              </Translate>
+            ) : (
+              <Translate
+                id="compatTable.cta.headlineBrand"
+                description="Inline CTA headline directly below compatibility table when filtered by a brand"
+                values={{ brand }}
+              >
+                {'Using a {brand} mouse on macOS? Map these slots with LinguaX.'}
+              </Translate>
+            )}
+          </strong>
+          <span>
+            <Translate
+              id="compatTable.cta.sub"
+              description="Inline CTA subtext directly below compatibility table"
+            >
+              30-day free trial · No driver, no account · Works with any USB or Bluetooth mouse.
+            </Translate>
+          </span>
+        </div>
+        <Link
+          className={styles.tableCtaBtn}
+          to={downloadUrl}
+          onClick={() =>
+            trackDownloadCtaClick({
+              source: brand === ALL ? 'compat_table' : `compat_table_${brand}`,
+              placement: 'compat_table_inline',
+            })
+          }
+        >
+          <Translate
+            id="compatTable.cta.button"
+            description="Inline CTA download button directly below compatibility table"
+          >
+            Download LinguaX Free
+          </Translate>
+        </Link>
       </div>
 
       <div className={styles.legend}>

@@ -1,10 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, { translate } from '@docusaurus/Translate';
+import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import type { PairedDevice, ReceiverAdapter } from '../protocol/receiver-adapter';
 import styles from '../PairingWidget.module.css';
 
 /** 已配对设备列表 + 逐行 Unpair（B8；UnpairAction 合并于此，见 plan 偏差记录） */
 export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
+  const downloadUrl = useBaseUrl('/download');
   const [devices, setDevices] = useState<PairedDevice[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -92,46 +96,72 @@ export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
   }
 
   return (
-    <table className={styles.pairedTable}>
-      <thead>
-        <tr>
-          <th>
-            <Translate id="pairWidget.list.header.slot" description="Table header for slot column">
-              Slot
-            </Translate>
-          </th>
-          <th>
-            <Translate id="pairWidget.list.header.device" description="Table header for device column">
-              Device
-            </Translate>
-          </th>
-          <th aria-label="actions" />
-        </tr>
-      </thead>
-      <tbody>
-        {devices.map((d) => (
-          <tr key={d.index}>
-            <td>{d.index}</td>
-            <td>
-              {d.name || (
-                <em>
-                  <Translate id="pairWidget.list.unknownDevice" description="Fallback name for unknown device">
-                    unknown device
-                  </Translate>
-                </em>
-              )}
-              {d.wpid && <span className={styles.hint}> ({d.wpid})</span>}
-            </td>
-            <td>
-              <button type="button" className={styles.linkBtn} disabled={busy} onClick={() => onUnpair(d)}>
-                <Translate id="pairWidget.btn.unpair" description="Unpair a paired device">
-                  Unpair
-                </Translate>
-              </button>
-            </td>
+    <div>
+      <table className={styles.pairedTable}>
+        <thead>
+          <tr>
+            <th>
+              <Translate id="pairWidget.list.header.slot" description="Table header for slot column">
+                Slot
+              </Translate>
+            </th>
+            <th>
+              <Translate id="pairWidget.list.header.device" description="Table header for device column">
+                Device
+              </Translate>
+            </th>
+            <th aria-label="actions" />
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {devices.map((d) => (
+            <tr key={d.index}>
+              <td>{d.index}</td>
+              <td>
+                {d.name || (
+                  <em>
+                    <Translate id="pairWidget.list.unknownDevice" description="Fallback name for unknown device">
+                      unknown device
+                    </Translate>
+                  </em>
+                )}
+                {d.wpid && <span className={styles.hint}> ({d.wpid})</span>}
+              </td>
+              <td>
+                <button type="button" className={styles.linkBtn} disabled={busy} onClick={() => onUnpair(d)}>
+                  <Translate id="pairWidget.btn.unpair" description="Unpair a paired device">
+                    Unpair
+                  </Translate>
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className={styles.listCta}>
+        <span className={styles.hint}>
+          <Translate
+            id="pairWidget.list.ctaText"
+            description="Post-list CTA nudge under paired devices table"
+          >
+            Want to remap side buttons and smooth scrolling on macOS without Logi Options+?
+          </Translate>
+        </span>
+        <Link
+          to={downloadUrl}
+          className={styles.primaryBtn}
+          onClick={() =>
+            trackDownloadCtaClick({
+              source: 'pair_list',
+              placement: 'pair_widget_list',
+            })
+          }
+        >
+          <Translate id="pairWidget.list.ctaButton" description="Post-list download CTA button">
+            Download LinguaX Free
+          </Translate>
+        </Link>
+      </div>
+    </div>
   );
 }

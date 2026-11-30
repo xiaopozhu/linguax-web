@@ -3392,5 +3392,61 @@
   },
   "pairWidget.connecting": {
     "message": "請在瀏覽器提示中選擇 USB 接收器。取消即可返回。"
+  },
+  "landing.download.hero.brewCopy": {
+    "message": "複製",
+    "description": "Homebrew command copy button text"
+  },
+  "landing.download.hero.brewCopied": {
+    "message": "已複製",
+    "description": "Homebrew command copied state"
+  },
+  "landing.download.hero.brewCopyAria": {
+    "message": "複製 Homebrew 安裝指令",
+    "description": "Aria label for Homebrew copy button"
+  },
+  "scrollTest.readout.cta.wheelOnly": {
+    "message": "想讓滑鼠滾輪擁有觸控板般的平滑慣性？LinguaX 支援任意 USB 或藍牙滑鼠平滑捲動，免費試用 30 天。",
+    "description": "Inline download nudge when only mouse wheel was recorded"
+  },
+  "scrollTest.readout.cta.fixGap": {
+    "message": "立即修補這個差距：LinguaX 為任意滑鼠提供可調平滑捲動，同時不影響觸控板。30 天免費試用，無需帳號。",
+    "description": "Inline download nudge when trackpad is noticeably smoother than wheel"
+  },
+  "scrollTest.readout.cta.narrow": {
+    "message": "還想要依應用程式開關平滑捲動、側鍵對應或按住說話？免費試用 LinguaX 30 天。",
+    "description": "Inline download nudge when wheel granularity is already close to trackpad"
+  },
+  "scrollTest.readout.cta.button": {
+    "message": "免費下載 LinguaX",
+    "description": "Primary download button inside ScrollTester readout"
+  },
+  "compatTable.cta.headlineAll": {
+    "message": "找到你的滑鼠了？現在就讓這些按鍵在 macOS 上發揮作用。",
+    "description": "Inline CTA headline directly below compatibility table when all brands are shown"
+  },
+  "compatTable.cta.headlineBrand": {
+    "message": "正在 macOS 上用 {brand} 滑鼠？用 LinguaX 直接對應這些按鍵槽位。",
+    "description": "Inline CTA headline directly below compatibility table when filtered by a brand"
+  },
+  "compatTable.cta.sub": {
+    "message": "30 天免費試用 · 免裝驅動、無需帳號 · 任意 USB 或藍牙滑鼠皆可用。",
+    "description": "Inline CTA subtext directly below compatibility table"
+  },
+  "compatTable.cta.button": {
+    "message": "免費下載 LinguaX",
+    "description": "Inline CTA download button directly below compatibility table"
+  },
+  "pairWidget.success.installSummary": {
+    "message": "接收器已配對。接下來在 macOS 上用 LinguaX 對應側鍵、手勢與平滑捲動——免費試用 30 天。",
+    "description": "Post-pair CTA summary encouraging macOS users to remap buttons with LinguaX"
+  },
+  "pairWidget.list.ctaText": {
+    "message": "不想裝 Logi Options+？用 LinguaX 在 macOS 上對應側鍵與平滑捲動。",
+    "description": "Post-list CTA nudge under paired devices table"
+  },
+  "pairWidget.list.ctaButton": {
+    "message": "免費下載 LinguaX",
+    "description": "Post-list download CTA button"
   }
 }

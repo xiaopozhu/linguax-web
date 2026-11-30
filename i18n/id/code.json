@@ -3392,5 +3392,61 @@
   },
   "pairWidget.connecting": {
     "message": "Pilih receiver USB di dialog browser. Batalkan untuk kembali."
+  },
+  "landing.download.hero.brewCopy": {
+    "message": "Salin",
+    "description": "Homebrew command copy button text"
+  },
+  "landing.download.hero.brewCopied": {
+    "message": "Tersalin",
+    "description": "Homebrew command copied state"
+  },
+  "landing.download.hero.brewCopyAria": {
+    "message": "Salin perintah instalasi Homebrew",
+    "description": "Aria label for Homebrew copy button"
+  },
+  "scrollTest.readout.cta.wheelOnly": {
+    "message": "Ingin inersia sehalus trackpad untuk roda mouse Anda? LinguaX menghaluskan scroll untuk mouse USB atau Bluetooth apa pun. Uji coba gratis 30 hari.",
+    "description": "Inline download nudge when only mouse wheel was recorded"
+  },
+  "scrollTest.readout.cta.fixGap": {
+    "message": "Atasi perbedaan ini di macOS: LinguaX menambahkan scroll halus yang bisa diatur untuk mouse apa pun tanpa mengubah trackpad. Gratis 30 hari, tanpa akun.",
+    "description": "Inline download nudge when trackpad is noticeably smoother than wheel"
+  },
+  "scrollTest.readout.cta.narrow": {
+    "message": "Ingin juga pengaturan scroll per aplikasi, pemetaan tombol samping, atau push-to-talk? Coba LinguaX gratis selama 30 hari.",
+    "description": "Inline download nudge when wheel granularity is already close to trackpad"
+  },
+  "scrollTest.readout.cta.button": {
+    "message": "Unduh LinguaX Gratis",
+    "description": "Primary download button inside ScrollTester readout"
+  },
+  "compatTable.cta.headlineAll": {
+    "message": "Sudah menemukan mouse Anda? Maksimalkan tombolnya di macOS.",
+    "description": "Inline CTA headline directly below compatibility table when all brands are shown"
+  },
+  "compatTable.cta.headlineBrand": {
+    "message": "Pakai mouse {brand} di macOS? Petakan slot tombolnya dengan LinguaX.",
+    "description": "Inline CTA headline directly below compatibility table when filtered by a brand"
+  },
+  "compatTable.cta.sub": {
+    "message": "Uji coba gratis 30 hari · Tanpa driver, tanpa akun · Mendukung mouse USB atau Bluetooth apa pun.",
+    "description": "Inline CTA subtext directly below compatibility table"
+  },
+  "compatTable.cta.button": {
+    "message": "Unduh LinguaX Gratis",
+    "description": "Inline CTA download button directly below compatibility table"
+  },
+  "pairWidget.success.installSummary": {
+    "message": "Receiver terpasang. Sekarang atur tombol samping, gestur, dan scroll halus di macOS — uji coba gratis 30 hari.",
+    "description": "Post-pair CTA summary encouraging macOS users to remap buttons with LinguaX"
+  },
+  "pairWidget.list.ctaText": {
+    "message": "Ingin memetakan tombol samping dan scroll halus di macOS tanpa Logi Options+?",
+    "description": "Post-list CTA nudge under paired devices table"
+  },
+  "pairWidget.list.ctaButton": {
+    "message": "Unduh LinguaX Gratis",
+    "description": "Post-list download CTA button"
   }
 }

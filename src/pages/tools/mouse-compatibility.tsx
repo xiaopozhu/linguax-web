@@ -5,6 +5,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, { translate } from '@docusaurus/Translate';
 import MouseCompatTable from '@site/src/components/MouseCompatTable';
+import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import data from '@site/src/data/mouse-compatibility.json';
 import '@site/src/css/landing.css';
 import styles from './mouse-compatibility.module.css';
@@ -273,7 +274,16 @@ export default function MouseCompatibilityPage() {
               </span>
             </div>
             <div className="lx-actions">
-              <a className="lx-btn lx-btn-primary" href={downloadUrl}>
+              <a
+                className="lx-btn lx-btn-primary"
+                href={downloadUrl}
+                onClick={() =>
+                  trackDownloadCtaClick({
+                    source: 'compat_page_bottom',
+                    placement: 'tool_page_bottom',
+                  })
+                }
+              >
                 <Translate id="compatTool.cta.download" description="CTA download button">
                   Download LinguaX
                 </Translate>

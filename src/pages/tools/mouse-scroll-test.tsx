@@ -5,6 +5,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, { translate } from '@docusaurus/Translate';
 import ScrollTester from '@site/src/components/ScrollTester';
+import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import '@site/src/css/landing.css';
 import styles from './mouse-scroll-test.module.css';
 
@@ -264,7 +265,16 @@ export default function MouseScrollTestPage() {
               </span>
             </div>
             <div className="lx-actions">
-              <a className="lx-btn lx-btn-primary" href={downloadUrl}>
+              <a
+                className="lx-btn lx-btn-primary"
+                href={downloadUrl}
+                onClick={() =>
+                  trackDownloadCtaClick({
+                    source: 'scroll_test_bottom',
+                    placement: 'tool_page_bottom',
+                  })
+                }
+              >
                 <Translate id="scrollTool.cta.download" description="CTA download button">
                   Download LinguaX
                 </Translate>

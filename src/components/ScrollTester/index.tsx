@@ -1,5 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, { translate } from '@docusaurus/Translate';
+import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import styles from './ScrollTester.module.css';
 
 /**
@@ -74,6 +77,7 @@ function fmt(n: number, digits = 0): string {
 const emptySamples = (): Record<Kind, Sample[]> => ({ trackpad: [], wheel: [] });
 
 export default function ScrollTester() {
+  const downloadUrl = useBaseUrl('/download');
   const samples = useRef<Record<Kind, Sample[]>>(emptySamples());
   const timers = useRef<Record<Kind, number | null>>({ trackpad: null, wheel: null });
   const canvases = useRef<Record<Kind, HTMLCanvasElement | null>>({ trackpad: null, wheel: null });
@@ -367,12 +371,42 @@ export default function ScrollTester() {
             </Translate>
           </p>
           {!a && (
-            <p>
-              <Translate id="scrollTest.readout.one.noTrackpad">
-                No trackpad on this Mac? Then the panel on the right is everything macOS ever
-                receives from your pointing device.
-              </Translate>
-            </p>
+            <>
+              <p>
+                <Translate id="scrollTest.readout.one.noTrackpad">
+                  No trackpad on this Mac? Then the panel on the right is everything macOS ever
+                  receives from your pointing device.
+                </Translate>
+              </p>
+              <div className={styles.readoutCta}>
+                <p className={styles.readoutCtaText}>
+                  <Translate
+                    id="scrollTest.readout.cta.wheelOnly"
+                    description="Inline download nudge when only mouse wheel was recorded"
+                  >
+                    Want trackpad-like inertia for your mouse wheel? LinguaX smooths scrolling for
+                    any USB or Bluetooth mouse. 30-day free trial.
+                  </Translate>
+                </p>
+                <Link
+                  className={styles.readoutCtaBtn}
+                  to={downloadUrl}
+                  onClick={() =>
+                    trackDownloadCtaClick({
+                      source: 'scroll_test_wheel_only',
+                      placement: 'readout_wheel_only',
+                    })
+                  }
+                >
+                  <Translate
+                    id="scrollTest.readout.cta.button"
+                    description="Primary download button inside ScrollTester readout"
+                  >
+                    Download LinguaX Free
+                  </Translate>
+                </Link>
+              </div>
+            </>
           )}
         </div>
       );
@@ -441,6 +475,45 @@ export default function ScrollTester() {
             </Translate>
           </p>
         )}
+
+        <div className={styles.readoutCta}>
+          <p className={styles.readoutCtaText}>
+            {ratio >= 1.5 ? (
+              <Translate
+                id="scrollTest.readout.cta.fixGap"
+                description="Inline download nudge when trackpad is noticeably smoother than wheel"
+              >
+                Fix this gap on macOS: LinguaX adds tunable smooth scrolling for any mouse while
+                leaving your trackpad untouched. 30-day free trial, no account.
+              </Translate>
+            ) : (
+              <Translate
+                id="scrollTest.readout.cta.narrow"
+                description="Inline download nudge when wheel granularity is already close to trackpad"
+              >
+                Want per-app smooth scroll toggles, side-button mapping, or push-to-talk too? Try
+                LinguaX free for 30 days.
+              </Translate>
+            )}
+          </p>
+          <Link
+            className={styles.readoutCtaBtn}
+            to={downloadUrl}
+            onClick={() =>
+              trackDownloadCtaClick({
+                source: 'scroll_test_result',
+                placement: ratio >= 1.5 ? 'readout_both_gap' : 'readout_both_narrow',
+              })
+            }
+          >
+            <Translate
+              id="scrollTest.readout.cta.button"
+              description="Primary download button inside ScrollTester readout"
+            >
+              Download LinguaX Free
+            </Translate>
+          </Link>
+        </div>
       </div>
     );
   };

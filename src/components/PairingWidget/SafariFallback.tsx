@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate from '@docusaurus/Translate';
+import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import styles from './PairingWidget.module.css';
 
 /**
@@ -8,6 +10,8 @@ import styles from './PairingWidget.module.css';
  * 引导用户下载 LinguaX 桌面版（首次启动 native pairing）或跳转独立工具页了解更多
  */
 export default function SafariFallback() {
+  const downloadUrl = useBaseUrl('/download');
+
   return (
     <aside className={styles.fallback} aria-label="Browser pairing not available">
       <div className={styles.fallbackHeader}>
@@ -24,7 +28,16 @@ export default function SafariFallback() {
       </div>
 
       <div className={styles.fallbackActions}>
-        <Link to="/download" className={styles.primaryBtn}>
+        <Link
+          to={downloadUrl}
+          className={styles.primaryBtn}
+          onClick={() =>
+            trackDownloadCtaClick({
+              source: 'pair_safari_fallback',
+              placement: 'pair_widget_safari_fallback',
+            })
+          }
+        >
           <Translate id="pairWidget.fallback.download" description="Fallback download button">
             Download LinguaX for macOS
           </Translate>

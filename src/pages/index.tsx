@@ -6,6 +6,7 @@ import Head from '@docusaurus/Head';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useDownload } from '@site/src/hooks/useDownload';
+import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import StructuredData from '@site/src/components/StructuredData';
 import LazyVideo from '@site/src/components/LazyVideo';
 import '@site/src/css/landing.css';
@@ -159,7 +160,11 @@ export default function Home(): ReactNode {
               </Translate>
             </p>
             <div className="lx-actions">
-              <a className="lx-btn lx-btn-primary" href={downloadUrl}>
+              <a
+                className="lx-btn lx-btn-primary"
+                href={downloadUrl}
+                onClick={() => trackDownloadCtaClick({ source: 'home_hero', placement: 'home_hero' })}
+              >
                 <Translate id="landing.home.cta.download" description="Home download cta">Download for macOS</Translate>
               </a>
             </div>
@@ -186,7 +191,11 @@ export default function Home(): ReactNode {
               }}
             />
             {betaAvailable ? (
-              <a className="lx-hero-beta-callout" href={downloadUrl}>
+              <a
+                className="lx-hero-beta-callout"
+                href={downloadUrl}
+                onClick={() => trackDownloadCtaClick({ source: 'home_hero_beta', placement: 'home_hero_beta' })}
+              >
                 <Translate id="landing.home.hero.beta.kicker" description="LinguaX beta hero kicker">New LinguaX</Translate>
                 <span className="lx-beta-chip-badge">Beta</span>
                 <span aria-hidden="true">→</span>
@@ -521,7 +530,11 @@ export default function Home(): ReactNode {
                 <Translate id="landing.home.cta.inline.sub" description="Inline CTA subtitle">Free 30-day trial · no account · one-time $9.9</Translate>
               </span>
             </div>
-            <a className="lx-btn lx-btn-primary" href={downloadUrl}>
+            <a
+              className="lx-btn lx-btn-primary"
+              href={downloadUrl}
+              onClick={() => trackDownloadCtaClick({ source: 'home_compare', placement: 'home_compare_inline' })}
+            >
               <Translate id="landing.home.cta.inline.download" description="Inline CTA download button">Download Free</Translate>
             </a>
           </div>
@@ -759,7 +772,11 @@ export default function Home(): ReactNode {
           <h2><Translate id="landing.home.cta.title" description="Home CTA title">Try LinguaX in your real routine</Translate></h2>
           <p><Translate id="landing.home.cta.description" description="Home CTA description">Start with a full-feature trial. It is a one-time purchase with no subscription, and your rules stay on your Mac.</Translate></p>
           <div className="lx-actions">
-            <a className="lx-btn lx-btn-primary" href={downloadUrl}>
+            <a
+              className="lx-btn lx-btn-primary"
+              href={downloadUrl}
+              onClick={() => trackDownloadCtaClick({ source: 'home_bottom', placement: 'home_bottom_cta' })}
+            >
               <Translate id="landing.home.cta.download2" description="Home CTA secondary download">Download Free</Translate>
             </a>
             <a className="lx-btn lx-btn-ghost" href={pricingUrl}>

@@ -3392,5 +3392,61 @@
   },
   "pairWidget.connecting": {
     "message": "Sélectionnez le récepteur USB dans la fenêtre du navigateur. Annulez pour revenir."
+  },
+  "landing.download.hero.brewCopy": {
+    "message": "Copier",
+    "description": "Homebrew command copy button text"
+  },
+  "landing.download.hero.brewCopied": {
+    "message": "Copié",
+    "description": "Homebrew command copied state"
+  },
+  "landing.download.hero.brewCopyAria": {
+    "message": "Copier la commande d’installation Homebrew",
+    "description": "Aria label for Homebrew copy button"
+  },
+  "scrollTest.readout.cta.wheelOnly": {
+    "message": "Envie d’une inertie de trackpad sur votre molette ? LinguaX fluidifie le défilement de toute souris USB ou Bluetooth. Essai gratuit de 30 jours.",
+    "description": "Inline download nudge when only mouse wheel was recorded"
+  },
+  "scrollTest.readout.cta.fixGap": {
+    "message": "Comblez cet écart sur macOS : LinguaX ajoute un défilement fluide réglable pour toute souris sans toucher au trackpad. Essai gratuit de 30 jours, sans compte.",
+    "description": "Inline download nudge when trackpad is noticeably smoother than wheel"
+  },
+  "scrollTest.readout.cta.narrow": {
+    "message": "Envie aussi de règles de défilement par app, de remappage des boutons latéraux ou de push-to-talk ? Essayez LinguaX gratuitement pendant 30 jours.",
+    "description": "Inline download nudge when wheel granularity is already close to trackpad"
+  },
+  "scrollTest.readout.cta.button": {
+    "message": "Télécharger LinguaX gratuitement",
+    "description": "Primary download button inside ScrollTester readout"
+  },
+  "compatTable.cta.headlineAll": {
+    "message": "Vous avez trouvé votre souris ? Tirez parti de ses boutons sur macOS.",
+    "description": "Inline CTA headline directly below compatibility table when all brands are shown"
+  },
+  "compatTable.cta.headlineBrand": {
+    "message": "Vous utilisez une souris {brand} sur macOS ? Configurez ces emplacements avec LinguaX.",
+    "description": "Inline CTA headline directly below compatibility table when filtered by a brand"
+  },
+  "compatTable.cta.sub": {
+    "message": "Essai gratuit de 30 jours · Sans pilote, sans compte · Compatible avec toute souris USB ou Bluetooth.",
+    "description": "Inline CTA subtext directly below compatibility table"
+  },
+  "compatTable.cta.button": {
+    "message": "Télécharger LinguaX gratuitement",
+    "description": "Inline CTA download button directly below compatibility table"
+  },
+  "pairWidget.success.installSummary": {
+    "message": "Récepteur appairé. Configurez maintenant boutons latéraux, gestes et défilement fluide sur macOS — essai gratuit de 30 jours.",
+    "description": "Post-pair CTA summary encouraging macOS users to remap buttons with LinguaX"
+  },
+  "pairWidget.list.ctaText": {
+    "message": "Remapper les boutons latéraux et fluidifier le défilement sur macOS sans Logi Options+ ?",
+    "description": "Post-list CTA nudge under paired devices table"
+  },
+  "pairWidget.list.ctaButton": {
+    "message": "Télécharger LinguaX gratuitement",
+    "description": "Post-list download CTA button"
   }
 }

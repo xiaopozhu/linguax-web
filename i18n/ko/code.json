@@ -3392,5 +3392,61 @@
   },
   "pairWidget.connecting": {
     "message": "브라우저 창에서 USB 수신기를 선택하세요. 취소하면 돌아갑니다."
+  },
+  "landing.download.hero.brewCopy": {
+    "message": "복사",
+    "description": "Homebrew command copy button text"
+  },
+  "landing.download.hero.brewCopied": {
+    "message": "복사됨",
+    "description": "Homebrew command copied state"
+  },
+  "landing.download.hero.brewCopyAria": {
+    "message": "Homebrew 설치 명령어 복사",
+    "description": "Aria label for Homebrew copy button"
+  },
+  "scrollTest.readout.cta.wheelOnly": {
+    "message": "마우스 휠에도 트랙패드 같은 부드러운 관성을 원하시나요? LinguaX는 모든 USB·Bluetooth 마우스의 스크롤을 부드럽게 만들어 줍니다. 30일 무료 체험.",
+    "description": "Inline download nudge when only mouse wheel was recorded"
+  },
+  "scrollTest.readout.cta.fixGap": {
+    "message": "macOS에서 이 차이를 해결하세요: LinguaX는 트랙패드는 그대로 두고 모든 마우스에 조절 가능한 부드러운 스크롤을 제공합니다. 30일 무료, 계정 불필요.",
+    "description": "Inline download nudge when trackpad is noticeably smoother than wheel"
+  },
+  "scrollTest.readout.cta.narrow": {
+    "message": "앱별 스크롤 전환, 측면 버튼 매핑, 푸시 투 토크도 원하시나요? LinguaX를 30일간 무료로 체험해 보세요.",
+    "description": "Inline download nudge when wheel granularity is already close to trackpad"
+  },
+  "scrollTest.readout.cta.button": {
+    "message": "LinguaX 무료 다운로드",
+    "description": "Primary download button inside ScrollTester readout"
+  },
+  "compatTable.cta.headlineAll": {
+    "message": "마우스를 찾으셨나요? 이제 macOS에서 버튼을 제대로 활용해 보세요.",
+    "description": "Inline CTA headline directly below compatibility table when all brands are shown"
+  },
+  "compatTable.cta.headlineBrand": {
+    "message": "macOS에서 {brand} 마우스를 사용 중인가요? LinguaX로 이 슬롯들을 매핑해 보세요.",
+    "description": "Inline CTA headline directly below compatibility table when filtered by a brand"
+  },
+  "compatTable.cta.sub": {
+    "message": "30일 무료 체험 · 드라이버/계정 불필요 · 모든 USB 및 Bluetooth 마우스 지원.",
+    "description": "Inline CTA subtext directly below compatibility table"
+  },
+  "compatTable.cta.button": {
+    "message": "LinguaX 무료 다운로드",
+    "description": "Inline CTA download button directly below compatibility table"
+  },
+  "pairWidget.success.installSummary": {
+    "message": "수신기 페어링 완료. 이제 macOS에서 측면 버튼, 제스처, 부드러운 스크롤을 설정해 보세요 — 30일 무료 체험.",
+    "description": "Post-pair CTA summary encouraging macOS users to remap buttons with LinguaX"
+  },
+  "pairWidget.list.ctaText": {
+    "message": "Logi Options+ 없이 macOS에서 측면 버튼 매핑과 부드러운 스크롤을 쓰고 싶으신가요?",
+    "description": "Post-list CTA nudge under paired devices table"
+  },
+  "pairWidget.list.ctaButton": {
+    "message": "LinguaX 무료 다운로드",
+    "description": "Post-list download CTA button"
   }
 }

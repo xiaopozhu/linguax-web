@@ -1,13 +1,16 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import Translate, {translate} from '@docusaurus/Translate';
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {resolveDownloadChannel, useDownload} from '@site/src/hooks/useDownload';
+import {resolveDownloadSource, trackAppDownload} from '@site/src/utils/analytics';
 import StructuredData from '@site/src/components/StructuredData';
 import FaqSchema from '@site/src/components/StructuredData/FaqSchema';
 import '@site/src/css/landing.css';
+
+const BREW_INSTALL_COMMAND = 'brew install --cask linguax';
 
 export default function DownloadPage(): React.JSX.Element {
   const {siteConfig} = useDocusaurusContext();
@@ -31,10 +34,22 @@ export default function DownloadPage(): React.JSX.Element {
   const {loading, error, releaseInfo, betaReleaseInfo, handleDownload} = useDownload();
   const [attempted, setAttempted] = useState(false);
   const [betaFallbackDownloaded, setBetaFallbackDownloaded] = useState(false);
+  const [brewCopied, setBrewCopied] = useState(false);
+  const downloadSourceRef = useRef<string>('direct');
+  const brewCopyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const betaEnabled = Boolean(siteConfig.customFields?.macOSBetaDownloadEnabled);
   const betaDownloadUrl = betaReleaseInfo?.downloadUrl;
   const betaVersion = betaReleaseInfo?.version;
   const betaSelected = betaEnabled && Boolean(betaDownloadUrl);
+
+  useEffect(() => {
+    downloadSourceRef.current = resolveDownloadSource();
+    return () => {
+      if (brewCopyTimerRef.current) {
+        clearTimeout(brewCopyTimerRef.current);
+      }
+    };
+  }, []);
   const installSteps = [
     {
       icon: '📦',
@@ -86,6 +101,13 @@ export default function DownloadPage(): React.JSX.Element {
       document.body.appendChild(link);
       try {
         link.click();
+        trackAppDownload({
+          channel: 'beta',
+          trigger: 'auto',
+          source: downloadSourceRef.current,
+          version: betaVersion,
+          fileUrl: betaDownloadUrl,
+        });
       } finally {
         document.body.removeChild(link);
       }
@@ -98,14 +120,78 @@ export default function DownloadPage(): React.JSX.Element {
 
     setAttempted(true);
     handleDownload().then((downloaded) => {
+      if (downloaded) {
+        trackAppDownload({
+          channel: 'stable',
+          trigger: 'auto',
+          source: downloadSourceRef.current,
+          version: releaseInfo?.version,
+          fileUrl: releaseInfo?.downloadUrl,
+        });
+      }
       if (choice.betaUnavailable && downloaded) {
         setBetaFallbackDownloaded(true);
       }
     });
-  }, [attempted, betaDownloadUrl, betaEnabled, error, handleDownload, loading, releaseInfo]);
+  }, [attempted, betaDownloadUrl, betaEnabled, betaVersion, error, handleDownload, loading, releaseInfo]);
+
+  const handleStableButtonClick = useCallback(async () => {
+    const downloaded = await handleDownload();
+    if (downloaded) {
+      trackAppDownload({
+        channel: 'stable',
+        trigger: 'manual_button',
+        source: downloadSourceRef.current,
+        version: releaseInfo?.version,
+        fileUrl: releaseInfo?.downloadUrl,
+      });
+    }
+  }, [handleDownload, releaseInfo]);
+
+  const handleBetaButtonClick = useCallback(() => {
+    trackAppDownload({
+      channel: 'beta',
+      trigger: 'manual_button',
+      source: downloadSourceRef.current,
+      version: betaVersion,
+      fileUrl: betaDownloadUrl,
+    });
+  }, [betaDownloadUrl, betaVersion]);
+
+  const handleCopyBrew = useCallback(async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(BREW_INSTALL_COMMAND);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = BREW_INSTALL_COMMAND;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      setBrewCopied(true);
+      if (brewCopyTimerRef.current) {
+        clearTimeout(brewCopyTimerRef.current);
+      }
+      brewCopyTimerRef.current = setTimeout(() => {
+        setBrewCopied(false);
+      }, 2000);
+      trackAppDownload({
+        channel: 'homebrew',
+        trigger: 'copy_command',
+        source: downloadSourceRef.current,
+        version: releaseInfo?.version,
+      });
+    } catch {
+      // Ignore clipboard failures in restricted browser contexts.
+    }
+  }, [releaseInfo]);
 
   const stableDownloadButton = (
-    <button className={betaSelected ? 'lx-btn lx-btn-ghost' : 'lx-btn lx-btn-primary'} type="button" onClick={() => handleDownload()} disabled={loading}>
+    <button className={betaSelected ? 'lx-btn lx-btn-ghost' : 'lx-btn lx-btn-primary'} type="button" onClick={handleStableButtonClick} disabled={loading}>
       {loading ? translate({
         id: 'landing.download.cta.loading',
         message: 'Preparing...',
@@ -118,7 +204,7 @@ export default function DownloadPage(): React.JSX.Element {
     </button>
   );
   const betaDownloadButton = betaEnabled && betaDownloadUrl ? (
-    <a className={betaSelected ? 'lx-btn lx-btn-primary lx-btn-beta' : 'lx-btn lx-btn-ghost lx-btn-beta'} href={betaDownloadUrl} download>
+    <a className={betaSelected ? 'lx-btn lx-btn-primary lx-btn-beta' : 'lx-btn lx-btn-ghost lx-btn-beta'} href={betaDownloadUrl} download onClick={handleBetaButtonClick}>
       <Translate id="landing.download.cta.betaButton" description="LinguaX beta CTA">
         Download Beta
       </Translate>
@@ -221,13 +307,36 @@ export default function DownloadPage(): React.JSX.Element {
               </Translate>
             </p>
           ) : null}
-          <p className="lx-download-brew-hint" style={{marginTop: '10px', fontSize: '13px', color: 'var(--lx-muted)'}}>
-            <Translate id="landing.download.hero.brewHint" description="Homebrew install hint">
-              Prefer the terminal? Install with Homebrew Cask:
-            </Translate>
-            {' '}
-            <code style={{padding: '2px 8px', borderRadius: '6px', background: 'var(--lx-code-bg, rgba(0,0,0,0.06))', fontSize: '12.5px'}}>brew install --cask linguax</code>
-          </p>
+          <div className="lx-download-brew-hint">
+            <span>
+              <Translate id="landing.download.hero.brewHint" description="Homebrew install hint">
+                Prefer the terminal? Install with Homebrew Cask:
+              </Translate>
+            </span>
+            <span className="lx-brew-command-group">
+              <code className="lx-brew-code">{BREW_INSTALL_COMMAND}</code>
+              <button
+                type="button"
+                className={`lx-brew-copy-btn${brewCopied ? ' lx-brew-copy-btn-copied' : ''}`}
+                onClick={handleCopyBrew}
+                aria-label={translate({
+                  id: 'landing.download.hero.brewCopyAria',
+                  message: 'Copy Homebrew install command',
+                  description: 'Aria label for Homebrew copy button'
+                })}
+              >
+                {brewCopied ? translate({
+                  id: 'landing.download.hero.brewCopied',
+                  message: 'Copied',
+                  description: 'Homebrew command copied state'
+                }) : translate({
+                  id: 'landing.download.hero.brewCopy',
+                  message: 'Copy',
+                  description: 'Homebrew command copy button text'
+                })}
+              </button>
+            </span>
+          </div>
         </section>
 
         <section className="lx-section lx-install-guide lx-reveal">

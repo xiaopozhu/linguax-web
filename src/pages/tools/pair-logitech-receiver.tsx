@@ -5,6 +5,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, { translate } from '@docusaurus/Translate';
 import PairingWidget from '@site/src/components/PairingWidget';
+import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import '@site/src/css/landing.css';
 import styles from './pair-logitech-receiver.module.css';
 
@@ -245,7 +246,16 @@ export default function PairReceiverPage() {
               </span>
             </div>
             <div className="lx-actions">
-              <a className="lx-btn lx-btn-primary" href={downloadUrl}>
+              <a
+                className="lx-btn lx-btn-primary"
+                href={downloadUrl}
+                onClick={() =>
+                  trackDownloadCtaClick({
+                    source: 'pair_page_bottom',
+                    placement: 'tool_page_bottom',
+                  })
+                }
+              >
                 <Translate id="pairTool.cta.download" description="After-pairing CTA download button">
                   Download LinguaX
                 </Translate>

@@ -3392,5 +3392,61 @@
   },
   "pairWidget.connecting": {
     "message": "Wähle den USB-Empfänger im Browserdialog. Mit Abbrechen kehrst du zurück."
+  },
+  "landing.download.hero.brewCopy": {
+    "message": "Kopieren",
+    "description": "Homebrew command copy button text"
+  },
+  "landing.download.hero.brewCopied": {
+    "message": "Kopiert",
+    "description": "Homebrew command copied state"
+  },
+  "landing.download.hero.brewCopyAria": {
+    "message": "Homebrew-Installationsbefehl kopieren",
+    "description": "Aria label for Homebrew copy button"
+  },
+  "scrollTest.readout.cta.wheelOnly": {
+    "message": "Trackpad-ähnliche Trägheit für Ihr Mausrad? LinguaX glättet das Scrollen für jede USB- oder Bluetooth-Maus. 30 Tage kostenlos testen.",
+    "description": "Inline download nudge when only mouse wheel was recorded"
+  },
+  "scrollTest.readout.cta.fixGap": {
+    "message": "Schließen Sie diese Lücke auf macOS: LinguaX bietet anpassbares sanftes Scrollen für jede Maus, ohne das Trackpad zu verändern. 30 Tage kostenlos, kein Konto.",
+    "description": "Inline download nudge when trackpad is noticeably smoother than wheel"
+  },
+  "scrollTest.readout.cta.narrow": {
+    "message": "Möchten Sie zusätzlich App-spezifische Scroll-Umschalter, Seitentasten-Belegung oder Push-to-Talk? Testen Sie LinguaX 30 Tage kostenlos.",
+    "description": "Inline download nudge when wheel granularity is already close to trackpad"
+  },
+  "scrollTest.readout.cta.button": {
+    "message": "LinguaX kostenlos laden",
+    "description": "Primary download button inside ScrollTester readout"
+  },
+  "compatTable.cta.headlineAll": {
+    "message": "Ihre Maus gefunden? Nutzen Sie diese Tasten auf macOS richtig aus.",
+    "description": "Inline CTA headline directly below compatibility table when all brands are shown"
+  },
+  "compatTable.cta.headlineBrand": {
+    "message": "Nutzen Sie eine {brand}-Maus auf macOS? Belegen Sie diese Slots mit LinguaX.",
+    "description": "Inline CTA headline directly below compatibility table when filtered by a brand"
+  },
+  "compatTable.cta.sub": {
+    "message": "30 Tage kostenlos testen · Kein Treiber, kein Konto · Für jede USB- oder Bluetooth-Maus.",
+    "description": "Inline CTA subtext directly below compatibility table"
+  },
+  "compatTable.cta.button": {
+    "message": "LinguaX kostenlos laden",
+    "description": "Inline CTA download button directly below compatibility table"
+  },
+  "pairWidget.success.installSummary": {
+    "message": "Empfänger gekoppelt. Belegen Sie jetzt Seitentasten, Gesten und sanftes Scrollen auf macOS — 30 Tage kostenlos testen.",
+    "description": "Post-pair CTA summary encouraging macOS users to remap buttons with LinguaX"
+  },
+  "pairWidget.list.ctaText": {
+    "message": "Seitentasten belegen und sanft scrollen auf macOS — ganz ohne Logi Options+?",
+    "description": "Post-list CTA nudge under paired devices table"
+  },
+  "pairWidget.list.ctaButton": {
+    "message": "LinguaX kostenlos laden",
+    "description": "Post-list download CTA button"
   }
 }

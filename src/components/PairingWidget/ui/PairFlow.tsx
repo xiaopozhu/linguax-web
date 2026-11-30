@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, { translate } from '@docusaurus/Translate';
+import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import {
   createAdapter,
   LOGITECH_VENDOR_ID,
@@ -43,6 +45,7 @@ interface Props {
 
 /** 配对主流程：requestDevice → adapter → startPairing（Unifying=一步/Bolt=discovery+pair） */
 export default function PairFlow({ receiverHint }: Props) {
+  const downloadUrl = useBaseUrl('/download');
   const [phase, setPhase] = useState<Phase>({ s: 'idle' });
   const [adapter, setAdapter] = useState<ReceiverAdapter | null>(null);
   const [showList, setShowList] = useState(false);
@@ -480,26 +483,33 @@ export default function PairFlow({ receiverHint }: Props) {
           </p>
           <p className={styles.hint}>
             <Translate
-              id="pairWidget.success.installHint"
-              description="Post-pair CTA text with LinguaX download link"
-              values={{
-                dl: (
-                  <Link to="/download">
-                    <Translate id="pairWidget.success.installLink" description="LinguaX download link text">
-                      Download LinguaX for macOS
-                    </Translate>
-                  </Link>
-                ),
-              }}
+              id="pairWidget.success.installSummary"
+              description="Post-pair CTA summary encouraging macOS users to remap buttons with LinguaX"
             >
-              {'Now install LinguaX to remap its side buttons — {dl}'}
+              Receiver paired. Now map side buttons, gestures, and smooth scrolling on macOS — 30-day free trial.
             </Translate>
           </p>
-          <button type="button" className={styles.linkBtn} onClick={() => setPhase({ s: 'idle' })}>
-            <Translate id="pairWidget.btn.pairAnother" description="Button to start another pairing">
-              Pair another device
-            </Translate>
-          </button>
+          <div className={styles.successActions}>
+            <Link
+              to={downloadUrl}
+              className={styles.primaryBtn}
+              onClick={() =>
+                trackDownloadCtaClick({
+                  source: 'pair_success',
+                  placement: 'pair_widget_success',
+                })
+              }
+            >
+              <Translate id="pairWidget.success.installLink" description="LinguaX download link text">
+                Download LinguaX for macOS
+              </Translate>
+            </Link>
+            <button type="button" className={styles.linkBtn} onClick={() => setPhase({ s: 'idle' })}>
+              <Translate id="pairWidget.btn.pairAnother" description="Button to start another pairing">
+                Pair another device
+              </Translate>
+            </button>
+          </div>
         </div>
       )}
 

@@ -3392,5 +3392,61 @@
   },
   "pairWidget.connecting": {
     "message": "Выберите USB-приёмник в окне браузера. Для возврата нажмите отмену."
+  },
+  "landing.download.hero.brewCopy": {
+    "message": "Копировать",
+    "description": "Homebrew command copy button text"
+  },
+  "landing.download.hero.brewCopied": {
+    "message": "Скопировано",
+    "description": "Homebrew command copied state"
+  },
+  "landing.download.hero.brewCopyAria": {
+    "message": "Скопировать команду установки Homebrew",
+    "description": "Aria label for Homebrew copy button"
+  },
+  "scrollTest.readout.cta.wheelOnly": {
+    "message": "Хотите плавную инерцию прокрутки как у трекпада? LinguaX делает прокрутку плавной для любой USB- или Bluetooth-мыши. 30 дней бесплатно.",
+    "description": "Inline download nudge when only mouse wheel was recorded"
+  },
+  "scrollTest.readout.cta.fixGap": {
+    "message": "Устраните эту разницу на macOS: LinguaX добавляет настраиваемую плавную прокрутку для любой мыши, не затрагивая трекпад. 30 дней бесплатно, без аккаунта.",
+    "description": "Inline download nudge when trackpad is noticeably smoother than wheel"
+  },
+  "scrollTest.readout.cta.narrow": {
+    "message": "Нужны также настройки прокрутки по приложениям, назначение боковых кнопок или push-to-talk? Попробуйте LinguaX бесплатно 30 дней.",
+    "description": "Inline download nudge when wheel granularity is already close to trackpad"
+  },
+  "scrollTest.readout.cta.button": {
+    "message": "Скачать LinguaX бесплатно",
+    "description": "Primary download button inside ScrollTester readout"
+  },
+  "compatTable.cta.headlineAll": {
+    "message": "Нашли свою мышь? Задействуйте её кнопки на macOS.",
+    "description": "Inline CTA headline directly below compatibility table when all brands are shown"
+  },
+  "compatTable.cta.headlineBrand": {
+    "message": "Пользуетесь мышью {brand} на macOS? Настройте эти слоты в LinguaX.",
+    "description": "Inline CTA headline directly below compatibility table when filtered by a brand"
+  },
+  "compatTable.cta.sub": {
+    "message": "30 дней бесплатно · Без драйверов и аккаунта · Работает с любой USB- или Bluetooth-мышью.",
+    "description": "Inline CTA subtext directly below compatibility table"
+  },
+  "compatTable.cta.button": {
+    "message": "Скачать LinguaX бесплатно",
+    "description": "Inline CTA download button directly below compatibility table"
+  },
+  "pairWidget.success.installSummary": {
+    "message": "Приёмник сопряжён. Теперь настройте боковые кнопки, жесты и плавную прокрутку на macOS — 30 дней бесплатно.",
+    "description": "Post-pair CTA summary encouraging macOS users to remap buttons with LinguaX"
+  },
+  "pairWidget.list.ctaText": {
+    "message": "Хотите настроить боковые кнопки и плавную прокрутку на macOS без Logi Options+?",
+    "description": "Post-list CTA nudge under paired devices table"
+  },
+  "pairWidget.list.ctaButton": {
+    "message": "Скачать LinguaX бесплатно",
+    "description": "Post-list download CTA button"
   }
 }

@@ -3403,5 +3403,61 @@
   },
   "pairWidget.connecting": {
     "message": "Select your USB receiver in the browser prompt. Cancel to go back."
+  },
+  "landing.download.hero.brewCopy": {
+    "message": "Copy",
+    "description": "Homebrew command copy button text"
+  },
+  "landing.download.hero.brewCopied": {
+    "message": "Copied",
+    "description": "Homebrew command copied state"
+  },
+  "landing.download.hero.brewCopyAria": {
+    "message": "Copy Homebrew install command",
+    "description": "Aria label for Homebrew copy button"
+  },
+  "scrollTest.readout.cta.wheelOnly": {
+    "message": "Want trackpad-like inertia for your mouse wheel? LinguaX smooths scrolling for any USB or Bluetooth mouse. 30-day free trial.",
+    "description": "Inline download nudge when only mouse wheel was recorded"
+  },
+  "scrollTest.readout.cta.fixGap": {
+    "message": "Fix this gap on macOS: LinguaX adds tunable smooth scrolling for any mouse while leaving your trackpad untouched. 30-day free trial, no account.",
+    "description": "Inline download nudge when trackpad is noticeably smoother than wheel"
+  },
+  "scrollTest.readout.cta.narrow": {
+    "message": "Want per-app smooth scroll toggles, side-button mapping, or push-to-talk too? Try LinguaX free for 30 days.",
+    "description": "Inline download nudge when wheel granularity is already close to trackpad"
+  },
+  "scrollTest.readout.cta.button": {
+    "message": "Download LinguaX Free",
+    "description": "Primary download button inside ScrollTester readout"
+  },
+  "compatTable.cta.headlineAll": {
+    "message": "Found your mouse? Put those buttons to work on macOS.",
+    "description": "Inline CTA headline directly below compatibility table when all brands are shown"
+  },
+  "compatTable.cta.headlineBrand": {
+    "message": "Using a {brand} mouse on macOS? Map these slots with LinguaX.",
+    "description": "Inline CTA headline directly below compatibility table when filtered by a brand"
+  },
+  "compatTable.cta.sub": {
+    "message": "30-day free trial · No driver, no account · Works with any USB or Bluetooth mouse.",
+    "description": "Inline CTA subtext directly below compatibility table"
+  },
+  "compatTable.cta.button": {
+    "message": "Download LinguaX Free",
+    "description": "Inline CTA download button directly below compatibility table"
+  },
+  "pairWidget.success.installSummary": {
+    "message": "Receiver paired. Now map side buttons, gestures, and smooth scrolling on macOS — 30-day free trial.",
+    "description": "Post-pair CTA summary encouraging macOS users to remap buttons with LinguaX"
+  },
+  "pairWidget.list.ctaText": {
+    "message": "Want to remap side buttons and smooth scrolling on macOS without Logi Options+?",
+    "description": "Post-list CTA nudge under paired devices table"
+  },
+  "pairWidget.list.ctaButton": {
+    "message": "Download LinguaX Free",
+    "description": "Post-list download CTA button"
   }
 }
