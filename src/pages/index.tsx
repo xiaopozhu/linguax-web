@@ -284,9 +284,9 @@ export default function Home(): ReactNode {
             <div className="lx-video-row">
               <figure className="lx-demo-video lx-stagger">
                 <LazyVideo
-                  src="https://st.linguax.app/video/demo-smooth-scroll2.mp4"
-                  width={1108}
-                  height={720}
+                  src="https://st.linguax.app/video/demo-smooth-scroll3.mp4"
+                  width={740}
+                  height={480}
                   autoPlay
                   loop
                   muted
@@ -297,9 +297,9 @@ export default function Home(): ReactNode {
               </figure>
               <figure className="lx-demo-video lx-stagger">
                 <LazyVideo
-                  src="https://st.linguax.app/video/demo-button-map2.mp4"
-                  width={1108}
-                  height={720}
+                  src="https://st.linguax.app/video/demo-button-map3.mp4"
+                  width={740}
+                  height={480}
                   autoPlay
                   loop
                   muted
@@ -370,9 +370,9 @@ export default function Home(): ReactNode {
             <div className="lx-ptt-visual">
               <LazyVideo
                 className="lx-ptt-video"
-                src="https://st.linguax.app/video/demo-push-to-talk2.mp4"
-                width={1108}
-                height={720}
+                src="https://st.linguax.app/video/demo-push-to-talk3.mp4"
+                width={740}
+                height={480}
                 autoPlay
                 loop
                 muted
