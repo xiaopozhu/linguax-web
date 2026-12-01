@@ -1,7 +1,7 @@
 ---
 title: Device Compatibility
 sidebar_label: Overview
-description: How Mouse+ recognises a mouse on macOS — recognition tiers, HID++ over Bluetooth and receivers, battery reporting, and why no driver is needed.
+description: "How LinguaX recognizes mice on macOS — universal USB/Bluetooth baseline, 23 enhanced models, wireless & wired Logitech HID++ controls, and receiver pairing."
 keywords:
   - mac mouse no driver
   - logitech hid++ macos
@@ -12,70 +12,65 @@ keywords:
 
 # Device Compatibility
 
-Mouse+ works with any USB or Bluetooth mouse on macOS — no driver, no kernel extension, nothing installed at the system level. Plug in or pair a mouse and Mouse+ enhances it in place.
+LinguaX works with **any USB or Bluetooth mouse** on macOS — no kernel extension, no vendor driver, and no account required. Plug in or pair a mouse to get smooth scrolling, per-device Pointer Speed, and standard button mapping immediately, while **23 recognized models** unlock model-specific button layouts and hardware controls.
+
+## Three-tier compatibility matrix
+
+| Capability | Logitech HID++ (Wireless & Wired G) | VID:PID Profile (Non-Logitech) | Universal HID (Any Unlisted Mouse) |
+| --- | :---: | :---: | :---: |
+| Smooth Scrolling & Reverse Vertical/Horizontal | Yes | Yes | Yes |
+| Per-device Pointer Speed | Yes | Yes | Yes |
+| Standard buttons (`M`, `S1`, `S2`) | Yes | Yes | Yes (click-based) |
+| Model diagram & named extra slots (`T`, `SM`, `WL/WR`, `AR`, `G7–G9`) | Yes (model-dependent) | Yes (model-dependent) | Standard slots only |
+| Thumb-button (`T`) Long Press | Yes | — | — |
+| Hardware **DPI** & **SmartShift** wheel mode | Compatible Logitech models (Bluetooth, Bolt, Unifying, Lightspeed, & wired G-series) | — | — |
+| Battery level display | Yes (HID++ & BLE Battery Service) | BLE Battery Service only | BLE Battery Service only (no battery on wired USB) |
+
+## Enhanced recognition for 23 models {#any-mouse-plus-enhanced-recognition-for-23-models}
+
+LinguaX ships a built-in recognition list of **23 models** (synced directly with the interactive **[Mac Mouse Compatibility Database](/tools/mouse-compatibility)**, where you can inspect every model's USB IDs and exact configurable slots):
+
+- **Logitech (19 models):** MX Master, MX Master 2S, MX Master 3, MX Master 3S, MX Master 4; MX Anywhere 2, MX Anywhere 2S, MX Anywhere 3, MX Anywhere 3S; M720 Triathlon, M750, M750 L, M850 L (standard edition), M585 / M590, Lift, POP Mouse; G502 X, G502 HERO, G502 Proteus Spectrum, G305 LIGHTSPEED.
+- **Other brands (4 models):** Microsoft Surface Precision, Razer Viper Ultimate, Razer DeathAdder V3, Apple Magic Mouse 2 (recognized and intentionally hidden — see below).
+
+### Model-specific notes worth knowing
+
+- **Logitech M850 L (standard edition, PID `0xB049`):** Four configurable slots — wheel click (`M`), Back (`S1`), Forward (`S2`), and the top DPI/pointer-speed button (`T`). Here `T` represents the top button rather than a thumb-rest button. The Business edition is not in the current recognition list, and remapping the top DPI key is separate from hardware DPI control.
+- **G502 X, G502 HERO, and G502 Proteus Spectrum:** Nine configurable slots including named **G7 / G8 / G9** keys. Wired USB G-series models (such as G502 HERO) support button capture, wake recovery, and in-app hardware **DPI** adjustment.
+- **G102 LIGHTSYNC:** Not currently in the 23-model recognition list. Basic scrolling, Pointer Speed, and standard buttons work via Universal HID; its onboard DPI key is handled by firmware by default, so direct remapping of that key is not guaranteed.
+- **Apple Magic Mouse 2:** Recognized internally so LinguaX can intentionally hide it from the device list — it exposes **0** mappable button slots, and macOS already drives its Multi-Touch surface natively.
+- **MX Ergo, G Pro X Superlight, and G Pro X Superlight 2:** Not in the 23-model list, so they run on the **Universal HID** engine (smooth scrolling, Pointer Speed, and click-based side-button mapping without model-specific extra slots). We publish setup guides for them below because many Mac users run them daily.
+
+Models are detected automatically via VID:PID and Logitech HID++ / BLE inspection, with a manual model-binding option if an unrecognized variant matches a known layout.
 
 ## Per-model Mac setup guides
 
-Looking for step-by-step help on a specific model? Our **Compatible Models** series walks through pairing, side-button recipes, and push-to-talk setups for the most-used mice on macOS:
+Looking for recipes tailored to a specific mouse?
 
-- [MX Master 4](/docs/mouse-plus/models/mx-master-4) — the 2025 flagship with Actions Ring (`AR`) on top of the seven-slot base
-- [MX Master 3S](/docs/mouse-plus/models/mx-master-3s)
-- [MX Master 3](/docs/mouse-plus/models/mx-master-3)
-- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s)
-- [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3)
-- [Logitech G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight)
-- [Logitech G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2)
-- [Logi Lift](/docs/mouse-plus/models/logitech-lift)
-- [MX Ergo](/docs/mouse-plus/models/mx-ergo)
+- [MX Master 4](/docs/mouse-plus/models/mx-master-4) — 8 configurable slots including **Actions Ring (`AR`)**
+- [MX Master 3S](/docs/mouse-plus/models/mx-master-3s) & [MX Master 3](/docs/mouse-plus/models/mx-master-3) — 7 slots including thumb button (`T`), thumb wheel (`WL/WR`), and MagSpeed (`SM`)
+- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) & [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3) — compact travel layout with MagSpeed (`SM`)
+- [Logi Lift](/docs/mouse-plus/models/logitech-lift) — vertical ergonomics with side-button scrolling and top `T` key
+- [Logitech G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight) & [G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2) — Universal HID setup without G HUB
+- [MX Ergo](/docs/mouse-plus/models/mx-ergo) — trackball setup on Universal HID
 
-More models are added on a rolling basis. For the complete list with per-model button slots, see the [Mac mouse compatibility database](/tools/mouse-compatibility).
+## Wireless receivers, Bluetooth, and wired connections
 
-## Any mouse, plus enhanced recognition for 23 models {#any-mouse-plus-enhanced-recognition-for-23-models}
+LinguaX works across all Logitech connection paths without installing Logi Options+ or G HUB:
 
-Basic enhancement — smooth scrolling, pointer speed, and general button mapping — works on virtually any USB or Bluetooth mouse, with no driver. On top of that, Mouse+ ships a recognition list of **23 specific models** that unlock model-specific profiles: thumb-button, scroll-mode, wheel tilt / thumb wheel, and special-key handling.
+- **Logi Bolt** — modern secure receiver used by MX Master 3S/4, MX Anywhere 3S, and Lift.
+- **Logitech Unifying** — classic receiver bundled with M720, M585/M590, and earlier MX models.
+- **LIGHTSPEED** — low-latency receiver for G-series mice (enhanced HID++ for G502 X / G305; Universal HID for G Pro X Superlight / Superlight 2).
+- **Bluetooth (BLE)** — full HID++ support on compatible Logitech models, with automatic sleep/wake recovery and low-power display-sleep pause.
+- **Wired USB** — works out of the box on any wired mouse, including wired Logitech G-series button capture and hardware DPI adjustment.
 
-Two recognition tiers, plus a fallback for everything else:
+Need to pair or unpair a Logitech Bolt or Unifying receiver without installing vendor software? Use our **[in-browser Logitech pairing tool](/tools/pair-logitech-receiver)** (Chrome and Edge).
 
-- **HID++ profile** — compatible Logitech mice reached over Bluetooth or a Bolt / Unifying / Lightspeed receiver. Named-slot mapping (S1 / S2 / T / SM / WL / WR), battery reporting, and hardware controls depend on the model and connection; not every device exposes every slot or feature.
-- **VID:PID profile** — non-Logitech mice matched by USB / Bluetooth identifiers. Named-slot mapping with click-based side buttons, without Logitech HID++ hardware controls. Battery reporting is available only when the device exposes the standard BLE battery service.
-- **Universal HID** — anything not in the recognition list; smooth scrolling, pointer speed, and click-based side-button mapping via the universal HID engine.
-
-### Which models, exactly
-
-The full per-model list lives in the **[Mac mouse compatibility database](/tools/mouse-compatibility)** — all 23 recognised models with their USB IDs and, for each one, the exact slot configuration it exposes: which side buttons, thumb button, scroll-mode key and wheel-tilt inputs are actually mappable. Its data is synced from the app's recognition list.
-
-**Logitech M850 L (standard edition)** has four configurable buttons: wheel click, Back, Forward, and the top DPI/pointer-speed button. On this model, the `T` slot represents the top button rather than a separate thumb button. The Business edition is not included in this profile.
-
-**G502 X, G502 HERO and G502 Proteus Spectrum** each have nine configurable slots, including the named **G7 / G8 / G9** buttons. **G102 LIGHTSYNC** is not currently in the recognition list: smooth scrolling, pointer speed and standard button events use the universal HID engine. Its onboard DPI button is handled by firmware by default, so direct remapping of that button is not promised.
-
-Models are matched by VID:PID, with additional Logitech HID++ / BLE parsing and a manual model-binding option. Recognized devices get automatic side-button mapping after detection, and a "Clear model binding" control lets you reset recognition at any time. Models without a per-model setup guide are still fully recognized — LinguaX applies its default mapping the moment the device connects.
-
-Two edge cases are worth knowing about. **Magic Mouse 2** is recognised but deliberately hidden from the device list — it exposes no mappable buttons, and macOS already drives its touch surface and gestures natively. **MX Ergo** and both **G Pro X Superlight** models are the reverse case: they ship a setup guide but are not part of the recognition list, so they run on the universal HID engine — smooth scrolling, pointer speed, and click-based side buttons, without model-specific slots.
-
-**Not on the list?** Your mouse still gets every basic enhancement through the universal HID engine — smooth scrolling, pointer speed, and click-based button mapping. New models are added on a rolling basis; open an issue if yours is missing.
-
-## HID++ / BLE and battery
-
-For Logitech wireless mice over Bluetooth, Mouse+ supports full HID++, enabling complete gesture and button mapping — not just basic clicks. Event-driven HID++ reads keep latency low. Battery level is shown only for devices that report it: BLE mice (via the standard battery service) and Logitech HID++ mice. Wired and generic USB mice do not expose a battery reading.
-
-## Receiver families we cover
-
-If your Logitech device uses a wireless receiver, LinguaX works alongside it regardless of vendor family:
-
-- **Bolt** — Logitech's current-generation secure receiver, used by most MX-series and business models since 2021
-- **Unifying** — the long-serving small-form-factor receiver, still bundled with M720, M585/M590, and older MX models
-- **Lightspeed** — the low-latency receiver for G-series (G Pro X Superlight, G502 X Lightspeed, and similar)
-- **Bluetooth** — no receiver needed; LinguaX reads HID++ over BLE for Logitech models that support it
-
-Pairing a new receiver without installing Logi Options+ or G HUB? Use our [in-browser pairing tool](/tools/pair-logitech-receiver) — Chrome and Edge only, no software install required.
-
-## Compared to Logi Options+
-
-- **No account.** Mouse+ never asks you to sign in.
-- **Reliable across sleep/wake.** Bluetooth devices recover automatically after sleep, with no manual reconnection.
-- **~10MB, native.** No Electron, no heavy background agent.
+**Not on the 23-model list?** Your mouse still gets smooth scrolling, Pointer Speed, and click-based button mapping via Universal HID. To request a model profile, send your device name and Diagnostics export to [hello@linguax.app](mailto:hello@linguax.app).
 
 ## Related docs
 
+- [Mac Mouse Compatibility Database](/tools/mouse-compatibility)
+- [Pointer Speed & Hardware DPI](/docs/mouse-plus/fundamentals/pointer-speed)
 - [Logi Options+ Alternative for macOS](/docs/comparisons/logi-options-plus-alternative-macos)
-- [MX Master 3S Mac Setup Without Logi Options](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)
+- [MX Master 3S Mac Setup Without Logi Options+](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)

@@ -1,116 +1,87 @@
 ---
 title: Common Issues
-description: "Fix common LinguaX issues — input source not switching, domain rules not triggering, script actions failing, plus a recommended debug order."
+description: "Fix common LinguaX issues on macOS — mouse actions, input-source switching, browser domain rules, scripts, AIx selection menu, and macOS 27.3 permissions."
 keywords:
   - linguax not working
   - input source not switching mac
   - linguax troubleshooting
+  - linguax web rules not working
 ---
 
-This page lists frequent LinguaX issues and a practical recovery order you can follow step by step.
+# Common Issues
 
-## Mouse-related problems
+Use this page to isolate and fix the most frequent LinguaX issues across **Mouse**, **Keyboard**, **Input Sources**, and **AIx**.
 
-Mouse+ enhancement is the core of LinguaX. Scrolling, side buttons, gestures, pointer speed, and device recognition issues have their own dedicated page:
+## Mouse problems
 
+Scrolling, side buttons, gestures, Pointer Speed / DPI, and device recognition have a dedicated symptom-by-symptom guide:
 - [Mouse Issues](/docs/troubleshooting/mouse-issues)
 
-**Buttons stopped working right after installing LinguaX?** If Logi Options+, Mac Mouse Fix, or another mouse utility is installed, it may be intercepting events before LinguaX sees them — see [Resolve mouse-utility conflicts on macOS](/docs/troubleshooting/conflicts-with-other-tools#mouse-utility-conflict). Revoking Input Monitoring on the other tool is usually the fix.
+**Buttons or scrolling stopped working right after installing LinguaX?** Another mouse utility (Logi Options+, Mac Mouse Fix, BetterMouse, Mos, LinearMouse) may be intercepting the same event stream. Revoking Input Monitoring on the other tool usually fixes it immediately — see [Resolve mouse-utility conflicts on macOS](/docs/troubleshooting/conflicts-with-other-tools#mouse-utility-conflict).
 
-The sections below cover input-source switching and automation.
-
-## 1) Input source does not switch
+## 1. Input source does not switch for an app
 
 Quick checks:
+- Confirm LinguaX is running (check the menu bar icon — or reopen LinguaX from Spotlight/Finder if you turned off **Show Menu Bar Icon** in **General → General**).
+- Confirm the top-right **Pause** pill is **not** paused (`General → General → Enable LinguaX` is on).
+- Confirm **Input Sources → Source Settings → Automatic Switching** is toggled on.
 
-- LinguaX is running in menu bar.
-- Rule is enabled.
-- App/domain text matches exactly.
+Fix:
+1. Check **Input Sources → App Rules** to make sure the app is mapped to the right layout.
+2. Quit any other input-method switcher running alongside LinguaX.
+3. Switch away to Finder and back to the target app to verify.
 
-Fix steps:
-
-1. Keep one rule for the failing context.
-2. Remove overlaps.
-3. Test by switching away and back.
-
-## 2) Browser domain rule does not trigger
+## 2. Browser website (domain) rule does not trigger
 
 Quick checks:
+- **Browser supported?** Web Rules work in **Safari, Chrome, Edge, Brave, Opera, and Arc**. **Firefox is not supported** for domain rules.
+- **Accessibility permission granted?** App Rules work without Accessibility, but Web Rules require it. On **macOS 27.3+**, confirm LinguaX is added under **System Settings → Privacy & Security → System & App Protection Override** with **Override System Protections** (not **Choose Apps**) — see [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3).
+- **Domain format clean?** Enter just the domain (for example `google.com` or `docs.example.com`) without `https://` or paths.
 
-- Correct browser selected.
-- Domain typed correctly.
-- Rule is enabled.
+Fix:
+1. Verify **General → Permissions** shows **Accessibility: Granted**.
+2. Check whether a more specific exact-host rule is overriding a parent-domain rule.
+3. On macOS 27.3 beta, if rules fail **only in Safari**, check the known Apple WebKit note in [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3).
 
-Fix steps:
-
-1. Recreate rule with exact domain.
-2. Keep browser app default simple.
-3. Retest with two clearly different domains.
-
-## 3) Shortcut script action fails
+## 3. Keyboard shortcut, AppleScript, or Apple Shortcut fails
 
 Quick checks:
+- Confirm **Global Shortcuts · Ready** appears in **Keyboard → Shortcut Overview** and **Input Monitoring** is **Granted** in **General → Permissions**.
+- Confirm the hotkey is not claimed by macOS (`⌘ Space`, `⌘ Tab`) or another utility.
 
-- Shortcut is not captured by another app.
-- Script action is mapped correctly.
+Fix:
+1. For Custom Scripts, test one of the **three built-in AppleScript templates** (`Restart Dock`, `Copy Current Path`, `Clear Pasteboard`) first.
+2. Approve any macOS **Automation** prompt when the script controls **Finder** or **System Events**.
+3. If using `do shell script`, use full binary paths (for example `/opt/homebrew/bin/...`). See [AppleScript & Apple Shortcuts](/docs/keyboard/applescript-and-shortcuts).
 
-Fix steps:
-
-1. Run one built-in template first.
-2. Approve macOS Automation prompt when shown.
-3. Retry custom script.
-
-## 4) Behavior changed after update
+## 4. AIx selection menu does not appear or fails
 
 Quick checks:
-
-- Restart LinguaX.
-- Check release notes for migration notes.
-
-Fix steps:
-
-1. Wait for first-launch migration to finish.
-2. Retest minimal rules.
-3. Add rules back gradually.
-
-## 5) Permission-related problems
-
-Fix steps:
-
-1. Re-enable missing permissions in macOS settings.
-2. Relaunch LinguaX.
-3. Test one app rule and one domain rule.
+- **Menu enabled & consented?** Open **AIx → Overview** (selection menu on) and **AIx → Service** (text-transfer consent accepted for the currently selected service; switching services resets consent).
+- **App excluded?** Confirm the foreground app is not in your exclusion list under **AIx → Service**.
+- **License & limits:** Confirm your LinguaX license is active, your selection is under **20,000 characters**, and — in **Your API** mode — your endpoint URL, model name, and API key are valid.
+- **Browser access:** Enable browser text access in **AIx → Service** and approve any Automation prompt.
 
 ## Recommended debug order
 
-1. App running state.
-2. Permissions.
-3. Exact app/domain match.
-4. Rule overlap cleanup.
-5. Minimal retest.
+Work through these five checks in order to narrow down almost any issue in under two minutes:
 
 ```mermaid
 flowchart TD
-    S([Symptom]) --> A{LinguaX running<br/>in menu bar?}
-    A -- No --> R1[Launch LinguaX + confirm menu icon]
-    A -- Yes --> P{Accessibility<br/>+ Input Monitoring<br/>granted?}
-    P -- No --> R2[Grant permissions<br/>relaunch]
-    P -- Yes --> M{Rule / mapping<br/>exact match?}
-    M -- No --> R3[Recreate rule with<br/>exact app / domain / button]
-    M -- Yes --> O{Overlap with<br/>other rule or tool?}
-    O -- Yes --> R4[Remove overlap<br/>run isolation test]
-    O -- No --> LG[Capture diagnostics<br/>attach evidence]
-    R1 --> V[Retest one scenario]
-    R2 --> V
-    R3 --> V
-    R4 --> V
-    LG --> V
-    V -- Still fails --> LG
-    V -- OK --> D[Done]
+    S([Feature not firing]) --> A{LinguaX running &<br/>not Paused?}
+    A -- No --> R1[Open LinguaX & resume<br/>top-right Pause / Enable LinguaX]
+    A -- Yes --> P{General → Permissions:<br/>Accessibility + Input Monitoring Granted?}
+    P -- No --> R2[Grant permissions<br/>macOS 27.3: Override System Protections<br/>then quit & reopen]
+    P -- Yes --> M{Rule / mapping /<br/>scope accurate?}
+    M -- No --> R3[Check APP SCOPE, Web Rule domain,<br/>or browser support no Firefox]
+    M -- Yes --> O{Another mouse or IME<br/>utility running?}
+    O -- Yes --> R4[Run isolation test &<br/>revoke conflicting permission]
+    O -- No --> LG[Open General → Support →<br/>Diagnostics Center & export logs]
 ```
 
-## Still not resolved?
+## Still stuck?
 
 - [Permissions on macOS](/docs/troubleshooting/permissions-on-macos)
-- [App & Website Rules](/docs/input-source/app-and-website-rules)
-- [Logs and Diagnostics](/docs/troubleshooting/logs-and-diagnostics)
+- [Mouse Issues](/docs/troubleshooting/mouse-issues)
+- [Conflicts with Other Tools](/docs/troubleshooting/conflicts-with-other-tools)
+- [Logs and Diagnostics](/docs/troubleshooting/logs-and-diagnostics) — export a diagnostic bundle and email [hello@linguax.app](mailto:hello@linguax.app)

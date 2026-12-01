@@ -74,5 +74,13 @@
   "item.label.Logitech Pairing": {
     "message": "Logitech ペアリング",
     "description": "Navbar item with label Logitech Pairing"
+  },
+  "item.label.Keyboard & Automation": {
+    "message": "キーボードと自動化",
+    "description": "Navbar item with label Keyboard & Automation"
+  },
+  "item.label.Use AIx Text Actions": {
+    "message": "AIx テキストアクション",
+    "description": "Navbar item with label Use AIx Text Actions"
   }
 }

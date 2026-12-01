@@ -1,146 +1,111 @@
 ---
-title: "鼠标问题排查"
-description: "按症状排查 LinguaX 鼠标滚动不平滑、侧键无响应、手势不触发、指针速度异常、设备识别与睡眠唤醒后的问题。"
+title: 鼠标问题排查
+description: "按症状排查 LinguaX 鼠标问题：滚动卡顿、侧键无响应、手势异常、Pointer Speed 与罗技硬件 DPI、滚轮倾斜及休眠唤醒恢复。"
 keywords:
-  - "Mac 鼠标侧键不工作"
-  - "Mac 平滑滚动停止"
-  - "Mac 鼠标无法识别"
+  - Mac 鼠标侧键没反应
+  - Mac 平滑滚动失效
+  - Mac 鼠标无法识别
+  - Mac 罗技 DPI 不生效
 ---
 
-# 鼠标问题排查 {#mouse-issues}
+# 鼠标问题排查
 
-Mouse+ 鼠标增强是 LinguaX 的核心能力之一。本页按症状整理常见鼠标问题，每项都遵循**症状 → 检查 → 修复**的顺序。
+本页按症状归类常见鼠标问题，建议按照 **症状 → 检查项 → 修复步骤** 依次排查。
 
-如果问题像是权限导致，请先查看 [macOS 权限](/zh-Hans/docs/troubleshooting/permissions-on-macos)。如果同时运行其他鼠标工具，请先查看[与其他工具的冲突](/zh-Hans/docs/troubleshooting/conflicts-with-other-tools)。
+如果问题恰好出现在刚安装 LinguaX 或升级 macOS 之后，请优先查看 [macOS 权限设置](/docs/troubleshooting/permissions-on-macos)与[与其他工具冲突](/docs/troubleshooting/conflicts-with-other-tools)。
 
 ```mermaid
 flowchart TD
-    S(["鼠标问题"]) --> T{"属于哪一类？"}
-    T --> SC["滚动不平滑"]
-    T --> SB["侧键无响应"]
-    T --> G["手势不触发"]
-    T --> DR["设备未识别"]
-    SC --> SC1{"是否按住修饰键？<br/>Cmd / Opt / Ctrl / Shift / Fn"}
-    SC1 -- "是" --> SCF["正常设计：平滑处理临时暂停<br/>松开修饰键后恢复"]
-    SC1 -- "否" --> SC2["关闭再开启 Smooth Scroll<br/>检查应用覆盖设置<br/>睡眠后异常时重启 LinguaX"]
-    SB --> SB1{"按键是否已绑定动作？"}
-    SB1 -- "否" --> SBF["在 Mouse+ 中分配动作"]
-    SB1 -- "是" --> SB2{"型号是否已识别？<br/>T 长按需要 Logitech HID++"}
-    SB2 -- "否" --> SB3["尝试 Side 1 / 2<br/>或手动绑定兼容的 Logitech 型号"]
-    SB2 -- "是" --> SB4["检查应用覆盖设置<br/>在其他应用中测试以定位"]
-    G --> G1["检查手势映射<br/>观察屏幕模式指示<br/>检查当前应用覆盖设置"]
-    DR --> DR1{"厂商标识与 PID<br/>是否在识别列表？"}
-    DR1 -- "否" --> DR2["使用通用 HID 路径<br/>仍可使用基础单击映射"]
-    DR1 -- "是" --> DR3["重新连接设备并重启 LinguaX<br/>清除型号绑定后重新识别"]
+    S([鼠标症状]) --> T{问题类型？}
+    T --> SC[滚动卡顿 / 失效]
+    T --> SB[侧键无响应]
+    T --> G[手势 / Modifier Hold]
+    T --> DP[Pointer Speed / DPI]
+    T --> DR[设备未识别]
+    SC --> SC1{是否按住了修饰键？<br/>⌘ ⌥ ⌃ ⇧ Fn}
+    SC1 -- 是 --> SCF[符合设计——松开修饰键即可]
+    SC1 -- 否 --> SC2[检查 APP SCOPE Smooth Scroll 开关<br/>并退出竞争的滚动工具]
+    SB --> SB1[检查 Test Gestures 与 APP SCOPE<br/>+ 权限 / 工具冲突]
+    G --> G1[检查 0.5 秒长按 / 拖动阈值<br/>与 Modifier Hold 独占规则]
+    DP --> DP1[区分 Pointer Speed 与 HID++ DPI<br/>确认当前选中的设备]
+    DR --> DR1[对照 23 款列表与 Universal HID<br/>重新连接或手动绑定]
 ```
 
-## 滚动不平滑或停止工作 {#scrolling-is-not-smooth-or-stops-working}
+## 1. 滚动不平滑或突然停止生效
 
-症状：滚动呈阶梯状，或使用一段时间、睡眠后失去平滑效果。
+**检查项：**
+- 在 **Mouse → Pointer & Scroll** 中确认 **SMOOTH SCROLL → Enabled** 已开启，且 **APP SCOPE** 中当前前台应用没有单独关闭 Smooth Scroll。
+- 在 **General → Permissions** 中确认 **Accessibility** 与 **Input Monitoring** 均显示 **Granted**（macOS 27.3+ 请确认选择了 **Override System Protections**，而非 **Choose Apps**）。
+- 确认正在使用的是**鼠标滚轮**——Apple 触控板的滚动事件有意保持原样直通。
+- 确认没有按住修饰键（`⌘`、`⌥`、`⌃`、`⇧` 或 `Fn`）——按住任意修饰键暂停平滑滚动是为了保持缩放精准。
+- 确认没有其他竞争的滚动工具（Mos、LinearMouse、Mac Mouse Fix、BetterMouse、Logi Options+）同时运行。
 
-检查：
+**修复步骤：**
+1. 将 **SMOOTH SCROLL → Enabled** 关闭再重新开启一次。
+2. 在访达或 Safari 等常规应用中测试，排除 **APP SCOPE** 按应用覆盖的影响。
+3. 若问题发生在系统休眠唤醒之后，退出并重新打开 LinguaX 一次以刷新事件监听。
 
-- 全局已开启平滑滚动，受影响应用的 **Smooth Scroll** 开关也处于开启状态。
-- 当前应用没有关闭平滑滚动的覆盖规则。
-- 已授予 **Accessibility** 和 **Input Monitoring**；平滑滚动需要鼠标事件 tap。
-- 使用的是鼠标滚轮；触控板滚动会按设计直接通过，不作修改。
+## 2. 侧键或拇指键没有反应
 
-修复：
+**检查项：**
+- 在 **Mouse** 中确认该按键槽位确实绑定了动作（同时核对 **Global** 以及 **APP SCOPE** 中的当前应用）。
+- 确认右上角 **Pause** 胶囊未处于暂停状态。
+- 确认没有其他鼠标工具截胡该按键——点击 **Test Gestures** 下方的 **Buttons or scrolling not working?** 查看冲突说明。
 
-1. 关闭一次 **Smooth Scroll** 后再开启。
-2. 确认当前应用的 **Smooth Scroll** 覆盖设置没有关闭平滑处理。Min Step、Speed Gain、Duration 和反向滚动开关均为全局设置，只有 Smooth Scroll 开关可按应用覆盖。
-3. 如果问题发生在睡眠唤醒后，重启 LinguaX，重新初始化事件 tap 和 HID 服务。
-4. 在简单应用（例如 Finder 或 TextEdit）中重新测试，确认基础功能正常。
-5. 如果按住修饰键（`⌘⌥⌃⇧` 或 Fn）时平滑处理暂停，这是正常设计，松开后即恢复。
+**修复步骤：**
+1. 打开 **Mouse → Test Gestures** 并按下实体按键，观察 LinguaX 是否收到了按键事件。
+2. 如果 **Test Gestures** 毫无反应，请撤回竞争工具（如 Logi Options+ 或 Mac Mouse Fix）的 Input Monitoring 权限，并重新核对 **General → Permissions**。
+3. 针对 **Thumb（`T`）** 槽位，确认鼠标已通过罗技 HID++ 通道识别——拇指键长按需要已识别的罗技 HID++ 型号。
 
-## 侧键无响应 {#side-buttons-do-not-respond}
+## 3. 手势、Modifier Hold 或侧键滚动行为异常
 
-症状：按下侧键或拇指键没有动作，或只在部分应用中有效。
+**检查项：**
+- **Long Press** 需要按下并保持静止 **0.5 秒**；提前移动鼠标会转而触发 **Directional Drag**。
+- **Modifier Hold** 对所在按键具有独占权（保存后会替换同一槽位上的其他手势），仅支持 **Fn** 及**左/右 Command、Control、Shift、Option**（不支持字母键或空格键）。
+- **滚轮倾斜 / 拇指滚轮（`WL` / `WR`）** 仅支持 **Click**；未映射时按住倾斜滚轮可持续平滑滚动。
+- **Trackpad Zoom / 侧键滚动：** 必须**同时**按住映射的鼠标按键并滚动滚轮。
 
-检查：
+**修复步骤：**
+1. 在 **Mouse → Test Gestures** 中反复测试长按时长与拖动方向。
+2. 拖动时留意屏幕上的模式指示器，若觉得触发偏早或偏晚，可在 **Release / Threshold / Interval** 间切换触发模式。
+3. 检查当前应用是否配置了覆盖全局手势的 **APP SCOPE** 规则。
 
-- 按键映射中是否已为该按键分配动作。
-- 鼠标型号是否正确识别，详见下方设备识别部分。
-- 当前应用是否有手势覆盖设置截获或清除了该映射。
+## 4. Pointer Speed 或硬件 DPI 手感不对或被重置
 
-修复：
+**检查项：**
+- **Mouse → Pointer & Scroll → DEVICE** 下的 **Pointer Speed**（`0.1`–`5.0`）与**罗技硬件 DPI** 是两条相互独立的滑块，两者均按设备独立保存。
+- 两只完全同型号的鼠标（VID:PID 相同）共享同一份配置。
+- 硬件 **DPI** 仅适用于兼容的罗技 HID++ 鼠标（蓝牙、Bolt/Unifying/LIGHTSPEED 接收器及 G502 HERO 等有线罗技 G 系列）。
 
-1. 打开按键映射，确认侧键已绑定动作。
-2. 检查当前应用的手势覆盖设置，必要时修正或移除。
-3. 对于拇指键（`T` 槽位），确认设备识别正确；拇指键长按依赖 Logitech HID++ 路径，需要兼容的已识别 Logitech 型号。
-4. 在其他应用中测试同一按键，区分全局问题和应用专属问题。
+**修复步骤：**
+1. 拖动滑块前，先确认 **Mouse** 页面当前选中的是目标鼠标。
+2. 在兼容罗技鼠标上，建议先定好硬件 **DPI**，再微调 **Pointer Speed**。
+3. 点击 **ACTIONS** 下的 **Reset Defaults**，可将兼容罗技鼠标恢复为硬件默认 DPI 以及默认 Pointer Speed（`1.0`）。
 
-## 手势不触发 {#gestures-do-not-trigger}
+## 5. 设备未被识别或缺少扩展槽位
 
-症状：滑动、长按或按住修饰键手势不稳定，或完全没有触发。
+**检查项：**
+- 在 [Mac 鼠标兼容性数据库](/tools/mouse-compatibility)中查看该型号是否位于 **23 款增强识别列表**内。未列入的鼠标（包括 **MX Ergo**、**G Pro X Superlight / Superlight 2** 以及 **G102 LIGHTSYNC**）走 **Universal HID** 通道（支持平滑滚动、Pointer Speed 与基于点击的标准按键，无型号专属扩展槽位）。
+- **Apple Magic Mouse 2** 有 0 个可配置槽位，因此有意从设备列表中隐藏。
+- **Logitech M850 L：** 支持标准版（PID `0xB049`，含 `M`、`S1`、`S2` 及代表顶部按键的 `T`）；商业版（Business）不在列表中。
 
-检查：
+**修复步骤：**
+1. 蓝牙鼠标请先点击一次将其唤醒，等待几秒完成 HID++ 能力探测。
+2. 若设备列表未刷新，拔插一次 USB 接收器或有线鼠标。
+3. 如果罗技鼠标需要与 Bolt 或 Unifying 接收器配对，可使用我们的[网页版罗技接收器配对工具](/tools/pair-logitech-receiver)。
 
-- 是否为该按键绑定了对应手势。
-- 是否符合手势时序：长按需要持续按住，滑动需要明确方向。
-- 当前应用是否绑定了预期的 **Drag Up / Drag Down / Drag Left / Drag Right** 动作。
+## 6. 休眠唤醒后映射失效
 
-修复：
+1. Mac 唤醒后等待 2–3 秒让蓝牙鼠标完成回连（显示器休眠期间 LinguaX 会暂停蓝牙轮询以省电，并在唤醒时自动重连）。
+2. 若按键依然无响应，退出并重新打开 LinguaX，并核对 **General → Permissions**。
 
-1. 重新录制或确认该按键的手势映射。
-2. 进行明确的方向拖动，并观察屏幕上的模式指示。
-3. 对于 **Modifier Hold**，LinguaX 在按住鼠标键期间注入 **Fn（Globe）**，松开时撤销，例如用于按住说话。该动作在界面中仅提供 Fn。
-4. 如果方向拖动触发错误动作，检查 **Drag Left / Drag Right** 绑定及当前应用覆盖设置。滚轮倾斜槽位（`WL`/`WR`）仅支持 **Click**。
+## 仍未解决？
 
-## 指针速度不正确或被重置 {#pointer-speed-is-wrong-or-resets}
+打开 **General → Support → Diagnostics Center**，在面板保持打开的状态下复现一次问题，点击 **Export Diagnostics** 导出日志，附上你的鼠标型号和连接方式（蓝牙 / Bolt / Unifying / LIGHTSPEED / 有线 USB）发送至 **[hello@linguax.app](mailto:hello@linguax.app)**。详见[日志与诊断](/docs/troubleshooting/logs-and-diagnostics)。
 
-症状：指针过快或过慢，或切换鼠标后速度改变。
+## 相关文档
 
-检查：
-
-- **Pointer Speed** 按设备保存，各鼠标有各自配置；相同 VID:PID 的同型号设备会共用配置。
-- 当前活动设备是否为你要调整的鼠标。
-
-修复：
-
-1. 在受影响鼠标为当前设备时调整 **Pointer Speed**，无需重启即可生效。
-2. 使用多台鼠标时，分别确认各设备的速度设置。
-3. 如果速度设置似乎未应用，重启 LinguaX，让底层指针速度设置重新生效。
-
-## 设备未识别 {#device-not-recognized}
-
-症状：鼠标未检测到，或已知型号没有自动按键映射。
-
-检查：
-
-- 鼠标是否已通过蓝牙、接收器或有线方式连接。
-- Logitech 无线设备是否已配对且保持唤醒，以便进行 BLE HID++ 识别。
-- 之前是否使用过 **Clear model binding**（清除型号绑定），重置了识别。
-
-修复：
-
-1. 确认设备出现在设备列表中；蓝牙鼠标还需检查电量和连接。
-2. 唤醒鼠标并等待设备列表刷新，连接后列表会自动更新。
-3. 如果错误地识别为其他型号，在设备设置中使用 **Clear model binding**，然后重新连接。
-4. 支持型号请见[设备兼容性](/zh-Hans/docs/mouse-plus/device-compatibility)。
-
-## 睡眠唤醒后映射失效 {#mappings-fail-after-sleepwake}
-
-症状：Mac 唤醒后，按键、手势或平滑滚动停止工作。
-
-检查：
-
-- 蓝牙设备唤醒后可能需要片刻重新连接。
-- 长时间运行后，事件 tap 可能超时。
-
-修复：
-
-1. 唤醒后等待几秒，让蓝牙设备自动恢复。
-2. 如果仍未恢复，重启 LinguaX，重新初始化关键服务和权限状态。
-3. 确认 **Accessibility** 和 **Input Monitoring** 仍已授予。
-
-## 仍未解决？ {#still-not-resolved}
-
-如果单个鼠标问题持续存在，请收集诊断信息并联系支持。
-
-## 相关文档 {#related-docs}
-
-- [macOS 权限](/zh-Hans/docs/troubleshooting/permissions-on-macos)
-- [与其他工具的冲突](/zh-Hans/docs/troubleshooting/conflicts-with-other-tools)
-- [日志与诊断](/zh-Hans/docs/troubleshooting/logs-and-diagnostics)
-- [Mouse+ 概览](/zh-Hans/docs/mouse-plus/overview)
+- [macOS 权限设置](/docs/troubleshooting/permissions-on-macos)
+- [与其他工具冲突](/docs/troubleshooting/conflicts-with-other-tools)
+- [设备兼容性](/docs/mouse-plus/device-compatibility)
+- [日志与诊断](/docs/troubleshooting/logs-and-diagnostics)

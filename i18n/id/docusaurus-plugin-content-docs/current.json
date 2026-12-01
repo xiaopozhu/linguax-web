@@ -46,5 +46,13 @@
   "sidebar.tutorialSidebar.category.Reference": {
     "message": "Reference",
     "description": "The label for category Reference in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Keyboard & Automation": {
+    "message": "Keyboard & Otomatisasi",
+    "description": "The label for category Keyboard & Automation in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.doc.Use AIx Text Actions": {
+    "message": "Gunakan Aksi Teks AIx",
+    "description": "The label for the doc item Use AIx Text Actions in sidebar tutorialSidebar, linking to the doc aix/overview"
   }
 }

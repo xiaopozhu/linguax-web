@@ -1,53 +1,49 @@
 ---
 title: Refunds and Invoice
-description: "How refunds and invoices work for LinguaX purchases — request windows, processing, and getting a receipt for reimbursement."
+description: "How to request a refund or a business/VAT invoice for your LinguaX Lifetime purchase — required details and direct support at hello@linguax.app."
 keywords:
   - linguax refund
   - linguax invoice
   - linguax receipt
+  - linguax vat invoice
 ---
 
-Use this page to prepare complete refund or invoice requests.
+# Refunds and Invoice
 
-## Refund requests
+Whether you need a refund or a formatted business/VAT invoice for company reimbursement, email **[hello@linguax.app](mailto:hello@linguax.app)** with the details below so we can handle it in one reply.
 
-Refund eligibility follows the official policy shown at checkout and on pricing/legal pages.
+## Standard checkout receipts
 
-### Information to include
+Every purchase automatically sends a payment receipt to the email address used at checkout (from Stripe direct checkout on [Pricing](/pricing) or from Gumroad if purchased via Gumroad). That receipt already works for most personal expense reports.
 
-- purchase email/account
-- order reference or payment confirmation
-- purchase date
-- short reason for request
+## Requesting a custom business or VAT invoice
 
-### Suggested request template
+If your finance team requires a company name, billing address, or Tax / VAT ID on the invoice, email **[hello@linguax.app](mailto:hello@linguax.app)** with:
 
-1. Subject: `Refund Request - LinguaX`
-2. Purchase email/account
-3. Order reference
-4. Purchase date
-5. Reason summary
+- **Subject:** `Invoice Request - LinguaX`
+- **Purchase email & checkout channel** (website Stripe checkout or Gumroad)
+- **Order reference / receipt number**
+- **Billing name or company name**
+- **Billing address**
+- **Tax ID / VAT number** (if applicable)
 
-Complete information reduces back-and-forth and speeds review.
+## Requesting a refund
 
-## Invoice requests
+Refund eligibility follows the terms on [Pricing](/pricing) and our [Terms of Service](/terms/service-agreement/). To request a refund, email **[hello@linguax.app](mailto:hello@linguax.app)** with:
 
-For personal or business accounting, request an invoice with:
+- **Subject:** `Refund Request - LinguaX`
+- **Purchase email & checkout channel**
+- **Order reference or payment confirmation**
+- **Purchase date**
+- **Brief reason** (optional, but helpful so we can fix bugs or missing compatibility)
 
-- order reference
-- purchaser email
-- billing name or company name
-- billing address
-- tax/VAT details (if applicable)
-- special format requirements
+If you hit a technical issue — such as a macOS 27.3 permission snag or a mouse utility conflict — feel free to mention it; we are happy to help troubleshoot first or process your refund straight away.
 
-## Processing notes
+## Related docs
 
-- response time depends on request volume
-- incomplete details can delay processing
-- keep payment confirmations until request completion
-
-## Related pages
-
+- [Pricing](/pricing)
 - [Trial vs Lifetime](/docs/reference/trial-vs-lifetime)
 - [License Activation](/docs/reference/license-activation)
+- [General FAQ](/docs/reference/faq-general)
+- [Permissions on macOS](/docs/troubleshooting/permissions-on-macos)
+- [Terms of Service](/terms/service-agreement/)

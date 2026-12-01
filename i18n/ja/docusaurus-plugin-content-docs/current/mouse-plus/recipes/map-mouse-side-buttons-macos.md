@@ -1,141 +1,135 @@
 ---
-title: "Macでマウスのサイドボタンを割り当てる方法【2026年版・全ブランド対応】"
-description: "Mac で第三者マウスのサイドボタン・親指ボタン・ホイールチルトをブラウザの戻る/進む、Mission Control、ショートカット、押して話すなどに割り当てる方法。ネイティブ 10MB、ドライバ不要、任意ブランド対応。"
+title: "Mac でマウスサイドボタンを割り当てる"
+description: "macOS上の任意のUSB/Bluetoothマウスでサイドボタン・サムボタン・ホイールチルトを再割り当て。戻る/進む、Spaces、ショートカット、アプリ別設定に対応します。"
+image: /img/linguax-mouse-settings.png
 keywords:
-  - Mac マウス サイドボタン 割り当て
-  - Mac マウス ボタン マッピング
-  - Mac マウス 側面ボタン 設定
-  - MX Master サイドボタン Mac
-  - ロジクール マウス サイドボタン Mac
-  - Mac マウス ボタン カスタマイズ
-  - Mac マウス 親指ボタン
-  - Mac マウス ジェスチャ 設定
-  - ロジクール マウス Mac ボタン カスタマイズ
-  - Mac マウス サイドボタン 効かない
-  - Mac マウス サイドボタン 戻る
-  - Mac マウス サイドボタン 進む
-  - サイドボタン 割り当て 方法 Mac
+  - マウス サイドボタン 割り当て macOS
+  - macOS マウスボタン 再割り当て
+  - Mac マウスボタン 設定 方法
+  - MX Master サイドボタン 割り当て Mac
+  - macOS マウス ジェスチャー 設定
+  - Logitech サイドボタン Mac
 ---
 
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import Head from '@docusaurus/Head';
 
-# Mac マウスのサイドボタンを割り当てる方法：任意ブランド対応（ドライバ・アカウント不要）
+export const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {'@type': 'Question', name: 'macOS でどんなマウスでもサイドボタンを割り当てられますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。基本的なサイドボタン割り当て、スムーズスクロール、Pointer Speed はドライバ不要で任意の USB / Bluetooth マウスで動作します。さらに23の認識済みモデル（Logitech MX Master、MX Anywhere、G502、M720、M750、M850 L、Lift など）では、インタラクティブなボタン図、追加スロット、HID++ ハードウェア制御も利用できます。'}},
+    {'@type': 'Question', name: 'macOS ではなぜ既定でマウスサイドボタンが動かないのですか？', acceptedAnswer: {'@type': 'Answer', text: 'macOS 標準設定には左右クリックと基本スクロール以外の追加ボタン設定がないためです。メーカー純正ソフトは自社製品のみ対応でアカウントや重い常駐プロセスを求めることがありますが、LinguaX は約10 MBの単一ネイティブアプリでメーカーを問わず対応します。'}},
+    {'@type': 'Question', name: 'MX Master のサイドボタン割り当てに Logi Options+ は必要ですか？', acceptedAnswer: {'@type': 'Answer', text: 'いいえ。LinguaX は Bluetooth および Bolt / Unifying HID++ 経由で MX Master 2S / 3 / 3S / 4 と直接通信するため、Logi Options+ なしでサイドボタン、サムボタン、Scroll Mode、サムホイール、ハードウェア DPI、SmartShift を制御できます。'}},
+    {'@type': 'Question', name: 'Mac でマウスボタンの長押しやスワイプジェスチャーは使えますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。ほとんどのボタンで Click、Double-Click、0.5秒 Long Press、4方向の Directional Drag（Release / Threshold / Interval）、Modifier Hold に対応します。サムボタン（T）長押しは認識済み Logitech HID++ マウスが必要で、ホイールチルトスロット（WL/WR）は Click のみ対応です。'}},
+    {'@type': 'Question', name: 'スリープ復帰や Bluetooth 再接続後も割り当ては維持されますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。Bluetooth マウスはスリープ復帰や Easy-Switch 切替後も LinguaX を再起動せず自動で回復し、有線 Logitech G シリーズの割り当ても復帰時に正常復旧します。'}}
+  ]
+};
 
-マウスを Mac につなぐと、**サイドボタン（親指ボタン、Side 1/2/3/4）が何もしない**、または固定動作しかせず変更できないことに気づきます——macOS のシステム設定にはそもそもこれらのボタン用の設定項目がないからです。この記事は、**Mac でマウスサイドボタンを割り当てる**完全な方法で、**任意ブランドのマウス**（ロジクールの MX Master、G502 X、M720、M585、およびロジクール以外のマウス）に対応します。ドライバ不要、アカウント登録不要。LinguaX はネイティブ macOS ユーティリティ（約 10MB）で、サイドボタン・親指ボタン・ホイールチルトをブラウザの戻る/進む、Mission Control、メディアキー、任意のショートカット、さらに押して話す（音声入力）にも割り当てられ、App 別に独立設定できます。
+export const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'macOS でマウスサイドボタンを割り当てる方法',
+  description: 'ドライバ不要の LinguaX を使い、任意の USB / Bluetooth マウスのサイドボタン・サムボタン・ホイールチルトを macOS で再割り当てする手順です。',
+  totalTime: 'PT3M',
+  step: [
+    {'@type': 'HowToStep', name: 'LinguaX をインストールして権限を許可する', text: '約10MBのネイティブMacアプリ LinguaX をインストールし、General → Permissions で Accessibility と Input Monitoring を許可します。'},
+    {'@type': 'HowToStep', name: 'Mouse を開いてボタンスロットを選ぶ', text: '左サイドバーで Mouse を開き、マウス図の対象スロット（Side 1–4、Middle、Thumb、Scroll Mode、WL/WR、AR、G7–G9）をクリックします。'},
+    {'@type': 'HowToStep', name: 'ジェスチャーとアクションを選ぶ', text: 'Click、Double-Click、Long Press、Directional Drag、Modifier Hold のいずれかを選び、System Features、アプリ起動、Media Control、Keyboard Shortcut、Apple Shortcut、Toggle Scroll Wheel Mode などを割り当てます。'},
+    {'@type': 'HowToStep', name: 'Test Gestures で検証する', text: 'Save をクリックし、左側の Test Gestures で反応を確認してから日常のアプリで使います。'}
+  ]
+};
 
-## LinguaX で割り当てられるボタン
+<Head>
+  <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+  <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
+</Head>
 
-- **Side（サイドボタン 1–4）** と **Thumb（親指ボタン）** ——認識されたモデルでは自動で表示。
-- **ホイールチルト左右（WL / WR）** ——デバイスが対応する場合、デフォルトで水平スクロールをトリガー。「クリック」ジェスチャのみ割り当て可能。
-- 各ボタンで使える**ジェスチャ**：クリック、ダブルクリック、**長押し**、および**方向ドラッグ / スワイプ**（上/下/左/右）。
-- 割り当て可能なアクション：**システムプリセット**（Mission Control、Switch Space など）、**メディア制御**、**キーボードショートカット**、**Modifier 長押し**、**アプリを開く**。
+# Mac でマウスサイドボタンを割り当てる
 
-LinguaX は一般的なモデル（MX Master シリーズ、MX Anywhere、G502 X、M720、M585 など）を自動認識し、合理的なデフォルトマッピングを適用します。認識されないマウスでも動作します（手動で 1 ボタンずつ設定）。**注意**：**親指ボタンの長押し**は HID++ 経路で接続されるロジクール機種のみで利用可能。クリック / ダブルクリック / 方向ドラッグ ジェスチャはより広く動作します。
+macOS は標準状態ではマウスの追加ボタンをほとんど認識しません。LinguaX を使えば、メーカー製ドライバもカーネル拡張もアカウント登録もなしで、**あらゆる USB / Bluetooth マウス** のサイドボタン、ミドルクリック、サムボタン、ホイールチルト、機種固有キーを再割り当てでき、アプリ別カスタマイズも可能です。
 
-## 設定手順
+## 対応するボタンとアクション
 
-1. LinguaX をインストールし、初回起動時に**アクセシビリティ**権限を付与。
-2. **Mouse+** を開き、割り当てたいボタンを選択。
-3. **ジェスチャ**（まずクリックから）を選び、アクションを割り当てる。
-4. 保存後、1 セッション使い切ってから次のマッピングを追加。
+- **名前付きスロット：** `Middle (M)`、`Side 1–4 (S1–S4)`、`Thumb (T)`、`Scroll Mode (SM)`、`Wheel Tilt / Thumb Wheel (WL/WR)`、MX Master 4 の `Actions Ring (AR)`、G502 モデルの `G7 / G8 / G9`、`Extra 1–5`。（基本機能は任意の USB / Bluetooth マウスで動作し、拡張ボタン図と追加スロットは23の認識済みモデルに対応します。）
+- **1ボタンあたりのジェスチャー：** **Click**、**Double-Click**、**Long Press**（0.5秒・`Thumb` 長押しは Logitech HID++ 必須）、**Drag Up / Down / Left / Right**（**Release / Threshold / Interval**）、および排他的な **Modifier Hold**（`Fn` または左右 `⌘ ⌥ ⌃ ⇧`）。`WL/WR` は **Click** のみ対応です。
+- **アクションカテゴリ：** **System Features**、**Apps & Windows**（Open Application を含む）、**Document Editing**、**Finder Actions**、**Screenshot & Recording**、**Tabs & Navigation**、**Gestures & Scrolling**（Switch Space、Trackpad Zoom、Scroll Left/Right）、**Developer**、**Media Control**、**Automation**（Apple ショートカット）、**Toggle Scroll Wheel Mode**（SmartShift）、および **Keyboard Shortcut**（`Fn` コンボ、単体 `Delete` / `Forward Delete`、左右修飾キー対応）。
 
-```mermaid
-flowchart TD
-    A[対象ボタンを選ぶ<br/>Side 1 / Side 2 / Thumb / WL / WR] --> B{どのジェスチャ？}
-    B --> C[クリック - 1 アクション]
-    B --> D[ダブルクリック - 2 番目のアクション]
-    B --> E[長押し - 低頻度だが重要]
-    B --> F[方向ドラッグ - 1 ボタンに 4 アクション]
-    C --> G[アクション割り当て：<br/>アプリを開く / システム / メディア / ショートカット / Modifier 長押し]
-    D --> G
-    E --> G
-    F --> G
-    G --> H[保存 + 1 セッション実運用<br/>次を追加する前に]
-```
+## ステップバイステップの設定手順
+
+1. **General → Permissions** で **Accessibility** と **Input Monitoring** を許可します。
+2. 左サイドバーで **Mouse** を開き、マウス図の対象ボタンスロットをクリックします。
+3. **APP SCOPE** で **Global** または特定アプリを選択します。
+4. ジェスチャー行（まずは **Click** から始めるのがおすすめです）をクリックし、右側のドロップダウンからアクションを選んで **Save** をクリックします。
+5. 左側の **Test Gestures** をクリックし、ボタン押下がきれいに認識されることを確認します。
 
 <ThemedImage
-  alt={"LinguaXのマウス画面にあるアプリ範囲、ボタンジェスチャ、アクション選択"}
+  alt={"MX Master 3S のスロット、APP SCOPE バー、Side 2 ジェスチャー、展開された Action メニューを表示した LinguaX Mouse ワークスペース"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="720"
+  width="640"
 />
 
-## 割り当て順序の推奨
+## 実用的なサイドボタン活用レシピ6選
 
-1. まず**本当に高頻度なアクション**を 1 つ選ぶ（ブラウザの戻る、Mission Control、または特定 App のショートカット）。
-2. 1 つのサイドボタンだけに割り当て、1 セッションで慣らす。
-3. 最初のマッピングが完全に自然に感じられてから、次を追加。
+まずは毎分の手の移動を減らせる1〜2個の設定から始めるのがおすすめです。
 
-サイドボタンの**方向ドラッグ**は強力：1 ボタンに 4 方向のアクションを持てて、ドラッグ中はどの方向を指しているか画面上でリアルタイム表示されます。
+| 用途 | スロット＆ジェスチャー | アクション |
+| --- | --- | --- |
+| **ブラウジング＆Finder** | `S1 · Click` / `S2 · Click` | **Tabs & Navigation → Back / Forward** |
+| **ウィンドウ＆Space 切り替え** | `S2 · Drag Left / Right`（または `T · Drag`） | **Gestures & Scrolling → Switch Space Left / Right** |
+| **一覧俯瞰** | `T · Click` または `M · Click` | **System Features → Mission Control** |
+| **開発者向けショートカット** | `S2 · Long Press`（0.5秒） | **Developer → Copy File Path** または **Open Terminal Here** |
+| **プッシュトゥトーク音声入力** | `S1 · Modifier Hold` | **Fn**（音声入力 / Typeless）または **Right Option** |
+| **デザインキャンバスズーム** | `M` または `S2` + ホイール | **Gestures & Scrolling → Trackpad Zoom**（押しながらスクロール） |
 
-## マッピングを安定させる
+異なるマウス機種ごとに自動で独立したボタンプロファイルが保存されます（まったく同じ機種2台では1つのプロファイルを共有します）。左側の **Import / Export** で設定をバックアップ・共有できるほか、**iCloud** 経由で複数の Mac 間に自動同期することもできます。
 
-- 1 つのボタンにアクションを詰め込みすぎない（3 ジェスチャを超えると混乱しやすい）
-- 複数ツールで同じボタンに重複割り当てをしない（打ち合いになる）
-- **App 別上書き**は本当に異なる動作が必要な App だけ、他はグローバルで統一
+## うまく動かないときのクイックチェック
 
-**接続された各マウスは独立したボタン状態を保持**します。2 つ目のマウスは 1 つ目のマッピングを継承せず、衝突もしません。
-
-## 良い最初のマッピング
-
-- ブラウザの**戻る / 進む**
-- **Mission Control** または**切り替え Space**
-- よく使う**ランチャー / コマンドパレット**を開く
-- エディタや設計ツールでの**高頻度な繰り返しショートカット**
-
-## トラブルシューティング
-
-- **アクセシビリティ**権限が付与されているか確認
-- 他のユーティリティが同じボタンに重複割り当てしていないか確認
-- 先に**1 ボタン + 1 ジェスチャ**だけでテスト、動くのを確認してから追加
+- **General → Permissions** で **Accessibility** と **Input Monitoring** が **Granted** になっているか確認します（macOS 27.3 以降の場合は[macOS 27.3 の注意点](/docs/troubleshooting/permissions-on-macos#macos-27-3)を参照してください）。
+- ほかのマウスユーティリティ（Logi Options+、BetterMouse、Mac Mouse Fix、SteerMouse）が同じボタンを取り合っている場合は、**Test Gestures** のすぐ下にある **Buttons or scrolling not working?** をクリックするか[他ツールとの競合](/docs/troubleshooting/conflicts-with-other-tools)を確認してください。
 
 ## よくある質問
 
-### 任意ブランドのマウスでサイドボタンを割り当てられますか？
+### macOS でどんなマウスでもサイドボタンを割り当てられますか？
 
-はい。任意の **USB または Bluetooth マウス**で動作、ドライバ不要。認識される Logitech モデル（MX Master 2S/3/3S、MX Anywhere シリーズ、G502 X、M720、M585 など）ではデフォルトマッピングが最適化されます。認識されないマウスでも 1 ボタンずつ手動割り当て可能。
+はい。スムーズスクロール、Pointer Speed、標準的なクリック系ボタン割り当てはドライバ不要で任意の USB / Bluetooth マウスで動作します。認識済みモデル（Logitech MX Master、MX Anywhere、G502、M720、M750、M850 L、Lift など計23機種）では、インタラクティブな図や追加スロット、HID++ ハードウェア制御も利用できます。
 
-### なぜ Mac ではマウスサイドボタンがデフォルトで何もしないのですか？
+### MX Master のサイドボタン割り当てに Logi Options+ は必要ですか？
 
-macOS のシステム設定には「左右クリック + ホイール」を超えるボタン設定項目がありません。ベンダーの公式 App（Logi Options+、Razer Synapse）がこれを埋めますが、通常は**アカウント登録**または**重いバックグラウンド常駐**が必要。LinguaX のようなネイティブツールはシステム入力層でマッピングを行うため、どちらも必要ありません。
+いいえ。LinguaX は Bluetooth および Bolt / Unifying HID++ 経由で MX Master 2S / 3 / 3S / 4 と直接通信するため、Logi Options+ なしでサイドボタン、サムボタン、Scroll Mode、サムホイール、ハードウェア DPI、SmartShift を制御できます。詳しくは[MX Master 3S：Logi Options+ なしの Mac 設定](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)をご覧ください。
 
-### MX Master シリーズを使うのに Logi Options+ は必須ですか？
+### Mac でマウスボタンの長押しやスワイプジェスチャーは使えますか？
 
-不要です。LinguaX は BLE HID++ を通じて MX Master 2S/3/3S/4 と直接通信し、**親指ボタン、長押し、方向ドラッグ**を含むすべてのボタンとジェスチャを割り当てられます。詳細：[MX Master 3S を Logi Options+ なしで設定（英語）](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)。
+はい。ほとんどのボタンで Click、Double-Click、0.5秒 Long Press、4方向ドラッグに対応します。サムボタン（`T`）長押しは認識済み Logitech HID++ モデルが必要で、`WL/WR` は Click のみ対応です。
 
-### Mac でマウスボタンの長押しはできますか？
+### スリープ復帰や Bluetooth 再接続後も割り当ては維持されますか？
 
-**サイドボタン長押し**はほとんどのマウスで可能。**親指ボタン長押し**は HID++ 経路で接続されるロジクール機種のみ。クリック、ダブルクリック、方向ドラッグはより広く動作します。
+はい。Bluetooth デバイスおよび有線 Logitech G シリーズマウスは、macOS のスリープ復帰後も LinguaX を再起動せずに自動で回復します。
 
-### スリープ / 復帰後もマッピングは効きますか？
+## はじめる
 
-はい。Bluetooth マウスは自動再接続され、重要な入力サービスは復帰時にリフレッシュされるので、マッピングはアプリ再起動なしで継続動作します。
+LinguaX はアカウント登録・行動テレメトリなしの **30日間無料トライアル** で試せます。気に入れば **3台まで使える $9.9 一括払い**（サブスクリプションなし）で購入できます。
 
-## Get started
+**[LinguaX をダウンロード](/download)** して、30日間無料でマウスボタンを再割り当てしましょう。
 
-30 日間のフル機能無料トライアル、アカウント登録不要。合えば**買い切り $9.9、3 台まで利用可能**、サブスクリプションなし。
+## 機種別のサイドボタン設定ガイド
 
-**[LinguaX をダウンロード](/download)** して、サイドボタン割り当てを 30 日無料で試す。
-
-## モデル別サイドボタン設定
-
-特定モデルを設定中ですか？下記モデル別ガイドはこのレシピの延長で、それぞれ実際のボタン配置と LinguaX でのマッピング方法を示しています：
-
-- [MX Master 4](/docs/mouse-plus/models/mx-master-4) —— S1 / S2 / T / SM / WL / WR **加えて**新規追加の Actions Ring（`AR`）
-- [MX Master 3S](/docs/mouse-plus/models/mx-master-3s) と [MX Master 3](/docs/mouse-plus/models/mx-master-3) —— 完全 7 スロット配置、サムホイール含む
-- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) / [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3) —— 携帯サイズ、S1 / S2 中心
-- [Logitech G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2) / [G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight) —— ゲーミングマウス、Mac で 2 サイドボタン
-- [Logi Lift](/docs/mouse-plus/models/logitech-lift) —— 縦型エルゴノミクス配置
-- [MX Ergo](/docs/mouse-plus/models/mx-ergo) —— トラックボール、S1 / S2 再割り当て可能
+- [MX Master 4](/docs/mouse-plus/models/mx-master-4) — **Actions Ring（`AR`）** を含む8スロット
+- [MX Master 3S](/docs/mouse-plus/models/mx-master-3s) & [MX Master 3](/docs/mouse-plus/models/mx-master-3) — サムボタン＆サムホイール付き7スロット
+- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) & [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3) — コンパクト携帯構成
+- [Logitech G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2) & [G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight) — Universal HID サイドボタン設定
+- [Logi Lift](/docs/mouse-plus/models/logitech-lift) & [MX Ergo](/docs/mouse-plus/models/mx-ergo) — エルゴノミクス縦型・トラックボール設定
 
 ## 関連ドキュメント
 
-- [Mac の押して話す音声入力（マウスサイドボタン）](/docs/push-to-talk/push-to-talk-voice-typing-mac)
-- [マウスボタンで macOS ディクテーションを起動する](/docs/mouse-plus/recipes/macos-dictation-mouse-button)
-- [Mac マウスのスクロールがカクつく？第三者マウスをスムーズにする方法](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
-- [Mouse+ 概要（英語）](/docs/mouse-plus/overview)
-- [ボタンマッピング詳細（英語）](/docs/mouse-plus/fundamentals/button-mapping)
-- [ジェスチャマッピング詳細（英語）](/docs/mouse-plus/fundamentals/gesture-mapping)
+- [ボタン・サイドボタン割り当て](/docs/mouse-plus/fundamentals/button-mapping)
+- [ジェスチャー割り当て](/docs/mouse-plus/fundamentals/gesture-mapping)
+- [Mouse 概要](/docs/mouse-plus/overview)
+- [マウスボタンでプッシュトゥトーク音声入力](/docs/push-to-talk/push-to-talk-voice-typing-mac)
+- [macOS 向け Mac Mouse Fix 代替ガイド](/docs/comparisons/mac-mouse-fix-alternative-macos)
+- [開発者向けセットアップ](/docs/getting-started/setup-for-developers)

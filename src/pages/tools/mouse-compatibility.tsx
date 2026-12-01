@@ -40,7 +40,7 @@ export default function MouseCompatibilityPage() {
       a: translate({
         id: 'compatTool.faq.slot.a',
         message:
-          'A named position on the mouse rather than a raw button number. macOS reports side buttons by index, and those indices differ between devices and even between connection types. Naming them — S1, S2, T for the thumb button, SM for the scroll-mode key, WL/WR for wheel tilt — means one mapping recipe works across every mouse in a family instead of being tied to one model.',
+          'A named position on the mouse rather than a raw button number. macOS reports side buttons by index, and those indices differ between devices and even between connection types. Naming them — S1, S2, T for the thumb button (or top DPI/pointer-speed button on Lift and M850 L), SM for the scroll-mode key, WL/WR for wheel tilt or thumb wheel — means one mapping recipe works across every mouse in a family instead of being tied to one model.',
       }),
     },
     {
@@ -92,7 +92,7 @@ export default function MouseCompatibilityPage() {
       a: translate({
         id: 'compatTool.faq.howto.a',
         message:
-          'Install LinguaX, connect the mouse, and it appears with its named slots already detected. Each slot accepts click, double-click, long press, four-directional swipe and modifier-hold, so one physical button can carry several actions. macOS 13+, ~10 MB native, 30-day free trial.',
+          'Install LinguaX, connect the mouse, and it appears with its named slots already detected. Standard button slots accept Click, Double-Click, 0.5s Long Press, four-directional Drag, and Modifier Hold, while WL/WR (wheel tilt / thumb wheel) supports Click only (leaving WL/WR unmapped keeps continuous horizontal scrolling while held). macOS 13+, ~10 MB native, 30-day free trial.',
       }),
     },
   ];

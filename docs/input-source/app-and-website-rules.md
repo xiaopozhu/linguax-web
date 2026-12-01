@@ -1,102 +1,86 @@
 ---
 title: App & Website Rules
-description: "Configure LinguaX app rules and website domain rules for automatic input-source switching on macOS — priority model, matching, verification."
+description: "Configure App Rules, Web Rules, and direct Input Source Shortcuts in LinguaX — domain matching, priority examples, and troubleshooting."
+image: /img/linguax-input-method-web-mapping.png
 keywords:
   - input source rules mac
   - per app input method mac
   - browser domain input switching mac
+  - linguax web rules
 ---
+
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # App & Website Rules
 
-LinguaX drives automatic input source switching with two rule types. Input source switching is one of LinguaX's two core modules; mouse enhancement is the other, configured separately and running independently alongside it.
+This reference walks through configuring **App Rules**, **Web Rules**, and **Direct Shortcuts** in **Input Sources**, with concrete domain-matching examples and troubleshooting checks.
 
-## The two rule types
+## 1. Set your global Default Source
 
-**App Rule** — applies when a specific app is in the foreground. Use it for IDEs and editors, terminals, design tools, and chat apps.
+Before adding individual rules, open **Input Sources** and set **Source Settings → Default Source** on the right. Every app or website that does **not** match a specific rule automatically falls back to this layout — which keeps your rule list short and clean.
 
-- `Cursor` → English
-- `WeChat` → Chinese
+## 2. Configure App Rules
 
-**Website / Domain Rule** — applies to a domain inside a browser. Use it for documentation sites, internal dashboards, AI chat tools, and region-specific websites.
+Use **App Rules** for native apps with one consistent language:
 
-- `docs.example.com` → English
-- `chat.example.cn` → Chinese
+1. Select **App Rules** in the **Input Sources** sidebar.
+2. Click **+ Add**, pick an application (for example `Ghostty`, `Cursor`, `Keynote`, or `DingTalk`), and assign its target input source.
+3. Repeat for your top three to five daily apps.
 
-A single browser usually holds mixed contexts at once: docs, chat, admin tools, local platforms. Domain rules prevent one broad browser default from breaking every tab.
+**Good App Rule candidates:**
+- Code editors & terminals (`Cursor`, `VS Code`, `Xcode`, `Ghostty`, `iTerm2`) → `ABC`
+- Design tools (`Figma`, `Sketch`, `Blender`) → `ABC` (keeps single-key shortcuts reliable)
+- Messaging apps (`WeChat`, `DingTalk`, `LINE`, `KakaoTalk`) → your primary language IME
 
-## Priority model
+## 3. Configure Web Rules
 
-Priority runs from most specific to most general: **website domain rule > app rule > global default**.
+A single browser window often holds English docs, GitHub PRs, and local-language team tools side by side. **Web Rules** override your browser's App Rule per domain — across **Safari, Chrome, Edge, Brave, Opera, and Arc** automatically (no need to pick a browser per rule).
 
-1. LinguaX detects the active app.
-2. For non-browser apps, the matching app rule applies.
-3. For browsers, a matching domain rule takes priority over the browser app default.
-4. If nothing matches, LinguaX falls back to your global default input source.
+1. Select **Web Rules** in the **Input Sources** sidebar.
+2. Click **+ Add**, enter the domain (for example `google.com` or `ones.trustasia.cn`), and select the target input source.
+3. Switch between browser tabs to verify the layout follows immediately.
 
-Domain matching is exact first, then falls back to the parent domain (`mail.google.com` → `google.com`), with the leading `www.` stripped.
+<ThemedImage
+  alt={"LinguaX Input Sources Web Rules view showing domain-to-input-source rules alongside Source Settings"}
+  sources={{
+    light: useBaseUrl('/img/linguax-input-method-web-mapping.png'),
+    dark: useBaseUrl('/img/linguax-input-method-web-mapping-dark.png'),
+  }}
+  width="640"
+/>
 
-### Permissions and browser support
+### How domain matching works (examples)
 
-- **App rules need no Accessibility permission.**
-- **Domain rules require the Accessibility permission**, because LinguaX reads the active tab's URL.
-- Supported browsers: **Safari, Chrome, Edge, Brave, Opera**. **Firefox is not supported** for domain rules, because its URL cannot be read.
+Matching strips leading `www.`, checks for an **exact host match** first, and then falls back to the **parent domain**:
 
-```mermaid
-flowchart TD
-    S([Context change]) --> F[Detect frontmost app]
-    F --> B{Is a supported browser?<br/>Safari/Chrome/Edge/Brave/Opera}
-    B -- No --> AR{App rule matches?}
-    AR -- Yes --> APPLY1[Apply app rule]
-    AR -- No --> GD[Apply global default]
-    B -- Yes --> DR{Domain rule<br/>exact / parent match?}
-    DR -- Yes --> APPLY2[Apply domain rule]
-    DR -- No --> APPLY3{Browser app rule?}
-    APPLY3 -- Yes --> APPLY4[Apply browser app rule]
-    APPLY3 -- No --> GD
-    APPLY1 --> DONE[Input source switched]
-    APPLY2 --> DONE
-    APPLY4 --> DONE
-    GD --> DONE
-```
+| Rule configured | Active tab URL | Match? | Result |
+| --- | --- | :---: | --- |
+| `google.com` → `ABC` | `https://www.google.com/search?...` | Yes (strips `www.`) | `ABC` |
+| `google.com` → `ABC` | `https://mail.google.com/mail/u/0/` | Yes (parent fallback) | `ABC` |
+| `docs.google.com` → `Pinyin` + `google.com` → `ABC` | `https://docs.google.com/document/...` | Exact host wins | `Pinyin` |
+| `github.com` → `ABC` | `https://github.com/org/repo` | Yes (exact) | `ABC` |
+| *(no Web Rule)* | `https://example.org` in Chrome | Falls back to Chrome App Rule → Default Source | Fallback |
 
-## Configure an App Rule
+## 4. Add direct Shortcuts (manual jump without cycling)
 
-1. Open the app rules list.
-2. Add the target app.
-3. Set its input source.
-4. Save and enable.
+Sometimes a single app or tab genuinely mixes two languages (for example, writing English emails in Gmail on Monday and Chinese emails on Tuesday). Instead of cycling blindly through macOS's `⌃ Space` input-source switcher:
 
-Start with your top 3 daily apps.
+1. Open **Input Sources → Shortcuts**.
+2. Assign a dedicated hotkey to each input source you use (for example, one hotkey straight to `ABC`, another straight to `Pinyin` or `Japanese`).
+3. Pressing the hotkey always lands deterministically on that exact layout.
 
-## Configure a Domain Rule
+## Troubleshooting rules that do not trigger
 
-1. Confirm the browser app rule baseline works first.
-2. Open the website / domain rules list.
-3. Select the browser, add the domain, and set the target input source.
-4. Save and enable.
-
-### Exact matching tips
-
-- Use exact domains like `docs.example.com`.
-- Avoid duplicate rules for the same domain.
-- Keep rules narrow before introducing broad patterns.
-- Keep the browser app default simple and let domain rules refine it.
-
-## Verify & troubleshoot
-
-1. Open two configured domains in separate tabs and switch between them.
-2. Leave the browser and confirm non-browser app rules still work.
-
-If a rule does not trigger:
-
-- check domain spelling and rule enabled state
-- remove overlapping broad rules
-- restart the browser and LinguaX
-
-If it still fails, see [Common Issues](/docs/troubleshooting/common-issues).
+- **Web Rules not firing at all:** Confirm **Accessibility** is granted in **General → Permissions** (on macOS 27.3+, verify LinguaX has **Override System Protections** under **System & App Protection Override** — see [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3)).
+- **Using Firefox:** Firefox cannot expose active tab URLs for domain switching; Web Rules only work in Safari, Chrome, Edge, Brave, Opera, and Arc.
+- **Misbehaving only in Safari on macOS 27.3 beta:** Check the known WebKit note in [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3).
+- **Wrong layout on a subdomain:** Check whether a more specific exact-host rule is overriding a parent-domain rule, or whether there is a typo in the domain string (omit `https://` and paths).
+- **Automatic Switching paused:** Check that **Source Settings → Automatic Switching** is enabled and the top-right **Pause** pill is not active.
 
 ## Related docs
 
+- [Automatic Input Source Switching](/docs/input-source/auto-switch)
 - [Rules and Priority](/docs/concepts/rules-and-priority)
 - [Multilingual Workflow](/docs/input-source/multilingual-workflow)
+- [Permissions on macOS](/docs/troubleshooting/permissions-on-macos)

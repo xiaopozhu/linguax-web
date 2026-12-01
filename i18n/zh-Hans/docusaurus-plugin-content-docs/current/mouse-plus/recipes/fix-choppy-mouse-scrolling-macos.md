@@ -1,99 +1,99 @@
 ---
-title: "Mac 鼠标滚动卡顿一顿一顿？三方鼠标顺滑滚动解决方法"
-description: "Mac 上第三方鼠标滚动一顿一顿、不像触控板那么顺滑？用 LinguaX 的顺滑滚动（Smooth Scrolling）修好——三档细调 Min Step / Speed Gain / Duration，可按 App 单独开关，原生 ~10MB，任何品牌鼠标都支持。"
+title: 修复 Mac 鼠标滚动卡顿
+description: "用 LinguaX 修复 macOS 上第三方鼠标滚动顿挫跳行：调节 Min Step、Speed Gain 与 Duration，配合按应用开关与修饰键临时绕过。"
+image: /img/linguax-smooth-scroll.jpg
 keywords:
-  - mac 鼠标滚动卡顿
-  - mac 鼠标滚动不顺
-  - macos 鼠标滚动不平滑
-  - 苹果电脑 鼠标滚动
-  - macbook 鼠标滚轮 顿挫
-  - 罗技鼠标 mac 滚动 卡
-  - mac 第三方鼠标 顺滑滚动
-  - mac 鼠标 平滑滚动 软件
-  - macos smooth scrolling
-  - 罗技鼠标 mac 滚动 一格一格
-  - mac 鼠标滚轮不流畅
-  - mac 鼠标滚动不丝滑
+  - 修复 Mac 鼠标滚动卡顿
+  - macOS 第三方鼠标平滑滚动
+  - Mac 鼠标滚动跳行解决方案
+  - Mac 罗技鼠标滚动卡顿
+  - macOS 非苹果鼠标平滑滚动
 ---
 
-# Mac 鼠标滚动卡顿？三方鼠标顺滑滚动的解决方法
+import Head from '@docusaurus/Head';
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
-如果你把一支普通的**第三方鼠标**（罗技、雷蛇、机械键盘公司那类的鼠标）接到 Mac 上，会立刻发现滚动**一格一格地跳**，长网页/长文档翻起来累眼、也累手。你不是错觉——这就是 macOS 对非苹果鼠标滚轮的原生行为。
+export const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: '如何在 macOS 上修复鼠标滚动卡顿',
+  description: '使用 LinguaX 为 macOS 上的任意第三方滚轮鼠标开启平滑滚动，并逐一调节 Min Step、Speed Gain 与 Duration。',
+  totalTime: 'PT5M',
+  step: [
+    {'@type': 'HowToStep', name: '安装 LinguaX 并授予权限', text: '安装 LinguaX（约 10 MB 原生 Mac 应用），并在 General → Permissions 中授予 Accessibility 与 Input Monitoring 权限。'},
+    {'@type': 'HowToStep', name: '在 Mouse → Pointer & Scroll 中开启 Smooth Scroll', text: '打开 Mouse 工作区，先开启 SMOOTH SCROLL → Enabled，再决定是否调整滑块。'},
+    {'@type': 'HowToStep', name: '在浏览器、编辑器与 PDF 阅读器中测试', text: '先以默认参数（33.6 / 2.70 / 4.35）在浏览器、代码编辑器和 PDF 或文档阅读器中滚动体验几分钟。'},
+    {'@type': 'HowToStep', name: '每次只调一个滑块或按应用覆盖', text: '依次微调 Min Step、Speed Gain 与 Duration；如果某个应用（如代码编辑器）更适合原始滚动，可在 APP SCOPE 中仅对该应用关闭 Smooth Scroll。'}
+  ]
+};
 
-用 Mac 触控板刷得很顺，是因为 macOS 给它专门做了逐像素平滑滚动；接入 USB / 蓝牙鼠标，系统就退回到"离散的行滚动"，每转一格滚一大截。
+<Head>
+  <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
+</Head>
 
-## 为什么会一顿一顿
+# 修复 Mac 鼠标滚动卡顿
 
-- macOS 把第三方鼠标的滚轮信号当成**离散的"格"（notch）**，不是连续位移。
-- 没有平滑处理，每一格直接跳好几行，视觉上就是断续、抖动。
-- 不同 App 的响应方式还不一样，同一支鼠标在 **Safari / Chrome、Xcode / VS Code、PDF 阅读器**里手感差别很大。
+如果你觉得第三方鼠标在 macOS 上滚起来一顿一顿、总在跳行，并不是鼠标坏了——macOS 默认把标准鼠标滚轮的刻度当作离散的行跳转处理，只把像素级惯性平滑留给了 Apple 触控板与 Magic Mouse。
 
-而且 **macOS 系统设置里没有专门给第三方鼠标做平滑滚动的开关**。要把它修好，靠一个能拦下滚动事件、把它按平滑曲线重放的工具最直接。
+LinguaX 在本机拦截鼠标滚轮事件，并按可调阻尼曲线重新平滑输出——完全不影响 MacBook 触控板，且每当你按住修饰键（`⌘`、`⌥`、`⌃`、`⇧` 或 `Fn`）缩放画布或网页时都会自动暂停平滑。
 
-## 用 LinguaX 的顺滑滚动（Smooth Scrolling）修
+## 分步配置
 
-LinguaX 是一个原生 Mac 应用（约 10MB，无 Electron、无账号），专门重写鼠标滚轮信号。核心是三档细调：
+1. 安装 LinguaX，并在 **General → Permissions** 中授予 **Accessibility** 与 **Input Monitoring** 权限（若使用 macOS 27.3 及更高版本，请参阅 [macOS 权限设置](/docs/troubleshooting/permissions-on-macos#macos-27-3)）。
+2. 在左侧边栏打开 **Mouse**，查看右侧的 **Pointer & Scroll → SMOOTH SCROLL**。
+3. 开启 **Enabled**，先用默认值（**Min Step `33.6`**、**Speed Gain `2.70`**、**Duration `4.35`**）在浏览器与编辑器中滚动感受一下。
+4. **每次只调一个滑块**——改动后试用 2–3 分钟，清楚看到每一项带来的变化。随时可点击 **Reset Defaults** 一键还原。
 
-- **Min Step（最小步长）**——每一次滚动最少移动多少（默认 33.6）。
-- **Speed Gain（速度增益）**——连续滚动时的加速程度（默认 2.70）。
-- **Duration（持续时长）**——每次滑动的缓动时间（默认 4.35）。
+<ThemedImage
+  alt={"LinguaX Pointer & Scroll 面板，展示 Smooth Scroll 的 Enabled 开关、Min Step、Speed Gain、Duration 滑块以及 Reverse Vertical / Reverse Horizontal 开关"}
+  sources={{
+    light: useBaseUrl('/img/linguax-smooth-scroll.jpg'),
+    dark: useBaseUrl('/img/linguax-smooth-scroll-dark.jpg'),
+  }}
+  width="420"
+/>
 
-关键点：**只作用在鼠标滚轮**，触控板的自然顺滑不动。而且平滑滚动可以**按 App 单独开或关**——浏览器里想快速甩、代码编辑器里想精准定位，可以各归各。（三档滑块是全局的；每个 App 只有开/关一个开关。）
+## 按滚轮类型推荐的起步预设
 
-## 设置步骤
+| 鼠标滚轮类型 | Min Step | Speed Gain | Duration | 适用原因 |
+| --- | :---: | :---: | :---: | --- |
+| **标准有刻度办公 / 游戏滚轮** | `33.6`（默认） | `2.70` | `4.35` | 将生硬的离散刻度转化为均衡的触控板滑行感 |
+| **罗技 MagSpeed 刻度模式** | `28.0` – `35.0` | `2.4` – `2.8` | `3.5` – `4.2` | 轻拨刻度保持精准控制，同时不至于滑过头 |
+| **重度代码工作流（短惯性）** | `24.0` – `30.0` | `2.0` – `2.4` | `2.5` – `3.2` | 快速稳稳停在目标代码行上 |
 
-1. 安装 LinguaX，首次运行时授予**辅助功能（Accessibility）**权限。
-2. 进入 **Mouse+**，先只**打开顺滑滚动**这一个开关，别动其他。
-3. 在**浏览器、代码编辑器、PDF/长图预览**三种场景各测 1–2 分钟。
-4. **一次只调一档**：先动 Min Step，再动 Speed Gain，最后动 Duration。每调完等 2–3 分钟看手感，明显更好再保留，否则回默认。
+> 如果想在某一个特定应用（如 Xcode、VS Code 或远程桌面客户端）里保留利落的逐行滚动，可以在 **Mouse → APP SCOPE** 中选中该应用并单独关闭 **Smooth Scroll**。三个滑块保持全局统一，开关则按应用独立生效。
 
-一次调多档是最常见的踩坑——你会分不清是哪一档在起作用。
+## 横向滚动与缩放
 
-## 还是不顺？先排三件事
+- **修饰键缩放保持精准：** 滚动时按住 `⌘`、`⌥`、`⌃`、`⇧` 或 `Fn`，LinguaX 会临时将原始滚轮刻度直接透传。
+- **横向滚动：** 兼容罗技鼠标的拇指滚轮与倾斜滚轮同样享受平滑横向滚动（未绑定动作的倾斜滚轮按住即可持续顺滑滚动）。
 
-- **别多个鼠标工具同时开。** 关掉 Mos、SteerMouse、Logi Options+、BetterMouse 等，只留 LinguaX，重新测。多个工具都在拦滚动事件会互相打架、掉帧掉事件。
-- **只在必要的 App 上做单独覆盖。** 全局保持一套自己顺手的基线，只对确实需要不同手感的 App（比如剪辑软件）做单独覆盖。
-- **重启 App，再刷一次。** 有些 App 只在启动时读取滚动事件配置，改完之后 relaunch 一次更稳。
+## 如果滚动手感仍不理想
 
-## 大多数人的推荐基线
+```mermaid
+flowchart TD
+    S([开启 Smooth Scroll 后仍然卡顿？]) --> Q1{是否同时运行了其他鼠标工具？<br/>Mos / LinearMouse / MMF / BetterMouse / Options+}
+    Q1 -- 是 --> QT[退出另一款工具或撤回其<br/>Input Monitoring 权限——只留一个滚动引擎]
+    Q1 -- 否 --> Q2{仅在某一个应用里手感异常？}
+    Q2 -- 是 --> OV[在 APP SCOPE 中选中该应用<br/>单独关闭 Smooth Scroll]
+    Q2 -- 否 --> Q3{滑块是否拉得太极端？}
+    Q3 -- 是 --> RE[点击 Reset Defaults<br/>恢复 33.6 / 2.70 / 4.35，再逐项微调]
+    Q3 -- 否 --> LG[打开 General → Support →<br/>Diagnostics Center 导出诊断日志]
+```
 
-- 开启顺滑滚动。
-- Min Step / Speed Gain / Duration 用默认（33.6 / 2.70 / 4.35），除非确实感觉不对再动。
-- 单独覆盖尽量少，只覆盖真正卡的那一两个 App。
+想实时对比原始滚轮刻度与平滑后的滚动曲线？欢迎试试网页版[鼠标滚动测试工具](/tools/mouse-scroll-test)。
 
-LinguaX 在 **Mac 睡眠唤醒后**会自动恢复顺滑滚动状态，不需要每天手动重新开。
+## 立即体验
 
-## 常见问题
+LinguaX 免费下载，提供 **30 天全功能试用**——无需账号，不收集行为遥测。如果合用，只需 **$9.9 一次性买断，覆盖 3 台设备**（无订阅）。
 
-### 只对某一支鼠标有用吗？
+**[下载 LinguaX](/download)**，免费试用 30 天，彻底告别鼠标滚动卡顿。
 
-不是。任何 **USB 或蓝牙鼠标**都能用，不需要驱动。罗技识别的型号（MX Master 系列、MX Anywhere、G502 X、M720、M585 等）会额外有默认映射优化。
+## 相关文档
 
-### 会影响触控板吗？
-
-不会。顺滑滚动**只处理鼠标滚轮信号**，触控板走系统原生路径，手感不变。
-
-### 和 Mos、Mac Mouse Fix、LinearMouse 有什么区别？
-
-Mos 免费、专攻顺滑滚动；LinearMouse 免费、专攻指针加速；Mac Mouse Fix 加了手势。它们各自很好，但如果你**又要顺滑滚动、又要按键映射、又要每 App 独立行为**，三个工具同时装反而互相打架。LinguaX 用一个原生管道同时处理这些。详见[鼠标增强工具对比](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix)。
-
-### 免费吗？
-
-有 **30 天完整功能免费试用**，无需注册。之后是**一次性 9.9 美元、可授权 3 台设备**，没有订阅。
-
-### 睡眠唤醒后还会顺吗？
-
-会。LinguaX 在唤醒时会自动刷新输入服务，蓝牙鼠标会自动重连，顺滑滚动状态无需手动重开。
-
-## 开始使用
-
-**[下载 LinguaX](/download)**，30 天免费试一把顺滑滚动。
-
-## 延伸阅读
-
-- [Mac 鼠标侧键映射方法](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [Mac 鼠标增强工具对比：Mos / LinearMouse / Mac Mouse Fix](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix)
-- [Mac 按住说话语音输入（鼠标侧键触发）](/docs/push-to-talk/push-to-talk-voice-typing-mac)
-- [Smooth Scrolling 详细配置](/docs/mouse-plus/fundamentals/smooth-scrolling)
-- [Mouse+ 概览](/docs/mouse-plus/overview)
-- [与其他鼠标工具冲突排查](/docs/troubleshooting/conflicts-with-other-tools)
+- [平滑滚动原理与参数](/docs/mouse-plus/fundamentals/smooth-scrolling)
+- [仅反转鼠标滚动方向](/docs/mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac)
+- [按应用覆盖设置](/docs/mouse-plus/fundamentals/app-scoped-overrides)
+- [与其他工具冲突](/docs/troubleshooting/conflicts-with-other-tools)
+- [鼠标滚动测试工具](/tools/mouse-scroll-test)

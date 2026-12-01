@@ -1,17 +1,17 @@
 ---
-title: "Mac Logi Options+ 代替：軽量・アカウント不要（任意ブランド対応）"
-description: "Logi Options+ の 500MB Electron 常駐 + アカウント登録 + ロジクール限定にウンザリ？LinguaX はネイティブ ~10MB の Mac マウス強化ツール、アカウント不要 / テレメトリなし、任意ブランドマウス対応、スムーズスクロール + サイドボタン割り当て + MX Master シリーズ完全対応。"
+title: "Mac 向け Logi Options+ 軽量代替"
+sidebar_label: Logi Options+ 代替
+description: "約 10MB・アカウント不要のネイティブ Mac 向け Logi Options+ 代替。スムーズスクロール、ボタン割り当て、ロジクール HID++ DPI 制御に対応します。"
+image: /img/linguax-mouse.png
 keywords:
-  - Logi Options+ 代替 Mac
-  - Logi Options 代替品 Mac
-  - ロジクール マウス Mac アカウント不要
-  - Logitech Options Mac 代替
-  - Logi Options+ 重い 代替
-  - Mac マウス強化 軽量
-  - Mac ロジクール マウス アカウント不要
-  - MX Master Mac Logi Options+ なし
-  - ロジクール マウス Mac 軽量代替
-  - Mac マウス強化 ネイティブ
+  - logi options plus 代替 macos
+  - logi options+ 代替 mac
+  - logi options 代替 mac
+  - ロジクール options 代替 mac
+  - logi options plus 置き換え mac
+  - ロジクール マウス スムーズスクロール mac
+  - 軽量 マウス ユーティリティ macos
+  - アカウント不要 マウス ソフト mac
 ---
 
 import Head from '@docusaurus/Head';
@@ -20,13 +20,13 @@ export const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    {'@type': 'Question', name: 'アカウント登録不要の Logi Options+ 代替はありますか？', acceptedAnswer: {'@type': 'Answer', text: 'あります。LinguaX はアカウント不要・テレメトリなし——スムーズスクロール、ボタン / ジェスチャマッピングなどのコア機能は起動した瞬間から使えます。アカウント強制は Logi Options+ を離れる主な理由の一つ、代替品でそれを持ち込むべきではありません。'}},
-    {'@type': 'Question', name: 'ロジクール以外のマウスでも使えますか？', acceptedAnswer: {'@type': 'Answer', text: '任意の USB / Bluetooth マウスがドライバ不要で動作します。Logitech モデル（MX Master 2S/3/3S/4、MX Anywhere 2/2S/3/3S、G502 X、M720、M585 など）はさらに強い認識とサイドボタン自動デフォルトマッピングが追加されます。'}},
-    {'@type': 'Question', name: 'スリープ / 復帰と Bluetooth 再接続後もマッピングは効きますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。Bluetooth マウスはスリープ後自動再接続され、LinguaX は復帰時に権限と主要サービスをリフレッシュします。これはまさに「一日テストプロトコル」のステップ 4 が検証する失敗モードです。'}},
-    {'@type': 'Question', name: 'BetterMouse / Mos / LinearMouse との違いは？', acceptedAnswer: {'@type': 'Answer', text: '各ツールは焦点が異なります——スムーズスクロールだけ、ボタン再マッピングだけ、など。LinguaX は一つのネイティブ app でスムーズスクロール + ボタン / ジェスチャマッピング + App 別上書き + 入力ソース自動切り替えを同時に行う唯一の選択肢で、複数ツールの event tap 衝突を避けられます。'}},
-    {'@type': 'Question', name: 'MX Master 3S / 4 は Logi Options+ なしで設定できますか？', acceptedAnswer: {'@type': 'Answer', text: 'できます。LinguaX は BLE HID++ を通じてすべてのボタンとジェスチャマッピングを完全サポート、Logi Options+ のインストールは不要です。'}},
-    {'@type': 'Question', name: 'G Pro X Superlight を G HUB なしで Mac 上で使えますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。LinguaX は汎用 HID エンジンを通じて macOS 上でその 2 つのサイドボタンをマッピング、G HUB もドライバも不要です。'}},
-    {'@type': 'Question', name: '価格は？', acceptedAnswer: {'@type': 'Answer', text: 'LinguaX は買い切り $9.9、3 台まで利用可能、30 日間のフル機能無料トライアルつき。サブスクリプションなし、アカウント登録不要です。'}}
+    {'@type': 'Question', name: 'アカウント不要で使える Logi Options+ の代替アプリはありますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。LinguaX はアカウント不要・行動テレメトリなしです。スムーズスクロールやボタン・ジェスチャー割り当てといったコア機能は起動直後からローカルで動作し、複数台の Mac をお使いの場合はオプションの iCloud 同期や手動の Import / Export も利用できます。'}},
+    {'@type': 'Question', name: 'ロジクール製以外のマウスでも使えますか？', acceptedAnswer: {'@type': 'Answer', text: '任意の USB・Bluetooth マウスがドライバ不要で基本スクロール、ポインター速度、ボタン割り当てに対応します。拡張認識は 23 モデル（ロジクール製中心：MX Master 2S/3/3S/4、MX Anywhere 2/2S/3/3S、G502 X、M720、M585 など）をカバーし、自動サイドボタン割り当てと HID++ 制御を提供します。'}},
+    {'@type': 'Question', name: 'スリープ復帰や Bluetooth 再接続後も割り当ては維持されますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。Bluetooth デバイスはスリープ後に手動再接続なしで自動復帰し、システム復帰時にアプリが権限と主要サービスをリフレッシュします。'}},
+    {'@type': 'Question', name: 'BetterMouse、Mos、LinearMouse との違いは何ですか？', acceptedAnswer: {'@type': 'Answer', text: '各ツールは得意分野が異なり、スムーズスクロール専用のものやボタン割り当て中心のものがあります。LinguaX はスムーズスクロール、ボタン・ジェスチャー割り当て、ロジクール HID++ による DPI・SmartShift、アプリ別上書き、入力ソース自動切り替えを 1 つのネイティブアプリに統合しているため、複数ツール併用によるイベントフックの競合を避けられます。'}},
+    {'@type': 'Question', name: 'Logi Options+ なしで MX Master 3S / 4 を設定できますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。ボタン・ジェスチャー割り当て、アプリ内ハードウェア DPI、SmartShift 切り替えは、Bluetooth または Bolt レシーバー経由の HID++ で Logi Options+ なしに利用できます。'}},
+    {'@type': 'Question', name: 'G Pro X Superlight は G HUB なしで Mac で使えますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。LinguaX の汎用 HID エンジンにより、G HUB もドライバも不要で macOS 上の 2 つのサイドボタンを割り当てられます。'}},
+    {'@type': 'Question', name: '価格はいくらですか？', acceptedAnswer: {'@type': 'Answer', text: 'LinguaX は 30 日間の無料トライアル付きで、3 台まで使える $9.9 の買い切りです。サブスクリプションもアカウント登録も不要です。'}}
   ]
 };
 
@@ -34,116 +34,116 @@ export const faqSchema = {
   <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 </Head>
 
-# Logi Options+ の Mac 代替：軽量・アカウント不要・任意ブランドマウス対応
+**macOS 向けの Logi Options+ 代替アプリ**を探しているなら、おそらく「サインイン不要の軽いネイティブアプリを使いたい」、あるいは「複数メーカーのマウスをまとめて管理したい」という理由があるはずです。LinguaX はネイティブで軽量な macOS ユーティリティで、**スムーズスクロール、サイドボタン・ジェスチャー割り当て、ロジクール HID++ 制御**をカバーし、**任意の USB・Bluetooth マウス**で動作します。
 
-**Logi Options+ の Mac 代替**を探しているなら、多くはこの 3 つのうちのどれかが理由でしょう：数百 MB のバックグラウンド常駐が重い、ボタン 1 つマッピングする前にアカウントログインを要求される、または Logitech ハードウェアしか対応しない。LinguaX はネイティブで軽量な Mac マウス強化ツールで、あなたが実際に毎日使う部分——**スムーズスクロールとサイドボタンマッピング**——だけを行い、**任意ブランド**のマウスに対応します。
+## Logi Options+ から乗り換える主な理由
 
-## なぜ Logi Options+ から離れる人が多いか
+- **大きなフットプリント。** Logi Options+ は Electron アプリとして配布されており、日常的なボタン割り当てやスクロールのためだけに数百 MB のファイルと複数のバックグラウンドエージェントを常駐させます。
+- **アカウントのサインイン促進。** ローカルでボタンを割り当てたいだけでも、クラウドバックアップや追加機能のためにアカウントサインインを促されます。
+- **ロジクール専用。** デスクと持ち運びで別ブランドのマウスを使い分けている場合、Options+ はロジクール製ハードウェアにしか対応しません。
+- **スリープ復帰時の不安定さ。** 環境によってはスリープ復帰や macOS アップデート後に、レシーバーの挿し直しや Bluetooth のオン／オフを行わないと割り当てが戻らないことがあります。
 
-- **重い。** Logi Options+ は Electron アプリで、日々やっているのはボタンマッピングとスクロールだけなのに、数百 MB のバックグラウンド常駐を残します。
-- **アカウントを要求する。** 多くのワークフローがログインゲートと「頼んでもいないオンライン同期」の後ろに閉じ込められます。
-- **Logitech しか認識しない。** 混合ブランドの手元、または非 Logitech マウス 1 本しかない場合、まったく役に立ちません。
-- **スリープ / 復帰 or macOS アップデート後に効かなくなる。** スクロールやボタンが応答しなくなり、手動で切り替えたり再接続する必要が出る。
+安定したスクロール、反応の良いボタン割り当て、基本的なハードウェア制御だけが必要であれば、ネイティブユーティリティのほうがバックグラウンド負荷を小さく抑えられます。
 
-安定したスクロール + いくつかのボタンマッピングだけが欲しいなら、代償が大きすぎます。
+## LinguaX による解決方法
 
-## LinguaX がどう解決するか
+LinguaX は macOS 向けにネイティブ開発されています。
 
-LinguaX は **mouse-first** で macOS ネイティブに構築されています：
-
-- **~10MB、ネイティブ——Electron ではない。** ボタン 1 つ再マッピングするためにブラウザランタイム全体を起動しません。
-- **アカウント不要、テレメトリなし。** ローカル設定、起動即動作、どこにもログインする必要なし。
-- **任意ブランドのマウスに対応。** 幅広いモデルを認識（Logitech MX Master、MX Anywhere、G502 X、M720、M585 と汎用マウスを含む）、認識されないデバイスでも動作します。
-- **細かい制御が可能なスムーズスクロール**——Min Step、Speed Gain、Duration、加えて **App 別 ON/OFF トグル**。マウスホイールにだけ作用、トラックパッドには手を出しません。
-- **サイドボタンとジェスチャマッピング**——クリック、ダブルクリック、長押し、方向スワイプ——App 別上書き対応。
-- **スリープ / 復帰後も信頼性あり。** Bluetooth デバイスは復帰時に自動再接続、主要サービスはシステム復帰時にリフレッシュ。
+- **約 10MB のネイティブアプリ（Electron 不使用）。** バックグラウンドにブラウザランタイムを常駐させません。
+- **アカウント不要・行動テレメトリなし。** コアのマウス機能はローカルで動作します。複数台の Mac 間で設定を共有したい場合は、オプションの **iCloud（CloudKit）**自動同期と手動の **Import / Export** の両方を利用できます。
+- **あらゆるマウスブランドに対応。** 任意の USB・Bluetooth マウスがドライバ不要で基本機能に対応し、拡張認識は **23 モデル（ロジクール製中心**：MX Master 2S/3/3S/4、MX Anywhere 2/2S/3/3S、G502 X、M720、M585 など）をカバーしています。
+- **細かな調整ができるスムーズスクロール**：グローバルの **Min Step**、**Speed Gain**、**Duration** スライダーに加え、App Scope のアプリ別オン／オフを備えています。マウスホイールのみに適用され、トラックパッドには干渉しません。
+- **サイドボタン・ジェスチャー割り当て**：Click、Double-Click、Long Press、Directional Drag、Modifier Hold をアプリ別上書き付きで設定できます。
+- **ハードウェア DPI と SmartShift**：対応するロジクール製モデル（Bluetooth、Bolt / Unifying / LIGHTSPEED レシーバー、有線ロジクール G シリーズ）では、**Mouse → Pointer & Scroll → DEVICE** から直接 DPI を調整でき、**Toggle Scroll Wheel Mode** アクションでホイールモードを切り替えられます。
+- **スリープ復帰後も安定。** Bluetooth デバイスは手動再接続なしで自動復帰し、システム復帰時に主要サービスがリフレッシュされます。
 
 ## LinguaX vs Logi Options+
 
 | | LinguaX | Logi Options+ |
 | --- | --- | --- |
-| App サイズ | ~10MB | 数百 MB |
+| アプリサイズ | 約 10MB | 数百 MB |
 | アーキテクチャ | ネイティブ macOS | Electron |
-| アカウント要否 | 不要 | しばしば必要 |
-| マウスブランド対応 | 任意ブランド（幅広い認識） | Logitech のみ |
-| スムーズスクロール | Min Step / Speed Gain / Duration、App 別 ON/OFF | 限定的 |
-| スリープ / 復帰の信頼性 | 復帰時自動回復 | 再接続が必要になる場合あり |
-| テレメトリ | なし | オンラインアカウント / 同期あり |
-| 価格 | $9.9 買い切り（3 台） | 無料、Logitech ロック |
+| アカウント登録 | 不要 | フル機能利用時にサインインを促される |
+| 対応マウスブランド | 任意の USB / Bluetooth マウスで基本機能対応。23 モデル（ロジクール製中心）で拡張認識 | ロジクールのみ |
+| スムーズスクロール | 対応（Min Step / Speed Gain / Duration はグローバル、アプリ別オン／オフ） | 限定的 |
+| ハードウェア DPI・SmartShift | 対応（対応ロジクールモデルでアプリ内 HID++ DPI スライダーと SmartShift 切り替え） | 対応（ロジクール機器） |
+| 設定の同期・バックアップ | オプションの iCloud（CloudKit）同期＋手動 Import / Export | ロジクールアカウントによるクラウド同期 |
+| スリープ復帰の信頼性 | 復帰時に自動回復 | 再接続が必要になる場合あり |
+| プライバシー・テレメトリ | アカウント不要・行動テレメトリなし | アカウント連携クラウド・診断データ |
+| 価格 | $9.9 買い切り（3 台まで） | 無料（ロジクール限定） |
 
-## Logi Options+ を置き換えるべき？クイック判断
+## Logi Options+ を置き換えるべきか？クイック判断
 
 ```mermaid
 flowchart TD
-    S([Options+ から離れることを検討中？]) --> A{複数の Mac 間で<br/>マッピングをクラウド同期する必要？}
-    A -- はい --> K1[Options+ に残る——LinguaX はクラウド同期なし]
-    A -- いいえ --> B{Logitech マウスのみ？<br/>それとも混合ブランド？}
-    B -- Logitech のみで満足 --> K2[Options+ で OK、ログイン / Electron のフットプリントが気にならなければ]
-    B -- 混合ブランド or アカウント不要が欲しい --> C{押して話す /<br/>方向スワイプ / App 別上書きが要る？}
-    C -- 要る --> LX[LinguaX に切り替える ✓]
-    C -- 要らない、戻る/進むだけ --> LX
-    LX --> M[マイグレーションガイドに従う]
+    S(["Options+ からの移行を検討中ですか？"]) --> A{"Logitech Flow、キーボードバックライト、<br/>ファームウェア更新が必要ですか？"}
+    A -- はい --> K1["Flow・キーボード照明・ファームウェア更新用に Options+ を残す"]
+    A -- いいえ --> B{"ロジクール製マウスのみですか？<br/>それとも複数ブランド併用？"}
+    B -- ロジクールのみで満足 --> K2["サインインや Electron 負荷が気にならなければ Options+ でも可"]
+    B -- 複数ブランド併用・アカウント不要希望 --> C{"スムーズスクロール、ジェスチャー、<br/>ハードウェア DPI、アプリ別上書きが必要？"}
+    C -- はい --> LX["LinguaX へ切り替え ✓"]
+    C -- いいえ・戻る／進むのみ --> LX
+    LX --> M["移行ガイドに沿って設定"]
 ```
 
-:::tip Options+ を残してハードウェア設定を管理したい？
-LinguaX にボタンマッピングを任せる一方で、Options+ にデバイス級 DPI / SmartShift / バックライト管理を残したい場合、Options+ をアンインストールする必要はありません。Options+ の**入力モニタリング（Input Monitoring）**権限を取り消せば OK——詳細は[マウスツール衝突のトラブルシューティング](/docs/troubleshooting/conflicts-with-other-tools)。
+:::tip Flow・キーボード照明・ファームウェア更新のために Options+ を残したい場合
+LinguaX は対応するロジクール製モデルでハードウェア DPI と SmartShift をネイティブに制御できるため、マウス調整のために Options+ を使う必要はありません。**Logitech Flow**、ロジクール製キーボードのバックライト、またはメーカー製ファームウェア更新のために Options+ を残したい場合でも、アンインストールは不要です。Options+ の「入力監視（Input Monitoring）」権限をオフにすれば、LinguaX とマウスイベントが競合しなくなります。詳しくは[macOS でマウスユーティリティの競合を解決する](/docs/troubleshooting/conflicts-with-other-tools#mouse-utility-conflict)をご覧ください。
 :::
 
-## 一日テストプロトコル
+## 1 日実地テストの手順
 
-Logi Options+ 代替が日常使用に耐えるか判定する一番早い方法は、意図的に設計した完全な 1 日を通すこと。この 4 点をテストすれば分かります：
+Logi Options+ の代替ツールが日常業務に耐えられるかを判断する最も早い方法は、意識的に 1 営業日通して使うことです。次の 4 点をチェックしてください。
 
-1. **長時間のブラウザ読み込み。** 長文をいくつかスクロール。判定基準：滑らかか、振動やオーバーシュートがあるか？スクロールスライダー（Min Step、Speed Gain、Duration）を調整、3 つのスライダーが実際に異なる効果を持つか確認。
-2. **エディタ + ターミナル切り替え。** コードエディタとターミナルの間で実際に作業。判定基準：エディタで精密、ブラウザで滑らか、それぞれ独立できるか？App ごとに独自の動作なら、App 別制御が本当に機能している証拠。
-3. **2 つのサイドボタンアクション。** 高頻度なもの（戻る/進む）とジェスチャ付きのもの（長押し → Mission Control、またはスワイプ → Space 切り替え）を割り当て。判定基準：通常使用 1 時間の間、両方が確実に発火するか（App 切り替え直後を含む）？
-4. **1 回のスリープ / 復帰サイクル。** Mac をスリープ、復帰、そのまますぐスクロール + 割り当てたボタンをクリック。判定基準：すべてが再起動なしで動作するか？Bluetooth マウスは手動再接続なしで復元するか？
+1. **ブラウザでの長時間閲覧。** 長い記事をいくつかスクロールします。判定基準：滑らかに流れるか、それともガタつきや行き過ぎが起きないか。グローバルのスクロールスライダー（Min Step、Speed Gain、Duration）を一度調整し、それぞれに明確な違いがあるか確認します。
+2. **エディタ＋ターミナル間の行き来。** コードエディタとターミナルを行き来しながら実作業を行います。判定基準：エディタではスムーズスクロールをオフにして精密に動き、ブラウザでは滑らかに動くか。
+3. **2 種類のサイドボタン操作。** 高頻度の操作（戻る／進む）とジェスチャー操作（長押し → Mission Control、または方向ドラッグ → 操作スペース切り替え）を割り当てます。判定基準：アプリ切り替え直後を含め、1 時間の通常作業でどちらも安定して反応するか。
+4. **スリープ／復帰サイクルを 1 回。** Mac をスリープさせてから復帰し、すぐにスクロールと割り当て済みボタンのクリックを試します。判定基準：再起動なしでそのまま動くか。Bluetooth マウスが手動再接続なしで復帰するか。
 
-4 点すべてクリアすれば、日常使用に問題ありません。**ステップ 4 は多くのベンダースイートと軽量ユーティリティが密かに失敗するところです。**
+4 つすべてをクリアできれば日常利用に十分耐えられます。ステップ 4 は、多くのメーカー製ソフトや軽量ユーティリティが静かにつまずきやすいポイントです。
 
-## Get started
+## 始める
 
-LinguaX は無料ダウンロード、**30 日間のトライアル**つき——アカウント不要、テレメトリなし。合えば**買い切り $9.9、3 台まで利用可能**（サブスクリプションなし）。
+LinguaX は無料でダウンロードでき、**30 日間の無料トライアル**を利用できます（アカウント不要・行動テレメトリなし）。ワークフローに合えば、**3 台まで使える $9.9 の買い切りライセンス**（サブスクリプションなし）です。
 
-**[LinguaX をダウンロード](/download)** して 30 日間無料で試す。
+**[LinguaX をダウンロード](/download)**して、30 日間無料でお試しください。
 
 ## よくある質問
 
-### アカウント登録不要の Logi Options+ 代替はありますか？
+### アカウント不要で使える Logi Options+ の代替アプリはありますか？
 
-あります。LinguaX はアカウント不要・テレメトリなし——スムーズスクロール、ボタン / ジェスチャマッピングなどのコア機能は起動した瞬間から使えます。アカウント強制は Logi Options+ を離れる主な理由の一つ、代替品でそれを持ち込むべきではありません。
+はい。LinguaX はアカウント不要・行動テレメトリなしです。スムーズスクロールやボタン・ジェスチャー割り当てといったコア機能は起動直後からローカルで動作し、複数台の Mac をお使いの場合はオプションの iCloud 同期や手動の Import / Export も利用できます。
 
-### ロジクール以外のマウスでも使えますか？
+### ロジクール製以外のマウスでも使えますか？
 
-任意の USB / Bluetooth マウスがドライバ不要で動作します。Logitech モデル（MX Master 2S/3/3S/4、MX Anywhere 2/2S/3/3S、G502 X、M720、M585 など）はさらに強い認識とサイドボタン自動デフォルトマッピングが追加されます。詳細は[デバイス互換性](/docs/mouse-plus/device-compatibility)。
+任意の USB・Bluetooth マウスがドライバ不要で基本スクロール、ポインター速度、ボタン割り当てに対応します。拡張認識は 23 モデル（ロジクール製中心：MX Master 2S/3/3S/4、MX Anywhere 2/2S/3/3S、G502 X、M720、M585 など）をカバーし、自動サイドボタン割り当てと HID++ 制御を提供します。詳しくは[デバイス互換性](/docs/mouse-plus/device-compatibility)をご覧ください。
 
-### スリープ / 復帰と Bluetooth 再接続後もマッピングは効きますか？
+### スリープ復帰や Bluetooth 再接続後も割り当ては維持されますか？
 
-はい。Bluetooth マウスはスリープ後自動再接続され、LinguaX は復帰時に権限と主要サービスをリフレッシュします。これはまさに「一日テストプロトコル」のステップ 4 が検証する失敗モードです。
+はい。Bluetooth デバイスはスリープ後に手動再接続なしで自動復帰し、システム復帰時にアプリが権限と主要サービスをリフレッシュします。まさに上記の「1 日実地テスト」のステップ 4 で確認するポイントです。
 
-### BetterMouse、Mos、LinearMouse との違いは？
+### BetterMouse、Mos、LinearMouse との違いは何ですか？
 
-各ツールは焦点が異なります——スムーズスクロールだけ、ボタン再マッピングだけ、など。LinguaX は一つのネイティブ app でスムーズスクロール + ボタン / ジェスチャマッピング + App 別上書き + 入力ソース自動切り替えを同時に行う唯一の選択肢で、複数ツールの event tap 衝突を避けられます。詳細は [Mac マウス増強ツール比較（英語）](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix)。
+各ツールは得意分野が異なり、スムーズスクロール専用のものやボタン割り当て中心のものがあります。ツールごとの直接比較は [Mos vs LinearMouse vs Mac Mouse Fix](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix) および [Mac 向け BetterMouse 代替ツール](/docs/comparisons/bettermouse-alternative-mac)をご覧ください。
 
-### MX Master 3S / 4 は Logi Options+ なしで設定できますか？
+### Logi Options+ なしで MX Master 3S / 4 を設定できますか？
 
-できます。LinguaX は BLE HID++ を通じてすべてのボタンとジェスチャマッピングを完全サポート、Logi Options+ のインストールは不要です。関連モデルページ：[MX Master 4](/docs/mouse-plus/models/mx-master-4)、[MX Master 3](/docs/mouse-plus/models/mx-master-3)、[MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s)、[MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3)、[Logi Lift](/docs/mouse-plus/models/logitech-lift)、[MX Ergo](/docs/mouse-plus/models/mx-ergo)。
+はい。ボタン・ジェスチャー割り当て、アプリ内ハードウェア DPI、SmartShift 切り替えは、Bluetooth または Bolt レシーバー経由の HID++ で Logi Options+ なしに利用できます。詳しくは [Logi Options なしでの MX Master 3S 設定ガイド](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)や、モデル別の設定ページ（[MX Master 4](/docs/mouse-plus/models/mx-master-4)、[MX Master 3](/docs/mouse-plus/models/mx-master-3)、[MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s)、[MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3)、[Logi Lift](/docs/mouse-plus/models/logitech-lift)、[MX Ergo](/docs/mouse-plus/models/mx-ergo)）をご参照ください。
 
-### G Pro X Superlight を G HUB なしで Mac 上で使えますか？
+### G Pro X Superlight は G HUB なしで Mac で使えますか？
 
-はい。LinguaX は汎用 HID エンジンを通じて macOS 上でその 2 つのサイドボタンをマッピング、G HUB もドライバも不要です。関連モデルページ：[G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight)、[G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2)。
+はい。LinguaX の汎用 HID エンジンにより、G HUB もドライバも不要で macOS 上の 2 つのサイドボタンを割り当てられます。モデル別ガイドは [G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight) と [G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2) をご覧ください。
 
-### 価格は？
+### 価格はいくらですか？
 
-LinguaX は**買い切り $9.9**、3 台まで利用可能、**30 日間のフル機能無料トライアル**つき——サブスクリプションなし、アカウント登録不要。
+LinguaX は **30 日間の無料トライアル**付きで、3 台まで使える **$9.9 の買い切り**です。サブスクリプションもアカウント登録も不要です。
 
 ## 関連ドキュメント
 
-- [Mac の押して話す音声入力（マウスサイドボタン）](/docs/push-to-talk/push-to-talk-voice-typing-mac)
-- [マウスボタンで macOS ディクテーションを起動する](/docs/mouse-plus/recipes/macos-dictation-mouse-button)
-- [Mac マウスのスクロールがカクつく？第三者マウスをスムーズにする方法](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
-- [Mac マウスのサイドボタンを割り当てる方法](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [Mouse+ 概要（英語）](/docs/mouse-plus/overview)
-- [マウスツール衝突のトラブルシューティング（英語）](/docs/troubleshooting/conflicts-with-other-tools)
-- [SteerMouse の代替](/docs/comparisons/steermouse-alternative-mac)
-- [USB Overdrive の代替](/docs/comparisons/usb-overdrive-alternative-mac)
-- [BetterTouchTool の代替（マウス用途）](/docs/comparisons/bettertouchtool-alternative-for-mouse-mac)
+- [マウス強化の基本](/docs/mouse-plus/overview)
+- [デバイス互換性](/docs/mouse-plus/device-compatibility)
+- [macOS でカクつくマウススクロールを改善する](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
+- [macOS でマウスのサイドボタンを割り当てる方法](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
+- [料金プラン](/pricing)
+- [Mac 向け SteerMouse 代替ツール](/docs/comparisons/steermouse-alternative-mac)
+- [Mac 向け USB Overdrive 代替ツール](/docs/comparisons/usb-overdrive-alternative-mac)
+- [Mac マウス用途の BetterTouchTool 代替](/docs/comparisons/bettertouchtool-alternative-for-mouse-mac)

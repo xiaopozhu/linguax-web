@@ -3,9 +3,14 @@ import { useState, useCallback, useEffect } from 'react';
 // 类型定义
 export interface ReleaseInfo {
   version?: string;
+  shortVersion?: string;
+  buildNumber?: string;
+  channel?: string;
   downloadUrl?: string;
   title?: string;
   releaseDate?: string;
+  minimumSystemVersion?: string;
+  fileSizeBytes?: number;
 }
 
 interface AppcastReleaseCandidate {
@@ -16,6 +21,7 @@ interface AppcastReleaseCandidate {
 interface AppcastReleases {
   stableReleaseInfo: ReleaseInfo | null;
   betaReleaseInfo: ReleaseInfo | null;
+  allReleases: ReleaseInfo[];
 }
 
 interface DownloadChannelOptions {
@@ -34,12 +40,14 @@ interface UseDownloadReturn {
   error: string;
   releaseInfo: ReleaseInfo | null;
   betaReleaseInfo: ReleaseInfo | null;
+  allReleases: ReleaseInfo[];
   handleDownload: () => Promise<boolean>;
 }
 
 interface GlobalReleaseState {
   releaseInfo: ReleaseInfo | null;
   betaReleaseInfo: ReleaseInfo | null;
+  allReleases: ReleaseInfo[];
   loading: boolean;
   error: string;
   fetchPromise: Promise<void> | null;
@@ -49,6 +57,7 @@ interface GlobalReleaseState {
 let globalState: GlobalReleaseState = {
   releaseInfo: null,
   betaReleaseInfo: null,
+  allReleases: [],
   loading: false,
   error: '',
   fetchPromise: null,
@@ -64,7 +73,7 @@ const notifySubscribers = () => {
 
 export const selectAppcastReleases = (
   candidates: AppcastReleaseCandidate[],
-): AppcastReleases => ({
+): Pick<AppcastReleases, 'stableReleaseInfo' | 'betaReleaseInfo'> => ({
   stableReleaseInfo: candidates.find(({channel}) => !channel?.trim())?.releaseInfo || null,
   betaReleaseInfo: candidates.find(({channel}) => channel?.trim().toLowerCase() === 'beta')?.releaseInfo || null,
 });
@@ -94,18 +103,29 @@ const parseReleaseItem = (item: Element): ReleaseInfo | null => {
   }
 
   const SPARKLE_NS = 'http://www.andymatuschak.org/xml-namespaces/sparkle';
-  const shortVersion = item.getElementsByTagNameNS(SPARKLE_NS, 'shortVersionString')[0]?.textContent;
-  const buildNumber = item.getElementsByTagNameNS(SPARKLE_NS, 'version')[0]?.textContent;
-  let version = shortVersion || title;
+  const shortVersion = item.getElementsByTagNameNS(SPARKLE_NS, 'shortVersionString')[0]?.textContent?.trim() || undefined;
+  const buildNumber = item.getElementsByTagNameNS(SPARKLE_NS, 'version')[0]?.textContent?.trim() || undefined;
+  const channel = item.getElementsByTagNameNS(SPARKLE_NS, 'channel')[0]?.textContent?.trim() || 'stable';
+  const minimumSystemVersion = item.getElementsByTagNameNS(SPARKLE_NS, 'minimumSystemVersion')[0]?.textContent?.trim() || undefined;
+  const lengthAttr = enclosure?.getAttribute('length');
+  const parsedSize = lengthAttr ? Number(lengthAttr) : NaN;
+  const fileSizeBytes = Number.isFinite(parsedSize) && parsedSize > 0 ? parsedSize : undefined;
+
+  let version = shortVersion || title || undefined;
   if (version && buildNumber) {
     version = `${version} (${buildNumber})`;
   }
 
   return {
     version,
+    shortVersion,
+    buildNumber,
+    channel,
     downloadUrl,
     title: title || undefined,
     releaseDate: pubDate || undefined,
+    minimumSystemVersion,
+    fileSizeBytes,
   };
 };
 
@@ -114,13 +134,13 @@ const parseXMLForReleaseInfo = (xmlText: string): AppcastReleases | null => {
   try {
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-    
+
     // 检查解析错误
     const parseError = xmlDoc.querySelector('parsererror');
     if (parseError) {
       throw new Error('XML 解析失败');
     }
-    
+
     const items = Array.from(xmlDoc.querySelectorAll('item'));
     if (items.length === 0) {
       throw new Error('无法找到 item 元素');
@@ -137,7 +157,11 @@ const parseXMLForReleaseInfo = (xmlText: string): AppcastReleases | null => {
       return [{channel, releaseInfo}];
     });
 
-    return selectAppcastReleases(candidates);
+    const selected = selectAppcastReleases(candidates);
+    return {
+      ...selected,
+      allReleases: candidates.map(({releaseInfo}) => releaseInfo),
+    };
   } catch (error) {
     console.error('XML parsing error:', error);
     return null;
@@ -161,7 +185,7 @@ const fetchGlobalReleaseInfo = async (): Promise<void> => {
       globalState.loading = true;
       globalState.error = '';
       notifySubscribers();
-      
+
       const response = await fetch('https://st.deepzz.com/linguax/appcast.xml', {
         method: 'GET',
         cache: 'no-cache',
@@ -169,26 +193,28 @@ const fetchGlobalReleaseInfo = async (): Promise<void> => {
           'Accept': 'application/xml, text/xml, */*'
         }
       });
-      
+
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
-      
+
       const xmlText = await response.text();
       const releases = parseXMLForReleaseInfo(xmlText);
-      
-      if (!releases?.stableReleaseInfo) {
+
+      if (!releases?.stableReleaseInfo && (!releases || releases.allReleases.length === 0)) {
         throw new Error('无法从服务器响应中解析版本信息');
       }
-      
+
       globalState.releaseInfo = releases.stableReleaseInfo;
       globalState.betaReleaseInfo = releases.betaReleaseInfo;
+      globalState.allReleases = releases.allReleases;
       globalState.error = '';
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : '获取版本信息失败，请稍后重试';
       globalState.error = errorMessage;
       globalState.releaseInfo = null;
       globalState.betaReleaseInfo = null;
+      globalState.allReleases = [];
     } finally {
       globalState.loading = false;
       globalState.fetchPromise = null;
@@ -240,14 +266,14 @@ export const useDownload = (): UseDownloadReturn => {
       if (!globalState.releaseInfo?.downloadUrl) {
         throw new Error('无法获取下载链接');
       }
-      
+
       // 创建并触发下载
       const link = document.createElement('a');
       link.href = globalState.releaseInfo.downloadUrl;
       link.download = '';
       link.style.display = 'none';
       document.body.appendChild(link);
-      
+
       try {
         link.click();
         return true;
@@ -260,11 +286,12 @@ export const useDownload = (): UseDownloadReturn => {
     }
   }, []);
 
-  return { 
-    loading: globalState.loading, 
+  return {
+    loading: globalState.loading,
     error: globalState.error,
-    releaseInfo: globalState.releaseInfo, 
+    releaseInfo: globalState.releaseInfo,
     betaReleaseInfo: globalState.betaReleaseInfo,
-    handleDownload 
+    allReleases: globalState.allReleases,
+    handleDownload,
   };
-}; 
+};

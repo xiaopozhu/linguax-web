@@ -1,37 +1,38 @@
 ---
-title: "Mac 鼠标平滑滚动"
-description: "使用 Mouse+ 的 Min Step、Speed Gain 和 Duration 改善 Mac 鼠标滚动，按应用开关平滑滚动，并独立反转水平与垂直滚动方向。"
+title: 平滑滚动
+description: "在 macOS 上用可调平滑曲线（Min Step、Speed Gain、Duration）、修饰键临时绕过与独立方向反转，告别第三方鼠标滚动卡顿。"
+image: /img/linguax-smooth-scroll.jpg
 keywords:
-  - "Mac 平滑滚动"
-  - "macOS 鼠标滚动跳动"
-  - "Mac 鼠标滚动平滑"
-  - "Mac 鼠标反向滚动"
+  - Mac 平滑滚动
+  - 修复 macOS 鼠标滚动卡顿
+  - Mac 鼠标滚动平滑
+  - Mac 单独反转鼠标滚动方向
 ---
 
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# 平滑滚动 {#smooth-scrolling}
+# 平滑滚动
 
-多数第三方鼠标在 macOS 上按滚轮刻度逐格滚动，内容一行行跳动。Mouse+ 会捕获这些滚动事件并沿平滑曲线重新输出，让长网页和代码的滚动更接近触控板的连贯体验。
+大多数第三方鼠标在 macOS 上发送的是生硬的离散刻度——滚轮每拨一格，页面就猛跳好几行，远不如触控板顺滑。LinguaX 在 **Mouse → Pointer & Scroll → SMOOTH SCROLL** 中拦截离散鼠标滚轮事件，并将其插值为一条柔和的阻尼曲线。
 
-## 工作原理 {#how-it-works}
+## 处理管线工作原理
 
-Mouse+ 在原始滚动信号到达应用前重新处理它，通过阻尼曲线插值，将离散滚轮刻度转换为连续运动。关闭或绕过平滑处理时，仍保留原始滚动距离，不会丢失滚动行程。
+平滑滚动**仅作用于鼠标滚轮**。Mac 内置及外接 Apple 触控板的连续滚动事件会原样直通；同时，按住任意修饰键（`⌘`、`⌥`、`⌃`、`⇧` 或 `Fn`）会临时绕过平滑处理，让 `⌘ + 滚轮` 缩放与修饰键滚轮快捷键始终精准无漂移。
 
 ```mermaid
 flowchart TD
-    W["鼠标滚轮事件"] --> C{"是否按住修饰键？"}
-    C -- "是" --> BP["原始事件直接通过<br/>保留缩放和修饰键滚动的精度"]
-    C -- "否" --> S{"当前应用是否<br/>开启平滑滚动？"}
-    S -- "否" --> BP
-    S -- "是" --> I["沿阻尼曲线插值<br/>Min Step · Speed Gain · Duration"]
-    I --> APP["应用收到平滑滚动事件"]
+    W[鼠标滚轮刻度] --> C{是否按住修饰键？<br/>⌘ ⌥ ⌃ ⇧ Fn}
+    C -- 是 --> BP[原始事件直通<br/>缩放与修饰键滚动保持利落]
+    C -- 否 --> S{当前应用是否开启<br/>Smooth Scroll？}
+    S -- 否 --> BP
+    S -- 是 --> I[按阻尼曲线插值<br/>Min Step · Speed Gain · Duration]
+    I --> APP[应用收到顺滑滚动]
     BP --> APP
 ```
 
 <ThemedImage
-  alt={"LinguaX Smooth Scroll 面板：Min Step、Speed Gain、Duration 滑块，以及按住 ⌘⌥⌃⇧ 或 Fn 会暂停平滑滚动的说明"}
+  alt={"LinguaX Pointer & Scroll 面板，展示 Smooth Scroll 的 Enabled 开关、Min Step、Speed Gain、Duration 滑块以及 Reverse Vertical / Reverse Horizontal 开关"}
   sources={{
     light: useBaseUrl('/img/linguax-smooth-scroll.jpg'),
     dark: useBaseUrl('/img/linguax-smooth-scroll-dark.jpg'),
@@ -39,29 +40,50 @@ flowchart TD
   width="420"
 />
 
-## 设置 {#settings}
+## 三项全局手感参数
 
-三个全局滑块控制滚动手感：
+三个全局滑块共同决定所有启用平滑滚动的应用的滚动曲线：
 
-- **Min Step**（最小步长）——每次事件应用的最小滚动步长，范围 1.0–100.0，默认 33.6。降低数值可获得更细小的移动，提高数值会增加单次移动幅度。
-- **Speed Gain**（速度增益）——缩放每次滚动的移动距离，范围 1.0–10.0，默认 2.70。提高数值可更快移动页面，降低数值便于精细控制。
-- **Duration**（持续时间）——控制惯性滑行曲线长度，范围 1.0–5.0，默认 4.35。较高数值会延长滑行，较低数值会更快停止。
+| 参数 | 范围 | 默认值 | 作用说明 |
+| --- | :---: | :---: | --- |
+| **Min Step** | `1.0` – `100.0` | `33.6` | 单格滚轮的最小滚动距离。调低适合精细逐行浏览；若觉得轻拨一格移动太少，可适当调高。 |
+| **Speed Gain** | `1.0` – `10.0` | `2.70` | 整体滚动行程倍率。调高可更快速地翻阅长文档；调低则更利于停顿细读。 |
+| **Duration** | `1.0` – `5.0` | `4.35` | 惯性滑行尾段时长。调高更接近触控板轻拂的滑行感；调低则停得更干脆、惯性更短。 |
 
-这三个参数都是全局设置，应用于所有应用。
+随时可点击 **Pointer & Scroll** 底部 **ACTIONS** 中的 **Reset Defaults** 恢复默认值。
 
-平滑处理仅作用于鼠标滚轮。触控板滚动会直接通过，保留原生连续手势行为。按住任一修饰键（`⌘`、`⌥`、`⌃`、`⇧` 或 `fn`）时，平滑处理会临时暂停，让缩放等修饰键滚动操作保持精确。
+### 实用起步预设
 
-建议每次只改一个值，并在最常用的应用中测试几分钟后再调整。适中的 Speed Gain 与 Duration 通常适合阅读和编程。
+建议每次只微调一个滑块，并在主力浏览器和编辑器中试用几分钟再继续调整：
 
-## 按应用覆盖 {#per-app-overrides}
+| 手感风格 | Min Step | Speed Gain | Duration | 适用场景 |
+| --- | :---: | :---: | :---: | --- |
+| **均衡（默认）** | `33.6` | `2.70` | `4.35` | 日常网页浏览、阅读文档与综合办公 |
+| **利落可控（编程）** | `24.0` – `30.0` | `2.0` – `2.4` | `2.5` – `3.2` | 代码编辑器、终端与高密度表格，减少滑行过冲 |
+| **触控板滑行感（阅读）** | `35.0` – `45.0` | `2.8` – `3.6` | `4.2` – `4.8` | 长文章、PDF、Slack 对话串与有刻度办公滚轮 |
 
-浏览器和代码编辑器对滚动的需求可能不同。你可以按应用开启或关闭平滑滚动。Min Step、Speed Gain、Duration 和反向滚动开关仍是全局设置。详见[按应用覆盖鼠标设置](/zh-Hans/docs/mouse-plus/fundamentals/app-scoped-overrides)。
+## 单独反转鼠标滚动方向（不影响触控板）
 
-## 反转滚动方向 {#reverse-scroll-direction}
+在 **Pointer & Scroll → GLOBAL SCROLL** 中提供两个独立的全局开关，只反转鼠标滚动方向，不会触碰触控板的 macOS 自然滚动设置：
 
-Mouse+ 可以单独反转鼠标滚动方向，而不影响触控板。**Reverse Vertical Scroll**（反转垂直滚动）和 **Reverse Horizontal Scroll**（反转水平滚动）是两个独立的全局开关，每个轴可分别设置。详见[仅反转鼠标滚动方向](/zh-Hans/docs/mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac)。
+- **Reverse Vertical**——全局反转鼠标滚轮的上下滚动方向。
+- **Reverse Horizontal**——独立反转水平滚动方向（滚轮左右倾斜与拇指滚轮）。
 
-## 相关文档 {#related-docs}
+与 macOS 系统默认行为的完整对比请参阅[仅反转鼠标滚动方向](/docs/mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac)。
 
-- [修复 macOS 鼠标滚动卡顿](/zh-Hans/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
-- [按应用覆盖鼠标设置](/zh-Hans/docs/mouse-plus/fundamentals/app-scoped-overrides)
+## 横向滚动、滚轮倾斜与侧键滚动
+
+- **拇指滚轮与滚轮倾斜（`WL`/`WR`）：** 兼容罗技鼠标在拇指滚轮和倾斜滚轮上均支持平滑横向滚动。当某一倾斜方向未绑定自定义动作时，按住倾斜滚轮即可持续平滑滚动。
+- **组合横向动作：** 你也可以将 **Gestures & Scrolling → Scroll Left** / **Scroll Right** 映射到任意按键或手势。
+- **侧键滚动与 Trackpad Zoom：** 在兼容罗技鼠标（如 Lift）上，按住已配置的侧键并滚动滚轮可实现平滑滚动或缩放；任意鼠标均支持绑定 **Gestures & Scrolling → Trackpad Zoom**（按住映射按键并滚动滚轮即可缩放）。
+
+## 按应用覆盖
+
+只有 **Smooth Scroll 开关**支持按应用覆盖（在 **Mouse** 工作区的 **APP SCOPE** 中设置）。**Min Step**、**Speed Gain**、**Duration** 以及 **Reverse Vertical / Reverse Horizontal** 严格为全局设置。详见[按应用覆盖设置](/docs/mouse-plus/fundamentals/app-scoped-overrides)。
+
+## 相关文档
+
+- [修复 macOS 鼠标滚动卡顿](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
+- [仅反转鼠标滚动方向](/docs/mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac)
+- [按应用覆盖设置](/docs/mouse-plus/fundamentals/app-scoped-overrides)
+- [鼠标滚动测试工具](/tools/mouse-scroll-test)

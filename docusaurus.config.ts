@@ -223,8 +223,10 @@ const config: Config = {
           items: [
             { to: '/docs/getting-started/installation', label: 'Get Started' },
             { to: '/docs/mouse-plus/overview', label: 'Configure Your Mouse' },
-            { to: '/docs/mouse-plus/device-compatibility', label: 'Compatible Models' },
+            { to: '/docs/concepts/shortcut-and-hotkeys', label: 'Keyboard & Automation' },
             { to: '/docs/input-source/auto-switch', label: 'Automate Input Switching' },
+            { to: '/docs/aix/overview', label: 'Use AIx Text Actions' },
+            { to: '/docs/mouse-plus/device-compatibility', label: 'Compatible Models' },
             { to: '/docs/push-to-talk/push-to-talk-voice-typing-mac', label: 'Set Up Push-to-Talk' },
             { to: '/docs/intro', label: 'All Docs' },
           ],

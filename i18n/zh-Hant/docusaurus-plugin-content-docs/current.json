@@ -46,5 +46,13 @@
   "sidebar.tutorialSidebar.category.Reference": {
     "message": "參考資料",
     "description": "The label for category Reference in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Keyboard & Automation": {
+    "message": "鍵盤與自動化",
+    "description": "The label for category Keyboard & Automation in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.doc.Use AIx Text Actions": {
+    "message": "使用 AIx 文字動作",
+    "description": "The label for the doc item Use AIx Text Actions in sidebar tutorialSidebar, linking to the doc aix/overview"
   }
 }

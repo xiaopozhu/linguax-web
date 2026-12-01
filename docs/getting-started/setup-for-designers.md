@@ -1,61 +1,82 @@
 ---
 title: Setup for Designers
-description: "Set up LinguaX for design work: smooth scrolling, pointer-speed tuning, side-button shortcuts, and input-source rules for design apps."
+description: "Set up LinguaX for design work on macOS — canvas-friendly smooth scrolling, Pointer Speed & hardware DPI, zoom/pan mouse shortcuts, and input rules."
 keywords:
   - mac mouse setup designers
   - design tool pointer settings mac
   - figma mouse mapping mac
+  - macos mouse zoom pan shortcuts
 ---
 
-This setup focuses on creative workflows that need predictable pointer behavior and stable shortcuts. Mouse+ comes first: precise scrolling and pointer control matter more than language rules when you work in a design tool all day.
+# Setup for Designers
+
+Design tools demand two things at once: fluid navigation through long feeds, boards, and specs — and rock-solid precision when nudging pixels, zooming canvases, or hitting single-key tool shortcuts. This blueprint configures LinguaX for Figma, Sketch, Illustrator, Photoshop, and Blender workflows.
+
+## Recommended blueprint at a glance
+
+Start with pointer precision and canvas controls before locking down ASCII input sources for single-key shortcuts:
 
 ```mermaid
 flowchart TD
-    S([Designer setup]) --> M[Step 1 — Mouse+ Focus<br/>smooth scroll for canvases<br/>+ comfortable pointer speed<br/>+ side buttons: artboard nav / zoom-fit / tool toggle]
-    M --> A[Step 2 — App Input Source Rules<br/>design tool + browser + comms]
-    A --> D[Step 3 — Domain Rules<br/>design docs + review platforms + feedback tools]
-    D --> V[Validation:<br/>pointer feel + button fires + app switching + shortcut consistency]
+    S([Designer workflow]) --> M[1. Mouse: Pointer Speed + Hardware DPI<br/>+ Smooth Scroll with modifier zoom bypass / per-app off]
+    M --> G[2. Canvas Controls: Trackpad Zoom, Horizontal Scroll,<br/>App-Scoped shortcuts for Figma / Illustrator]
+    G --> I[3. Input Sources: ASCII in design tools so single-key<br/>shortcuts V / R / T / A never break]
+    I --> V[4. Verify zoom, pan, Space switching, and shortcuts]
 ```
 
-## Step 1: Mouse+ focus
+## 1. Dial in Pointer Speed, DPI, and canvas scrolling
 
-Start with the high-impact pointer controls.
+Open **Mouse** in the left sidebar:
 
-1. Enable smooth scrolling for canvases, layer lists, and long boards.
-2. Tune **Pointer Speed** in **Feel Adjustment** while testing precise movements in your design app. This per-device slider adjusts tracking response; it does not expose a separate acceleration-off toggle or guarantee 1:1 tracking.
-3. Map mouse buttons to frequent design actions, for example:
-   - back/forward between artboards or screens
-   - zoom-to-fit or a repeated tool toggle
-   - switch Space between design app and reference material
+1. **Pointer Speed & Hardware DPI:** Under **Pointer & Scroll → DEVICE**, adjust **Pointer Speed** for your primary mouse (persisted per device). If you use a compatible Logitech mouse (such as MX Master 3S / 4 or Lift), also set its **DPI** slider to a comfortable baseline for large external displays. Note that Pointer Speed adjusts macOS's tracking response rather than toggling macOS's native acceleration curve — on macOS 14+, you can pair it with macOS's own **System Settings → Mouse → Advanced → Pointer Acceleration** toggle if you prefer linear tracking.
+2. **Smooth Scroll on canvases:** Turn on **SMOOTH SCROLL → Enabled** for smooth reading in browsers, Finder, and layer panels.
+   - **Automatic modifier bypass:** Holding any modifier key (`⌘`, `⌥`, `⌃`, `⇧`, or `Fn`) automatically pauses smooth scrolling, so `⌘ + Scroll` / `⌥ + Scroll` canvas zoom stays crisp and stepped without overshoot.
+   - **Per-app override when needed:** If a specific app (such as a 3D viewport or vector canvas) feels better with raw wheel input at all times, select that app in **APP SCOPE** and toggle **Smooth Scroll** off for that app only.
 
-On mice with a tilting wheel, the wheel-tilt slots (`WL`/`WR`) can also be mapped.
+## 2. Map canvas-friendly mouse actions
 
-## Step 2: App input source rules
+Select your design tool in **APP SCOPE** when you want app-specific shortcuts, and keep navigation bindings under **Global**:
 
-Once the pointer feels right, add app rules for:
+| Slot & Gesture | Scope | Recommended Action | Why it helps |
+| --- | --- | --- | --- |
+| `S1 · Click` / `S2 · Click` | Global | **Back** / **Forward** | Jump across browser references, design systems, and Finder |
+| `T · Drag Left / Right` | Global | **Switch Space Left / Right** | Flip between your canvas Space and reference / Slack Space |
+| `M` or `S2` + wheel | Global / Design app | **Gestures & Scrolling → Trackpad Zoom** | Hold the mapped button and roll the wheel for smooth pinch-style zoom |
+| `WL / WR` (or thumb wheel) | Global | Horizontal scroll (unmapped default) or **Scroll Left / Right** | Pan horizontally across wide timelines, frames, and artboards |
+| `S1 · Click` / `S2 · Click` | Figma / Sketch (App Scope) | Recorded shortcuts (`⇧1` Zoom to Fit, `⇧2` Zoom to Selection, or `⌘\` Toggle UI) | Keep your left hand free while reviewing frames |
+| `S2 · Long Press` (0.5s) | Global | **Screenshot & Recording → Capture Selection to Clipboard** | Grab visual references straight into your canvas |
 
-- your main design tool
-- browser
-- communication/review tool
+:::tip Side-button scrolling on compatible Logitech mice
+On compatible Logitech mice such as **Logi Lift** (which have no thumb wheel), you can hold a configured side button and scroll the wheel for smooth horizontal scrolling or zoom.
+:::
 
-Keep defaults simple, then refine.
+## 3. Keep design-tool hotkeys from breaking with Input Sources
 
-## Step 3: Domain rules to add first
+Single-key tool shortcuts in Figma, Illustrator, Photoshop, and Blender (`V`, `R`, `T`, `F`, `A`, `Space`) break immediately if your keyboard is stuck in a CJK or non-ASCII input method.
 
-- design documentation
-- internal review tools
-- feedback platforms
+Open **Input Sources**, turn on **Automatic Switching**, and add these rules:
+
+- **App Rules:**
+  - `Figma` / `Sketch` / `Adobe Illustrator` / `Adobe Photoshop` / `Blender` → `ABC` (ASCII)
+  - Your team chat app (`Slack`, `WeChat`, `DingTalk`, `Messages`) → your primary communication language
+- **Web Rules** (Safari, Chrome, Edge, Brave, Opera, and Arc — not Firefox):
+  - `figma.com` → `ABC` (so browser-based Figma keeps single-key shortcuts reliable too)
+  - Review boards, design wikis, or local feedback tools → your team's writing language
+
+## 4. Optional: AIx for microcopy and stakeholder notes
+
+When writing UX copy, design rationale, or bilingual critique notes, open **AIx → Actions** and pin **Simplify**, **Polish**, and **Translate** to your quick menu. You can exclude canvas apps in **AIx → Service** if you only want the selection menu inside docs, browsers, and chat apps.
 
 ## Validation checklist
 
-1. Verify pointer and scrolling feel stable in the design app.
-2. Trigger your mapped mouse buttons and confirm they fire.
-3. Switch between design app and browser.
-4. Verify input behavior is correct in both, and shortcut consistency holds.
+1. Hold `⌘` or `⌥` and zoom on your canvas to confirm smooth scrolling pauses cleanly.
+2. Test horizontal panning (thumb wheel, wheel tilt, or side-button scroll) and Space switching.
+3. Switch from a team chat app back into Figma and press `V` / `F` / `T` — confirm your input source switched to `ABC` automatically.
 
 ## Related docs
 
-- [Mouse+ Overview](/docs/mouse-plus/overview)
-- [Pointer Speed](/docs/mouse-plus/fundamentals/pointer-speed)
+- [Smooth Scrolling](/docs/mouse-plus/fundamentals/smooth-scrolling)
+- [Pointer Speed & Hardware DPI](/docs/mouse-plus/fundamentals/pointer-speed)
+- [App-Scoped Overrides](/docs/mouse-plus/fundamentals/app-scoped-overrides)
 - [App & Website Rules](/docs/input-source/app-and-website-rules)
-- [Common Issues](/docs/troubleshooting/common-issues)
+- [AIx Text Actions](/docs/aix/overview)

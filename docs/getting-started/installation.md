@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: "Install LinguaX on macOS in under a minute — a ~10MB native app, no drivers. Install via Homebrew Cask or direct download, plus how to update."
+description: "Install LinguaX on macOS in under a minute — a ~10 MB native app with no drivers. Install via Homebrew Cask or direct download, plus update and uninstall steps."
 keywords:
   - install linguax mac
   - linguax download
@@ -9,58 +9,69 @@ keywords:
   - mac mouse utility install
 ---
 
-This guide covers the two supported LinguaX installation flows. LinguaX is a ~10MB native macOS app — no drivers, no installer wizard, no background services. Both flows install the exact same signed and notarized binary.
+# Installation
 
-## Requirements
+LinguaX is a signed and notarized ~10 MB native macOS app. It installs no kernel extensions, vendor drivers, or separate helper daemons — removing it is as clean as dragging the app to the Trash.
 
-- macOS 13.0 (Ventura) or later
-- Apple Silicon or Intel Mac
-- network access for download
-- no drivers or kernel extensions required
+Both installation methods deliver the exact same universal binary (Apple Silicon and Intel).
 
-## Install with Homebrew Cask
+## System requirements
 
-If you use [Homebrew](https://brew.sh/), install LinguaX with a single command:
+- **macOS 13.0 (Ventura) or later** (macOS 27.3 permission notes are covered in [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3))
+- **Apple Silicon** (M-series) or **Intel** Mac
+- Network access for download, Sparkle update checks, and license validation
+- No vendor drivers or kernel extensions required
+
+## Option 1: Install with Homebrew Cask
+
+If you use [Homebrew](https://brew.sh/), install LinguaX from the official [`homebrew/cask`](https://github.com/Homebrew/homebrew-cask) tap with one command:
 
 ```bash
 brew install --cask linguax
 ```
 
-The cask lives in the official [`homebrew/cask`](https://github.com/Homebrew/homebrew-cask) tap, so no extra `brew tap` is needed. Homebrew will download the signed `.zip`, verify it, and move `LinguaX.app` to `/Applications` automatically.
+Homebrew downloads the signed `.zip`, verifies its checksum, and moves `LinguaX.app` to `/Applications` automatically.
 
-To update later:
+- **Update:** `brew upgrade --cask linguax` (Homebrew's autobump tracks LinguaX's Sparkle appcast shortly after each release)
+- **Uninstall:** `brew uninstall --cask linguax`
 
-```bash
-brew upgrade --cask linguax
-```
+## Option 2: Direct download
 
-Homebrew's autobump bot tracks the Sparkle appcast, so new versions become available shortly after each release. To uninstall, run `brew uninstall --cask linguax`.
-
-## Install from the official website
-
-1. Open [Download](/download).
-2. Select **Download Free**.
-3. Wait for the `.zip` installer to finish downloading.
-4. Open the downloaded `.zip` file to extract `LinguaX.app` (~10MB).
-5. Drag `LinguaX.app` to **Applications** — no installer, no driver setup.
+1. Open the [Download page](/download) and click **Download Free** (or choose the public beta build if you want early access to the latest features).
+2. Double-click the downloaded `.zip` archive to extract `LinguaX.app` (~10 MB).
+3. Drag `LinguaX.app` into your **Applications** folder. Do **not** launch it directly from `~/Downloads` — macOS App Translocation can interfere with permissions and updates if the app is not in `/Applications`.
 
 ## First launch
 
-1. Open LinguaX from **Applications**.
-2. Confirm the menu bar icon appears.
-3. Grant required macOS permissions.
-4. Continue with [First Run](/docs/getting-started/first-run).
+1. Open **LinguaX** from `/Applications`.
+2. Confirm the LinguaX icon appears in the macOS menu bar.
+3. Continue to [First Run](/docs/getting-started/first-run) to grant **Accessibility** and **Input Monitoring** and test your first configuration.
 
-## Update method
+:::tip Quiet background startup
+Enable **General → General → Launch at Login** so LinguaX starts automatically after sign-in without popping open its settings window. If you prefer a minimal menu bar, toggle off **Show Menu Bar Icon** — LinguaX keeps running, and reopening it from Finder or Spotlight brings the window back.
+:::
 
-- Homebrew Cask users: `brew upgrade --cask linguax`.
-- Direct download users: grab the latest installer from [Download](/download) and install over the existing app. LinguaX also self-checks for updates via Sparkle.
-- Existing rules/settings are preserved across both paths (Core Data + iCloud sync).
+## Updating LinguaX
 
-## If installation fails
+- **Built-in updater (Sparkle):** Enable **General → General → Automatic Updates**, or install updates when prompted.
+- **Homebrew Cask:** Run `brew upgrade --cask linguax`.
+- **Manual replace:** Download the latest build from [Download](/download) — or grab an older Stable/Beta build from [Previous Versions & Release Archive](/docs/reference/previous-versions) — quit LinguaX, and replace `LinguaX.app` in `/Applications`.
 
-- re-download installer and retry
-- check macOS security prompts
-- restart Mac if installer state appears stuck
+All existing mouse mappings, keyboard shortcuts, and input-source rules are preserved across updates (stored locally and optionally synced via iCloud).
 
-Then check [Common Issues](/docs/troubleshooting/common-issues).
+## If installation or launch fails
+
+- **"LinguaX is damaged" or Gatekeeper warning:** Re-download the archive from [Download](/download) to rule out a partial download, then move `LinguaX.app` into `/Applications` before opening.
+- **Permissions keep resetting after launch:** Make sure you deleted any duplicate copy in `~/Downloads` and are launching strictly from `/Applications/LinguaX.app`.
+- **Homebrew cask checksum mismatch right after a release:** Run `brew update && brew install --cask linguax` once Homebrew picks up the new version.
+
+If an issue persists, see [Common Issues](/docs/troubleshooting/common-issues) or contact [hello@linguax.app](mailto:hello@linguax.app).
+
+## Related docs
+
+- [First Run](/docs/getting-started/first-run)
+- [Quick Tour](/docs/getting-started/quick-tour)
+- [Previous Versions & Release Archive](/docs/reference/previous-versions)
+- [How LinguaX Works](/docs/concepts/how-linguax-works)
+- [Permissions on macOS](/docs/troubleshooting/permissions-on-macos)
+- [Backup and Restore](/docs/reference/backup-and-restore)

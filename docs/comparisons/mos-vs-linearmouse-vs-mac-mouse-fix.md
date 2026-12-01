@@ -1,6 +1,8 @@
 ---
-title: "Mos vs LinearMouse vs Mac Mouse Fix (2026)"
+title: "Mos vs LinearMouse vs Mac Mouse Fix"
+sidebar_label: Mos vs LinearMouse vs MMF
 description: "Honest side-by-side of Mos, LinearMouse, and Mac Mouse Fix for macOS in 2026 — scrolling, side buttons, gestures, HID++. Plus where LinguaX fits."
+image: /img/linguax-mouse.png
 keywords:
   - mos vs linearmouse
   - linearmouse vs mos
@@ -18,11 +20,11 @@ export const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    {'@type': 'Question', name: 'Mos is free and its smooth scrolling is great — why would I switch to LinguaX?', acceptedAnswer: {'@type': 'Answer', text: "If you only need scrolling, don't switch — Mos is fine. Choose LinguaX when you also want gestures, hardware DPI, battery, per-app behavior, or push-to-talk / IME switching from a mouse side button. Mos does not cover those."}},
+    {'@type': 'Question', name: 'Mos is free and its smooth scrolling is great — why would I switch to LinguaX?', acceptedAnswer: {'@type': 'Answer', text: "If you only need scrolling, don't switch — Mos is fine. Choose LinguaX when you also want gestures, hardware DPI, SmartShift toggle, battery display, Modifier Hold push-to-talk on a mouse side button, or automatic input-source switching by app and website domain. Mos does not cover those."}},
     {'@type': 'Question', name: 'If I install Mos + LinearMouse + Mac Mouse Fix together, will they conflict?', acceptedAnswer: {'@type': 'Answer', text: 'Probably yes. All three intercept mouse events; the same scroll tick may be handled three times or dropped mid-way, showing up as dropped frames, jitter, or occasional missed clicks. Keep one mouse enhancer, or replace them all with LinguaX.'}},
-    {'@type': 'Question', name: 'Does LinguaX support Logitech MX Master 3S / 4 without Logi Options+?', acceptedAnswer: {'@type': 'Answer', text: 'Yes. Full gesture and button mapping over BLE HID++, no Logi Options+ needed.'}},
-    {'@type': 'Question', name: 'Can non-Logitech mice use it?', acceptedAnswer: {'@type': 'Answer', text: 'Yes. Any USB or Bluetooth mouse works with no driver. Common Logitech models (MX Master, G502 X, M720, M585, etc.) additionally get optimized default mappings.'}},
-    {'@type': 'Question', name: "What does LinguaX's input-source auto-switching actually do?", acceptedAnswer: {'@type': 'Answer', text: 'It automatically switches to a chosen input source / keyboard layout by app or by website domain — e.g., English in Xcode, Chinese in WeChat/Slack chats, a specific layout on a given Google Docs page. Rules are set in the app Input Source settings and persist across sessions.'}}
+    {'@type': 'Question', name: 'Does LinguaX support Logitech MX Master 3S / 4 without Logi Options+?', acceptedAnswer: {'@type': 'Answer', text: 'Yes. Button and gesture mapping, hardware DPI, and SmartShift toggle work over Bluetooth or a Bolt receiver via HID++, with no Logi Options+ needed.'}},
+    {'@type': 'Question', name: 'Can non-Logitech mice use it?', acceptedAnswer: {'@type': 'Answer', text: 'Yes. Any USB or Bluetooth mouse works for basic scrolling, pointer speed, and button mapping without a driver. Enhanced recognition covers 23 models (primarily Logitech: MX Master 2S/3/3S/4, MX Anywhere 2/2S/3/3S, G502 X, M720, M585, and more) with optimized default mappings.'}},
+    {'@type': 'Question', name: "What does LinguaX's input-source auto-switching actually do?", acceptedAnswer: {'@type': 'Answer', text: 'It automatically switches to a chosen input source or keyboard layout by app or by website domain — e.g., English in Xcode, Chinese in WeChat/Slack chats, or a specific layout on a given web app — and also supports direct hotkeys in Input Sources → Shortcuts.'}}
   ]
 };
 
@@ -37,30 +39,32 @@ There are several good macOS mouse utilities, and they overlap in confusing ways
 ## The tools at a glance
 
 - **Mos** — free, open source. The classic smooth-scroller; recent 4.x releases (2026) added mouse-button binding and Logitech HID++ button handling. Still no gestures, DPI control, or input-source switching.
-- **LinearMouse** — free, open source, focused on pointer speed/acceleration and per-device tuning, with some button remapping. Less about scroll smoothing and gestures.
-- **Mac Mouse Fix** — affordable, strong on gestures and button remapping with good smooth scrolling. A capable all-rounder.
-- **LinguaX** — native, ~10MB. Two core capabilities in one app: mouse enhancement (smooth scrolling, button/gesture mapping, pointer speed, per-app overrides) **and** automatic input-source switching.
+- **LinearMouse** — free, open source, focused on pointer speed/acceleration and per-device / per-app tuning, with some button remapping. Less about scroll smoothing and gestures.
+- **Mac Mouse Fix** — open source with a 30-day free trial and a low one-time purchase (v3; v2 was free); strong on gestures and button remapping with good smooth scrolling.
+- **LinguaX** — native, ~10 MB. Combines independent **Mouse** enhancement (smooth scrolling, button/gesture mapping, pointer speed, Logitech HID++ DPI/SmartShift, app-scoped overrides) and **Input Sources** automation (plus **Keyboard** shortcuts and optional **AIx**) in one app.
 
 ## Comparison table
 
 | | Mos | LinearMouse | Mac Mouse Fix | LinguaX |
 | --- | --- | --- | --- | --- |
-| Smooth scrolling | Yes (core) | Limited | Yes | Yes — Min Step / Speed Gain / Duration |
-| Reverse scroll | Yes | Yes | Yes | Yes — per-axis |
-| Pointer speed / acceleration | No | Yes (core) | Limited | Yes — per-device, persisted |
+| Smooth scrolling | Yes (core) | Limited | Yes | Yes — Min Step / Speed Gain / Duration (global), per-app on/off |
+| Reverse scroll | Yes | Yes | Yes | Yes — global mouse-only per-axis switches |
+| Pointer speed / acceleration | No | Yes (core) | Limited | Yes — per-device Pointer Speed (0.1–5.0), persisted |
 | Button / side-button mapping | Yes (4.x) | Some | Yes | Yes |
 | Logitech HID++ buttons | Yes (4.x) | No | No | Yes |
 | Gestures (swipe, long-press) | No | No | Yes | Yes |
 | DPI adjustment (hardware) | No | No | No | Yes — Logitech HID++ |
 | Battery display | No | No | No | Yes — BLE / Logitech HID++ |
-| Per-app overrides | Limited | Some | Yes | Yes |
-| Model recognition | Logi only (HID++) | Some | Some | Broad (MX Master, G502 X, M720, M585…) |
+| Per-app overrides | Limited | Some | Yes | Yes (App Scope: mappings & smooth scroll on/off) |
+| Model recognition | Logi only (HID++) | Some | Some | Any USB/BT mouse for basics; 23 enhanced models (primarily Logitech) |
 | Sleep/wake auto-recovery | Varies | Varies | Yes | Yes |
-| Input-source automation | No | No | No | Yes (core capability) |
+| Input-source automation | No | No | No | Yes (independent Input Sources workspace) |
 | Replaces a multi-tool stack | No | No | Mostly | Yes — one app |
-| Price | Free | Free | Low one-time | $9.9 one-time (3 devices) |
+| Price | Free | Free | 30-day trial, low one-time (v3) | $9.9 one-time (3 devices) |
 
 ## Pick-your-tool decision tree
+
+Match your primary pain point below to see whether a single-purpose free utility or an all-in-one app fits best:
 
 ```mermaid
 flowchart TD
@@ -70,29 +74,29 @@ flowchart TD
     B -- Yes --> L[LinearMouse — the tuning specialist]
     B -- No --> C{Trackpad-like gestures on the mouse<br/>plus open-source?}
     C -- Yes --> MMF[Mac Mouse Fix — the gesture / OSS pick]
-    C -- No --> D{One tool for scrolling +<br/>side-button mapping +<br/>push-to-talk + IME switching?}
+    C -- No --> D{One tool for scrolling +<br/>side-button mapping +<br/>push-to-talk + IME auto-switch?}
     D -- Yes --> LX[LinguaX — the all-in-one]
     D -- No --> E[Stack multiple tools —<br/>disable overlapping features]
 ```
 
 ## The real decision: one tool or three
 
-If you only need smooth scrolling, **Mos** is a fine free choice. If you only need acceleration tuning, **LinearMouse** is excellent and free. The trouble starts when you need *all* of it — smoothing **and** acceleration **and** gestures **and** per-app behavior — because stacking Mos + LinearMouse + a remapper means three event taps fighting over the same input, which is a common source of jitter and dropped clicks.
+If you only need smooth scrolling, **Mos** is a fine free choice. If you only need acceleration tuning, **LinearMouse** is excellent and free. The trouble starts when you need *all* of it — smoothing **and** pointer tuning **and** gestures **and** per-app behavior — because stacking Mos + LinearMouse + a remapper means three event taps fighting over the same input, which is a common source of jitter and dropped clicks.
 
 **LinguaX** is built to be the single app in that slot:
 
-- One event pipeline for scrolling, speed, buttons, and gestures — no inter-tool conflicts.
-- Broad model recognition for accurate per-device setup.
-- Per-app and per-axis control where the free tools are global-only.
-- And a second core capability the others do not have at all: automatic input-source switching by app and by website.
+- One event pipeline for scrolling, pointer speed, buttons, and gestures — no inter-tool conflicts.
+- Any USB or Bluetooth mouse works for basics without a driver, with enhanced recognition for **23 models (primarily Logitech)**.
+- Unifies smooth scrolling, directional drag gestures, Modifier Hold push-to-talk, Logitech hardware DPI/SmartShift, and app-scoped overrides in one app — instead of splitting them across separate utilities.
+- Plus an independent **Input Sources** workspace the others do not include: automatic input-source switching by app and website domain, alongside direct hotkeys in **Input Sources → Shortcuts**.
 
-Honest summary: keep Mos or LinearMouse if free scrolling plus basic button mapping is all you need. Choose LinguaX when you want gestures, hardware DPI, battery display, and broad per-device control in one native app — plus automatic input-source switching as a second core capability the others do not have at all.
+Honest summary: keep Mos or LinearMouse if free scrolling, pointer tuning, or basic button mapping is all you need. Choose LinguaX when you want smooth scrolling, gestures, hardware DPI/SmartShift, battery display, and app-scoped overrides in one native app — plus automatic input-source switching as an independent workspace.
 
 ## Frequently asked questions
 
 ### Mos is free and its smooth scrolling is great — why would I switch to LinguaX?
 
-If you only need scrolling, don't switch — Mos is fine. Choose LinguaX when you also want gestures, hardware DPI, battery display, per-app behavior, or push-to-talk / IME switching from a mouse side button. Mos does not cover those.
+If you only need scrolling, don't switch — Mos is fine. Choose LinguaX when you also want gestures, hardware DPI, SmartShift toggle, battery display, Modifier Hold push-to-talk on a mouse side button, or automatic input-source switching by app and website domain. Mos does not cover those.
 
 ### If I install Mos + LinearMouse + Mac Mouse Fix together, will they conflict?
 
@@ -100,25 +104,25 @@ Probably yes. All three intercept mouse events; the same scroll tick may be hand
 
 ### Does LinguaX support Logitech MX Master 3S / 4 without Logi Options+?
 
-Yes. Full gesture and button mapping over BLE HID++, no Logi Options+ needed. See per-model setup for [MX Master 4](/docs/mouse-plus/models/mx-master-4), [MX Master 3S](/docs/mouse-plus/models/mx-master-3s), [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s).
+Yes. Button and gesture mapping, hardware DPI, and SmartShift toggle work over Bluetooth or a Bolt receiver via HID++, with no Logi Options+ needed. See per-model setup for [MX Master 4](/docs/mouse-plus/models/mx-master-4), [MX Master 3S](/docs/mouse-plus/models/mx-master-3s), [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s).
 
 ### Can non-Logitech mice use it?
 
-Yes. Any USB or Bluetooth mouse works with no driver. Common Logitech models (MX Master, G502 X, M720, M585, etc.) additionally get optimized default mappings; other brands go through generic recognition.
+Yes. Any USB or Bluetooth mouse works for basic scrolling, pointer speed, and button mapping without a driver. Enhanced recognition covers 23 models (primarily Logitech: MX Master 2S/3/3S/4, MX Anywhere 2/2S/3/3S, G502 X, M720, M585, and more) with optimized default mappings.
 
 ### What does LinguaX's input-source auto-switching actually do?
 
-It automatically switches to a chosen input source / keyboard layout by app or by website domain — e.g., English in Xcode, Chinese in WeChat/Slack chats, a specific layout on a given Google Docs page. Rules are set in the app's Input Source settings and persist across sessions.
+It automatically switches to a chosen input source or keyboard layout by app or by website domain — e.g., English in Xcode, Chinese in WeChat/Slack chats, or a specific layout on a given web app. Rules are configured in the **Input Sources** workspace (`App Rules` and `Web Rules`), alongside direct hotkeys in **Input Sources → Shortcuts**.
 
 ## Get started
 
-LinguaX is a free download with a **30-day trial** — no account, no telemetry. If it fits, it is a **$9.9 one-time purchase covering 3 devices** (no subscription).
+LinguaX is a free download with a **30-day trial** — no account, no behavioral telemetry. If it fits, it is a **$9.9 one-time purchase covering 3 devices** (no subscription).
 
 **[Download LinguaX](/download)** and try the all-in-one setup free for 30 days.
 
-## Related guides
+## Related docs
 
-- [Mouse+ — Mouse Enhancement for macOS](/docs/mouse-plus/overview)
+- [Mouse Enhancement for macOS](/docs/mouse-plus/overview)
 - [Smooth Scrolling](/docs/mouse-plus/fundamentals/smooth-scrolling)
 - [Pointer Speed & Acceleration](/docs/mouse-plus/fundamentals/pointer-speed)
 - [Fix Choppy Mouse Scrolling on macOS](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)

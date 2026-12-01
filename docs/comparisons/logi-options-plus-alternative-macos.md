@@ -1,6 +1,8 @@
 ---
-title: "Logi Options+ Alternative for Mac (2026)"
-description: "Ditch Options+' 500MB Electron app and account gate. LinguaX is a native ~10MB Mac mouse utility with MX Master smooth scroll + button mapping."
+title: "Logi Options+ Alternative for Mac"
+sidebar_label: Logi Options+ alternative
+description: "A lightweight native Mac alternative to Logi Options+ — ~10 MB, no account, with smooth scrolling, button mapping, and Logitech HID++ DPI control."
+image: /img/linguax-mouse.png
 keywords:
   - logi options plus alternative macos
   - logi options+ alternative mac
@@ -18,11 +20,11 @@ export const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    {'@type': 'Question', name: "Is there a Logi Options+ alternative that doesn't require an account?", acceptedAnswer: {'@type': 'Answer', text: 'Yes. LinguaX has no account and no telemetry — core features (smooth scrolling, button/gesture mapping) work the moment you launch it. Account requirements are one of the main reasons people leave Logi Options+, so an alternative should not reintroduce them.'}},
-    {'@type': 'Question', name: 'Will a non-Logitech mouse work, or only Logitech hardware?', acceptedAnswer: {'@type': 'Answer', text: 'Any USB or Bluetooth mouse works with no driver. Logitech models (MX Master 2S/3/3S/4, MX Anywhere 2/2S/3/3S, G502 X, M720, M585, and more) additionally get enhanced recognition and automatic side-button mapping.'}},
+    {'@type': 'Question', name: "Is there a Logi Options+ alternative that doesn't require an account?", acceptedAnswer: {'@type': 'Answer', text: 'Yes. LinguaX has no account and no behavioral telemetry — core features (smooth scrolling, button/gesture mapping) work locally the moment you launch it, with optional iCloud sync and manual Import / Export if you use multiple Macs.'}},
+    {'@type': 'Question', name: 'Will a non-Logitech mouse work, or only Logitech hardware?', acceptedAnswer: {'@type': 'Answer', text: 'Any USB or Bluetooth mouse works for basic scrolling, pointer speed, and button mapping with no driver. Enhanced recognition covers 23 models (primarily Logitech: MX Master 2S/3/3S/4, MX Anywhere 2/2S/3/3S, G502 X, M720, M585, and more) with automatic side-button mapping and HID++ controls.'}},
     {'@type': 'Question', name: 'Do mappings survive sleep/wake and Bluetooth reconnects?', acceptedAnswer: {'@type': 'Answer', text: 'Yes. Bluetooth devices recover automatically after sleep without a manual reconnect, and the app refreshes permissions and critical services on wake.'}},
-    {'@type': 'Question', name: 'How is this different from BetterMouse, Mos, or LinearMouse?', acceptedAnswer: {'@type': 'Answer', text: 'Each tool has a different focus — some smooth scrolling only, some remap buttons only. LinguaX is the single native app that does smooth scrolling + button/gesture mapping + per-app + input-source automation together, so you avoid the multi-tool event-tap conflicts.'}},
-    {'@type': 'Question', name: 'Can I set it up for an MX Master 3S / 4 without Logi Options+?', acceptedAnswer: {'@type': 'Answer', text: 'Yes — full gesture and button mapping over BLE HID++, no Logi Options+ needed.'}},
+    {'@type': 'Question', name: 'How is this different from BetterMouse, Mos, or LinearMouse?', acceptedAnswer: {'@type': 'Answer', text: 'Each tool has a different focus — some smooth scrolling only, some remap buttons only. LinguaX is a single native app combining smooth scrolling, button/gesture mapping, Logitech HID++ DPI/SmartShift, app-scoped overrides, and input-source automation, so you avoid multi-tool event-tap conflicts.'}},
+    {'@type': 'Question', name: 'Can I set it up for an MX Master 3S / 4 without Logi Options+?', acceptedAnswer: {'@type': 'Answer', text: 'Yes — button and gesture mapping, in-app hardware DPI, and SmartShift toggle work over Bluetooth or a Bolt receiver via HID++, with no Logi Options+ needed.'}},
     {'@type': 'Question', name: 'Does the G Pro X Superlight work on Mac without G HUB?', acceptedAnswer: {'@type': 'Answer', text: 'Yes — LinguaX maps the two side buttons on macOS with no G HUB and no driver, via the universal HID engine.'}},
     {'@type': 'Question', name: 'What does it cost?', acceptedAnswer: {'@type': 'Answer', text: 'LinguaX is a $9.9 one-time purchase covering 3 devices, with a 30-day free trial — no subscription, no account.'}}
   ]
@@ -32,73 +34,80 @@ export const faqSchema = {
   <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 </Head>
 
-If you searched for a **Logi Options+ alternative on macOS**, you are probably tired of one of these: a heavy app that idles in the background, a sign-in screen before you can map a single button, or a tool that only works with Logitech hardware. LinguaX is a native, lightweight mouse utility that does the parts you actually use — **smooth scrolling and side-button mapping** — and works with **any mouse brand**.
+# Logi Options+ Alternative for Mac
+
+If you searched for a **Logi Options+ alternative on macOS**, you are probably looking for a lighter native app without a sign-in gate, or one that works across mixed mouse brands. LinguaX is a native, lightweight macOS utility covering **smooth scrolling, side-button and gesture mapping, and Logitech HID++ controls** — and it works with **any USB or Bluetooth mouse**.
 
 ## Why people replace Logi Options+
 
-- **It is heavy.** Logi Options+ ships as an Electron app and runs hundreds of megabytes of background processes for what is, day to day, button mapping and scrolling.
-- **It wants an account.** Many workflows are gated behind sign-in and online sync you never asked for.
-- **It is Logitech-only.** If you own a mix of brands — or one non-Logitech mouse — it simply does not help.
-- **It can drift after sleep/wake or macOS updates.** Scrolling or buttons stop responding until you toggle or reconnect.
+- **Large footprint.** Logi Options+ ships as an Electron app with several hundred megabytes of files and background agents for day-to-day button mapping and scrolling.
+- **Account prompts.** Cloud backup and extra features encourage signing into a Logitech account even when you only want local button mappings.
+- **Logitech-only scope.** If you mix mouse brands across your desk and travel bag, Options+ only covers Logitech hardware.
+- **Sleep/wake friction.** Some setups need a receiver replug or Bluetooth toggle after wake or macOS updates before mappings respond again.
 
-If you only need reliable scrolling and a couple of mapped buttons, that is a lot of overhead.
+If you only need reliable scrolling, responsive button mappings, and basic hardware controls, a native utility keeps the background footprint small.
 
 ## How LinguaX solves it
 
-LinguaX is **mouse-first** and built natively for macOS:
+LinguaX is built natively for macOS:
 
-- **~10MB, native — not Electron.** It does not spin up a browser runtime to remap a button.
-- **No account, no telemetry.** Configure locally and get to work; nothing to sign into.
-- **Any mouse brand.** It recognizes a wide range of models (including Logitech MX Master, MX Anywhere, G502 X, M720, M585, and generic mice) and also works with unrecognized devices.
-- **Smooth scrolling with fine-grained controls** — Min Step, Speed Gain, and Duration — plus a per-app on/off toggle for smooth scrolling. It applies to the mouse wheel only and leaves the trackpad untouched.
-- **Side-button and gesture mapping** — click, double-click, long-press, and directional swipe — with per-app overrides.
+- **~10 MB, native — not Electron.** No bundled browser runtime idling in the background.
+- **No account, no behavioral telemetry.** Core mouse features run locally; optional **iCloud (CloudKit)** sync and manual **Import / Export** are available when you want to carry configs across Macs.
+- **Any mouse brand.** Any USB or Bluetooth mouse works for basic features with no driver, and enhanced recognition covers **23 models (primarily Logitech**: MX Master 2S/3/3S/4, MX Anywhere 2/2S/3/3S, G502 X, M720, M585, and more).
+- **Smooth scrolling with fine-grained controls** — global **Min Step**, **Speed Gain**, and **Duration** sliders plus a per-app on/off toggle in App Scope. It applies to the mouse wheel only and leaves the trackpad untouched.
+- **Side-button and gesture mapping** — Click, Double-Click, Long Press, Directional Drag, and Modifier Hold — with app-scoped overrides.
+- **Hardware DPI & SmartShift** on supported Logitech models over Bluetooth, Bolt/Unifying/LIGHTSPEED, or wired Logitech G-series — directly inside **Mouse → Pointer & Scroll → DEVICE** and the **Toggle Scroll Wheel Mode** action.
 - **Reliable after sleep/wake.** Bluetooth devices recover automatically without manual reconnection, and critical services refresh on system wake.
 
 ## LinguaX vs Logi Options+
 
 | | LinguaX | Logi Options+ |
 | --- | --- | --- |
-| App size | ~10MB | Hundreds of MB |
+| App size | ~10 MB | Hundreds of MB |
 | Architecture | Native macOS | Electron |
-| Account required | No | Often required |
-| Mouse brand support | Any brand (broad model recognition) | Logitech only |
-| Smooth scrolling | Yes — Min Step / Speed Gain / Duration, per-app on/off | Limited |
+| Account required | No | Often prompted for full features |
+| Mouse brand support | Any USB/Bluetooth mouse for basics; enhanced recognition for 23 models (primarily Logitech) | Logitech only |
+| Smooth scrolling | Yes — Min Step / Speed Gain / Duration (global), per-app on/off | Limited |
+| Hardware DPI & SmartShift | Yes — in-app HID++ DPI slider & SmartShift toggle on supported Logitech models | Yes (Logitech devices) |
+| Config sync & backup | Optional iCloud (CloudKit) sync + manual Import / Export | Logitech account cloud sync |
 | Sleep/wake reliability | Auto-recovery on wake | Can require reconnect |
-| Telemetry | None | Online account/sync |
+| Privacy & telemetry | No account, no behavioral telemetry | Account-linked cloud & diagnostics |
 | Price | $9.9 one-time (3 devices) | Free, Logitech-locked |
 
 ## Should you replace Logi Options+? Quick decision
 
+Walk through the three questions below to decide whether to switch completely or keep Options+ for specific vendor extras:
+
 ```mermaid
 flowchart TD
-    S([Considering leaving Options+?]) --> A{Do you need cloud sync<br/>of mappings across Macs?}
-    A -- Yes --> K1[Keep Options+ — LinguaX has no cloud sync]
+    S([Considering leaving Options+?]) --> A{Do you rely on Logitech Flow,<br/>keyboard backlighting, or firmware updates?}
+    A -- Yes --> K1[Keep Options+ for Flow, keyboard lighting, or firmware updates]
     A -- No --> B{Do you use only Logitech mice,<br/>or mix brands?}
     B -- Only Logitech + happy --> K2[Options+ works if the sign-in / Electron footprint doesn't bother you]
-    B -- Mixed brands OR want no account --> C{Do you want push-to-talk /<br/>directional swipe / per-app overrides?}
+    B -- Mixed brands OR want no account --> C{Need smooth scroll, gestures,<br/>hardware DPI, or per-app overrides?}
     C -- Yes --> LX[Switch to LinguaX ✓]
     C -- No, just Back/Forward --> LX
     LX --> M[Follow the migration guide]
 ```
 
-:::tip Keeping Options+ for its hardware settings?
-If you want LinguaX to own button mapping while Options+ still manages device-level DPI/SmartShift/backlight, you don't have to uninstall. Revoke Options+'s Input Monitoring permission instead — see [Resolve mouse-utility conflicts on macOS](/docs/troubleshooting/conflicts-with-other-tools#mouse-utility-conflict).
+:::tip Keeping Options+ for Flow, keyboard lighting, or firmware updates?
+LinguaX handles hardware DPI and SmartShift natively on supported Logitech models, so you do not need Options+ for mouse tuning. If you still want Options+ installed for **Logitech Flow**, Logitech keyboard backlighting, or vendor firmware updates, you don't have to uninstall — revoke Options+'s Input Monitoring permission instead so it doesn't compete with LinguaX for mouse events. See [Resolve mouse-utility conflicts on macOS](/docs/troubleshooting/conflicts-with-other-tools#mouse-utility-conflict).
 :::
 
 ## The one-day test protocol
 
 The fastest way to know if a Logi Options+ alternative will hold up is to run it through a deliberate day. Here is what to test and how to judge it.
 
-1. **Long reading session (browser).** Scroll several long articles. Judge: does it glide, or stutter and overshoot? Adjust the scroll sliders (Min Step, Speed Gain, Duration) once and confirm the controls do distinct things.
-2. **Editor + terminal switching.** Bounce between a code editor and a terminal for real work. Judge: does scrolling stay precise in the editor while staying smooth in the browser? If you can give each app its own behavior, per-app control is real.
-3. **Two mapped side-button actions.** Map something high-frequency (Back/Forward) and something with a gesture (long-press → Mission Control, or swipe → switch Space). Judge: do both fire reliably for an hour of normal use, including right after switching apps?
+1. **Long reading session (browser).** Scroll several long articles. Judge: does it glide, or stutter and overshoot? Adjust the global scroll sliders (Min Step, Speed Gain, Duration) once and confirm the controls do distinct things.
+2. **Editor + terminal switching.** Bounce between a code editor and a terminal for real work. Judge: does scrolling stay precise in the editor (with smooth scrolling toggled off for that app) while staying smooth in the browser?
+3. **Two mapped side-button actions.** Map something high-frequency (Back/Forward) and something with a gesture (Long Press → Mission Control, or Directional Drag → switch Space). Judge: do both fire reliably for an hour of normal use, including right after switching apps?
 4. **One sleep/wake cycle.** Let the Mac sleep, wake it, and immediately scroll and click a mapped button. Judge: does everything work without a relaunch? For Bluetooth mice, does it recover without a manual reconnect?
 
-If a tool passes all four, it will hold up in daily use. Step 4 is where most vendor suites and lightweight utilities quietly fail.
+If a tool passes all four, it will hold up in daily use. Step 4 is where many vendor suites and lightweight utilities quietly fail.
 
 ## Get started
 
-LinguaX is a free download with a **30-day trial** — no account needed. If it fits your workflow, it is a **$9.9 one-time purchase covering 3 devices** (no subscription).
+LinguaX is a free download with a **30-day trial** — no account and no behavioral telemetry. If it fits your workflow, it is a **$9.9 one-time purchase covering 3 devices** (no subscription).
 
 **[Download LinguaX](/download)** and try it free for 30 days.
 
@@ -106,11 +115,11 @@ LinguaX is a free download with a **30-day trial** — no account needed. If it 
 
 ### Is there a Logi Options+ alternative that doesn't require an account?
 
-Yes. LinguaX has no account and no telemetry — core features (smooth scrolling, button/gesture mapping) work the moment you launch it. Account requirements are one of the main reasons people leave Logi Options+, so an alternative should not reintroduce them.
+Yes. LinguaX has no account and no behavioral telemetry — core features (smooth scrolling, button/gesture mapping) work locally the moment you launch it, with optional iCloud sync and manual Import / Export if you use multiple Macs.
 
 ### Will a non-Logitech mouse work, or only Logitech hardware?
 
-Any USB or Bluetooth mouse works with no driver. Logitech models (MX Master 2S/3/3S, MX Anywhere 2/2S/3/3S, G502 X, M720, M585, and more) additionally get enhanced recognition and automatic side-button mapping. See [Device Compatibility](/docs/mouse-plus/device-compatibility).
+Any USB or Bluetooth mouse works for basic scrolling, pointer speed, and button mapping with no driver. Enhanced recognition covers 23 models (primarily Logitech: MX Master 2S/3/3S/4, MX Anywhere 2/2S/3/3S, G502 X, M720, M585, and more) with automatic side-button mapping and HID++ controls. See [Device Compatibility](/docs/mouse-plus/device-compatibility).
 
 ### Do mappings survive sleep/wake and Bluetooth reconnects?
 
@@ -122,7 +131,7 @@ Each tool has a different focus — some smooth scrolling only, some remap butto
 
 ### Can I set it up for an MX Master 3S / 4 without Logi Options+?
 
-Yes — full gesture and button mapping over BLE HID++, no Logi Options+ needed. See [MX Master 3S Mac Setup Without Logi Options](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options), and per-model setup pages for the [MX Master 4](/docs/mouse-plus/models/mx-master-4), [MX Master 3](/docs/mouse-plus/models/mx-master-3), [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s), [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3), [Logi Lift](/docs/mouse-plus/models/logitech-lift), and [MX Ergo](/docs/mouse-plus/models/mx-ergo).
+Yes — button and gesture mapping, in-app hardware DPI, and SmartShift toggle work over Bluetooth or a Bolt receiver via HID++, with no Logi Options+ needed. See [MX Master 3S Mac Setup Without Logi Options](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options), and per-model setup pages for the [MX Master 4](/docs/mouse-plus/models/mx-master-4), [MX Master 3](/docs/mouse-plus/models/mx-master-3), [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s), [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3), [Logi Lift](/docs/mouse-plus/models/logitech-lift), and [MX Ergo](/docs/mouse-plus/models/mx-ergo).
 
 ### Does the G Pro X Superlight work on Mac without G HUB?
 
@@ -132,7 +141,7 @@ Yes — LinguaX maps the two side buttons on macOS with no G HUB and no driver, 
 
 LinguaX is a **$9.9 one-time purchase** covering 3 devices, with a **30-day free trial** — no subscription, no account.
 
-## Related guides
+## Related docs
 
 - [Mouse Enhancement Basics](/docs/mouse-plus/overview)
 - [Device Compatibility](/docs/mouse-plus/device-compatibility)

@@ -1,57 +1,66 @@
 ---
 title: Multilingual Workflow
-description: "Build a stable bilingual or multilingual typing setup on macOS with LinguaX — baseline app rules, domain refinements, and a weekly health check."
+description: "Practical bilingual and trilingual macOS workflows combining LinguaX Input Sources, direct shortcuts, and AIx Translate / Polish without layout friction."
 keywords:
-  - multilingual input mac
-  - bilingual typing workflow mac
-  - chinese english input switching mac
+  - multilingual mac workflow
+  - bilingual input switching macos
+  - cjk english mac keyboard setup
+  - input source automation mac
 ---
 
 # Multilingual Workflow
 
-This guide builds a stable bilingual or multilingual setup using LinguaX's input source switching — one of its two core modules, working independently alongside mouse enhancement. Multilingual input automation is a key differentiator that keeps the right language ready as you move through your day.
+If you code or read in English while messaging, documenting, or writing in Chinese, Japanese, or Korean, the biggest productivity drain is not typing — it is **recovering from typing the first word in the wrong input source**. This guide shows how to design a calm, low-maintenance multilingual setup that stays predictable all day.
 
-## Baseline setup
+## The core principle: let your Default Source do 80% of the work
 
-1. Define one default input behavior per high-frequency app.
-2. Add domain rules for websites that need a different language.
-3. Validate switching in your real daily order, not a synthetic test.
+The most common mistake is creating 40+ rules on day one. Instead, set **Input Sources → Source Settings → Default Source** to whichever layout you type in most often (for most technical bilingual users, **`ABC`**), and add rules **only for exceptions**.
 
-```mermaid
-flowchart TD
-    A[Baseline — one input source<br/>per high-frequency app] --> D[Refine — domain rules for<br/>mixed-language sites]
-    D --> V{Validate in your<br/>real daily order}
-    V -- conflicts --> R[Remove overlap, keep rules narrow]
-    R --> V
-    V -- stable --> W[Weekly health check — prune stale rules]
-    W -. new needs .-> A
-```
+That immediately cuts your rule list in half and makes every transition easy to predict.
 
-## Practical mapping pattern
+## Two battle-tested templates
 
-- IDE and terminal: coding language / input source
-- chat apps: communication language
-- docs, search, and admin sites: domain-specific language behavior
+### Template A: Bilingual developer (English + Chinese / Japanese / Korean)
 
-## Scale safely
+- **Default Source:** `ABC`
+- **App Rules (only the exceptions + safety locks):**
+  - `WeChat` / `DingTalk` / `Feishu` / `LINE` → Your primary CJK IME
+  - `Notes` / `Notion` / `WPS Office` → Your primary CJK IME
+  - `Cursor` / `VS Code` / `Xcode` / `Ghostty` / `Terminal` → `ABC` *(explicitly locked even if you ever change Default Source)*
+- **Web Rules (overrides inside your browser):**
+  - `github.com`, `stackoverflow.com`, `developer.apple.com`, `localhost` → `ABC`
+  - Team issue tracker, domestic docs, or local forums → Your primary CJK IME
+- **Direct Shortcuts (`Input Sources → Shortcuts`):**
+  - One shortcut straight to `ABC`, one straight to your CJK IME — for mixed-language Slack channels or bilingual Google Docs where you intentionally switch mid-paragraph.
 
-- Add one rule at a time.
-- Verify after each change.
-- Remove rules that no longer match real usage.
+### Template B: Bilingual writer, PM, or designer
 
-## Typical mistakes
+- **Default Source:** Your primary writing IME (or `ABC` if most tools are English-first)
+- **App Rules:**
+  - `Figma` / `Sketch` / `Linear` / `Terminal` → `ABC` *(protects single-key shortcuts like `V`, `F`, `T`, `C`)*
+  - `Mail` / `Slack` / `WeChat` / `Pages` → Your primary communication language
+- **Web Rules:**
+  - `figma.com`, `linear.app`, `github.com` → `ABC`
+  - Specific client portals or regional platforms → Target client language
+- **Pair with AIx:** Pin **Translate** (set to **Automatic**) and **Polish** in **AIx → Actions** so you can read a foreign-language thread or clean up a rough English reply directly from selected text without switching windows.
 
-- too many overlapping rules
-- broad browser defaults without domain refinement
-- skipping validation after changes
+## Handling mixed-language apps cleanly
 
-## Weekly health check
+Some apps — like Slack, Mail, or Notion — genuinely host conversations in two languages. Do not fight them with conflicting rules:
 
-1. Review your top 10 active rules.
-2. Remove stale domains.
-3. Re-test two app transitions and two domain transitions.
+1. Give the app **one predictable default** (the language you use in it 70%+ of the time).
+2. Use **Input Sources → Shortcuts** to jump straight to the secondary layout whenever you open a thread in the other language. Deterministic shortcuts beat cycling `⌃ Space` because you never have to glance at the menu bar to check which input source landed.
+
+## Keeping your setup clean over time
+
+- **Prefer parent domains when possible:** One `google.com` rule covers `mail.google.com`, `calendar.google.com`, and `drive.google.com` automatically; add a subdomain rule like `docs.google.com` only when that subdomain needs a different language.
+- **Avoid duplicate or stale domains:** If a project portal is retired, delete its Web Rule so your list stays scannable.
+- **Sync across Macs automatically:** Sign in to the same iCloud account and LinguaX syncs your App Rules and Web Rules across your work and personal Macs automatically.
 
 ## Related docs
 
-- [App & Website Rules](/docs/input-source/app-and-website-rules)
 - [Automatic Input Source Switching](/docs/input-source/auto-switch)
+- [App & Website Rules](/docs/input-source/app-and-website-rules)
+- [AIx Text Actions](/docs/aix/overview)
+- [Setup for Developers](/docs/getting-started/setup-for-developers)
+- [Backup, Sync & Restore](/docs/reference/backup-and-restore)

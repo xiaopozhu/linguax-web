@@ -1,36 +1,38 @@
 ---
 title: "スムーズスクロール"
-description: "Macのマウスホイールを滑らかに。Min Step・Speed Gain・Durationの全体設定、アプリ別オン・オフ、縦横独立の方向反転を解説します。"
+description: "macOSでカクつくサードパーティ製マウスのスクロールを、Min Step・Speed Gain・Duration、修飾キー一時解除、縦横反転スイッチで滑らかに調整します。"
+image: /img/linguax-smooth-scroll.jpg
 keywords:
-  - "Mac スムーズスクロール"
-  - "macOS マウス スクロール 改善"
-  - "マウス スクロール方向 反転"
+  - スムーズスクロール Mac
+  - マウス スクロール カクつく macOS
+  - マウス スクロール 滑らか Mac
+  - マウス スクロール方向 反転 Mac
 ---
 
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# スムーズスクロール {#smooth-scrolling}
+# スムーズスクロール
 
-マウスホイールのスクロールは、macOSでは段階的に飛ぶように感じることがあります。Mouse+はホイール入力を滑らかな動きに変換し、長いページやコードを読みやすくします。
+サードパーティ製マウスの多くは、macOS 上で1ノッチごとに数行ずつ飛び跳ねる粗いスクロールイベントを送信するため、トラックパッドのような滑らかな動きになりません。LinguaX は離散的なマウスホイール入力をフックし、**Mouse → Pointer & Scroll → SMOOTH SCROLL** で減衰カーブに沿って補間します。
 
-## 仕組み {#how-it-works}
+## 処理パイプラインの仕組み
 
-Mouse+は、マウスからのスクロール入力をアプリに届く前に処理します。ホイールの1段ずつの入力を、減衰する曲線に沿った動きへ補間します。平滑化を無効にした場合や一時的に通過させる場合は、元のスクロール距離を保ちます。
+スムーズスクロールは **マウスホイールのみ** に適用されます。内蔵および外付け Apple Trackpad の連続スクロールイベントはそのまま通過し、修飾キー（`⌘`、`⌥`、`⌃`、`⇧`、`Fn`）のいずれかを押している間は一時的に補間をバイパスするため、`⌘ + スクロール` によるズームや修飾スクロールの精度が損なわれません。
 
 ```mermaid
 flowchart TD
-    W["マウスホイール入力"] --> C{"修飾キーを押している？"}
-    C -- "はい" --> BP["元の入力をそのまま送る<br/>ズームなどの操作を維持"]
-    C -- "いいえ" --> S{"このアプリで<br/>Smooth Scrollが有効？"}
-    S -- "いいえ" --> BP
-    S -- "はい" --> I["減衰曲線で動きを補間<br/>Min Step・Speed Gain・Duration"]
-    I --> APP["アプリにスクロールを送る"]
+    W["マウスホイールの1ノッチ"] --> C{"修飾キー押下中？<br/>⌘ ⌥ ⌃ ⇧ Fn"}
+    C -- はい --> BP["生イベントをそのまま通過<br/>ズームや修飾スクロールの精度を維持"]
+    C -- いいえ --> S{"アクティブアプリで<br/>Smooth Scroll が有効？"}
+    S -- いいえ --> BP
+    S -- はい --> I["減衰カーブで補間<br/>Min Step・Speed Gain・Duration"]
+    I --> APP["アプリが滑らかなスクロールを受信"]
     BP --> APP
 ```
 
 <ThemedImage
-  alt={"LinguaXのSmooth Scroll設定。Min Step、Speed Gain、Durationのスライダーと、⌘⌥⌃⇧またはFnを押すと一時停止する案内"}
+  alt={"Smooth Scroll Enabled トグル、Min Step、Speed Gain、Duration スライダー、Reverse Vertical / Reverse Horizontal トグルを表示した LinguaX Pointer & Scroll パネル"}
   sources={{
     light: useBaseUrl('/img/linguax-smooth-scroll.jpg'),
     dark: useBaseUrl('/img/linguax-smooth-scroll-dark.jpg'),
@@ -38,29 +40,50 @@ flowchart TD
   width="420"
 />
 
-## 設定 {#settings}
+## 3つのグローバル調整パラメータ
 
-操作感は3つの全体共通スライダーで調整します。
+スムーズスクロールが有効なすべてのアプリに対して、3つのグローバルスライダーがスクロール曲線を決定します。
 
-- **Min Step** — 1イベントに適用する最小のスクロール量。範囲1.0–100.0、既定値33.6。下げると細かく、上げると大きく移動します。
-- **Speed Gain** — スクロールの移動量を拡大する倍率。範囲1.0–10.0、既定値2.70。上げると速く移動し、下げると細かく操作できます。
-- **Duration** — 慣性が続く長さ。範囲1.0–5.0、既定値4.35。上げると余韻が長く、下げると早く止まります。
+| パラメータ | 範囲 | 既定値 | 調整される内容 |
+| --- | :---: | :---: | --- |
+| **Min Step** | `1.0` – `100.0` | `33.6` | 1ノッチあたりの最小スクロール距離。1行ずつの細かな制御には低くし、1目盛りの移動が小さすぎると感じたら上げます。 |
+| **Speed Gain** | `1.0` – `10.0` | `2.70` | 全体の移動量倍率。長いドキュメントを速く移動したい場合は上げ、止めて読みやすくしたい場合は下げます。 |
+| **Duration** | `1.0` – `5.0` | `4.35` | 慣性（減速の余韻）の長さ。高いほどトラックパッドのフリックに近く、低いほど余韻を抑えてピタッと止まります。 |
 
-この3つは全体共通で、すべてのアプリに同じ値が適用されます。
+**Pointer & Scroll** 下部の **ACTIONS** にある **Reset Defaults** をクリックすれば、いつでも既定値に戻せます。
 
-平滑化するのはマウスホイールだけです。トラックパッドの連続スクロールは、そのまま通過させます。修飾キー（`⌘`、`⌥`、`⌃`、`⇧`、`fn`のいずれか）を押している間は平滑化を一時停止し、ズームなどの修飾キー付きスクロールを保ちます。
+### 実用的な初期プリセット例
 
-調整は1項目ずつ行い、よく使うアプリで数分試してから次を変更しましょう。読書やコード編集では、Speed GainとDurationを中程度から試すと調整しやすくなります。
+一度に1つずつスライダーを動かし、メインのブラウザとエディタで数分間試しながら調整するのがコツです。
 
-## アプリ別の上書き設定 {#per-app-overrides}
+| 感触プロファイル | Min Step | Speed Gain | Duration | 向いている用途 |
+| --- | :---: | :---: | :---: | --- |
+| **バランス（既定）** | `33.6` | `2.70` | `4.35` | 一般的なブラウジング、ドキュメント閲覧、複合ワークフロー |
+| **きびきび精密（コーディング）** | `24.0` – `30.0` | `2.0` – `2.4` | `2.5` – `3.2` | オーバーシュートを避けたいコードエディタ、ターミナル、高密度テーブル |
+| **トラックパッド風（長文閲覧）** | `35.0` – `45.0` | `2.8` – `3.6` | `4.2` – `4.8` | 長文記事、PDF、Slack スレッド、ノッチ感の強いオフィス用ホイール |
 
-ブラウザとコードエディタで使い分けたい場合は、**Smooth Scrollのオン・オフだけ**をアプリ別に設定できます。Min Step、Speed Gain、Durationと反転方向は全体共通です。[アプリ別の上書き設定](/ja/docs/mouse-plus/fundamentals/app-scoped-overrides)をご覧ください。
+## スクロール方向の反転（マウスのみ）
 
-## スクロール方向の反転 {#reverse-scroll-direction}
+**Pointer & Scroll → GLOBAL SCROLL** にある2つの独立したグローバルスイッチにより、トラックパッド側の macOS「ナチュラルスクロール」設定に影響を与えずにマウスだけのスクロール方向を反転できます。
 
-トラックパッドとは独立して、マウスのスクロール方向を反転できます。全体共通の**Reverse Vertical Scroll**（縦）と**Reverse Horizontal Scroll**（横）を、それぞれ設定します。[マウスだけスクロール方向を反転する](/ja/docs/mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac)をご覧ください。
+- **Reverse Vertical** — 上下マウスホイールの方向を全体で反転します。
+- **Reverse Horizontal** — 横スクロール（ホイールチルトおよびサムホイール）の左右方向を独立して反転します。
 
-## 関連ドキュメント {#related-docs}
+macOS 標準設定との詳しい違いは[マウスだけスクロール方向を反転する方法](/docs/mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac)をご覧ください。
 
-- [macOSのマウススクロールのカクつきを改善する](/ja/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
-- [アプリ別の上書き設定](/ja/docs/mouse-plus/fundamentals/app-scoped-overrides)
+## 横スクロール、ホイールチルト、サイドボタンスクロール
+
+- **サムホイール＆ホイールチルト（`WL` / `WR`）：** 対応する Logitech マウスでは、サムホイールおよびチルトホイールでの横スクロールも滑らかに動作します。チルト方向にカスタムアクションを割り当てていない場合、倒し続けるとスムーズに連続スクロールします。
+- **割り当てによる横スクロール：** 任意のボタンやジェスチャーに **Gestures & Scrolling → Scroll Left** / **Scroll Right** を割り当てることもできます。
+- **サイドボタンスクロール＆Trackpad Zoom：** 対応 Logitech マウス（Lift など）では設定したサイドボタンを押しながらホイールを回して滑らかなスクロールやズームが行えます。任意のマウスでも **Gestures & Scrolling → Trackpad Zoom** を割り当てれば、そのボタンを押しながらホイール操作でズームできます。
+
+## アプリ別の上書き
+
+アプリごとに上書きできるのは **Smooth Scroll のオン／オフ** のみです（**Mouse** ワークスペースの **APP SCOPE** から設定）。**Min Step**、**Speed Gain**、**Duration**、および **Reverse Vertical / Reverse Horizontal** はグローバル専用です。詳しくは[アプリ別上書き設定](/docs/mouse-plus/fundamentals/app-scoped-overrides)を参照してください。
+
+## 関連ドキュメント
+
+- [macOS でカクつくマウススクロールを直す方法](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
+- [マウスだけスクロール方向を反転する方法](/docs/mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac)
+- [アプリ別上書き設定](/docs/mouse-plus/fundamentals/app-scoped-overrides)
+- [スクロールテストツール](/tools/mouse-scroll-test)

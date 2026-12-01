@@ -1,10 +1,12 @@
 ---
 title: Automatic Input Source Switching
-description: "LinguaX switches your macOS input source automatically when the foreground app or browser domain changes — rules, priority, and permissions."
+description: "Keep your macOS keyboard layout aligned with the active app or browser domain using LinguaX Input Sources — overview, browser support, and permissions."
+image: /img/linguax-input-method-app-mapping.png
 keywords:
   - auto switch input source mac
   - automatic input method switching macos
   - input source per app mac
+  - macos input source switcher
 ---
 
 import ThemedImage from '@theme/ThemedImage';
@@ -12,75 +14,75 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Automatic Input Source Switching
 
-Automatic input source switching is **one of LinguaX's two core capabilities** — the other half alongside mouse enhancement, and a key differentiator. The two modules are independent: you can run either on its own.
+If you write in more than one language on macOS, switching windows constantly breaks your rhythm — you jump into a terminal still in Pinyin or Hiragana, or open team chat stuck in ASCII. LinguaX's **Input Sources** workspace keeps your active keyboard layout aligned with the app or website in front of you automatically.
 
-When you move between apps or websites, LinguaX switches the active input source for you. You stop interrupting your flow to fix the keyboard layout by hand.
+Input Sources is an independent core module in LinguaX — you can use it alongside Mouse, Keyboard, and AIx, or completely on its own.
 
-## What you gain
+## Inside the Input Sources workspace
 
-- Input source follows the foreground app automatically.
-- Input source follows the active browser domain automatically.
-- No manual toggling when you jump between coding, chat, and browsing.
+Open **Input Sources** (the `AI` icon in the left sidebar):
 
-## What triggers it
-
-- The foreground app changes.
-- The active browser domain changes.
-
-## Recommended first setup
-
-1. Add one rule for your main editor or IDE.
-2. Add one rule for your main communication app.
-3. Add one high-frequency domain rule.
-4. Run one full work session before adding more rules.
-
-## Behavior summary
-
-- App rules set the default input source per app.
-- Domain rules refine behavior inside browsers.
-- Priority runs from most specific to most general: **website domain rule > app rule > global default**.
-- Domain matching is exact first, then falls back to the parent domain (`mail.google.com` → `google.com`), with the leading `www.` stripped.
-- If no rule matches, LinguaX falls back to your default input source.
-
-## How LinguaX picks the input source
-
-```mermaid
-flowchart TD
-    T([Foreground app or browser domain changed]) --> B{App is a supported browser?}
-    B -- Yes --> D{Domain rule matches<br/>exact host?}
-    D -- Yes --> DR[Apply domain rule]
-    D -- No --> DP{Domain rule matches<br/>parent domain?}
-    DP -- Yes --> DR
-    DP -- No --> A{App rule exists?}
-    B -- No --> A
-    A -- Yes --> AR[Apply app rule]
-    A -- No --> G[Apply global default]
-    DR --> S[Input source switched]
-    AR --> S
-    G --> S
-```
+| View | What it controls |
+| --- | --- |
+| **Overview** | Active input sources installed on your Mac and live switching status. |
+| **Shortcuts** | Direct global hotkeys to jump straight to a specific input source (no cycling). |
+| **App Rules** | Automatic input source whenever a chosen macOS app comes to the foreground. |
+| **Web Rules** | Automatic input source by website domain inside supported browsers. |
+| **Source Settings** *(right column)* | Master **Automatic Switching** toggle and global **Default Source** fallback. |
 
 <ThemedImage
-  alt={"LinguaX input-source rules panel with per-app and per-domain rules"}
+  alt={"LinguaX Input Sources workspace showing App Rules and Source Settings with Automatic Switching and Default Source"}
   sources={{
     light: useBaseUrl('/img/linguax-input-method-app-mapping.png'),
     dark: useBaseUrl('/img/linguax-input-method-app-mapping-dark.png'),
   }}
-  width="420"
+  width="640"
 />
 
-## Permissions and browser support
+## How LinguaX chooses the active input source
 
-- **Per-app switching needs no Accessibility permission.**
-- **Per-domain switching requires the Accessibility permission**, because LinguaX reads the active tab's URL.
-- Domain switching works in **Safari, Chrome, Edge, Brave, and Opera**. **Firefox is not supported** for domain switching, because its URL cannot be read.
+Every time the frontmost app or active browser tab changes, LinguaX resolves the target input source in strict specificity order — **Web Rule > App Rule > Default Source**:
 
-## Validation
+```mermaid
+flowchart TD
+    T([App or browser tab changes]) --> B{Supported browser?<br/>Safari · Chrome · Edge · Brave · Opera · Arc}
+    B -- Yes --> D{Exact host matches<br/>a Web Rule?}
+    D -- Yes --> DR[Apply Web Rule]
+    D -- No --> DP{Parent domain matches?<br/>e.g. mail.google.com → google.com}
+    DP -- Yes --> DR
+    DP -- No --> A{App Rule exists?}
+    B -- No --> A
+    A -- Yes --> AR[Apply App Rule]
+    A -- No --> G[Apply Default Source]
+    DR --> S[Switch input source]
+    AR --> S
+    G --> S
+```
 
-1. Switch between two configured non-browser apps and confirm each uses the expected input source.
-2. Switch between two configured browser domains and confirm domain-specific behavior.
+- **Subdomain fallback:** Domain matching strips leading `www.`, checks the exact host first, and falls back to the parent domain (`mail.google.com` → `google.com`).
+- **Fast tab switching:** Safari uses tab-aware switching, and Chromium-based browsers (Chrome, Edge, Brave, Opera, Arc) react via event-driven updates rather than polling.
+
+## Browser support and permissions
+
+| Switching type | Permission required | Supported scope |
+| --- | --- | --- |
+| **App Rules** | None (works without Accessibility) | Any macOS app |
+| **Web Rules** | **Accessibility** (on macOS 27.3+, **System & App Protection Override → Override System Protections**) | **Safari, Chrome, Edge, Brave, Opera, Arc** |
+| **Direct Shortcuts** | **Input Monitoring** (for global shortcut capture) | System-wide |
+
+:::note Firefox limitation
+**Firefox does not support Web Rules** because Firefox does not expose the active tab URL to macOS Accessibility/automation APIs. App-level rules still work for Firefox as a whole.
+:::
+
+## Quick start in two minutes
+
+1. Open **Input Sources** and confirm **Automatic Switching** is turned on under **Source Settings**.
+2. Choose your **Default Source** (most bilingual users pick `ABC` or their primary ASCII keyboard).
+3. Start small: add **two App Rules** (for example, your code editor and your chat app) and **one Web Rule**, then switch between them to confirm everything feels effortless before expanding.
 
 ## Related docs
 
-- [App & Website Rules](/docs/input-source/app-and-website-rules)
-- [Auto Switch Input Source by App and Domain](/docs/input-source/auto-switch-input-source-app-domain-mac)
+- [App & Website Rules](/docs/input-source/app-and-website-rules) — step-by-step configuration, Web Rules, and direct Shortcuts
+- [Multilingual Workflow](/docs/input-source/multilingual-workflow) — real-world CJK / English developer and writer patterns
+- [Auto Switch Input Source by App and Domain](/docs/input-source/auto-switch-input-source-app-domain-mac) — end-to-end bilingual recipe
+- [Permissions on macOS](/docs/troubleshooting/permissions-on-macos) — Accessibility and macOS 27.3 setup

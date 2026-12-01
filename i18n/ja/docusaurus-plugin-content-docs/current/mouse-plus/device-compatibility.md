@@ -1,80 +1,76 @@
 ---
-title: "デバイスの互換性"
+title: "デバイス互換性"
 sidebar_label: "概要"
-description: "Mouse+の対応マウスと認識方式を解説。任意のUSB・Bluetoothマウスの基本機能、23機種の拡張対応、HID++、レシーバー、バッテリー表示を確認できます。"
+description: "LinguaXのmacOSマウス認識仕様。汎用USB/Bluetoothマウスの基本対応、23機種の拡張認識、有線・無線Logitech HID++制御、レシーバーペアリングを解説します。"
 keywords:
-  - "Mac マウス ドライバ不要"
-  - "Logitech HID++ macOS"
-  - "Bluetooth マウス バッテリー"
-  - "Logi Options+ 代替"
+  - Mac マウス ドライバ不要
+  - Logitech HID++ macOS
+  - Bluetooth マウス バッテリー Mac
+  - Logi Options+ 代替 Mac
+  - Logitech レシーバー macOS
 ---
 
-# デバイスの互換性 {#device-compatibility}
+# デバイス互換性
 
-Mouse+の基本機能は、macOSに接続した任意のUSB・Bluetoothマウスで使えます。ドライバやカーネル拡張は不要です。接続・ペアリングするだけで、スクロールやポインタなどを調整できます。
+LinguaX は macOS 上の **あらゆる USB / Bluetooth マウス** で動作します。カーネル拡張、メーカー純正ドライバ、アカウントは一切不要です。マウスを接続またはペアリングするだけですぐにスムーズスクロール、デバイス別 Pointer Speed、標準ボタン割り当てが利用でき、さらに **23の認識済みモデル** では機種別のボタン図やハードウェア制御が解放されます。
 
-## 機種別のMac設定ガイド {#per-model-mac-setup-guides}
+## 3段階の互換性マトリクス
 
-特定の機種を設定したい方は、次のガイドをご覧ください。ペアリング、サイドボタンの活用例、プッシュトゥトークの設定を説明しています。
+| 機能 | Logitech HID++（無線＆有線 G） | VID:PID プロファイル（Logitech 以外） | Universal HID（一覧外の任意マウス） |
+| --- | :---: | :---: | :---: |
+| スムーズスクロール＆縦横独立反転 | 対応 | 対応 | 対応 |
+| デバイス別 Pointer Speed | 対応 | 対応 | 対応 |
+| 標準ボタン（`M`、`S1`、`S2`） | 対応 | 対応 | 対応（クリック系） |
+| 機種別図と拡張スロット（`T`、`SM`、`WL/WR`、`AR`、`G7–G9`） | 対応（機種依存） | 対応（機種依存） | 標準スロットのみ |
+| サムボタン（`T`）長押し | 対応 | — | — |
+| ハードウェア **DPI** ＆ **SmartShift** ホイールモード | 対応 Logitech モデル（Bluetooth、Bolt、Unifying、Lightspeed、有線 G シリーズ） | — | — |
+| バッテリー残量表示 | 対応（HID++ および BLE Battery Service） | BLE Battery Service のみ | BLE Battery Service のみ（有線 USB は対象外） |
 
-- [MX Master 4](/ja/docs/mouse-plus/models/mx-master-4) — 7スロットの基本構成にActions Ring（`AR`）を備えた2025年のフラッグシップ
-- [MX Master 3S](/ja/docs/mouse-plus/models/mx-master-3s)
-- [MX Master 3](/ja/docs/mouse-plus/models/mx-master-3)
-- [MX Anywhere 3S](/ja/docs/mouse-plus/models/mx-anywhere-3s)
-- [MX Anywhere 3](/ja/docs/mouse-plus/models/mx-anywhere-3)
-- [Logitech G Pro X Superlight](/ja/docs/mouse-plus/models/logitech-g-pro-x-superlight)
-- [Logitech G Pro X Superlight 2](/ja/docs/mouse-plus/models/logitech-g-pro-x-superlight-2)
-- [Logi Lift](/ja/docs/mouse-plus/models/logitech-lift)
-- [MX Ergo](/ja/docs/mouse-plus/models/mx-ergo)
+## 23機種の拡張認識 {#any-mouse-plus-enhanced-recognition-for-23-models}
 
-ガイドは順次追加しています。機種ごとのボタンスロットを含む一覧は、[Macマウス互換性データベース](/ja/tools/mouse-compatibility)をご覧ください。
+LinguaX には **23機種** の拡張認識リストが組み込まれています（各モデルの USB ID や設定可能スロットはインタラクティブな **[Mac マウス互換性データベース](/tools/mouse-compatibility)** と直接同期されています）。
 
-## 任意のマウスの基本機能と23機種の拡張認識 {#any-mouse-plus-enhanced-recognition-for-23-models}
+- **Logitech（19機種）：** MX Master、MX Master 2S、MX Master 3、MX Master 3S、MX Master 4、MX Anywhere 2、MX Anywhere 2S、MX Anywhere 3、MX Anywhere 3S、M720 Triathlon、M750、M750 L、M850 L（通常版）、M585 / M590、Lift、POP Mouse、G502 X、G502 HERO、G502 Proteus Spectrum、G305 LIGHTSPEED。
+- **その他ブランド（4機種）：** Microsoft Surface Precision、Razer Viper Ultimate、Razer DeathAdder V3、Apple Magic Mouse 2（自動認識のうえ意図的に非表示 — 後述）。
 
-スムーズスクロール、ポインタ速度、汎用ボタンの割り当ては、任意のUSB・Bluetoothマウスで利用できます。さらに、**23機種**の認識リストに基づき、親指ボタン、スクロールモード、ホイールチルト・親指ホイール、特殊ボタンなどの機種別プロファイルを提供します。使える機能は機種と接続方式によって異なります。
+### 知っておきたい機種別の注意点
 
-認識方式は次の2種類と、それ以外のマウス向けの汎用方式があります。
+- **Logitech M850 L（通常版、PID `0xB049`）：** 設定可能スロットはホイールクリック（`M`）、戻る（`S1`）、進む（`S2`）、上部 DPI／ポインタ速度ボタン（`T`）の4つです。ここでの `T` はサムレストではなく上部ボタンを指します。Business 版は現在の認識リストに含まれておらず、上部 DPI キーの再割り当てはハードウェア DPI 制御とは別扱いです。
+- **G502 X、G502 HERO、G502 Proteus Spectrum：** 名前付き **G7 / G8 / G9** キーを含む9つの設定可能スロットに対応します。有線 USB の G シリーズ（G502 HERO など）も、ボタン取得、スリープ復帰リカバリ、アプリ内ハードウェア **DPI** 調整に対応しています。
+- **G102 LIGHTSYNC：** 現在の23機種リストには含まれていません。基本的なスクロール、Pointer Speed、標準ボタンは Universal HID で動作しますが、本体の DPI キーは既定でファームウェア側が処理するため、直接の再割り当ては保証されません。
+- **Apple Magic Mouse 2：** 割り当て可能なボタンスロットが **0** であり、macOS がマルチタッチ面をネイティブ制御するため、LinguaX が内部認識したうえでデバイス一覧から意図的に非表示にしています。
+- **MX Ergo、G Pro X Superlight、G Pro X Superlight 2：** 23機種リスト外のため **Universal HID** エンジンで動作します（機種固有の拡張スロットなし、スムーズスクロール・Pointer Speed・クリック系のサイドボタン割り当てに対応）。Mac ユーザーが多いため、以下に専用セットアップガイドを掲載しています。
 
-- **HID++プロファイル** — BluetoothやBolt・Unifying・Lightspeedレシーバー経由の対応Logitechマウス。機種・接続方式に応じて、名前付きスロット（S1 / S2 / T / SM / WL / WR）、バッテリー表示、ラチェット／フリースピンの切り替え、機種別の既定値を利用できます。
-- **VID:PIDプロファイル** — USB・Bluetoothの識別子で一致するLogitech以外のマウス。名前付きスロットとクリック型のサイドボタンに対応します。HID++固有の機能はありませんが、標準BLEバッテリーサービスに対応する機種では残量を表示できます。
-- **Universal HID** — 認識リストにないマウス。汎用HIDエンジンで、スムーズスクロール、ポインタ速度、クリック型のサイドボタン割り当てを利用します。
+デバイスは VID:PID および Logitech HID++ / BLE 検査で自動検出されます。未認識の派生モデルが既知のレイアウトと一致する場合は、手動のモデル紐づけオプションも利用できます。
 
-### 対象となる機種 {#which-models-exactly}
+## 機種別 Mac セットアップガイド
 
-**[Macマウス互換性データベース](/ja/tools/mouse-compatibility)**に、認識対象の全23機種、USB ID、設定可能なサイドボタン・親指ボタン・スクロールモードキー・ホイールチルトの構成を掲載しています。データはアプリ内の認識リストから直接生成しています。
+お使いのマウスに合わせたレシピをお探しですか？
 
-**Logitech M850 L（通常版）**では、ホイールクリック、戻る／進むサイドボタン、上部のDPI／ポインタ速度ボタンの4つに機能を割り当てられます。この機種の`T`スロットは上部ボタンを表し、独立した親指ボタンではありません。Business版は今回のプロファイルに含まれません。
+- [MX Master 4](/docs/mouse-plus/models/mx-master-4) — **Actions Ring（`AR`）** を含む8つの設定可能スロット
+- [MX Master 3S](/docs/mouse-plus/models/mx-master-3s) & [MX Master 3](/docs/mouse-plus/models/mx-master-3) — サムボタン（`T`）、サムホイール（`WL/WR`）、MagSpeed（`SM`）を含む7スロット
+- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) & [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3) — MagSpeed（`SM`）付きコンパクト携帯構成
+- [Logi Lift](/docs/mouse-plus/models/logitech-lift) — サイドボタンスクロールと上部 `T` キーを活かすエルゴノミクス縦型構成
+- [Logitech G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight) & [G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2) — G HUB なしの Universal HID セットアップ
+- [MX Ergo](/docs/mouse-plus/models/mx-ergo) — Universal HID でのトラックボール設定
 
-**G502 X、G502 HERO、G502 Proteus Spectrum**には、それぞれ名前付きの**G7 / G8 / G9**ボタンを含む9つの設定可能なスロットがあります。**G102 LIGHTSYNC**は現在、拡張認識リストに含まれません。スムーズスクロール、ポインタ速度、標準ボタンのイベントは汎用HIDエンジンで処理します。DPIボタンは初期状態ではファームウェアが処理するため、直接の割り当ては保証していません。
+## 無線レシーバー、Bluetooth、有線接続
 
-VID:PID照合に加え、Logitech HID++ / BLEの解析と手動の機種指定で認識します。認識後はサイドボタンに既定の割り当てが適用されます。**Clear model binding**で機種の指定を解除して、再認識することもできます。個別ガイドがない機種も、認識対象であれば接続時に既定の割り当てが適用されます。
+LinguaX は Logi Options+ や G HUB を入れずに、すべての Logitech 接続経路に対応します。
 
-例外として、**Magic Mouse 2**は認識リストに含まれますが、設定可能なスロットがなく、デバイス一覧にも表示されません。タッチ面とジェスチャーはmacOSが処理します。**MX Ergo**と2種類の**G Pro X Superlight**には設定ガイドがありますが、認識リストには含まれません。汎用HIDエンジンで基本機能とクリック型のサイドボタンを使い、機種固有のスロットは使いません。
+- **Logi Bolt** — MX Master 3S / 4、MX Anywhere 3S、Lift などで採用されている最新セキュアレシーバー。
+- **Logitech Unifying** — M720、M585 / M590、旧世代 MX モデルに付属するレシーバー。
+- **LIGHTSPEED** — G シリーズ向け低遅延レシーバー（G502 X / G305 は拡張 HID++、G Pro X Superlight / Superlight 2 は Universal HID）。
+- **Bluetooth（BLE）** — 対応 Logitech モデルでのフル HID++ サポート、自動スリープ復帰、ディスプレイスリープ中の省電力一時停止に対応。
+- **有線 USB** — 任意の有線マウスがそのまま動作し、有線 Logitech G シリーズのボタン取得およびハードウェア DPI 調整にも対応。
 
-**リストにない場合も**、汎用HIDエンジンで基本機能を利用できます。機種は順次追加しているため、未掲載の機種はissueでお知らせください。
+メーカー製ソフトを入れずに Logitech Bolt / Unifying レシーバーをペアリング・解除したい場合は、**[ブラウザ版 Logitech ペアリングツール](/tools/pair-logitech-receiver)**（Chrome / Edge 対応）をご利用ください。
 
-## HID++・BLEとバッテリー表示 {#hid--ble-and-battery}
+**23機種リストにないマウスをお使いですか？** そのまま Universal HID 経由でスムーズスクロール、Pointer Speed、クリック系ボタン割り当てが利用できます。機種プロファイルの追加をリクエストされる場合は、機種名と Diagnostics 出力を [hello@linguax.app](mailto:hello@linguax.app) までお送りください。
 
-Bluetooth接続の対応LogitechマウスではHID++を使い、基本クリックに加えて、機種が対応するボタンやジェスチャーを利用できます。イベント駆動の読み取りで遅延を抑えます。バッテリー残量は、標準バッテリーサービスに対応するBLEマウスと、対応Logitech HID++マウスで表示します。有線マウスや一般的なUSBマウスでは残量を取得できません。
+## 関連ドキュメント
 
-## 対応するレシーバーの種類 {#receiver-families-we-cover}
-
-LogitechのワイヤレスレシーバーでもLinguaXを利用できます。拡張機能の対応範囲はマウスと接続方式によって異なります。
-
-- **Bolt** — 主に2021年以降のMXシリーズやビジネス向け機種で使われるレシーバー。
-- **Unifying** — M720、M585/M590、旧世代MXなどに付属する小型レシーバー。
-- **Lightspeed** — G Pro X SuperlightやG502 X Lightspeedなど、Gシリーズ向けの低遅延レシーバー。
-- **Bluetooth** — レシーバーは不要。対応Logitech機種ではBLE経由でHID++を読み取ります。
-
-Logi Options+やG HUBを使わずにレシーバーをペアリングする場合は、[ブラウザ版ペアリングツール](/ja/tools/pair-logitech-receiver)を利用できます。ChromeとEdgeに対応し、ソフトウェアのインストールは不要です。
-
-## Logi Options+との違い {#compared-to-logi-options}
-
-- **アカウント不要。** サインインを求めません。
-- **スリープ復帰に対応。** Bluetoothデバイスは自動復旧します。
-- **約10 MBのネイティブアプリ。** Electronや重いバックグラウンドエージェントを使いません。
-
-## 関連ドキュメント {#related-docs}
-
-- [macOS向けLogi Options+の代替](/ja/docs/comparisons/logi-options-plus-alternative-macos)
-- [Logi Options+なしでMX Master 3Sを設定する](/ja/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)
+- [Mac マウス互換性データベース](/tools/mouse-compatibility)
+- [Pointer Speed とハードウェア DPI](/docs/mouse-plus/fundamentals/pointer-speed)
+- [macOS 向け Logi Options+ 代替ガイド](/docs/comparisons/logi-options-plus-alternative-macos)
+- [MX Master 3S：Logi Options+ なしの Mac 設定](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)

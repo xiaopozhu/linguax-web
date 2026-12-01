@@ -1,76 +1,93 @@
 ---
 title: Setup for Developers
-description: "A developer-focused LinguaX setup — stable pointer, terminal and Space side buttons, coding input source for IDE and terminal, browser domain rules."
+description: "A practical developer setup for LinguaX on macOS — smooth scrolling, per-app overrides, Space & terminal mouse actions, coding IME rules, and AIx."
 keywords:
   - mac mouse setup developers
   - input source switch ide mac
   - developer mouse mapping mac
+  - macos coding mouse shortcuts
 ---
 
-This setup targets development workflows that switch between editor, terminal, browser, and chat. Mouse+ comes first: most of your day is spent navigating and scrolling, so a stable pointer and a few high-value button mappings pay off before any language rules.
+# Setup for Developers
+
+Developers spend all day bouncing between an IDE, a terminal, a browser full of docs and PRs, and team chat. This blueprint configures LinguaX so navigation stays predictable, code editors keep crisp scrolling, and your keyboard never lands in the wrong input source inside a terminal.
+
+## Recommended blueprint at a glance
+
+This four-step progression covers mouse navigation, keyboard helpers, coding IME locks, and optional AIx actions:
 
 ```mermaid
 flowchart TD
-    S([Dev setup]) --> M[Step 1 — Mouse+ Foundation<br/>smooth scroll + pointer speed<br/>+ side buttons: terminal, Space, Back/Forward]
-    M --> E[Step 2 — Editor / Terminal Input Source<br/>coding IME for IDE + terminal]
-    E --> B[Step 3 — Browser Domain Rules<br/>docs / internal tools / AI / issues]
-    B --> C[Step 4 — Chat App Input Source<br/>your communication language]
-    C --> V[Validation loop:<br/>mouse feel + button fires + browser tabs + chat switch]
+    S([Developer workflow]) --> M[1. Mouse: Smooth Scroll + per-app off in IDE/Terminal<br/>+ side buttons for Spaces, Back/Forward, Copy File Path]
+    M --> K[2. Keyboard: Paste presets & AppleScript templates<br/>Copy Current Path / Clear Pasteboard]
+    K --> I[3. Input Sources: ASCII in IDE & Terminal<br/>+ Browser domain rules for Docs / GitHub / Chat]
+    I --> A[4. Optional AIx: Translate docs & Polish PR reviews]
 ```
 
-## Step 1: Mouse+ foundation
+## 1. Configure Mouse for code, diffs, and Spaces
 
-Configure the mouse before anything else.
+Open **Mouse** in the left sidebar:
 
-1. Enable smooth scrolling so code and long documents scroll predictably.
-2. Set a comfortable **Pointer Speed** in **Feel Adjustment**. This per-device slider changes the macOS tracking response; it is not a separate acceleration-off toggle or a hardware DPI control.
-3. Map side buttons to your most repeated developer actions, for example:
-   - open or focus the terminal
-   - switch Space (left/right desktop)
-   - back/forward in the browser or editor history
+1. **Scrolling:** Enable **Smooth Scroll** under **Pointer & Scroll → SMOOTH SCROLL** for comfortable reading in browsers and docs. If you prefer crisp line-by-line scrolling in your IDE or terminal, select that app in **APP SCOPE** and toggle Smooth Scroll **off** for it while keeping global smoothing on everywhere else.
+2. **Pointer Speed & Hardware DPI:** Tune **Pointer Speed** under **Pointer & Scroll → DEVICE** (saved per mouse). On compatible Logitech mice (including wired Logitech G models like G502 HERO), use the separate **DPI** slider right below it to match your display resolution.
+3. **Side-button & gesture recipe:** Start with a minimal, high-frequency layout you can memorize in one afternoon:
 
-On mice with a tilting wheel, the wheel-tilt slots (`WL`/`WR`) can also be mapped — for example to Space switching.
+| Slot & Gesture | Recommended Action | Why it pays off |
+| --- | --- | --- |
+| `S1 · Click` / `S2 · Click` | **Back** / **Forward** | Jump through browser docs, GitHub PRs, and IDE definition history |
+| `S2 · Long Press` (0.5s) | **Developer → Copy File Path** or **Open Terminal Here** | Built-in developer presets with zero scripting required |
+| `T · Drag Left / Right` (or `S1 · Drag`) | **Switch Space Left / Right** | Fluid macOS Space switching between IDE, terminal, and browser |
+| `T · Click` (or `M · Click`) | **Mission Control** | Instant window overview across monitors |
+| `WL / WR` (or thumb wheel) | Horizontal scroll (unmapped default) or **Scroll Left / Right** | Glide across wide code diffs, logs, and spreadsheet tables |
+| `S1 · Modifier Hold` (optional) | **Fn** (for voice dictation) or **Left Command** | Push-to-talk for commit notes / AI prompts, or one-handed `⌘`-click |
 
-## Step 2: Editor / terminal input source
+Use **Test Gestures** on the left to confirm every binding before leaving the Mouse page.
 
-After the mouse feels right, add input-source rules for the apps you live in.
+## 2. Add two high-value Keyboard automations
 
-1. Editor/IDE -> coding input source (usually plain ASCII).
-2. Terminal -> coding input source.
+Open **Keyboard** and click **+ Add** for tasks you repeat across every project:
 
-This keeps typing predictable the moment those apps gain focus.
+- **Paste Preset Text:** Bind a shortcut to common snippets (staging URLs, SQL diagnostics, or boilerplate headers).
+- **Custom Script (AppleScript):** Enable the built-in **Copy Current Path** or **Clear Pasteboard** templates under **Automation** (remember to approve the macOS **Automation** prompt for Finder/System Events on first run).
+- **Standalone Delete (`⌫`) / Forward Delete (`⌦`):** Supported both as triggers and mapped outputs when customizing compact or 65% keyboards.
 
-## Step 3: Browser domain rules
+## 3. Lock down Input Sources for coding
 
-Refine the browser by domain for docs and tools.
+If you work in English plus another language (Chinese, Japanese, Korean, etc.), open **Input Sources**:
 
-Start with domains you visit many times per day:
+1. Turn on **Automatic Switching** in **Source Settings** and set **Default Source** to `ABC` (or your primary ASCII layout).
+2. Add **App Rules** for the apps you never want an IME active in — plus your chat apps:
 
-- documentation sites
-- internal tools
-- AI assistants
-- issue tracking or review systems
+| App | Input Source | Notes |
+| --- | --- | --- |
+| Cursor / VS Code / Xcode / JetBrains IDEs | `ABC` | Prevents accidental IME symbols in code and Vim modes |
+| Ghostty / Terminal / iTerm2 / Warp | `ABC` | Keeps CLI commands clean every time you focus the terminal |
+| WeChat / DingTalk / Slack / Messages | Your communication IME | Ready to reply immediately without toggling |
 
-## Step 4: Chat app input source
+3. Add **Web Rules** for mixed-language browser tabs (works in Safari, Chrome, Edge, Brave, Opera, and Arc — **not Firefox**):
 
-Map your chat app to your communication language input source.
+| Domain | Input Source | How matching behaves |
+| --- | --- | --- |
+| `github.com` | `ABC` | Exact match + subdomains like `gist.github.com` via parent-domain fallback |
+| `localhost` | `ABC` | Keeps local dev previews in ASCII |
+| Internal wiki / team issue tracker | Your team language | Overrides your browser's default App Rule automatically |
 
-## Validation loop
+4. Optional: bind direct layout jumps in **Input Sources → Shortcuts** for the rare tab where you write in both languages.
 
-1. Confirm mouse behavior feels stable in IDE, terminal, and browser.
-2. Trigger your mapped side-button actions and confirm they fire.
-3. Switch the browser between two mapped domains.
-4. Switch between browser and chat app and confirm input is correct.
+## 4. Optional: pair AIx with PRs and docs
 
-## Maintenance guidance
+If you read foreign-language documentation or write English PR descriptions and issue updates, open **AIx → Actions** and pin **Translate** (set to **Automatic**) and **Polish** to the top of your quick menu. Exclude terminal apps in **AIx → Service** so selecting log lines never pops up the menu.
 
-- avoid duplicate overlapping rules
-- keep domain rules explicit
-- clean stale rules regularly
+## Five-minute verification
+
+1. Scroll a long webpage (smooth) and your IDE (crisp if overridden).
+2. Trigger each mapped side button and verify Spaces switching and Back/Forward.
+3. Bounce between IDE → browser doc tab → team chat app and confirm your input source follows every transition.
 
 ## Related docs
 
-- [Mouse+ Overview](/docs/mouse-plus/overview)
+- [App-Scoped Overrides](/docs/mouse-plus/fundamentals/app-scoped-overrides)
+- [Shortcuts & Hotkeys](/docs/concepts/shortcut-and-hotkeys)
+- [AppleScript & Apple Shortcuts](/docs/keyboard/applescript-and-shortcuts)
 - [App & Website Rules](/docs/input-source/app-and-website-rules)
-- [Multilingual Workflow](/docs/input-source/multilingual-workflow)
-- [Common Issues](/docs/troubleshooting/common-issues)
+- [AIx Text Actions](/docs/aix/overview)

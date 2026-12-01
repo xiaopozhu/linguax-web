@@ -1,7 +1,7 @@
 ---
 id: mx-master-3s
 title: "MX Master 3S on Mac: Button Mapping"
-description: "The MX Master 3S has seven mappable inputs, but macOS and Logi Options+ leave most on the table. Here's how to unlock all of them with LinguaX."
+description: "The MX Master 3S has 7 configurable slots on Mac. Map side buttons, thumb button, thumb wheel, and Modifier Hold push-to-talk with LinguaX — no Options+."
 sidebar_label: MX Master 3S
 keywords:
   - mx master 3s mac
@@ -29,7 +29,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
           name: 'Does the MX Master 3S work on macOS without Logi Options+?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. macOS recognises the MX Master 3S as a standard HID mouse out of the box for basic movement and clicking. LinguaX adds proper side-button, thumb-button, and Scroll Mode support without any Logitech account or background service.',
+            text: 'Yes. macOS recognises the MX Master 3S as a standard HID mouse out of the box for movement and primary clicking. LinguaX adds side-button, Thumb-button, thumb-wheel (WL/WR), Scroll Mode, and hardware DPI support without a Logitech account or Electron background service.',
           },
         },
         {
@@ -37,7 +37,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
           name: 'Can I run LinguaX alongside Logi Options+ on the same Mac?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes, but you should assign each button in only one tool. If both try to bind the same input, whichever loads last wins and behaviour becomes unpredictable. Most MX Master 3S owners on macOS uninstall Options+ once LinguaX is doing the mapping.',
+            text: 'Yes, but you should assign each button in only one tool. If both try to bind the same input, whichever loads last wins and behaviour becomes unpredictable. Most MX Master 3S owners on macOS uninstall Options+ once LinguaX is handling their mapping and DPI.',
           },
         },
         {
@@ -45,7 +45,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
           name: 'Bluetooth or Bolt receiver — which is better for the MX Master 3S on Mac?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'For a single Mac, Bluetooth is simpler and fine. If you switch between multiple computers or want more reliable sleep/wake recovery, the Bolt receiver is more predictable. LinguaX supports full HID++ over both connections.',
+            text: 'For a single Mac, Bluetooth is simpler and works well. If you switch between multiple computers or want more predictable sleep/wake recovery, the Bolt receiver is often steadier. LinguaX supports full HID++ over both connections.',
           },
         },
         {
@@ -53,7 +53,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
           name: 'How many devices can I pair to one Bolt receiver?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'A Bolt receiver has six pairing slots. If you buy a second MX Master 3S or add a keyboard and hit the limit, unpair an unused device first — LinguaX\'s in-browser pairing tool can unpair as well as pair, no Logitech software required.',
+            text: 'A Bolt receiver has six pairing slots. If you buy a second MX Master 3S or add a keyboard and hit the limit, unpair an unused device first — LinguaX\'s in-browser pairing tool can unpair as well as pair in Chrome or Edge, no Logitech software required.',
           },
         },
       ],
@@ -63,7 +63,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # MX Master 3S on Mac — Full Control with LinguaX
 
-The MX Master 3S has seven mappable inputs — Side 1, Side 2, Wheel Tilt Left, Wheel Tilt Right, the Thumb button, the Scroll Mode key, and the Wheel click. On macOS, Logi Options+ gives you a shallow subset of that surface. LinguaX gives you all of it, plus per-app overrides, gesture-based Spaces switching, and push-to-talk on the Thumb button.
+The MX Master 3S has **7 configurable slots** — Side 1 (`S1`), Side 2 (`S2`), Thumb button (`T`), Wheel click (`M`), Scroll Mode (`SM`), and Thumb Wheel Left / Right (`WL` / `WR`), while primary Left and Right clicks remain standard macOS inputs. With LinguaX, you can configure all 7 slots over HID++, adjust hardware DPI, add per-app overrides, and turn the Thumb button into a zero-latency push-to-talk key — without Logi Options+.
 
 <PairingWidget receiverHint="bolt" />
 
@@ -78,101 +78,107 @@ The MX Master 3S has seven mappable inputs — Side 1, Side 2, Wheel Tilt Left, 
 
 ## What you can actually map on the MX Master 3S
 
-LinguaX exposes every input on the 3S as a named slot, so recipes work the same across devices in the same family. On this mouse you get:
+LinguaX exposes every configurable input on the 3S as a named slot, so recipes work consistently across devices in the same family:
 
-- **Side 1 / Side 2** — the two thumb-side buttons. Default is Back / Forward. Bind them to anything a keyboard shortcut can reach.
-- **T (Thumb button)** — the flat button behind the thumb rest, called "Gesture button" in Logitech marketing. Supports click, double-click, long-press, and four-directional swipe.
-- **WL / WR (Wheel Tilt Left / Right)** — press the scroll wheel sideways. macOS only reads these as horizontal scroll; LinguaX reads them as discrete buttons with their own gestures.
-- **SM (Scroll Mode)** — the small button behind the wheel that switches between ratchet and free-spin MagSpeed modes. LinguaX lets that button carry a second action while still toggling wheel mode.
-- **Wheel click** — the middle button. Most people leave this alone; you can bind gestures to it too.
+- **`S1` / `S2` (Side 1 / Side 2)** — the two thumb-side buttons (default Back / Forward). Support Click, Double-Click, 0.5s Long Press, four-directional Drag, and Modifier Hold.
+- **`T` (Thumb button)** — the flat button on the thumb rest, called "Gesture button" in Logitech marketing. Supports Click, Double-Click, 0.5s Long Press (via HID++), four-directional Drag, and Modifier Hold.
+- **`WL` / `WR` (Thumb Wheel Left / Right)** — the horizontal thumb wheel above the side buttons (not a tilting main wheel). LinguaX can bind left and right ticks as **Click** actions (**Click only** — double-click, long press, and directional drag do not apply to `WL`/`WR`). Leave `WL`/`WR` unmapped to keep normal horizontal scrolling.
+- **`SM` (Scroll Mode)** — the small button behind the wheel that switches between ratchet and free-spin MagSpeed modes. You can remap `SM` or bind LinguaX's dedicated **Toggle Scroll Wheel Mode** action to any slot.
+- **`M` (Wheel click)** — the middle button, with the full gesture set.
 
-Every one of those slots supports multiple gesture types (click / double-click / long-press / directional swipe), so a single physical button can hold three or four distinct actions without becoming ambiguous. That's covered in depth in [Gesture Mapping](/docs/mouse-plus/fundamentals/gesture-mapping).
+Every standard button slot (`S1`, `S2`, `T`, `M`, `SM`) supports Click, Double-Click, 0.5s Long Press, four-directional Drag (`Release` / `Threshold` / `Interval` trigger modes), and Modifier Hold, while `WL`/`WR` supports Click only. See [Gesture Mapping](/docs/mouse-plus/fundamentals/gesture-mapping) and [Button & Side-Button Mapping](/docs/mouse-plus/fundamentals/button-mapping).
 
-## What Options+ can't do here
+## Why Mac users choose LinguaX over Options+
 
-If you've only used Logi Options+ on macOS, the gap is roughly:
+If you've been using Logi Options+ on macOS, here is what changes when you switch to LinguaX:
 
-- **Push-to-talk.** Options+ has no concept of "hold to speak, release to stop." LinguaX's long-press gesture on the Thumb button is a full physical PTT switch for Superwhisper, Wispr Flow, Zoom, Discord, or the built-in macOS dictation.
-- **Directional swipe gestures.** Options+ can fire a shortcut on button press. It can't fire different shortcuts depending on which way you swipe the button. LinguaX turns swipe-left / swipe-right / swipe-up / swipe-down on the Thumb button into four independent actions with an on-screen indicator.
-- **Per-app overrides that actually stick.** Options+ requires the target app to be actively supported; LinguaX applies overrides by bundle ID, so a mapping like "in Zoom, Thumb = mute" works whether Zoom is officially recognised or not. See [App-scoped Overrides](/docs/mouse-plus/fundamentals/app-scoped-overrides).
-- **Modifier-hold on a mouse button.** LinguaX can treat Side 1 as "held Cmd" while pressed, so Cmd+click flows work one-handed.
-- **No account, no background service.** Options+ pesters you to sign in and runs an Electron process constantly. LinguaX is ~10 MB, native, and stores no cloud state.
+- **Zero-latency push-to-talk via Modifier Hold.** **Modifier Hold** injects `Fn (Globe)` or a chosen Left/Right `Command`, `Control`, `Shift`, or `Option` key the instant you press the button and releases as soon as you let go — built for voice typing tools like macOS Dictation, Typeless, Wispr Flow, and superwhisper, or one-handed `⌘`-click workflows.
+- **Four-directional Drag on every standard button.** While Options+ centres gesture drags on the thumb button, LinguaX brings four-directional Drag (`Release`, `Threshold`, and `Interval` trigger modes) with an on-screen indicator to `T`, `S1`, `S2`, `M`, and `SM`.
+- **Per-app overrides by bundle ID.** In **Mouse → APP SCOPE**, override specific buttons or toggle Smooth Scrolling per app using bundle IDs — whether or not the target app has a vendor profile. See [App-Scoped Overrides](/docs/mouse-plus/fundamentals/app-scoped-overrides).
+- **Hardware DPI and SmartShift without Options+.** Adjust hardware **DPI** directly in **Mouse → Pointer & Scroll → DEVICE** (restored automatically after sleep or reconnect) and use **Toggle Scroll Wheel Mode** to switch ratchet and free-spin modes.
+- **Lightweight native app, optional iCloud sync.** ~10 MB native macOS app (versus Electron-based vendor suites), with no Logitech account and no behavioral telemetry. Sync settings across Macs via optional **iCloud (CloudKit)** sync or transfer mouse configs via **Import / Export** — alongside independent **Keyboard**, **Input Sources**, and **AIx** modules if you want them.
 
 For a broader comparison see [Logi Options+ Alternative for macOS](/docs/comparisons/logi-options-plus-alternative-macos).
 
 ## Three ready-to-copy setups
 
-### 1. Push-to-talk on the Thumb button
+### 1. Push-to-talk on the Thumb button (`T`)
 
-The Thumb button on the 3S sits exactly where a mechanical PTT switch would go on a headset. The long-press gesture with a 200 ms threshold turns it into one:
+The Thumb button on the 3S sits right where a mechanical PTT switch belongs. **Modifier Hold** makes it instantaneous on press and release (exclusive to that button so there is no 0.5s wait):
 
-1. In Mouse+, pick your MX Master 3S from the device list
-2. Assign `T long-press` → **Hold** the keyboard shortcut your voice tool uses (Superwhisper's default is `Fn`; Wispr Flow uses `⌥`; Zoom's PTT is `Space` when muted)
-3. Optionally assign `T click` to a short "quick capture" note action so a single tap does something too
+1. Open **Mouse** in the left sidebar and pick your MX Master 3S from the device list.
+2. On the `T` slot, select **Modifier Hold** → **Fn (Globe)** (recommended for macOS Dictation, Typeless, superwhisper, and Wispr Flow) or **Right Option** (common for Wispr Flow and superwhisper).
+3. Need a mute toggle in Zoom or Discord? Because Modifier Hold supports modifier keys only (not regular keys like `Space`), bind `Click → Keyboard Shortcut` on another slot (or inside an App Scope override for Zoom).
 
 Full setup with app choices is in [Push-to-Talk on Mac Without a Keyboard](/docs/push-to-talk/push-to-talk-voice-typing-mac).
 
-### 2. Switch macOS Spaces with a side-button swipe
+### 2. Switch macOS Spaces with a side-button drag
 
-The MX Master 3S sits at the perfect angle for horizontal thumb swipes. Bind swipe gestures on Side 1 to Mission Control's Space navigation:
+The MX Master 3S sits at a natural angle for horizontal thumb drags. Bind drag gestures on `S1` to macOS Space navigation:
 
-- `Side 1 swipe-left` → `⌃ ←`  (Space left)
-- `Side 1 swipe-right` → `⌃ →`  (Space right)
-- `Side 1 click` → Back (keep the default click action so you don't lose Back navigation)
+- `S1 · Drag Left` → **Switch Space Left** (`Release` mode)
+- `S1 · Drag Right` → **Switch Space Right** (`Release` mode)
+- `S1 · Click` → Back (keep the default click action so you don't lose Back navigation)
 
-Now you're switching between four Spaces with a flick of the thumb, without ever leaving the mouse for the trackpad.
+Now you can glide between Spaces with a quick thumb movement, without reaching for the trackpad.
 
-### 3. App-scoped input source switching
+### 3. App-scoped overrides for design & code (`S2` + Trackpad Zoom)
 
-If you write in multiple languages and hate remembering which input source is active, bind `WL` and `WR` (Wheel Tilt) to switch input sources, then scope it per app:
+Use **Mouse → APP SCOPE** to make `S2` adapt to your frontmost app while leaving `WL`/`WR` free for horizontal thumb-wheel scrolling:
 
-- Global: `WL` → English input source; `WR` → your other input source
-- In Slack / Messages / any chat app: `WL` → English; `WR` → primary chat language
-- In your code editor: `WL` and `WR` do nothing (avoid accidental toggles while horizontal-scrolling in wide tables)
+- **Global:** `S2 · Click` → Forward; `S2 · Long Press` (0.5s) → **Toggle Scroll Wheel Mode** (or area screenshot `⌘ ⇧ 4`)
+- **In Figma / Preview / PDF readers:** `S2` → **Gestures & Scrolling → Trackpad Zoom** (hold `S2` and roll the wheel to zoom smoothly)
+- **In VS Code / Xcode:** `S2 · Click` → **Developer → Copy File Path** (and in browsers, bind **Inspect Element**)
 
-Full walkthrough: [Auto-switch input source by app or domain on Mac](/docs/input-source/auto-switch-input-source-app-domain-mac).
+Looking for automatic or hotkey-driven language switching across apps and websites? LinguaX handles that in its separate **Input Sources** module (**App Rules**, **Web Rules**, and **Shortcuts**): [Auto-switch input source by app or domain on Mac](/docs/input-source/auto-switch-input-source-app-domain-mac).
 
 ## Setup in three minutes
 
 1. **Install LinguaX.** Download the ~10 MB build from [Installation](/docs/getting-started/installation) and drag it to Applications.
-2. **Connect the MX Master 3S.** Either pair over Bluetooth in System Settings, or plug in a Bolt receiver. New Bolt receiver? Use the [in-browser pairing tool](/tools/pair-logitech-receiver) — no Options+ install required.
-3. **Open Mouse+.** LinguaX picks up the 3S automatically and shows its named slots.
-4. **Apply a recipe.** Start with one of the three above; refine over the next few sessions.
+2. **Connect the MX Master 3S.** Pair over Bluetooth in System Settings, or plug in a Bolt receiver. New Bolt receiver? Use the [in-browser pairing tool](/tools/pair-logitech-receiver) — no Options+ install required.
+3. **Open Mouse in the left sidebar.** LinguaX detects the 3S automatically and shows its 7 configurable slots.
+4. **Apply a recipe.** Start with one of the three above and verify the feel with **Test Gestures**.
 
-The first-run walkthrough in [First Run](/docs/getting-started/first-run) covers the accessibility permission prompts macOS shows the first time.
+The first-run walkthrough in [First Run](/docs/getting-started/first-run) covers the Accessibility and Input Monitoring permission prompts macOS shows the first time.
 
 ## Compatibility notes
 
-- **Firmware:** LinguaX reads HID++ 2.0 from any 3S firmware version Logitech has shipped.
-- **Battery reading:** Shown in the tray for both Bluetooth and Bolt connections.
-- **Sleep / wake:** The 3S reconnects automatically after macOS sleep; LinguaX re-applies mappings without a manual reload.
-- **Multiple Macs:** The 3S's Easy-Switch button lets you toggle between three paired hosts; LinguaX keeps a separate profile per host.
+- **Firmware:** LinguaX reads HID++ 2.0 from MX Master 3S firmware over Bluetooth and Bolt.
+- **Hardware DPI & SmartShift:** Hardware **DPI** (up to 8000) is adjustable in **Mouse → Pointer & Scroll → DEVICE** and restored automatically after sleep/reconnect; **Toggle Scroll Wheel Mode** is built into the action picker.
+- **Battery reading:** Shown over both Bluetooth (BLE) and Bolt connections.
+- **Sleep / wake:** The 3S reconnects automatically after macOS sleep; LinguaX re-applies mappings and DPI without manual intervention.
+- **Multiple Macs (Easy-Switch):** The 3S's Easy-Switch button toggles between up to three paired hosts. On each Mac, LinguaX can either run independently or sync settings automatically via optional **iCloud (CloudKit)** sync (plus manual **Import / Export** for mouse mappings).
 
-## FAQ
+## Frequently asked questions
 
-**Does the MX Master 3S work on macOS without Logi Options+?**
-Yes. macOS recognises the 3S as a standard HID mouse out of the box for movement and clicking. LinguaX adds proper side-button, Thumb-button, and Scroll Mode support without any Logitech account or background service.
+### Does the MX Master 3S work on macOS without Logi Options+?
 
-**Can I run LinguaX alongside Logi Options+ on the same Mac?**
-Yes, but assign each button in only one tool. If both bind the same input, whichever loads last wins and behaviour becomes unpredictable. Most 3S owners on macOS uninstall Options+ once LinguaX is doing the mapping.
+Yes. macOS recognises the MX Master 3S as a standard HID mouse out of the box for movement and primary clicking. LinguaX adds side-button, Thumb-button, thumb-wheel (`WL`/`WR`), Scroll Mode, and hardware DPI support without a Logitech account or Electron background service.
 
-**Bluetooth or Bolt receiver — which is better on Mac?**
-For a single Mac, Bluetooth is simpler. If you switch between multiple computers or want cleaner sleep/wake recovery, the Bolt receiver is more predictable. LinguaX supports full HID++ over both.
+### Can I run LinguaX alongside Logi Options+ on the same Mac?
 
-**How many devices can I pair to one Bolt receiver?**
-Six slots per receiver. Hit the limit and you'll need to unpair an unused device — LinguaX's [in-browser pairing tool](/tools/pair-logitech-receiver) can unpair as well as pair, no Logitech software required.
+Yes, but assign each button in only one tool. If both try to bind the same input, whichever loads last wins and behaviour becomes unpredictable. Most MX Master 3S owners on macOS uninstall Options+ once LinguaX is handling their mapping and DPI.
+
+### Bluetooth or Bolt receiver — which is better for the MX Master 3S on Mac?
+
+For a single Mac, Bluetooth is simpler and works well. If you switch between multiple computers or want more predictable sleep/wake recovery, the Bolt receiver is often steadier. LinguaX supports full HID++ over both connections.
+
+### How many devices can I pair to one Bolt receiver?
+
+A Bolt receiver has six pairing slots. If you buy a second MX Master 3S or add a keyboard and hit the limit, unpair an unused device first — LinguaX's [in-browser pairing tool](/tools/pair-logitech-receiver) can unpair as well as pair in Chrome or Edge, no Logitech software required.
 
 ## Get started
 
-LinguaX is a free download with a **30-day trial** — no account, no telemetry. If it fits, it is a **$9.9 one-time purchase covering 3 devices** (no subscription).
+LinguaX is a free download with a **30-day trial** — no account and no behavioral telemetry. If it fits, it is a **$9.9 one-time purchase covering 3 devices** (no subscription).
 
 **[Download LinguaX](/download)** and set up your MX Master 3S free for 30 days.
 
-## Related pages
+## Related docs
 
 - **Already running Logi Options+?** See the [MX Master 3S migration guide](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options) for how to uninstall cleanly and move mappings across.
-- **New to side-button mapping?** Read [How to Map Mouse Side Buttons on macOS](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos) for a brand-agnostic walkthrough of the gesture set and per-app overrides.
-- [MX Master 3](/docs/mouse-plus/models/mx-master-3) — the previous-generation model. Same button layout; slightly louder wheel and no 8000-DPI tracking.
-- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) — smaller sibling for travel. Fewer buttons, but the Thumb-slot recipes above still apply.
-- [Logi Lift](/docs/mouse-plus/models/logitech-lift) — ergonomic vertical option that shares LinguaX's Thumb and Side handling.
+- **New to side-button mapping?** Read [How to Map Mouse Side Buttons on macOS](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos) for a brand-agnostic walkthrough of gestures and per-app overrides.
+- [MX Master 4](/docs/mouse-plus/models/mx-master-4) — flagship generation with 8 configurable slots, adding the index-finger Actions Ring (`AR`).
+- [MX Master 3](/docs/mouse-plus/models/mx-master-3) — the previous-generation model. Same 7-slot layout and MagSpeed wheel; standard tactile clicks (instead of Quiet Clicks) and 4000 max DPI.
+- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) — smaller sibling for travel. Four configurable slots (`S1`, `S2`, `M`, `SM`) with no Thumb button or thumb wheel — side-button recipes transfer directly.
+- [Logi Lift](/docs/mouse-plus/models/logitech-lift) — ergonomic vertical mouse with side-button scrolling (note: on Lift, the `T` slot is the top DPI / pointer-speed button rather than a thumb-rest button).
 - All supported models: [Compatible Models overview](/docs/mouse-plus/device-compatibility).

@@ -1,99 +1,99 @@
 ---
-title: "Macでマウスのスクロールがカクつく原因と直し方【2026年版】"
-description: "Mac で第三者マウスのスクロールが一段ずつカクつく問題を LinguaX のスムーズスクロールで修正。Min Step / Speed Gain / Duration の 3 段細調整、App 別 ON/OFF、ネイティブ 10MB、どのブランドのマウスにも対応。"
+title: "Mac でカクつくマウススクロールを直す"
+description: "macOSでカクつくサードパーティ製マウスのスクロールをLinguaXで改善。Min Step・Speed Gain・Durationの調整、アプリ別オン/オフ、修飾キー一時解除を解説します。"
+image: /img/linguax-smooth-scroll.jpg
 keywords:
-  - Mac マウス スクロール カクカク
-  - Mac マウス スムーズスクロール
-  - サードパーティマウス スクロール Mac
-  - ロジクール マウス スクロール Mac
-  - macOS スムーズスクロール
-  - Mac マウス スクロール 一段ずつ
-  - Mos Mac 代替
-  - Mac ホイール ガクガク
-  - MacBook マウス スクロール カクつき
-  - Mac マウス 滑らかにスクロール
-  - スムーズスクロール 有効にする方法 Mac
-  - スムーズスクロール やり方 Mac
-  - Chrome スムーズスクロール Mac
+  - Mac マウス スクロール カクつく
+  - macOS スムーズスクロール サードパーティマウス
+  - マウス スクロール ガクガク 解決 Mac
+  - Logitech マウス スクロール カクつき Mac
+  - 非Appleマウス スムーズスクロール Mac
 ---
 
-# Mac マウスのスクロールがカクつく？第三者マウスをスムーズにする方法
+import Head from '@docusaurus/Head';
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
-普通の**第三者マウス**（ロジクール、Razer、キーボード系メーカーのマウス）を Mac につなぐと、スクロールが**一段ずつジャンプする**ことに気づきます。長いページや長文ドキュメントをスクロールすると目も手も疲れる。錯覚ではありません——これが macOS のサードパーティマウスのホイールに対する標準動作です。
+export const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'macOS でカクつくマウススクロールを直す方法',
+  description: 'LinguaX を使って任意のサードパーティ製ホイールマウスでスムーズスクロールを有効にし、Min Step・Speed Gain・Duration を1つずつ調整する手順です。',
+  totalTime: 'PT5M',
+  step: [
+    {'@type': 'HowToStep', name: 'LinguaX をインストールして権限を許可する', text: '約10MBのネイティブMacアプリ LinguaX をインストールし、General → Permissions で Accessibility と Input Monitoring を許可します。'},
+    {'@type': 'HowToStep', name: 'Mouse → Pointer & Scroll で Smooth Scroll を有効にする', text: 'Mouse ワークスペースを開き、スライダーを触る前にまず SMOOTH SCROLL → Enabled をオンにします。'},
+    {'@type': 'HowToStep', name: 'ブラウザ・エディタ・PDF で既定値を試す', text: 'ブラウザ、コードエディタ、PDF やドキュメントビューアで数分間スクロールし、既定値（33.6 / 2.70 / 4.35）の感触を確認します。'},
+    {'@type': 'HowToStep', name: 'スライダーを1つずつ調整するかアプリ別オフを設定する', text: 'Min Step、Speed Gain、Duration を1つずつ微調整します。コードエディタなど特定のアプリだけ生のスクロールを好む場合は、APP SCOPE でそのアプリのみ Smooth Scroll をオフにします。'}
+  ]
+};
 
-Mac のトラックパッドがなめらかに動くのは、macOS が**トラックパッド専用のピクセル単位スムーズスクロール**を用意しているからです。USB / Bluetooth のマウスをつなぐと、システムは「離散的な行スクロール」に戻り、1 ノッチで数行ジャンプします。
+<Head>
+  <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
+</Head>
 
-## なぜカクつくのか
+# Mac でカクつくマウススクロールを直す
 
-- macOS は第三者マウスのホイール入力を**離散的な「ノッチ（notch）」**として扱い、連続的な移動として扱わない。
-- スムージングがないため、1 ノッチで数行を一気に飛ばす → 見た目にカクつき・振動になる。
-- App ごとに反応が違うので、同じマウスでも **Safari / Chrome、Xcode / VS Code、PDF ビューア** で手触りが変わる。
+サードパーティ製マウスのスクロールが macOS 上で飛ぶようにカクついても、マウス本体の故障ではありません。macOS は標準ホイールノッチを連続移動ではなく離散的な行ジャンプとして扱い、ピクセル単位の滑らかな慣性スクロールを Apple のトラックパッドと Magic Mouse 専用にしているためです。
 
-**macOS のシステム設定にはサードパーティマウス用のスムーズスクロール項目がない**ので、スクロールイベントを傍受してスムーズなカーブで再生する軽量ユーティリティを使うのが実際的な解決策です。
+LinguaX はマウスホイールイベントをローカルで受け取り、調整可能な減衰カーブに沿って滑らかに再生します。MacBook のトラックパッドには一切影響せず、ズーム操作のために修飾キー（`⌘`、`⌥`、`⌃`、`⇧`、`Fn`）を押している間は自動でスムーズスクロールが一時停止します。
 
-## LinguaX のスムーズスクロールで修正
+## ステップバイステップの設定手順
 
-LinguaX はネイティブな Mac アプリ（約 10MB、Electron なし、アカウント不要）で、マウスホイールの信号を書き換えます。核となるのは 3 段の細調整：
+1. LinguaX をインストールし、**General → Permissions** で **Accessibility** と **Input Monitoring** を許可します（macOS 27.3 以降の場合は[macOS の権限設定](/docs/troubleshooting/permissions-on-macos#macos-27-3)を参照してください）。
+2. 左サイドバーで **Mouse** を開き、右側の **Pointer & Scroll → SMOOTH SCROLL** を確認します。
+3. **Enabled** をオンにし、スライダーを動かす前にまず既定値（**Min Step `33.6`**、**Speed Gain `2.70`**、**Duration `4.35`**）をブラウザとエディタで試します。
+4. 調整するときは **スライダーを1つずつ** 動かし、2〜3分試して違いを確かめます。いつでも **Reset Defaults** でやり直せます。
 
-- **Min Step（最小ステップ）**——1 スクロールあたりの最小移動距離（デフォルト 33.6）。
-- **Speed Gain（速度ゲイン）**——連続スクロール時の加速度（デフォルト 2.70）。
-- **Duration（持続時間）**——1 スクロールごとのイージング時間（デフォルト 4.35）。
+<ThemedImage
+  alt={"Smooth Scroll Enabled トグル、Min Step、Speed Gain、Duration スライダー、Reverse Vertical / Reverse Horizontal を表示した LinguaX Pointer & Scroll パネル"}
+  sources={{
+    light: useBaseUrl('/img/linguax-smooth-scroll.jpg'),
+    dark: useBaseUrl('/img/linguax-smooth-scroll-dark.jpg'),
+  }}
+  width="420"
+/>
 
-重要：**マウスホイールにだけ作用**し、トラックパッドの自然な滑らかさには手を出しません。さらにスムーズスクロールは **App ごとに ON/OFF** できます——ブラウザでは速く弾ませたい、コードエディタでは精密に位置決めしたい、それぞれ独立して設定できます。（3 段スライダーはグローバル、ON/OFF のみ App 別。）
+## ホイールタイプ別の初期プリセット目安
 
-## 設定手順
+| マウスホイールの種類 | Min Step | Speed Gain | Duration | 向いている理由 |
+| --- | :---: | :---: | :---: | --- |
+| **一般的なノッチ付きオフィス／ゲーミングホイール** | `33.6`（既定） | `2.70` | `4.35` | 粗い刻みをバランスの良いトラックパッド風の滑らかさに変換 |
+| **Logitech MagSpeed（ラチェットモード）** | `28.0` – `35.0` | `2.4` – `2.8` | `3.5` – `4.2` | 軽いノッチのキレを保ちながらオーバーシュートを抑制 |
+| **コーディング重視（余韻少なめ）** | `24.0` – `30.0` | `2.0` – `2.4` | `2.5` – `3.2` | 狙った行でピタッと止まりやすい |
 
-1. LinguaX をインストールし、初回起動時に**アクセシビリティ**権限を付与。
-2. **Mouse+** を開き、まず**スムーズスクロールだけ**をオンにする。他はいじらない。
-3. **ブラウザ、コードエディタ、PDF/長い画像ビューア**の 3 シーンでそれぞれ 1–2 分試す。
-4. **一度に 1 段だけ調整**：先に Min Step、次に Speed Gain、最後に Duration。1 段調整後 2–3 分様子を見る。明らかに良くなれば残す、そうでなければデフォルトに戻す。
+> Xcode、VS Code、リモートデスクトップクライアントなど特定の1アプリだけ1行単位のきびきびしたスクロールにしたい場合は、**Mouse → APP SCOPE** でそのアプリを選び、そのアプリだけ **Smooth Scroll** をオフにしてください。3つのスライダーはグローバル設定のまま、オン／オフだけをアプリ別に切り替えられます。
 
-一度に複数段調整すると、どの値が効いているか分からなくなります——一番よくある落とし穴。
+## 横スクロールとズーム
 
-## それでもカクつく場合、まず 3 つ確認
+- **修飾キーでのズームは正確さを維持：** `⌘`、`⌥`、`⌃`、`⇧`、`Fn` のいずれかを押しながらスクロールすると、LinguaX は一時的に生ホイールイベントをそのまま通過させます。
+- **横スクロール：** 対応 Logitech マウスのサムホイールやチルトホイールも滑らかに横スクロールします（カスタム割り当てのないチルトホイールは倒し続けると連続スクロールします）。
 
-- **複数のマウスユーティリティを同時に動かさない。** Mos、SteerMouse、Logi Options+、BetterMouse などを終了し、LinguaX 単独で再テスト。複数がスクロールイベントを傍受すると打ち合いになりフレーム落ちやイベント欠落が起きます。
-- **App 別上書きは必要な場所だけに使う。** グローバルで自分に合った基準を保ち、本当に別の手触りが必要な App（動画編集ソフトなど）だけ個別上書き。
-- **App を再起動してもう一度試す。** 一部の App は起動時にしかスクロールイベント設定を読まないため、変更後 relaunch すると安定します。
+## それでもスクロールに違和感がある場合
 
-## ほとんどのユーザーへの推奨基準
+```mermaid
+flowchart TD
+    S(["Smooth Scroll をオンにしてもまだカクつく？"]) --> Q1{"別のマウスユーティリティが起動中？<br/>Mos / LinearMouse / MMF / BetterMouse / Options+"}
+    Q1 -- はい --> QT["他ツールを終了するか Input Monitoring を取り消す<br/>スクロールエンジンは1つに絞る"]
+    Q1 -- いいえ --> Q2{"特定の1アプリだけ違和感がある？"}
+    Q2 -- はい --> OV["APP SCOPE で対象アプリを選び<br/>Smooth Scroll をオフにする"]
+    Q2 -- いいえ --> Q3{"スライダーを極端に動かしすぎた？"}
+    Q3 -- はい --> RE["Reset Defaults をクリック<br/>33.6 / 2.70 / 4.35 から1つずつ調整"]
+    Q3 -- いいえ --> LG["General → Support →<br/>Diagnostics Center でログを書き出す"]
+```
 
-- スムーズスクロールを有効化。
-- Min Step / Speed Gain / Duration はデフォルト（33.6 / 2.70 / 4.35）のまま、違和感があれば動かす。
-- App 別上書きは最小限、本当にカクつく 1–2 個の App だけ。
+生ホイール入力とスムーズ補間の挙動をリアルタイムで見比べたい場合は、ブラウザ上で動く[マウススクロールテスト](/tools/mouse-scroll-test)をお試しください。
 
-LinguaX は **Mac のスリープ / 復帰後**もスムーズスクロールを自動復元します。毎日手動でオンし直す必要はありません。
+## はじめる
 
-## よくある質問
+LinguaX はアカウント登録・行動テレメトリなしの **30日間無料トライアル** で試せます。気に入れば **3台まで使える $9.9 一括払い**（サブスクリプションなし）で購入できます。
 
-### 特定のマウスにしか効きませんか？
-
-いいえ。**USB / Bluetooth のどのマウス**でも動作、ドライバは不要です。認識される Logitech モデル（MX Master シリーズ、MX Anywhere、G502 X、M720、M585 など）ではデフォルトマッピングの最適化が追加されます。
-
-### トラックパッドに影響しますか？
-
-しません。スムーズスクロールは**マウスホイール信号のみ**を処理し、トラックパッドはシステムネイティブのパスを通るので手触りは変わりません。
-
-### Mos、Mac Mouse Fix、LinearMouse との違いは？
-
-Mos は無料でスムーズスクロール専門、LinearMouse は無料でポインタ加速専門、Mac Mouse Fix はジェスチャも追加。それぞれ良いですが、**スムーズスクロールもボタンマッピングも App 別動作も欲しい**なら 3 つ同時装は逆に打ち合いになります。LinguaX は 1 本のネイティブパイプラインでこれらを同時処理します。詳細は [Mac マウス増強ツール比較（英語）](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix)。
-
-### 無料ですか？
-
-30 日間のフル機能無料トライアル、アカウント登録不要。以降は**買い切り $9.9、3 台まで利用可能**、サブスクリプションではありません。
-
-### スリープ / 復帰後もスムーズは効きますか？
-
-はい。LinguaX は復帰時に入力サービスをリフレッシュ、Bluetooth マウスは自動再接続され、スムーズスクロール状態は手動で戻す必要はありません。
-
-## Get started
-
-**[LinguaX をダウンロード](/download)** して、30 日間スムーズスクロールを無料で試す。
+**[LinguaX をダウンロード](/download)** して、30日間無料でカクつくマウススクロールを改善しましょう。
 
 ## 関連ドキュメント
 
-- [Smooth Scrolling 詳細設定（英語）](/docs/mouse-plus/fundamentals/smooth-scrolling)
-- [Mouse+ 概要（英語）](/docs/mouse-plus/overview)
-- [他のマウスツールとの競合トラブルシューティング（英語）](/docs/troubleshooting/conflicts-with-other-tools)
-- [Mac の押して話す音声入力（マウスサイドボタン）](/docs/push-to-talk/push-to-talk-voice-typing-mac)
-- [マウスボタンで macOS ディクテーションを起動する](/docs/mouse-plus/recipes/macos-dictation-mouse-button)
+- [スムーズスクロールの基本](/docs/mouse-plus/fundamentals/smooth-scrolling)
+- [マウスだけスクロール方向を反転する](/docs/mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac)
+- [アプリ別上書き設定](/docs/mouse-plus/fundamentals/app-scoped-overrides)
+- [他ツールとの競合](/docs/troubleshooting/conflicts-with-other-tools)
+- [マウススクロールテストツール](/tools/mouse-scroll-test)

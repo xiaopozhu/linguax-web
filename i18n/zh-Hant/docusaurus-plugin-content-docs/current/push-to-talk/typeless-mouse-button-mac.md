@@ -1,119 +1,138 @@
 ---
-title: "Typeless 用滑鼠觸發：把按住說話綁到滑鼠側鍵（Mac）"
-description: "Mac 上把 Typeless 的按住說話觸發鍵從 Fn 搬到滑鼠側鍵：按住側鍵說話、放開插入文字，手不用離開滑鼠。附 macOS Globe 鍵衝突的解決方法。"
+title: "在 Mac 用滑鼠按鍵觸發 Typeless"
+description: "透過 LinguaX Modifier Hold（Fn）將滑鼠側鍵設為 macOS 上 Typeless 的按住說話觸發鍵：按住開口、放開插入文字。"
+image: /img/linguax-push-to-voice-fn-mapping.png
 keywords:
-  - typeless 滑鼠觸發
-  - typeless 用滑鼠觸發
-  - typeless 按住說話 滑鼠
-  - typeless 快捷鍵 mac
-  - typeless 滑鼠側鍵
-  - typeless 語音輸入 滑鼠
-  - typeless fn 鍵 觸發
+  - Typeless 滑鼠觸發
+  - Typeless 滑鼠按鍵
+  - Typeless 快捷鍵 Mac
+  - Typeless 按住說話
+  - 用滑鼠觸發 Typeless
+  - Typeless Fn 鍵 滑鼠按鍵
 ---
 
-# Typeless 用滑鼠觸發：把按住說話綁到滑鼠側鍵
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import Head from '@docusaurus/Head';
 
-**Typeless** 預設用 **Fn（Globe，地球）鍵**做按住說話：按住 Fn 說話、放開出字。但 Fn 是鍵盤上最不順手的鍵之一，而且它是硬體級按鍵，很多外接裝置和巨集工具根本發不出來。用 LinguaX 可以把 **Typeless 的觸發搬到滑鼠側鍵**上：按住側鍵說話、放開插入文字，右手全程不用離開滑鼠。
+export const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {'@type': 'Question', name: '可以用滑鼠按鍵觸發 Typeless 嗎？', acceptedAnswer: {'@type': 'Answer', text: '可以。Typeless 預設使用 Fn（地球）鍵作為按住說話熱鍵。LinguaX Modifier Hold 能讓滑鼠側鍵在按住期間持續送出 Fn 鍵，因此按住滑鼠即可開始 Typeless 語音輸入，放開就自動插入文字。'}},
+    {'@type': 'Question', name: '為什麼按下 Fn 時 Typeless 沒有反應？', acceptedAnswer: {'@type': 'Answer', text: 'macOS 預設會攔截地球／Fn 鍵（用於顯示表情符號與符號或切換輸入法）。請開啟「系統設定 → 鍵盤」，將「按下 🌐／Fn 鍵以」設為「不做任何動作」，讓 Typeless 穩定收到按鍵訊號。'}},
+    {'@type': 'Question', name: '也支援 Typeless 的免持（hands-free）模式嗎？', acceptedAnswer: {'@type': 'Answer', text: '支援。如果你偏好切換式聽寫，可以改用 LinguaX 的 Keyboard Shortcut 動作，將 Click 手勢綁定到 Typeless 的免持快捷鍵（預設為 Fn + Space），而非使用 Modifier Hold。'}},
+    {'@type': 'Question', name: '需要 Logitech 滑鼠嗎？', acceptedAnswer: {'@type': 'Answer', text: '不需要。任何具備閒置側鍵的 USB 或藍牙滑鼠都適用。可辨識的 Logitech 型號提供互動式示意圖，但 Modifier Hold 跨品牌皆可運作。'}},
+    {'@type': 'Question', name: 'LinguaX 的費用是多少？', acceptedAnswer: {'@type': 'Answer', text: 'LinguaX 提供 30 天完整功能免費試用（免註冊帳號），之後為 $9.9 一次買斷的永久授權，涵蓋 3 台裝置（無訂閱制）。'}}
+  ]
+};
 
-## 為什麼把 Typeless 觸發鍵搬到滑鼠上
+export const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: '如何在 macOS 用滑鼠按鍵觸發 Typeless 語音輸入',
+  description: '透過 LinguaX Modifier Hold 將滑鼠側鍵設為按住 Fn（地球）鍵，直接用滑鼠按住與放開控制 Typeless 語音輸入。',
+  totalTime: 'PT2M',
+  step: [
+    {'@type': 'HowToStep', name: '取消 macOS 對地球鍵的預設攔截', text: '開啟「系統設定 → 鍵盤」，將「按下 🌐／Fn 鍵以」設為「不做任何動作」。'},
+    {'@type': 'HowToStep', name: '在 Typeless 保留 Fn 預設值', text: '在 Typeless → Settings → Shortcuts 中保留預設的 Fn 按住說話熱鍵。'},
+    {'@type': 'HowToStep', name: '確認 LinguaX 權限並開啟 Mouse', text: '在 General → Permissions 確認 Accessibility 與 Input Monitoring 均為 Granted，然後開啟左側欄的 Mouse。'},
+    {'@type': 'HowToStep', name: '為側鍵綁定 Modifier Hold → Fn', text: '選取一顆閒置側鍵或拇指鍵，點按 Modifier Hold，選擇 Fn 並點按 Save。'},
+    {'@type': 'HowToStep', name: '在純文字欄位測試', text: '點進備忘錄或文字編輯，按住滑鼠按鍵說話並放開，確認 Typeless 插入文字。'}
+  ]
+};
 
-- 瀏覽、閱讀、審稿時右手本來就在滑鼠上，伸手去按 Fn 會打斷節奏。
-- 拇指側鍵比鍵盤上任何鍵都快。
-- 側鍵按住說話像對講機一樣自然，不用記「現在是不是還在錄音」。
-- Fn 是硬體級按鍵，很多遙控器和巨集工具發不出來——LinguaX 的**修飾鍵按住（Modifier Hold）**是在系統層面真實按住 Fn，Typeless 收到的就是它期望的訊號。
+<Head>
+  <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+  <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
+</Head>
 
-## 工作原理
+# 在 Mac 用滑鼠按鍵觸發 Typeless
 
-LinguaX 的 **Mouse+** 提供**修飾鍵按住（Modifier Hold）**手勢。綁到滑鼠按鍵後：
+**Typeless** 預設以按住 **Fn（地球）鍵** 作為按住說話觸發鍵——但工作途中伸手去按 `Fn` 並不順手，且許多外接鍵盤與巨集工具甚至無法送出真正的 macOS `Fn` 狀態旗標。LinguaX 的 **Modifier Hold** 能把真正的 `Fn` 按住訊號直接放到滑鼠側鍵上：按住說話、放開插入文字。
 
-- **按下並按住滑鼠側鍵** → 系統持續接收 **Fn（Globe）** 鍵按下訊號，Typeless 開始聽寫。
-- **放開側鍵** → Fn 釋放，Typeless 把整理好的文字插入游標處。
+## 四個步驟完成設定
 
-動作只在按住期間生效，和 Typeless 的 hold-to-talk 模型一一對應。
+### 1. 取消 macOS 對地球鍵的預設攔截
 
-## 設定步驟
+macOS 預設會將地球／Fn 鍵用於**顯示表情符號與符號**或**更改輸入來源**，導致 Typeless 無法穩定接收到按鍵：
 
-### 1. 先解除 macOS 對 Globe 鍵的佔用
-
-macOS 預設把 Globe/Fn 鍵分配給**顯示表情符號**或**切換輸入法**，會在 Typeless 之前把按鍵吃掉：
-
-1. 打開**系統設定 → 鍵盤**。
-2. 找到**「按下 🌐/Fn 鍵以」**。
-3. 改成**不執行任何動作**。
+1. 開啟「**系統設定 → 鍵盤**」。
+2. 找到「**按下 🌐／Fn 鍵以**」。
+3. 將其設為「**不做任何動作**」。
 
 ### 2. 確認 Typeless 使用 Fn
 
-在 **Typeless → 設定 → Shortcuts（快捷鍵）**裡，保持預設的 **Fn** 按住說話快捷鍵。（Typeless 的每個快捷鍵都可以在這裡修改，之後想換配置也行。）
+在 **Typeless → Settings → Shortcuts** 中保留預設的 **Fn** 按住說話熱鍵。*（如果你之後把 Typeless 改綁成 Right Option 等左右修飾鍵，LinguaX 的 Modifier Hold 也同樣支援。）*
 
-### 3. 在 LinguaX 裡綁定滑鼠按鍵
+### 3. 在 LinguaX 綁定滑鼠按鍵
 
-1. 打開 LinguaX，進入 **Mouse+** 設定。
-2. 選中一顆閒置的側鍵（拇指鍵最順手）。
-3. 手勢選**修飾鍵按住（Modifier Hold）**，修飾鍵選 **Fn**。
-4. 儲存。
+1. 在 **General → Permissions** 確認 **Accessibility** 與 **Input Monitoring** 皆顯示 **Granted**（macOS 27.3+ 請參閱[macOS 27.3 說明](/docs/troubleshooting/permissions-on-macos#macos-27-3)）。
+2. 在左側欄開啟 **Mouse**，選取一顆閒置的側鍵或拇指鍵（`S1`、`S2` 或 `T`）。
+3. 在 **BUTTON PRESS** 下點選 **Modifier Hold** 列。
+4. 從 **ACTION** 下拉選單選擇 **Fn**，然後點按 **Save**。
 
-> Modifier Hold 會獨佔這顆按鍵。儲存後，該按鍵之前綁定的其他手勢會被替換。
+<ThemedImage
+  alt={"LinguaX Mouse 工作區顯示 Modifier Hold 動作選擇器，包含 Fn 與左／右修飾鍵選項"}
+  sources={{
+    light: useBaseUrl('/img/linguax-push-to-voice-fn-mapping.png'),
+    dark: useBaseUrl('/img/linguax-push-to-voice-fn-mapping-dark.png'),
+  }}
+  width="640"
+/>
 
-### 4. 測試
+:::note 單鍵獨佔
+**Modifier Hold** 會獨佔這顆按鍵，讓按住與放開零延遲。儲存後，先前綁定在同一按鍵上的手勢會被取代。
+:::
 
-點進任意文字框，**按住**滑鼠側鍵說話，**放開**——Typeless 會把整理後的文字插入游標處。
+### 4. 實際測試
 
-## 更喜歡切換式？用免手持模式
+點進備忘錄或任意文字輸入欄，**按住**滑鼠按鍵開口說話，再**放開**。Typeless 會立刻將整理好的文字插入游標處。
 
-長段落一直按著會累的話，Typeless 還有免手持模式（預設 **Fn + 空白鍵**：按一下開始、再按 Fn 結束）。用滑鼠觸發它：
+## 偏好切換模式？搭配 Typeless 免持模式
 
-1. 在 LinguaX **Mouse+** 裡選中側鍵。
-2. 手勢選普通點擊，動作選**鍵盤快捷鍵（Keyboard Shortcut）**。
-3. 錄製 **Fn + 空白鍵**（或你在 Typeless 裡自訂的免手持快捷鍵）。
-4. 儲存——按一下開始聽寫，再按一下結束。
+念長段內容時如果覺得一直按著會累，Typeless 提供免持模式（預設 **`Fn + Space`**——按一下開始，再按一下結束）：
 
-同樣的方法也適用於 Typeless 的其他快捷鍵，例如**翻譯**（Fn + 左 Shift）和 **Ask AI**（Cmd + Shift + A）。
+1. 在 LinguaX **Mouse** 頁面選取你想用的側鍵。
+2. 點按 **Click** 列，並選擇 **Keyboard Shortcut**。
+3. 錄製 **`Fn + Space`**（LinguaX 的快捷鍵錄製器原生支援擷取 `Fn` 組合鍵），點按 **Save**。
 
-## 讓設定更穩的幾個建議
+你也可以用同樣方式映射其他 Typeless 快捷鍵，例如 **Translate**（`Fn + Left Shift`）或 **Ask AI**（`⌘ + ⇧ + A`）。
 
-- 選一顆平時不用於點擊、捲動或瀏覽器「前進/後退」的按鍵。
-- LinguaX 需要**輔助使用（Accessibility）**權限才能全域按住修飾鍵；Typeless 那一側需要**麥克風**和**輸入監聽**權限，一次授全。
-- 先在純文字框裡測穩了，再到瀏覽器、IDE、聊天軟體裡用。
-- 別讓 LinguaX 和其他滑鼠工具（Logi Options+、Karabiner 等）同時綁同一顆按鍵，衝突時會掉事件。
+## 疑難排解
 
-## 排錯清單
-
-- **按住側鍵 Typeless 沒反應** → 檢查 macOS 是否還佔用著 Globe 鍵（第 1 步），以及 LinguaX 是否有輔助使用權限。
-- **能開始聽寫但不出字** → 檢查 Typeless 的麥克風 / 輸入監聽權限。
-- **按鍵觸發的還是舊動作** → 重新儲存一次 Modifier Hold，它會替換該按鍵上的舊映射。
-- **記事本裡正常、某個應用裡不行** → 回到純文字框複測，確認是不是該應用本身攔截輸入的問題。
+- **按住按鍵時 Typeless 沒有啟動：**確認 macOS 的「**按下 🌐／Fn 鍵以**」已設為「**不做任何動作**」（步驟 1），確認 LinguaX 已取得 **Accessibility** 與 **Input Monitoring** 權限，並在 **Mouse → Test Gestures** 測試該按鍵。
+- **有開始聽寫但文字沒有插入：**請到 macOS 系統設定檢查 Typeless 本身的**麥克風**與**輔助使用／輸入監控**權限。
+- **其他滑鼠工具攔截了按鍵：**請參閱[與其他工具的衝突](/docs/troubleshooting/conflicts-with-other-tools)，確保只由 LinguaX 處理這顆按鍵。
 
 ## 常見問題
 
-### Typeless 可以用滑鼠觸發嗎？
+### 可以用滑鼠按鍵觸發 Typeless 嗎？
 
-可以。Typeless 預設用 Fn（Globe）鍵做按住說話的快捷鍵。LinguaX 的 Modifier Hold 手勢能讓滑鼠側鍵在你按住期間一直按住 Fn，所以按住側鍵就開始聽寫、放開就插入文字。
+可以。Typeless 預設以 **Fn（地球）** 作為按住說話熱鍵，而 LinguaX 的 **Modifier Hold** 會在你按住滑鼠按鍵的整段期間送出真正的 `Fn` 修飾鍵訊號。
 
-### 為什麼按 Fn 時 Typeless 沒反應？
+### 為什麼按下 Fn 時 Typeless 沒有反應？
 
-macOS 預設把 Globe/Fn 鍵分給了「顯示表情符號」或「切換輸入法」。到**系統設定 → 鍵盤**，把**「按下 🌐/Fn 鍵以」**改成**不執行任何動作**，Typeless 才能收到這個鍵。
+macOS 預設會把地球鍵拿去開表情符號或切換輸入法。請將「**系統設定 → 鍵盤 → 按下 🌐／Fn 鍵以**」設為「**不做任何動作**」。
 
-### 免手持（hands-free）模式也能用滑鼠觸發嗎？
+### 也支援 Typeless 的免持（hands-free）模式嗎？
 
-能。喜歡切換式聽寫的話，用 LinguaX 的鍵盤快捷鍵動作把側鍵映射到 Typeless 的免手持快捷鍵（預設 Fn + 空白鍵）即可，不用 Modifier Hold。
+支援——只要將 **Click** 手勢綁定到 **Keyboard Shortcut** 並錄製 `Fn + Space` 即可。
 
-### 需要羅技滑鼠嗎？
+### 需要 Logitech 滑鼠嗎？
 
-不需要。任何 USB 或藍牙滑鼠只要有閒置側鍵都能用。羅技已識別的型號（MX Master 2S/3/3S/4、MX Anywhere、G502 X、M720、M585 等）有額外的預設映射最佳化，但 Typeless 觸發不依賴羅技硬體。
+不需要。任何具備閒置側鍵的 USB 或藍牙滑鼠都能使用。
 
-### LinguaX 免費嗎？
+## 立即開始
 
-有 30 天完整功能免費試用，無需註冊帳號。之後是**一次性 9.9 美元、可授權 3 台裝置**，沒有訂閱。
+LinguaX 提供免費下載與 **30 天完整功能試用**——免帳號、不收集行為遙測。如果合用，只需 **$9.9 一次買斷，涵蓋 3 台裝置**（無訂閱制）。
 
-## 開始使用
+**[下載 LinguaX](/download)**，免費試用 30 天，把 Typeless 觸發鍵搬到滑鼠上。
 
-**[下載 LinguaX](/download)**，30 秒把 Typeless 的按住說話綁到滑鼠側鍵上。
+## 相關文件
 
-## 延伸閱讀
-
-- [Mac 按住說話語音輸入：把 Fn 鍵綁到滑鼠側鍵](/docs/push-to-talk/push-to-talk-voice-typing-mac)
+- [Mac 按住說話語音輸入](/docs/push-to-talk/push-to-talk-voice-typing-mac)
 - [Wispr Flow 與 superwhisper 快捷鍵設定](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)
-- [Mac 上最好的按住說話（Push-to-Talk）應用推薦](/docs/push-to-talk/best-push-to-talk-app-mac)
+- [Mac 最佳按住說話 App 推薦](/docs/push-to-talk/best-push-to-talk-app-mac)
 - [用滑鼠按鍵觸發 macOS 聽寫](/docs/mouse-plus/recipes/macos-dictation-mouse-button)
-- [Mac 滑鼠側鍵映射方法](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [按鍵映射基礎](/docs/mouse-plus/fundamentals/button-mapping)
+- [按鍵與側鍵映射](/docs/mouse-plus/fundamentals/button-mapping)

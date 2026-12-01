@@ -1,17 +1,14 @@
 ---
-title: "Mac 鼠标侧键怎么映射：任意品牌鼠标教程（无需驱动）"
-description: "Mac 上第三方鼠标的侧键、拇指键映射不了？LinguaX 支持任何品牌，可绑定浏览器前进/后退、Mission Control、快捷键，无需驱动或账号。"
+title: 映射 Mac 鼠标侧键
+description: "在 macOS 上为任意 USB 或蓝牙鼠标重映射侧键、拇指键与滚轮倾斜：前进/后退、桌面空间、快捷键及按应用覆盖。"
+image: /img/linguax-mouse-settings.png
 keywords:
-  - 鼠标侧键 映射 mac
-  - mac 鼠标 按键 映射
-  - 鼠标 侧键 mac 自定义
-  - mx master 侧键 mac
-  - 罗技鼠标 侧键 mac
-  - mac 鼠标 按键 重映射
-  - 鼠标 拇指键 mac
-  - mac 鼠标 手势 映射
-  - 罗技鼠标 mac 按键 自定义
-  - mac 鼠标 侧键 不能用
+  - macOS 鼠标侧键映射
+  - Mac 鼠标按键重映射
+  - 如何在 Mac 上映射鼠标按键
+  - MX Master 侧键映射 Mac
+  - macOS 鼠标手势设置
+  - Mac 罗技鼠标侧键
 ---
 
 import ThemedImage from '@theme/ThemedImage';
@@ -22,134 +19,117 @@ export const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    {'@type': 'Question', name: '任何品牌鼠标都能映射侧键吗？', acceptedAnswer: {'@type': 'Answer', text: '能。任何 USB 或蓝牙鼠标都能用，不需要驱动。已识别的罗技型号（MX Master 2S/3/3S、MX Anywhere 系列、G502 X、M720、M585 等）额外享受默认映射；未识别的鼠标手动逐键映射即可。'}},
-    {'@type': 'Question', name: '为什么 Mac 上鼠标侧键默认什么都做不了？', acceptedAnswer: {'@type': 'Answer', text: 'macOS 系统设置里根本没有超出左右键 + 滚轮之外的按键设置项。厂商的官方 App（Logi Options+、Razer Synapse）能补上这一块，但通常要注册账号或者装一个常驻的重量级后台。LinguaX 这类原生工具直接在系统输入层做映射，不需要账号也不需要那些后台。'}},
-    {'@type': 'Question', name: '要用 MX Master 系列，必须装 Logi Options+ 吗？', acceptedAnswer: {'@type': 'Answer', text: '不用。LinguaX 直接通过 BLE HID++ 和 MX Master 2S/3/3S/4 通信，可以映射所有按键，包括拇指键、长按、方向拖动这些手势。'}},
-    {'@type': 'Question', name: '鼠标按键在 Mac 上能长按吗？', acceptedAnswer: {'@type': 'Answer', text: '侧键长按大多数鼠标都能用；拇指键长按目前只在通过 HID++ 通道连接的罗技型号上可用。单击、双击、方向拖动这些手势的适用范围更广。'}},
-    {'@type': 'Question', name: '睡眠唤醒之后映射还在吗？', acceptedAnswer: {'@type': 'Answer', text: '在。蓝牙鼠标唤醒时会自动重连，关键输入服务会在系统唤醒时刷新，映射不需要重启 App 就能继续用。'}}
+    {'@type': 'Question', name: '在 macOS 上任意鼠标都能重映射侧键吗？', acceptedAnswer: {'@type': 'Answer', text: '可以。基础侧键映射、平滑滚动与 Pointer Speed 无需驱动即可用于任意 USB 或蓝牙鼠标。在此之上，23 款已识别型号（以罗技 MX Master、MX Anywhere、G502、M720、M750、M850 L、Lift 等为主）还会解锁交互式按键示意图、额外命名槽位与 HID++ 硬件控制。'}},
+    {'@type': 'Question', name: '为什么鼠标侧键在 macOS 上默认没反应？', acceptedAnswer: {'@type': 'Answer', text: 'macOS 系统除左右键与基础滚轮外，并未内置额外鼠标按键的配置项。厂商套件通常只支持自家品牌，且常伴随账号登录或沉重的后台驻留进程。LinguaX 用一个约 10 MB 的原生应用跨品牌解决按键映射。'}},
+    {'@type': 'Question', name: '映射 MX Master 侧键需要安装 Logi Options+ 吗？', acceptedAnswer: {'@type': 'Answer', text: '不需要。LinguaX 通过蓝牙和 Bolt/Unifying 的 HID++ 协议直接与 MX Master 2S/3/3S/4 通信，无需 Logi Options+ 即可映射侧键、拇指键、Scroll Mode、拇指滚轮、硬件 DPI 与 SmartShift。'}},
+    {'@type': 'Question', name: '在 Mac 上可以给鼠标按键设置长按或滑动手势吗？', acceptedAnswer: {'@type': 'Answer', text: '可以。大多数按键都支持单击、双击、0.5 秒长按、四向拖动（Release / Threshold / Interval）与 Modifier Hold。其中拇指键（T）长按需要已识别的罗技 HID++ 鼠标，滚轮倾斜槽位（WL/WR）仅支持 Click。'}},
+    {'@type': 'Question', name: '系统休眠唤醒或蓝牙重连后，映射还能生效吗？', acceptedAnswer: {'@type': 'Answer', text: '可以。蓝牙鼠标在休眠唤醒或 Easy-Switch 切换通道后会自动恢复，无需重启 LinguaX；有线罗技 G 系列鼠标的映射在唤醒后同样自动恢复。'}}
+  ]
+};
+
+export const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: '如何在 macOS 上映射鼠标侧键',
+  description: '使用 LinguaX 在 macOS 上重映射鼠标侧键、拇指键与滚轮倾斜——无需厂商驱动，适用于任意 USB 或蓝牙鼠标。',
+  totalTime: 'PT3M',
+  step: [
+    {'@type': 'HowToStep', name: '安装 LinguaX 并授予权限', text: '安装 LinguaX（约 10 MB 原生 Mac 应用），并在 General → Permissions 中授予 Accessibility 与 Input Monitoring 权限。'},
+    {'@type': 'HowToStep', name: '打开 Mouse 并点击按键槽位', text: '点击左侧边栏的 Mouse，在鼠标示意图上选中目标槽位（Side 1–4、Middle、Thumb、Scroll Mode、WL/WR、AR 或 G7–G9）。'},
+    {'@type': 'HowToStep', name: '选择手势与动作', text: '选择 Click、Double-Click、Long Press、Directional Drag 或 Modifier Hold，然后绑定 System Feature、启动应用、Media Control、Keyboard Shortcut、Apple Shortcut 或 Toggle Scroll Wheel Mode。'},
+    {'@type': 'HowToStep', name: '使用 Test Gestures 验证', text: '点击 Save，在左侧点击 Test Gestures 验证触发正常，再在日常应用中使用后再叠加更多手势。'}
   ]
 };
 
 <Head>
   <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+  <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
 </Head>
 
-# Mac 鼠标侧键怎么映射：任意品牌鼠标（无需驱动、无需账号）
+# 映射 Mac 鼠标侧键
 
-如果你把鼠标接到 Mac 上，会发现**侧键（拇指键、Side 1/2/3/4）什么都做不了**，或者只能触发一个固定动作、无法修改——因为 macOS 系统里根本没有给这些按键提供设置项。这篇是 **Mac 上映射鼠标侧键**的完整方法，覆盖**任意品牌鼠标**（罗技 MX Master、G502 X、M720、M585，以及非罗技鼠标），不需要驱动、不需要注册账号。LinguaX 是原生 macOS 工具（约 10MB），能把侧键、拇指键、滚轮左右倾按绑定到浏览器前进后退、Mission Control、媒体键、任意快捷键，甚至按住说话触发语音输入，还能分 App 独立配置。
+macOS 默认对鼠标上的额外按键视而不见。借助 LinguaX，你可以为**任意 USB 或蓝牙鼠标**重映射侧键、中键、拇指键、滚轮倾斜以及型号专属按键——无需厂商驱动、无需内核扩展、无需强制登录账号，还支持按应用单独定制。
 
-## LinguaX 能映射哪些键
+## 支持哪些按键与动作
 
-- **Side（侧键 1–4）** 和 **Thumb（拇指键）** ——识别到的型号自动出现
-- **滚轮左右倾按（WL / WR）** ——设备支持时可用，默认触发水平滚动，只能绑定"点击"这一种手势
-- 每个键支持的**手势**：单击、双击、**长按**、以及**方向拖动/滑动**（上/下/左/右）
-- 可绑定的动作集：**系统预设**（Mission Control、切换 Space 等）、**媒体控制**、**键盘快捷键**、**Modifier 长按**、**打开 App**
+- **命名槽位：** `Middle (M)`、`Side 1–4 (S1–S4)`、`Thumb (T)`、`Scroll Mode (SM)`、`Wheel Tilt / Thumb Wheel (WL/WR)`、MX Master 4 的 `Actions Ring (AR)`、G502 系列的 `G7 / G8 / G9`，以及 `Extra 1–5`。*（基础功能适用于任意 USB/蓝牙鼠标；交互示意图与扩展槽位覆盖 23 款增强识别型号。）*
+- **单键多手势：** **Click**、**Double-Click**、**Long Press**（0.5 秒；`Thumb` 长按需要罗技 HID++）、**Drag Up / Down / Left / Right**（**Release / Threshold / Interval**），以及独占的 **Modifier Hold**（`Fn` 或左/右 `⌘ ⌥ ⌃ ⇧`）。`WL/WR` 仅支持 **Click**。
+- **动作分类：** **System Features**、**Apps & Windows**（含 Open Application）、**Document Editing**、**Finder Actions**、**Screenshot & Recording**、**Tabs & Navigation**、**Gestures & Scrolling**（Switch Space、Trackpad Zoom、Scroll Left/Right）、**Developer**、**Media Control**、**Automation**（Apple 快捷指令）、**Toggle Scroll Wheel Mode**（SmartShift），以及 **Keyboard Shortcut**（支持 `Fn` 组合、独立 `Delete`/`Forward Delete` 及区分左右的修饰键）。
 
-LinguaX 自动识别常见型号（MX Master 系列、MX Anywhere、G502 X、M720、M585 等）并给出合理的默认映射，不识别的鼠标也能用（手动逐键映射）。**提示**：**拇指键长按**仅在通过 HID++ 通道连接的罗技机型上可用；单击/双击/方向拖动等手势适用范围更广。
+## 分步配置
 
-## 设置步骤
-
-1. 安装 LinguaX，首次运行时授予**辅助功能（Accessibility）**权限。
-2. 打开 **Mouse+**，选中要映射的那个按键。
-3. 选一个**手势**（先从单击开始）并绑定一个动作。
-4. 保存后，先用完整的一次工作会话，别急着加更多映射。
-
-```mermaid
-flowchart TD
-    A[挑一个目标键<br/>Side 1 / Side 2 / Thumb / WL / WR] --> B{用哪种手势？}
-    B --> C[单击 - 一个动作]
-    B --> D[双击 - 第二个动作]
-    B --> E[长按 - 低频但关键的操作]
-    B --> F[方向拖动 - 一个键上四个动作]
-    C --> G[绑定动作：<br/>打开 App / 系统 / 媒体 / 快捷键 / Modifier 长按]
-    D --> G
-    E --> G
-    F --> G
-    G --> H[保存 + 完整用一次会话<br/>再考虑加下一个]
-```
+1. 在 **General → Permissions** 中授予 **Accessibility** 与 **Input Monitoring** 权限。
+2. 点击左侧边栏的 **Mouse**，在鼠标示意图上点击要设置的按键槽位。
+3. 在 **APP SCOPE** 中选择 **Global**，或选中特定应用进行单独覆盖。
+4. 点击一条手势行（建议从 **Click** 开始），在右侧下拉菜单选择动作，然后点击 **Save**。
+5. 点击左侧的 **Test Gestures**，确认按键识别准确无误。
 
 <ThemedImage
-  alt={"LinguaX 鼠标工作区中的应用范围、按键手势与动作选择器"}
+  alt={"LinguaX Mouse 工作区，展示 MX Master 3S 按键槽位、APP SCOPE 栏、Side 2 手势列表与展开的 Action 菜单"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="720"
+  width="640"
 />
 
-## 推荐的映射顺序
+## 六组实用的侧键配置方案
 
-1. 先挑一个**真正高频的动作**（浏览器后退、Mission Control、或某个 App 的快捷键）。
-2. 只映射到一个侧键，用一次完整会话感受一下。
-3. 直到第一个映射用起来完全自然，再加第二个。
+先从一两条每天能帮你少抬几十次手的绑定开始：
 
-侧键的**方向拖动**很强大：一个键最多能放四个方向的动作，拖动时屏幕上会实时提示当前指向哪个方向。
+| 使用场景 | 槽位与手势 | 动作 |
+| --- | --- | --- |
+| **网页浏览与访达** | `S1 · Click` / `S2 · Click` | **Tabs & Navigation → Back / Forward** |
+| **窗口与桌面空间切换** | `S2 · Drag Left / Right`（或 `T · Drag`） | **Gestures & Scrolling → Switch Space Left / Right** |
+| **瞬间总览窗口** | `T · Click` 或 `M · Click` | **System Features → Mission Control** |
+| **开发者快捷操作** | `S2 · Long Press`（0.5 秒） | **Developer → Copy File Path** 或 **Open Terminal Here** |
+| **按住说话语音输入** | `S1 · Modifier Hold` | **Fn**（听写 / Typeless）或 **Right Option** |
+| **设计画布缩放** | `M` 或 `S2` + 滚轮 | **Gestures & Scrolling → Trackpad Zoom**（按住按键并滚动） |
 
-## 让映射保持稳定
+不同型号的鼠标会自动各自保存按键配置（两只完全同型号的鼠标共享同一套配置）。你还可以用左侧的 **Import / Export** 备份或分享配置，或通过 **iCloud** 在多台 Mac 间自动同步。
 
-- 别在一个键上叠太多动作（超过 3 个手势就很容易记混）
-- 别在多个工具里给同一个键做重叠映射（会互相打架）
-- **分 App 覆盖**只在真的需要不同行为的 App 上用，其他地方保持全局一致
+## 排查速查
 
-**每支连接的鼠标独立保存自己的按键状态**，第二只鼠标不会继承第一只的映射，也不会冲突。
-
-## 几个好用的第一映射
-
-- 浏览器**后退 / 前进**
-- **Mission Control** 或**切换 Space**
-- 打开常用的**启动器 / 命令面板**
-- 某个编辑器或设计工具里**高频重复的快捷键**
-
-## 排错快速自查
-
-- 确认**辅助功能（Accessibility）**权限已授予
-- 检查没有别的工具在给同一个按键做重叠映射
-- 先只测**一个按键 + 一个手势**，能用之后再加
+- 确认 **General → Permissions** 中的 **Accessibility** 与 **Input Monitoring** 均显示 **Granted**（macOS 27.3+ 请参考 [macOS 27.3 权限说明](/docs/troubleshooting/permissions-on-macos#macos-27-3)）。
+- 如果怀疑其他工具（Logi Options+、BetterMouse、Mac Mouse Fix、SteerMouse）正在争抢同一颗按键，点击 **Test Gestures** 下方的 **Buttons or scrolling not working?**，或参阅[与其他工具冲突](/docs/troubleshooting/conflicts-with-other-tools)。
 
 ## 常见问题
 
-### 任何品牌鼠标都能映射侧键吗？
+### 在 macOS 上任意鼠标都能重映射侧键吗？
 
-能。任何 **USB 或蓝牙鼠标**都能用，不需要驱动。已识别的罗技型号（MX Master 2S/3/3S、MX Anywhere 系列、G502 X、M720、M585 等）额外享受默认映射；未识别的鼠标手动逐键映射即可。
+可以。平滑滚动、Pointer Speed 与基于点击的标准按键映射无需驱动即可用于任意 USB 或蓝牙鼠标。已识别型号（共 23 款，以罗技 MX Master、MX Anywhere、G502、M720、M750、M850 L、Lift 为主）额外提供交互示意图、扩展命名槽位与 HID++ 硬件控制。
 
-### 为什么 Mac 上鼠标侧键默认什么都做不了？
+### 映射 MX Master 侧键需要安装 Logi Options+ 吗？
 
-macOS 系统设置里根本**没有超出"左右键 + 滚轮"之外的按键设置项**。厂商的官方 App（Logi Options+、Razer Synapse）能补上这一块，但通常要**注册账号**或者**装一个常驻的重量级后台**。像 LinguaX 这类原生工具直接在系统输入层做映射，不需要账号也不需要那些后台。
+不需要。LinguaX 通过蓝牙与 Bolt/Unifying HID++ 直接与 MX Master 2S/3/3S/4 通信——无需 Logi Options+ 就能管理侧键、拇指键、Scroll Mode、拇指滚轮、硬件 DPI 与 SmartShift。详见 [MX Master 3S 脱离 Logi Options+ 配置指南](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)。
 
-### 要用 MX Master 系列，必须装 Logi Options+ 吗？
+### 在 Mac 上可以给鼠标按键设置长按或滑动手势吗？
 
-不用。LinguaX 直接通过 BLE HID++ 和 MX Master 2S/3/3S/4 通信，可以映射所有按键，包括**拇指键、长按、方向拖动**这些手势。详见 [MX Master 3S 无需 Logi Options+ 也能配置](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)。
+可以。大多数按键都支持单击、双击、0.5 秒长按与四向拖动；其中拇指键（`T`）长按需要已识别的罗技 HID++ 型号，`WL/WR` 仅支持单击。
 
-### 鼠标按键在 Mac 上能长按吗？
+### 系统休眠唤醒或蓝牙重连后，映射还能生效吗？
 
-**侧键长按**大多数鼠标都能用；**拇指键长按**目前只在通过 HID++ 通道连接的罗技型号上可用。单击、双击、方向拖动这些手势的适用范围更广。
+可以。macOS 唤醒后，蓝牙设备与有线罗技 G 系列鼠标均会自动恢复，无需重启 LinguaX。
 
-### 睡眠唤醒之后映射还在吗？
+## 立即体验
 
-在。蓝牙鼠标唤醒时会自动重连，关键输入服务会在系统唤醒时刷新，映射不需要重启 App 就能继续用。
+LinguaX 免费下载，提供 **30 天全功能试用**——无需账号，不收集行为遥测。如果合用，只需 **$9.9 一次性买断，覆盖 3 台设备**（无订阅）。
 
-## 开始使用
+**[下载 LinguaX](/download)**，免费试用 30 天，把鼠标侧键真正用起来。
 
-LinguaX 有 **30 天完整功能免费试用**，无需注册。合用的话，是**一次性 9.9 美元、可授权 3 台设备**，没有订阅。
+## 分型号侧键指南
 
-**[下载 LinguaX](/download)**——30 天免费试一把侧键映射。
+- [MX Master 4](/docs/mouse-plus/models/mx-master-4)——8 个槽位，含 **Actions Ring (`AR`)**
+- [MX Master 3S](/docs/mouse-plus/models/mx-master-3s) 与 [MX Master 3](/docs/mouse-plus/models/mx-master-3)——7 个槽位，含拇指键与拇指滚轮
+- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) 与 [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3)——轻便差旅布局
+- [Logitech G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2) 与 [G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight)——Universal HID 侧键方案
+- [Logi Lift](/docs/mouse-plus/models/logitech-lift) 与 [MX Ergo](/docs/mouse-plus/models/mx-ergo)——人体工学垂直鼠与轨迹球方案
 
-## 按型号看侧键布局
+## 相关文档
 
-在配某一支具体的鼠标？下面这些型号页是这篇教程的延伸——每一页展示实际按键排布和 LinguaX 的映射方式：
-
-- [MX Master 4](/docs/mouse-plus/models/mx-master-4) —— S1 / S2 / T / SM / WL / WR **再加**新增的 Actions Ring（`AR`）
-- [MX Master 3S](/docs/mouse-plus/models/mx-master-3s) 与 [MX Master 3](/docs/mouse-plus/models/mx-master-3) —— 完整七位布局，含拇指滚轮
-- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) / [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3) —— 便携尺寸，S1 / S2 为主
-- [Logitech G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2) / [G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight) —— 电竞鼠标，Mac 下两个侧键
-- [Logi Lift](/docs/mouse-plus/models/logitech-lift) —— 垂直人体工学布局
-- [MX Ergo](/docs/mouse-plus/models/mx-ergo) —— 轨迹球，S1 / S2 可重映射
-
-## 延伸阅读
-
-- [Mac 按住说话语音输入（鼠标侧键触发）](/docs/push-to-talk/push-to-talk-voice-typing-mac)
-- [Mac 鼠标滚动卡顿？三方鼠标顺滑滚动的解决方法](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
-- [Mac 鼠标增强对比：Mos vs LinearMouse vs Mac Mouse Fix](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix)
-- [Mouse+ 概览](/docs/mouse-plus/overview)
-- [按键映射详解（英文）](/docs/mouse-plus/fundamentals/button-mapping)
-- [手势映射详解（英文）](/docs/mouse-plus/fundamentals/gesture-mapping)
+- [按键与侧键映射](/docs/mouse-plus/fundamentals/button-mapping)
+- [手势映射](/docs/mouse-plus/fundamentals/gesture-mapping)
+- [Mouse 概览](/docs/mouse-plus/overview)
+- [使用鼠标按键在 Mac 上按住说话](/docs/push-to-talk/push-to-talk-voice-typing-mac)
+- [macOS 上的 Mac Mouse Fix 替代方案](/docs/comparisons/mac-mouse-fix-alternative-macos)
+- [开发者配置指南](/docs/getting-started/setup-for-developers)

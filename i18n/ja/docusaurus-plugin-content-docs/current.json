@@ -46,5 +46,13 @@
   "sidebar.tutorialSidebar.category.Reference": {
     "message": "リファレンス",
     "description": "The label for category Reference in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Keyboard & Automation": {
+    "message": "キーボードと自動化",
+    "description": "The label for category Keyboard & Automation in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.doc.Use AIx Text Actions": {
+    "message": "AIx テキストアクション",
+    "description": "The label for the doc item Use AIx Text Actions in sidebar tutorialSidebar, linking to the doc aix/overview"
   }
 }

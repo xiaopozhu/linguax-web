@@ -1,95 +1,98 @@
 ---
-title: "LinguaX 使用指南"
-description: "了解 LinguaX 的鼠标增强与输入法自动切换，完成安装、权限设置和平滑滚动配置，快速找到适合自己的 Mac 工作流。"
+title: LinguaX 使用指南
+description: "LinguaX 文档——约 10 MB 原生 macOS 工具，集成鼠标增强、键盘自动化、输入法自动切换与 AIx 文本动作。"
+image: /img/linguax-mouse.png
 keywords:
-  - "LinguaX 文档"
-  - "LinguaX 使用指南"
-  - "Mac 鼠标工具"
-  - "Mac 输入法自动切换"
+  - LinguaX 文档
+  - LinguaX 使用指南
+  - Mac 鼠标工具
+  - Mac 输入法自动切换
+  - LinguaX AIx
 ---
 
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-LinguaX 是一款约 10 MB 的原生 macOS 工具，包含两大独立核心模块：**Mouse+** 提供平滑滚动、按键与手势映射以及按应用覆盖设置；**输入法自动切换**让输入语言跟随当前应用或网站。基础鼠标功能适用于 USB 或蓝牙鼠标，特殊按键能力则取决于型号。无需驱动或账号，不收集行为遥测。
+LinguaX 是一款约 10 MB 的原生 macOS 工具，围绕四项彼此独立的能力构建——**Mouse** 鼠标增强、**Keyboard** 快捷键与自动化、**Input Sources** 输入法自动切换，以及 **AIx** 文本动作——全部整合在一个简洁、无需驱动的原生应用中。
+
+每个模块均可独立使用。你可以只用它驯服第三方鼠标，只用它让键盘布局在不同应用和网站间保持一致，也可以在一个轻量原生进程中同时组合这四项能力。
+
+## 工作区一览
+
+左侧边栏直达五个平级板块（右上角还提供全局 **Pause** 暂停开关）：
+
+| 边栏板块 | 涵盖内容 | 开始阅读 |
+| --- | --- | --- |
+| **Mouse** | 平滑滚动、按键与手势映射、按应用覆盖、Pointer Speed，以及罗技硬件 DPI / SmartShift | [Mouse 概览](/docs/mouse-plus/overview) |
+| **Keyboard** | 全局快捷键、9 个罗技消费级按键、预设文本粘贴、AppleScript 模板与 Apple 快捷指令 | [快捷键与热键](/docs/concepts/shortcut-and-hotkeys) |
+| **Input Sources** | 按应用和浏览器域名自动切换输入法，以及直达切换快捷键 | [输入法自动切换](/docs/input-source/auto-switch) |
+| **AIx** | 使用 LinguaX AI 或 Your API 对选中文本执行翻译、润色、校对、精简、扩写与摘要 | [AIx 文本动作](/docs/aix/overview) |
+| **General** | 开机自启、菜单栏显示、操作反馈 HUD、Permissions、许可与 Diagnostics Center | [首次运行](/docs/getting-started/first-run) |
 
 <ThemedImage
-  alt={"LinguaX 两大独立模块：Mouse+ 鼠标增强与输入法自动切换"}
-  sources={{
-    light: useBaseUrl('/img/linguax-two-modules.svg'),
-    dark: useBaseUrl('/img/linguax-two-modules-dark.svg'),
-  }}
-  width="720"
-/>
-
-## 从这里开始 {#start-here}
-
-初次使用 LinguaX？以下三篇短指南带你完成下载和基础配置：
-
-1. [安装](/zh-Hans/docs/getting-started/installation)——拖入 Applications，通常不到一分钟即可完成。
-2. [首次运行](/zh-Hans/docs/getting-started/first-run)——授予权限并设置第一条映射。
-3. [快速导览](/zh-Hans/docs/getting-started/quick-tour)——用五分钟验证设置。
-
-想按工作类型配置？请阅读[开发者设置](/zh-Hans/docs/getting-started/setup-for-developers)或[设计师设置](/zh-Hans/docs/getting-started/setup-for-designers)。
-
-## 配置鼠标 {#configure-your-mouse}
-
-让普通鼠标成为精确、可配置的工作工具：
-
-- [Mouse+ 概览](/zh-Hans/docs/mouse-plus/overview)——了解模块功能和原生实现。
-- [平滑滚动](/zh-Hans/docs/mouse-plus/fundamentals/smooth-scrolling)——调整 Min Step、Speed Gain 和 Duration。
-- [按键映射](/zh-Hans/docs/mouse-plus/fundamentals/button-mapping)与[手势映射](/zh-Hans/docs/mouse-plus/fundamentals/gesture-mapping)——为按键配置单击、双击、长按和方向拖动。
-- [兼容型号](/zh-Hans/docs/mouse-plus/device-compatibility)——查看 MX Master、MX Anywhere、G Pro X Superlight、Lift、MX Ergo 等型号的设置指南，并了解增强识别与通用 HID 的区别。
-
-## 自动切换输入法 {#automate-input-switching}
-
-在多语言、多应用工作流中，让输入法自动跟随当前上下文：
-
-- [输入法自动切换](/zh-Hans/docs/input-source/auto-switch)——了解工作原理和触发方式。
-- [应用与网站规则](/zh-Hans/docs/input-source/app-and-website-rules)——了解两种规则及优先级。
-- [多语言工作流](/zh-Hans/docs/input-source/multilingual-workflow)——建立稳定的双语配置。
-
-优先级始终是**网站域名规则 > 应用规则 > 全局默认**。域名规则支持 Safari、Chrome、Edge、Brave 和 Opera，不支持 Firefox。
-
-## 设置按住说话 {#set-up-push-to-talk}
-
-鼠标侧键可以模拟按住 Fn（Globe）键，成为语音输入的实体开关：
-
-- [Mac 鼠标按住说话](/zh-Hans/docs/push-to-talk/push-to-talk-voice-typing-mac)——完成基础配置。
-- [Mac 按住说话应用](/zh-Hans/docs/push-to-talk/best-push-to-talk-app-mac)——选择语音工具。
-- [Wispr Flow 与 superwhisper 快捷键](/zh-Hans/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)——配置相应应用。
-
-## 为什么选择 LinguaX {#why-linguax}
-
-- **轻量**——约 10 MB 的原生 macOS 应用，无需 Electron 运行时。
-- **注重隐私**——无需账号，不收集行为遥测；核心鼠标与输入法功能在本机运行。仅在你调用 AIx 并同意传输时发送提交的文本；下载、更新与许可验证需要联网。启用 LinguaX 的 iCloud 后，配置可通过你的 iCloud 同步。
-- **无需驱动**——拖入 Applications 即可使用，基础功能适用于 USB 或蓝牙鼠标。
-- **定价清晰**——[一次性 $9.9 的 Lifetime 许可](/zh-Hans/docs/reference/trial-vs-lifetime)覆盖 3 台设备，提供 30 天免费试用，无订阅。
-
-## 从其他工具迁移？ {#coming-from-another-tool}
-
-- [Logi Options+ 替代方案](/zh-Hans/docs/comparisons/logi-options-plus-alternative-macos)——替换 Electron 工具套件。
-- [Mos、LinearMouse 与 Mac Mouse Fix 对比](/zh-Hans/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix)——了解免费工具之间的区别。
-- [MX Master 3S：从 Logi Options+ 迁移](/zh-Hans/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)——逐步完成迁移。
-
-## 产品预览 {#product-preview}
-
-<ThemedImage
-  alt={"LinguaX Pointer & Scroll 面板中的指针速度、硬件 DPI 与滚动方向设置"}
+  alt={"LinguaX Mouse 工作区，展示 MX Master 3S 按键槽位、手势映射与 Pointer & Scroll 控件"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="720"
+  width="640"
 />
 
+## 从这里开始
+
+初次使用 LinguaX？三篇简短指南带你从下载一路走到验证完成的日常配置：
+
+1. [安装指南](/docs/getting-started/installation)——通过 Homebrew Cask 或拖入 Applications，一分钟内完成安装。
+2. [首次运行](/docs/getting-started/first-run)——授予 macOS 权限（含 macOS 27.3 说明）并验证第一条规则。
+3. [快速导览](/docs/getting-started/quick-tour)——五分钟走完左侧全部五个板块。
+
+想直接参考按职业整理好的配置方案？请参阅[开发者配置指南](/docs/getting-started/setup-for-developers)或[设计师配置指南](/docs/getting-started/setup-for-designers)。
+
+## 按目标查阅核心指南
+
+### 配置鼠标
+
+- [Mouse 概览](/docs/mouse-plus/overview)——核心能力、原生架构，以及通用鼠标与罗技 HID++ 支持范围。
+- [平滑滚动](/docs/mouse-plus/fundamentals/smooth-scrolling)——Min Step、Speed Gain、Duration、修饰键临时绕过，以及独立的垂直/水平反转。
+- [按键映射](/docs/mouse-plus/fundamentals/button-mapping)与[手势映射](/docs/mouse-plus/fundamentals/gesture-mapping)——单击、双击、0.5 秒长按、四向拖动（Release / Threshold / Interval）与 Modifier Hold。
+- [指针速度与硬件 DPI](/docs/mouse-plus/fundamentals/pointer-speed)——按设备保存的 Pointer Speed，以及罗技 HID++ 硬件 DPI 与 SmartShift。
+- [兼容型号](/docs/mouse-plus/device-compatibility)——USB/蓝牙通用基准能力、23 款增强识别型号及各型号设置指南。
+
+### 自动化键盘与输入法
+
+- [快捷键与热键](/docs/concepts/shortcut-and-hotkeys)——Media & System、Apps & Content、Automation，以及单键与罗技消费级按键触发。
+- [AppleScript 与 Apple 快捷指令](/docs/keyboard/applescript-and-shortcuts)——本地 AppleScript（含 3 个内置模板）与 Apple 快捷指令集成。
+- [输入法自动切换](/docs/input-source/auto-switch)与[应用与网站规则](/docs/input-source/app-and-website-rules)——优先级始终为 **Web Rule > App Rule > Default Source**（支持 Safari、Chrome、Edge、Brave、Opera 与 Arc；Firefox 不支持域名规则）。
+
 <ThemedImage
-  alt={"LinguaX 输入法应用规则"}
+  alt={"LinguaX Input Sources 工作区，展示 App Rules 与全局 Automatic Switching 设置"}
   sources={{
     light: useBaseUrl('/img/linguax-input-method-app-mapping.png'),
     dark: useBaseUrl('/img/linguax-input-method-app-mapping-dark.png'),
   }}
-  width="420"
+  width="640"
 />
 
-各功能页面还提供更多截图。有疑问时，请先查看[常见问答](/zh-Hans/docs/reference/faq-general)或[问题排查](/zh-Hans/docs/troubleshooting/common-issues)。
+### 语音输入与 AIx 文本动作
+
+- [Mac 按住说话语音输入](/docs/push-to-talk/push-to-talk-voice-typing-mac)——按住鼠标侧键模拟 **Fn (Globe)** 或左/右修饰键，配合 macOS 听写、Typeless、Wispr Flow 或 superwhisper 使用。
+- [AIx 文本动作](/docs/aix/overview)——六种内置写作动作、自定义提示词、Quick Test，以及自带接口（Your API，密钥存于 macOS Keychain）。
+
+## 为什么选择 LinguaX
+
+- **原生且轻量**——约 10 MB 原生 macOS 应用（同时支持 Apple Silicon 与 Intel），无 Electron 运行时、无内核扩展、无臃肿厂商驱动。
+- **清晰的隐私边界**——核心鼠标、键盘与输入法处理完全在 Mac 本机运行，无需账号，无行为遥测。下载、更新与许可验证会使用网络；iCloud 配置同步为可选项；AIx 仅在你明确触发动作并同意传输时发送文本。详见[隐私与安全](/docs/reference/privacy-and-security)。
+- **免驱广泛兼容**——任意 USB 或蓝牙鼠标开箱即享基础鼠标功能，同时为 23 款型号提供增强识别与 HID++ 硬件控制。
+- **坦诚的定价**——**30 天全功能试用**，随后只需 **[$9.9 一次性 Lifetime 买断许可](/docs/reference/trial-vs-lifetime)**，覆盖 **3 台设备**（无订阅）。托管 **LinguaX AI** 使用点数计费，也可接入 **Your API** 零点数消耗。
+
+:::note 作者的一句心里话
+我做 LinguaX 的初衷其实挺朴素：之前为了在 Mac 上把第三方鼠标和输入法用顺手，菜单栏里得同时挂四五个小工具，不仅互相抢权限，Mac 一休眠醒来还动不动罢工。如果你好奇它背后的取舍与故事，欢迎看看[为什么我要做 LinguaX](/docs/reference/why-linguax)。
+:::
+
+## 从其他工具迁移？
+
+- [Logi Options+ 替代方案](/docs/comparisons/logi-options-plus-alternative-macos)——替换 Electron 套件，同时保留硬件 DPI 与 SmartShift。
+- [Mos、LinearMouse 与 Mac Mouse Fix 对比](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix)——对比单一功能免费工具与一体化原生应用。
+- [MX Master 3S：从 Logi Options+ 迁移](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)——逐步迁移指南。
+
+需要帮助？请参阅[常见问答](/docs/reference/faq-general)、[问题排查](/docs/troubleshooting/common-issues)，或发送邮件至 [hello@linguax.app](mailto:hello@linguax.app)。

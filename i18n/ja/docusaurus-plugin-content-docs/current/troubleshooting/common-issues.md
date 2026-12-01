@@ -1,117 +1,85 @@
 ---
 title: "よくある問題"
-description: "入力ソースが切り替わらない、ドメインルールが反応しない、スクリプトが失敗するなど、LinguaXの問題を順番に切り分けます。"
+description: "macOSでのLinguaXのよくある問題を解決。マウス操作、入力ソース自動切り替え、ブラウザドメインルール、スクリプト、AIx選択メニュー、macOS 27.3権限を解説します。"
 keywords:
-  - "LinguaX 動かない"
-  - "Mac 入力ソース 切り替わらない"
-  - "LinguaX トラブルシューティング"
+  - LinguaX 動かない
+  - 入力ソース 切り替わらない Mac
+  - LinguaX トラブルシューティング
+  - LinguaX Web ルール 効かない
 ---
 
-よくある問題と、順番に試せる復旧手順をまとめています。
+# よくある問題
 
-## マウスに関する問題 {#mouse-related-problems}
+**Mouse**、**Keyboard**、**Input Sources**、**AIx** で発生しやすい代表的な問題の切り分けと解決手順をまとめています。
 
-スクロール、サイドボタン、ジェスチャー、ポインタ速度、デバイス認識は、専用ページで説明しています。
+## マウス関連の問題
 
-- [マウスの問題](/ja/docs/troubleshooting/mouse-issues)
+スクロール、サイドボタン、ジェスチャー、Pointer Speed / DPI、デバイス認識については症状別の専用ガイドがあります。
+- [マウスのトラブルシューティング](/docs/troubleshooting/mouse-issues)
 
-**LinguaXを入れた直後からボタンが動かない場合**は、Logi Options+やMac Mouse Fixなどが先にイベントを取得している可能性があります。[macOSでマウスツールの競合を解消する](/ja/docs/troubleshooting/conflicts-with-other-tools#mouse-utility-conflict)をご覧ください。多くの場合、もう一方のツールの入力監視権限をオフにすると解消します。
+**LinguaX をインストールした直後にボタンやスクロールが効かなくなった場合：** 別のマウスユーティリティ（Logi Options+、Mac Mouse Fix、BetterMouse、Mos、LinearMouse）が同じイベントストリームを奪っている可能性があります。他ツール側の入力監視（Input Monitoring）権限を取り消すと即座に解消することがほとんどです — [macOS でのマウスツール競合を解決する](/docs/troubleshooting/conflicts-with-other-tools#mouse-utility-conflict)を参照してください。
 
-以下では、入力ソース切り替えと自動化の問題を扱います。
+## 1. アプリ切り替え時に入力ソースが変わらない
 
-## 1）入力ソースが切り替わらない {#1-input-source-does-not-switch}
+クイックチェック：
+- LinguaX が起動しているか確認します（メニューバーアイコンを確認。**General → General** で **Show Menu Bar Icon** をオフにした場合は Spotlight / Finder から再度開いてください）。
+- 右上の **Pause** ピルが一時停止になっていないか確認します（`General → General → Enable LinguaX` がオン）。
+- **Input Sources → Source Settings → Automatic Switching** がオンになっているか確認します。
 
-確認すること：
+解決手順：
+1. **Input Sources → App Rules** を開き、対象アプリに正しい入力ソースが割り当てられているか確認します。
+2. LinguaX と併用している別の入力ソース自動切り替えツールがあれば終了します。
+3. 一度 Finder へ切り替えてから対象アプリへ戻り、動作を確認します。
 
-- LinguaXが起動し、メニューバーに表示されている。
-- ルールが有効になっている。
-- アプリやドメインの指定が対象と一致している。
+## 2. ブラウザの Web サイト（ドメイン）ルールが発動しない
 
-対処：
+クイックチェック：
+- **対応ブラウザか？** Web Rules は **Safari、Chrome、Edge、Brave、Opera、Arc** に対応しています。**Firefox はドメインルール非対応** です。
+- **Accessibility 権限が許可されているか？** App Rules は Accessibility なしで動作しますが、Web Rules には必要です。**macOS 27.3 以降** の場合は、**システム設定 → プライバシーとセキュリティ → System & App Protection Override** に LinguaX が **Choose Apps** ではなく **Override System Protections** として追加されているか確認してください — [macOS の権限設定](/docs/troubleshooting/permissions-on-macos#macos-27-3)を参照。
+- **ドメイン表記が正しいか？** `https://` やパスを含めず、ドメインのみ（例：`google.com` や `docs.example.com`）を入力してください。
 
-1. 問題が起きる対象のルールを1つだけにします。
-2. 重複するルールを整理します。
-3. 別のアプリやサイトへ移動してから戻り、再確認します。
+解決手順：
+1. **General → Permissions** で **Accessibility: Granted** になっているか確認します。
+2. より具体的な完全一致ドメインルールが親ドメインルールを上書きしていないか確認します。
+3. macOS 27.3 ベータで **Safari のみ** ルールが効かない場合は、[macOS の権限設定](/docs/troubleshooting/permissions-on-macos#macos-27-3)に記載された Apple WebKit の既知情報を確認してください。
 
-## 2）ブラウザのドメインルールが反応しない {#2-browser-domain-rule-does-not-trigger}
+## 3. キーボードショートカット・AppleScript・Apple ショートカットが動かない
 
-確認すること：
+クイックチェック：
+- **Keyboard → Shortcut Overview** に **Global Shortcuts · Ready** が表示されており、**General → Permissions** で **Input Monitoring** が **Granted** になっているか確認します。
+- そのホットキーが macOS 標準機能（`⌘ Space`、`⌘ Tab`）や他のユーティリティに奪われていないか確認します。
 
-- 対応ブラウザを使っている。Safari、Chrome、Edge、Brave、Operaに対応し、Firefoxには対応していません。
-- ドメインを正しく入力している。
-- ルールが有効になっている。
-- **Accessibility**が許可されている。
+解決手順：
+1. Custom Script の場合は、まず **3つの内蔵 AppleScript テンプレート**（`Restart Dock`、`Copy Current Path`、`Clear Pasteboard`）で動作を確認します。
+2. スクリプトが **Finder** や **System Events** を操作する際に出る macOS の **オートメーション（Automation）** 許可ダイアログを承認します。
+3. `do shell script` を使う場合はバイナリのフルパス（例：`/opt/homebrew/bin/...`）を指定してください。詳細は[AppleScript と Apple ショートカット](/docs/keyboard/applescript-and-shortcuts)を参照してください。
 
-対処：
+## 4. AIx 選択メニューが出ない、または失敗する
 
-1. 正確なドメインでルールを作り直します。
-2. ブラウザのアプリルールをシンプルにします。
-3. 明確に異なる2つのドメインで試します。
+クイックチェック：
+- **メニュー有効＆同意済みか？** **AIx → Overview**（選択メニューがオン）と **AIx → Service**（現在選択中サービスのテキスト転送同意が承認済みであること。サービスを切り替えると同意はリセットされます）を確認します。
+- **除外アプリに入っていないか？** **AIx → Service** の除外リストに最前面アプリが入っていないか確認します。
+- **ライセンスと文字数上限：** LinguaX のライセンスが有効であること、選択テキストが **20,000 文字以内** であること、および **Your API** モードではエンドポイント URL・モデル名・API キーが正しいことを確認します。
+- **ブラウザアクセス：** **AIx → Service** でブラウザテキストアクセスを有効にし、表示される Automation 許可ダイアログを承認します。
 
-## 3）ショートカットのスクリプトが失敗する {#3-shortcut-script-action-fails}
-
-確認すること：
-
-- ほかのアプリがショートカットを取得していない。
-- スクリプトアクションが正しく割り当てられている。
-
-対処：
-
-1. まず組み込みテンプレートを1つ実行します。
-2. macOSのオートメーション許可が表示されたら承認します。
-3. カスタムのAppleScriptを再実行します。
-
-## 4）更新後に動作が変わった {#4-behavior-changed-after-update}
-
-確認すること：
-
-- LinguaXを再起動する。
-- リリースノートで移行に関する説明を確認する。
-
-対処：
-
-1. 初回起動時のデータ移行が終わるまで待ちます。
-2. 最小限のルールで試します。
-3. ルールを少しずつ戻します。
-
-## 5）権限に関する問題 {#5-permission-related-problems}
-
-対処：
-
-1. macOSの設定で、不足している権限を許可し直します。
-2. LinguaXを再起動します。
-3. アプリルールとドメインルールを1つずつ試します。アプリ単位の入力切り替え自体にはAccessibilityは不要です。
-
-## 推奨する切り分け順 {#recommended-debug-order}
-
-1. アプリの起動状態。
-2. 権限。
-3. アプリ・ドメインの一致。
-4. 重複ルールの整理。
-5. 最小構成での再確認。
+## 推奨トラブルシュート順
 
 ```mermaid
 flowchart TD
-    S(["問題が発生"]) --> A{"LinguaXがメニューバーで<br/>起動している？"}
-    A -- "いいえ" --> R1["起動してアイコンを確認"]
-    A -- "はい" --> P{"必要なAccessibilityと<br/>Input Monitoringを許可済み？"}
-    P -- "いいえ" --> R2["権限を許可して再起動"]
-    P -- "はい" --> M{"ルール・割り当てが<br/>対象と一致する？"}
-    M -- "いいえ" --> R3["正確なアプリ・ドメイン・<br/>ボタンで設定を作り直す"]
-    M -- "はい" --> O{"ほかのルールやツールと<br/>重複している？"}
-    O -- "はい" --> R4["重複を解消し<br/>単独動作を確認"]
-    O -- "いいえ" --> LG["診断情報と証拠を収集"]
-    R1 --> V["1つの場面で再確認"]
-    R2 --> V
-    R3 --> V
-    R4 --> V
-    LG --> V
-    V -- "未解決" --> LG
-    V -- "正常" --> D["完了"]
+    S(["機能が動作しない"]) --> A{"LinguaX が起動中で<br/>Pause されていない？"}
+    A -- いいえ --> R1["LinguaX を開き再開する<br/>右上 Pause / Enable LinguaX"]
+    A -- はい --> P{"General → Permissions:<br/>Accessibility + Input Monitoring が Granted？"}
+    P -- いいえ --> R2["権限を許可する<br/>macOS 27.3: Override System Protections<br/>その後アプリを再起動"]
+    P -- はい --> M{"ルール・割り当て・<br/>スコープは正しい？"}
+    M -- いいえ --> R3["APP SCOPE、Web Rule ドメイン、<br/>対応ブラウザ（Firefox 非対応）を確認"]
+    M -- はい --> O{"他のマウスまたは IME<br/>ユーティリティが起動中？"}
+    O -- はい --> R4["切り分けテストを行い<br/>競合ツールの権限を取り消す"]
+    O -- いいえ --> LG["General → Support →<br/>Diagnostics Center でログを書き出す"]
 ```
 
-## 解決しない場合 {#still-not-resolved}
+## それでも解決しない場合
 
-- [macOSの権限](/ja/docs/troubleshooting/permissions-on-macos)
-- [アプリとWebサイトのルール](/ja/docs/input-source/app-and-website-rules)
-- [ログと診断](/ja/docs/troubleshooting/logs-and-diagnostics)
+- [macOS の権限設定](/docs/troubleshooting/permissions-on-macos)
+- [マウスのトラブルシューティング](/docs/troubleshooting/mouse-issues)
+- [他ツールとの競合](/docs/troubleshooting/conflicts-with-other-tools)
+- [ログと診断](/docs/troubleshooting/logs-and-diagnostics) — 診断バンドルを書き出して [hello@linguax.app](mailto:hello@linguax.app) までお送りください

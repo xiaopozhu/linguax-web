@@ -3062,7 +3062,7 @@
     "message": "侧键 4"
   },
   "compatTable.slot.T": {
-    "message": "拇指键"
+    "message": "拇指键（在 Lift 与 M850 L 上为顶部 DPI/指针速度键）"
   },
   "compatTable.slot.M": {
     "message": "中键（滚轮按下）"
@@ -3071,10 +3071,10 @@
     "message": "滚轮模式键（棘齿 / 自由旋转）"
   },
   "compatTable.slot.WL": {
-    "message": "滚轮左倾"
+    "message": "滚轮左倾 / 拇指滚轮向左"
   },
   "compatTable.slot.WR": {
-    "message": "滚轮右倾"
+    "message": "滚轮右倾 / 拇指滚轮向右"
   },
   "compatTable.slot.AR": {
     "message": "Actions Ring"
@@ -3130,7 +3130,7 @@
     "message": "「槽位」是什么？"
   },
   "compatTool.faq.slot.a": {
-    "message": "它指鼠标上的一个命名位置，而不是原始按键编号。macOS 以索引方式上报侧键，而这些索引在不同设备之间、甚至同一设备的不同连接方式之间都不一样。给它们命名 —— S1、S2、拇指键 T、滚轮模式键 SM、滚轮左右倾 WL/WR —— 意味着一套映射方案能在同系列的每一只鼠标上通用，而不是绑死在某一个型号上。"
+    "message": "它指鼠标上的一个命名位置，而不是原始按键编号。macOS 以索引方式上报侧键，而这些索引在不同设备之间、甚至同一设备的不同连接方式之间都不一样。给它们命名 —— S1、S2、T（拇指键，或在 Lift 与 M850 L 上为顶部 DPI/指针速度键）、滚轮模式键 SM、滚轮左右倾/拇指滚轮 WL/WR —— 意味着一套映射方案能在同系列的每一只鼠标上通用，而不是绑死在某一个型号上。"
   },
   "compatTool.faq.missing.q": {
     "message": "我的鼠标不在列表里，是不是就用不了？"
@@ -3160,7 +3160,7 @@
     "message": "这些按键具体怎么映射？"
   },
   "compatTool.faq.howto.a": {
-    "message": "安装 LinguaX、连上鼠标，它就会带着已识别的命名槽位出现。每个槽位都支持单击、双击、长按、四方向滑动和修饰键保持，所以一个物理按键可以承载多个动作。macOS 13+，原生应用约 10 MB，30 天免费试用。"
+    "message": "安装 LinguaX、连上鼠标，它就会带着已识别的命名槽位出现。常规按键槽位支持单击、双击、0.5 秒长按、四方向拖动和修饰键按住（Modifier Hold）；WL/WR（滚轮倾斜/拇指滚轮）仅支持单击（未映射时按住倾斜滚轮可持续横向滚动）。macOS 13+，原生应用约 10 MB，30 天免费试用。"
   },
   "compatTool.hero.chip": {
     "message": "任何 USB 或蓝牙鼠标都能用 · {count} 款型号自动识别 · macOS 13+",
@@ -3448,5 +3448,93 @@
   "pairWidget.list.ctaButton": {
     "message": "免费下载 LinguaX",
     "description": "Post-list download CTA button"
+  },
+  "landing.download.hero.previousVersions": {
+    "message": "历史版本下载",
+    "description": "Download previous versions link"
+  },
+  "landing.download.guides.item5": {
+    "message": "下载历史版本与干净回退指南",
+    "description": "Download guide item 5"
+  },
+  "releaseArchive.filterAria": {
+    "message": "按通道筛选版本",
+    "description": "Aria label for release archive channel filter"
+  },
+  "releaseArchive.filter.all": {
+    "message": "全部",
+    "description": "Release archive All filter tab"
+  },
+  "releaseArchive.filter.stable": {
+    "message": "Stable 稳定版",
+    "description": "Release archive Stable filter tab"
+  },
+  "releaseArchive.filter.beta": {
+    "message": "Beta 测试版",
+    "description": "Release archive Beta filter tab"
+  },
+  "releaseArchive.feedSource": {
+    "message": "实时同步自 Sparkle appcast",
+    "description": "Release archive feed source hint"
+  },
+  "releaseArchive.loading": {
+    "message": "正在加载已发布版本…",
+    "description": "Release archive loading state"
+  },
+  "releaseArchive.error": {
+    "message": "暂时无法读取实时版本列表。",
+    "description": "Release archive feed error message"
+  },
+  "releaseArchive.openAppcast": {
+    "message": "直接打开 appcast.xml",
+    "description": "Release archive direct appcast link"
+  },
+  "releaseArchive.empty": {
+    "message": "该通道暂无列出的版本。",
+    "description": "Release archive empty state"
+  },
+  "releaseArchive.col.version": {
+    "message": "版本号",
+    "description": "Release archive Version column"
+  },
+  "releaseArchive.col.channel": {
+    "message": "通道",
+    "description": "Release archive Channel column"
+  },
+  "releaseArchive.col.date": {
+    "message": "发布日期",
+    "description": "Release archive Release date column"
+  },
+  "releaseArchive.col.macos": {
+    "message": "系统要求",
+    "description": "Release archive macOS requirement column"
+  },
+  "releaseArchive.col.size": {
+    "message": "大小",
+    "description": "Release archive Size column"
+  },
+  "releaseArchive.col.download": {
+    "message": "下载",
+    "description": "Release archive Download column"
+  },
+  "releaseArchive.badge.latestStable": {
+    "message": "最新稳定版",
+    "description": "Release archive Latest Stable badge"
+  },
+  "releaseArchive.badge.latestBeta": {
+    "message": "最新测试版",
+    "description": "Release archive Latest Beta badge"
+  },
+  "releaseArchive.badge.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta badge"
+  },
+  "releaseArchive.badge.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable badge"
+  },
+  "releaseArchive.downloadZip": {
+    "message": "下载 .zip",
+    "description": "Release archive Download .zip link"
   }
 }

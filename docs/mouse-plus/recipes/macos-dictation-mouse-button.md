@@ -1,6 +1,7 @@
 ---
 title: Trigger macOS Dictation with a Mouse Button
-description: "Map a mouse button to the Globe (Fn) key to start macOS Dictation or push-to-talk in hold-to-talk voice apps — native, any mouse brand."
+sidebar_label: macOS Dictation button
+description: "Map a mouse button to Fn (Globe) via LinguaX Modifier Hold to trigger built-in macOS Dictation or push-to-talk in voice apps — native, any mouse brand."
 image: /img/linguax-push-to-voice-fn-mapping.png
 keywords:
   - macos dictation mouse button
@@ -19,14 +20,14 @@ export const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to trigger macOS Dictation from a mouse button',
-  description: 'Map a mouse side button to the Fn/Globe key with LinguaX Modifier Hold, so pressing the button starts macOS Dictation or push-to-talk in hold-to-talk voice apps.',
+  description: 'Map a mouse side button to Fn (Globe) using LinguaX Modifier Hold so you can trigger macOS Dictation or hold-to-talk voice apps from your mouse.',
   totalTime: 'PT2M',
   step: [
-    {'@type': 'HowToStep', name: 'Open LinguaX Mouse+ settings', text: 'Launch LinguaX and navigate to Mouse+ settings.'},
-    {'@type': 'HowToStep', name: 'Pick a spare side button', text: 'Choose a mouse side button you do not use for clicking or scrolling to avoid conflicts with normal use.'},
-    {'@type': 'HowToStep', name: 'Set Modifier Hold to Fn', text: 'Set the gesture to Modifier Hold and choose Fn as the modifier. Save. This button now behaves like holding Fn/Globe.'},
-    {'@type': 'HowToStep', name: 'Enable macOS Dictation with Globe shortcut', text: 'Open System Settings > Keyboard > Dictation. Turn Dictation on and set the shortcut to a Globe/Fn based option.'},
-    {'@type': 'HowToStep', name: 'Test in a plain text field', text: 'Click into any text field and press your mapped mouse button to start dictation. Press again to stop. For hold-to-talk apps like Wispr Flow, hold the button while speaking.'}
+    {'@type': 'HowToStep', name: 'Open LinguaX Mouse workspace', text: 'Launch LinguaX, confirm Accessibility and Input Monitoring are granted, and open Mouse in the left sidebar.'},
+    {'@type': 'HowToStep', name: 'Pick a dedicated side or thumb button', text: 'Select a button slot you do not need for other gestures, because Modifier Hold uses the button exclusively.'},
+    {'@type': 'HowToStep', name: 'Bind Modifier Hold to Fn', text: 'Click the Modifier Hold gesture row, choose Fn from the dropdown, and click Save.'},
+    {'@type': 'HowToStep', name: 'Configure macOS Dictation shortcut', text: 'Open System Settings → Keyboard → Dictation, enable Dictation, and select the Globe / Fn shortcut option (such as Press Globe Key Twice).'},
+    {'@type': 'HowToStep', name: 'Test in a plain text field', text: 'Click into Notes or TextEdit and trigger Dictation with your mapped mouse button (double-tap for Press Globe Key Twice), or hold the button in a hold-to-talk app like Typeless.'}
   ]
 };
 
@@ -34,86 +35,73 @@ export const howToSchema = {
   <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
 </Head>
 
-macOS Dictation is triggered by the **Globe (Fn)** key, but reaching that key mid-task is awkward. With LinguaX you can map a **mouse button** to the Globe key, so a single side-button press starts dictation — and the same button can push-to-talk in hold-to-talk voice apps.
+# Trigger macOS Dictation with a Mouse Button
 
-## How the mouse button maps to Dictation
+Reaching for the **Globe (`Fn`)** key mid-sentence breaks your posture and focus. Using LinguaX's **Modifier Hold**, you can turn any spare mouse side button or thumb button into a dedicated **Fn (Globe)** key — working seamlessly with both built-in **macOS Dictation** and dedicated hold-to-talk voice apps.
 
-LinguaX's **Modifier Hold** gesture makes a mouse button behave like the **Fn (Globe)** key:
+## Toggle Dictation vs Hold-to-Talk apps
 
-- A quick **press** sends a Globe key tap → this is what macOS Dictation listens for.
-- **Press and hold** keeps Globe held down → this is what hold-to-talk voice apps use to record.
-
-So one mouse button covers both the built-in Dictation and third-party voice typing.
+Binding a mouse button to **Modifier Hold → Fn** injects the real macOS `Fn / Globe` modifier flag for the exact duration you hold the button:
 
 ```mermaid
 flowchart TD
-    P[Mouse button pressed] --> L{Press pattern?}
-    L -- Quick tap --> T[Fn/Globe key tap sent]
-    T --> D1[macOS Dictation toggles ON<br/>press again to stop]
-    L -- Press and hold --> H[Fn/Globe held for duration]
-    H --> D2[Hold-to-talk voice app records<br/>Typeless / Wispr Flow / superwhisper]
-    L -- Release --> R[Fn/Globe released instantly]
-    R --> S[Voice app stops recording]
+    P[Mouse button bound to<br/>Modifier Hold → Fn] --> T{Which voice tool?}
+    T -- Built-in macOS Dictation<br/>toggle-based --> D1[Match your macOS Dictation shortcut<br/>e.g. double-tap button for Press Globe Twice]
+    T -- Hold-to-talk voice app<br/>Typeless / Wispr Flow / superwhisper --> D2[Press & hold button to speak<br/>release button to stop immediately]
 ```
 
+- **Built-in macOS Dictation** is **toggle-based**: depending on your macOS version, the Globe shortcut is typically **Press Globe Key Twice** (double-tap the mapped mouse button to start, press again to stop).
+- **Hold-to-talk apps** (such as Typeless, Wispr Flow, or superwhisper) listen for a held modifier key: press and hold your mouse button while speaking, and recording stops the instant you release.
+
 <ThemedImage
-  alt={"LinguaX Modifier Hold action selector: choose Fn for mouse-button voice typing"}
+  alt={"LinguaX Mouse workspace showing Side 1 Modifier Hold action selector with Fn and Left/Right Command, Control, Shift, and Option choices"}
   sources={{
     light: useBaseUrl('/img/linguax-push-to-voice-fn-mapping.png'),
     dark: useBaseUrl('/img/linguax-push-to-voice-fn-mapping-dark.png'),
   }}
-  width="720"
+  width="640"
 />
 
-## Set up the mouse button
+## Step 1: Map the mouse button in LinguaX
 
-1. Open LinguaX and go to **Mouse+** settings.
-2. Pick a side button you do not use for clicking or scrolling.
-3. Choose the **Modifier Hold** gesture and set the modifier to **Fn**.
-4. Save.
+1. Confirm **Accessibility** and **Input Monitoring** are granted in **General → Permissions** (on macOS 27.3+, see [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3)).
+2. Open **Mouse** in the left sidebar and click a spare button slot (such as `S1`, `S2`, or `T`).
+3. Click the **Modifier Hold** row under **BUTTON PRESS**.
+4. Select **Fn** from the **ACTION** dropdown and click **Save**.
 
-> Modifier Hold uses the button exclusively. Saving it replaces any other gesture on that button.
+:::note Exclusive per button
+**Modifier Hold** uses the button exclusively so press-and-release timing has zero delay. Saving it replaces any other gestures previously assigned to that button.
+:::
 
-## Configure macOS Dictation
+## Step 2: Enable macOS Dictation
 
-1. Open **System Settings → Keyboard → Dictation** and turn Dictation on.
-2. Set the **Shortcut** to a Globe (🌐) based option.
-3. Click into any text field and press your mapped mouse button to start dictation; press again to stop.
+1. Open **System Settings → Keyboard → Dictation** and toggle **Dictation** on.
+2. Under **Shortcut**, choose the **Press 🌐 (Globe) Key Twice** option (or the matching Globe/Fn shortcut available on your macOS version).
+3. Click into Notes or any text field, press your mapped mouse button to match that shortcut, speak, and press again to stop.
 
-> Note: built-in Dictation is **toggle-based** (press to start, press to stop). The exact shortcut options vary by macOS version — pick the Globe/Fn one. If you want true **hold-to-talk** (record only while held, stop on release), use a hold-to-talk app as below.
+## Want true press-and-hold voice typing?
 
-## For true push-to-talk (hold-to-talk apps)
+Built-in macOS Dictation only toggles on and off. If you want true **press-and-hold** voice typing — hold the side button while speaking, release to paste — pair LinguaX with a dedicated voice app:
 
-If you prefer holding to talk, use a voice app that supports a press-and-hold hotkey (for example Typeless, Wispr Flow, or superwhisper), set its hotkey to **Fn/Globe**, and hold the mouse button while you speak. See [Push-to-Talk Voice Typing with a Mouse Button](/docs/push-to-talk/push-to-talk-voice-typing-mac) for the full setup.
-
-For tools that use their own shortcuts instead of Fn/Globe, follow the [Wispr Flow and superwhisper hotkey setup](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac) and map the app shortcut to a mouse button.
-
-## Common mistakes
-
-- Mapping a button you also need for clicking — pick a spare side button.
-- Forgetting **Accessibility** permission for LinguaX, so it cannot hold the modifier.
-- Expecting hold-to-talk from built-in Dictation — that is the toggle model; use a hold-to-talk app for press-and-hold.
-- Leaving another utility mapped to the same button.
+- **Typeless (uses `Fn` by default):** Follow [Typeless Mouse Button Setup](/docs/push-to-talk/typeless-mouse-button-mac).
+- **Wispr Flow / superwhisper (uses `Fn` or a left/right modifier like `Right Option`):** Because LinguaX's Modifier Hold also supports separate **Left / Right Command, Control, Shift, and Option**, you can match either `Fn` or your voice app's chosen modifier directly. See [Wispr Flow & superwhisper Hotkeys](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac).
 
 ## Troubleshooting quick checks
 
-- Confirm Accessibility permission is granted to LinguaX.
-- Verify the Dictation shortcut is set to a Globe/Fn option.
-- Test in a plain text field first.
-- Re-save the Modifier Hold gesture if the button had a previous mapping.
+- **Button does nothing:** Confirm both **Accessibility** and **Input Monitoring** show **Granted** in **General → Permissions**, and test in **Mouse → Test Gestures**.
+- **Globe key opens Emoji Picker instead of Dictation:** In **System Settings → Keyboard**, set **Press 🌐 key to** → **Do Nothing** so macOS does not hijack single Globe taps.
+- **Another mouse tool intercepts the button:** Check [Conflicts with Other Tools](/docs/troubleshooting/conflicts-with-other-tools).
 
 ## Get started
 
-LinguaX is a free download with a **30-day trial** — no account, no telemetry. If it fits your workflow, it is a **$9.9 one-time purchase covering 3 devices**.
+LinguaX is a free download with a **30-day trial** — no account and no behavioral telemetry. If it fits, it is a **$9.9 one-time purchase covering 3 devices** (no subscription).
 
-**[Download LinguaX](/download)** and trigger dictation from your mouse free for 30 days.
+**[Download LinguaX](/download)** and trigger macOS Dictation from your mouse free for 30 days.
 
-## Related guides
+## Related docs
 
-- [Button Mapping](/docs/mouse-plus/fundamentals/button-mapping)
 - [Push-to-Talk Voice Typing with a Mouse Button](/docs/push-to-talk/push-to-talk-voice-typing-mac)
+- [Typeless with a Mouse Side Button](/docs/push-to-talk/typeless-mouse-button-mac)
 - [Best Push-to-Talk Apps for Mac](/docs/push-to-talk/best-push-to-talk-app-mac)
-- [Set Up Wispr Flow and superwhisper Hotkeys on Mac](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)
-- [Map Mouse Side Buttons on macOS](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [Mouse Enhancement Basics](/docs/mouse-plus/overview)
-- [Shortcuts and Hotkeys](/docs/concepts/shortcut-and-hotkeys)
+- [Wispr Flow & superwhisper Hotkeys on Mac](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)
+- [Button & Side-Button Mapping](/docs/mouse-plus/fundamentals/button-mapping)

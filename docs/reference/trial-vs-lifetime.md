@@ -1,56 +1,48 @@
 ---
 title: Trial vs Lifetime
-description: "LinguaX trial vs Lifetime license — what the 30-day trial includes and what the $9.9 one-time purchase covers across 3 devices."
+description: "Compare LinguaX's 30-day full-feature free trial and the $9.9 one-time Lifetime license covering 3 Macs — plus transparent AIx pricing scope."
 keywords:
   - linguax price
   - linguax lifetime license
   - linguax trial
+  - linguax no subscription
 ---
 
-Use this page as a quick decision guide between the free trial and the Lifetime license. The source of truth for current pricing and checkout terms is always [Pricing](/pricing).
+# Trial vs Lifetime
+
+LinguaX uses a simple, transparent pricing model: test everything free for 30 days, then pay once if it earns a permanent spot on your Mac. The authoritative source for current checkout pricing is always [Pricing](/pricing).
 
 ## At a glance
 
-| | Trial | Lifetime |
+| | Free Trial | Lifetime License |
 | --- | --- | --- |
-| Features | All features | All features |
-| Duration | 30 days | Permanent |
-| Cost | Free | One-time buyout (around $9.9, see [Pricing](/pricing)) |
-| Subscription | None | None |
-| Devices | Current device | Up to 3 devices |
+| **Core features** (Mouse, Keyboard, Input Sources, AIx access) | All unlocked | All unlocked |
+| **Duration** | **30 days** | **Permanent** |
+| **Price** | Free (no card, no account) | **$9.9 one-time** (see [Pricing](/pricing)) |
+| **Subscription / renewal** | None | **None** |
+| **Devices** | Current Mac | **Up to 3 Macs** |
+| **AIx usage** | Requires active license + AIx points or Your API | App license included; **LinguaX AI** uses points, or use **Your API** at zero LinguaX points |
 
-## Trial
+## 30-day full-feature trial
 
-- The trial unlocks **all features for 30 days**.
-- No payment is required to start.
-- Use the trial to validate LinguaX in your real daily workflow before paying.
-- Recommended sequence: set a Mouse+ baseline first, then add app/domain input rules.
+- Unlocks **all core features for 30 days** with zero feature gates, no credit card, and no account sign-up.
+- Enough time to validate smooth scrolling, side-button gestures, sleep/wake reliability, and input-source rules across real workdays before spending a dollar.
 
-## Lifetime
+## $9.9 one-time Lifetime license
 
-- Lifetime is a **one-time buyout**, not a subscription. You pay once and keep using LinguaX permanently.
-- The price is a single payment (around **$9.9**); the exact, current amount is maintained on [Pricing](/pricing).
-- One license activates on **up to 3 devices**, so you can run LinguaX across your Mac setups.
-- No recurring charges, no renewal, no per-month fees.
+- **Pay once, keep forever:** **$9.9 USD one-time purchase** with no monthly fee and no recurring subscription.
+- **Covers 3 Macs:** Activate on your work Mac, personal laptop, and studio desktop under one license (and transfer slots whenever you upgrade hardware — see [License Activation](/docs/reference/license-activation)).
+- **Transparent AIx boundary:** The $9.9 one-time Lifetime license covers the LinguaX macOS app itself and does **not** include unlimited hosted AI usage. For **AIx**, choose either pay-as-you-go **LinguaX AI points** or connect **Your API** (OpenAI-compatible endpoint, API key saved in macOS Keychain) at zero LinguaX credit cost.
 
-## Decision guide
+:::note Why one-time pricing instead of a subscription?
+I do not think an everyday Mac utility that runs locally on your own hardware should bill you every month forever. You get 30 full days to make sure LinguaX genuinely fits your hands, and if it does, $9.9 covers three Macs for good. Read more in [Why I Built LinguaX](/docs/reference/why-linguax).
+:::
 
-Stay on the trial if:
+## Related docs
 
-- you are still validating whether LinguaX fits your workflow
-- you want to test it in your real daily contexts first
-
-Buy the Lifetime license if:
-
-- LinguaX already proves clear daily value
-- you want to keep using it after the 30-day trial ends
-- you need long-term usage rights without a subscription
-- you run more than one Mac and want the 3-device allowance
-- Mouse+ controls and mapped actions have become part of your default workflow
-
-For the latest plan scope, device limits, and pricing, always see [Pricing](/pricing).
-
-## Related pages
-
+- [Pricing](/pricing)
+- [Why I Built LinguaX](/docs/reference/why-linguax)
 - [License Activation](/docs/reference/license-activation)
 - [Refunds and Invoice](/docs/reference/refunds-and-invoice)
+- [AIx Text Actions](/docs/aix/overview)
+- [General FAQ](/docs/reference/faq-general)

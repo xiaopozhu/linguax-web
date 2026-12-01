@@ -71,6 +71,15 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Keyboard & Automation',
+      collapsed: true,
+      items: [
+        'concepts/shortcut-and-hotkeys',
+        'keyboard/applescript-and-shortcuts',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Automate Input Switching',
       collapsed: true,
       items: [
@@ -79,6 +88,11 @@ const sidebars: SidebarsConfig = {
         'input-source/multilingual-workflow',
         'input-source/auto-switch-input-source-app-domain-mac',
       ],
+    },
+    {
+      type: 'doc',
+      id: 'aix/overview',
+      label: 'Use AIx Text Actions',
     },
     {
       type: 'category',
@@ -133,16 +147,17 @@ const sidebars: SidebarsConfig = {
       label: 'Reference',
       collapsed: true,
       items: [
-        // FAQ 类
+        // 作者故事 & FAQ
+        'reference/why-linguax',
         'reference/faq-general',
         'reference/privacy-and-security',
         // 概念/机制类（原 Concepts 分类，内容单薄合并进来）
         'concepts/how-linguax-works',
         'concepts/rules-and-priority',
-        'concepts/shortcut-and-hotkeys',
         // 数据维护 & 版本
         'reference/backup-and-restore',
         'reference/changelog',
+        'reference/previous-versions',
       ],
     },
   ],

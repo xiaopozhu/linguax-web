@@ -1,82 +1,75 @@
 ---
-title: "日志与诊断"
-description: "打开 LinguaX 诊断中心，采集并导出日志，整理复现步骤与问题信息，加快支持处理。"
+title: 日志与诊断
+description: "从 General → Support 打开 LinguaX Diagnostics Center，安全采集并导出诊断日志，向 hello@linguax.app 提交清晰的反馈。"
 keywords:
-  - "LinguaX 日志"
-  - "LinguaX 诊断"
-  - "LinguaX 问题反馈"
+  - LinguaX 日志
+  - LinguaX 诊断中心
+  - LinguaX 问题反馈
+  - LinguaX 技术支持邮箱
 ---
 
+# 日志与诊断
 
-完善的诊断信息能明显缩短问题处理时间。
+当鼠标按键、滚动手势、输入法规则或 AIx 动作表现异常时，附上从 **Diagnostics Center** 导出的诊断包，能帮我们在几分钟内定位根因，省去来回追问。
 
-## 打开诊断中心 {#how-to-enable-diagnostics-in-release-build}
+## 打开 Diagnostics Center {#how-to-enable-diagnostics-in-release-build}
 
 ### 采集与导出 {#session-unlock-from-settings}
 
-1. 打开 LinguaX，进入 **General → Support**（通用 → 支持）。
-2. 点击 **Diagnostics** 区域中的 **Diagnostics Center**（诊断中心）。面板打开后会自动开始采集。
-3. 保持诊断面板打开，复现遇到的问题。
-4. 点击 **Export Diagnostics**（导出诊断），保存诊断包，并连同复现步骤发送给支持团队。
+1. 打开 LinguaX，点击左侧边栏的 **General → Support**。
+2. 点击 **Diagnostics** 下的 **Diagnostics Center**。面板一打开，日志采集即自动开始。
+3. **保持 Diagnostics Center 面板处于打开状态**，复现一两次异常现象（例如按下无响应的侧键，或在两个浏览器标签页之间切换）。
+4. 点击 **Export Diagnostics** 保存诊断包，然后关闭面板——关闭后采集会自动停止。
+5. 将导出的诊断包连同复现步骤发送至 **[hello@linguax.app](mailto:hello@linguax.app)**。
 
 ```mermaid
 flowchart TD
-    S["General → Support"] --> D["打开 Diagnostics Center"]
-    D --> R["保持面板打开并复现问题"]
-    R --> E["Export Diagnostics 导出诊断"]
-    E --> A["将诊断包与复现步骤发送给支持团队"]
+    S["General → Support"] --> D["打开 Diagnostics Center<br/>（自动开始采集）"]
+    D --> R["保持面板打开并<br/>复现问题"]
+    R --> E["点击 Export Diagnostics<br/>随后关闭面板（自动停止采集）"]
+    E --> A["将诊断包与复现步骤发送至<br/>hello@linguax.app"]
 ```
 
-关闭诊断面板后会自动停止采集。导出内容包括应用与设备日志，不包含键入的文字或许可证文件内容。
+### Diagnostics Center 记录哪些内容（以及绝不包含什么）
 
-## 需要收集的信息 {#what-to-collect}
+Diagnostics Center 展示并导出三项技术视图：
+- **生命周期摘要（Lifecycle summary）**——应用版本、macOS 版本、权限状态与休眠/唤醒事件。
+- **设备能力矩阵（Device capability matrix）**——已连接鼠标、VID:PID、连接通道（Bluetooth / Bolt / Unifying / LIGHTSPEED / Wired USB）及探测到的 HID++ 能力。
+- **实时事件流（Real-time event stream）**——面板打开期间的实时按键、手势、滚动与规则事件。
 
-- LinguaX 版本。
-- macOS 版本。
-- 受影响的应用或浏览器名称。
-- 受影响域名（如果与网站规则相关）。
-- 问题发生时间。
-- 预期行为与实际行为的准确区别。
-- 简洁的复现步骤。
+:::info 诊断导出包的隐私保护
+诊断导出包仅包含应用与设备技术日志，**绝不包含**你的打字内容、剪贴板内容、AIx 输入输出正文或授权文件内容。即便如此，发送邮件时也请避免附上暴露密码或敏感业务信息的截图。
+:::
 
-## 复现步骤模板 {#reproduction-template}
+## 问题反馈清单
 
-1. 打开 `<应用或网站>`。
-2. 从 `<场景 A>` 切换到 `<场景 B>`。
-3. 实际结果：`<发生了什么>`。
-4. 预期结果：`<应该发生什么>`。
+发送邮件至 **[hello@linguax.app](mailto:hello@linguax.app)** 时，请一并写明相关环境信息：
 
-## 规则快照清单 {#rule-snapshot-checklist}
+- **运行环境：** LinguaX 版本号（位于主窗口左下角或 **General → About & License**）以及 macOS 版本号。
+- **鼠标问题：** 具体鼠标型号、连接方式（Bluetooth / Bolt / Unifying / LIGHTSPEED / Wired USB），以及是否安装了其他鼠标工具。
+- **输入法问题：** 受影响的应用或浏览器名称、域名（如涉及 Web Rule），以及期望与实际切换到的输入法。
+- **AIx 问题：** 服务模式（**LinguaX AI** 还是 **Your API**）、当前前台应用以及完整报错信息。
+- **简洁的复现步骤：**
+  1. 打开 `<应用或网站>`。
+  2. 执行 `<具体操作，或从 A 切换到 B>`。
+  3. **预期结果：** `<应当发生什么>`。
+  4. **实际结果：** `<实际发生了什么>`。
 
-联系支持前，请记录：
+## 发送前的快速自查
 
-- 预期触发的应用规则。
-- 预期触发的域名规则（如有）。
-- 任何范围较广或重叠的规则。
+1. 确认 **General → Permissions** 中的 **Accessibility** 与 **Input Monitoring** 均为 **Granted**。
+2. 退出并重新打开 LinguaX 一次，排除系统或应用升级后的临时状态异常。
+3. 若涉及鼠标问题，先在 **Mouse → Test Gestures** 中测试一次。
 
-## 建议附上的证据 {#evidence-to-attach}
+## 反馈激励政策
 
-- 相关规则设置截图。
-- 简短录屏。
-- 应用内错误提示的完整原文。
+发到 **[hello@linguax.app](mailto:hello@linguax.app)** 的邮件会直接到作者手里，背后没有机器人客服，也没有层层转接的工单队列。LinguaX 里一大半硬件兼容与 macOS 系统修复，都是大家花两分钟导出一份诊断包帮我揪出来的。
 
-请避免分享敏感个人数据。
+如果你提交的 Bug 报告或功能建议被采纳并在 LinguaX 正式版本中上线，Ermulin Studio 将赠送一份 **1 年期许可**作为感谢。
 
-## 联系支持前的最小验证 {#minimal-validation-before-contacting-support}
+## 相关文档
 
-1. 重启 LinguaX。
-2. 测试一条简化规则。
-3. 重新测试原始场景。
-
-如果问题仍存在，请发送收集到的诊断信息。
-
-## 反馈奖励 {#feedback-reward-policy}
-
-如果你的反馈被采纳并在版本中发布，LinguaX 将赠送 1 年许可。
-
-## 相关文档 {#related-docs}
-
-- [鼠标问题排查](/zh-Hans/docs/troubleshooting/mouse-issues)
-- [常见问题排查](/zh-Hans/docs/troubleshooting/common-issues)
-- [macOS 权限](/zh-Hans/docs/troubleshooting/permissions-on-macos)
-- [与其他工具的冲突](/zh-Hans/docs/troubleshooting/conflicts-with-other-tools)
+- [鼠标问题排查](/docs/troubleshooting/mouse-issues)
+- [常见问题排查](/docs/troubleshooting/common-issues)
+- [macOS 权限设置](/docs/troubleshooting/permissions-on-macos)
+- [与其他工具冲突](/docs/troubleshooting/conflicts-with-other-tools)

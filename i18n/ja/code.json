@@ -3062,7 +3062,7 @@
     "message": "サイドボタン 4"
   },
   "compatTable.slot.T": {
-    "message": "親指ボタン"
+    "message": "親指ボタン（Lift / M850 L では天面の DPI・ポインター速度ボタン）"
   },
   "compatTable.slot.M": {
     "message": "ホイールクリック(中ボタン)"
@@ -3071,10 +3071,10 @@
     "message": "スクロールモードキー(ラチェット / フリースピン)"
   },
   "compatTable.slot.WL": {
-    "message": "ホイール左チルト"
+    "message": "ホイール左チルト / サムホイール左"
   },
   "compatTable.slot.WR": {
-    "message": "ホイール右チルト"
+    "message": "ホイール右チルト / サムホイール右"
   },
   "compatTable.slot.AR": {
     "message": "Actions Ring"
@@ -3130,7 +3130,7 @@
     "message": "「スロット」とは何ですか?"
   },
   "compatTool.faq.slot.a": {
-    "message": "マウス上の名前が付いた位置のことで、生のボタン番号ではありません。macOS はサイドボタンをインデックスで報告しますが、そのインデックスはデバイスごとに、さらには同じデバイスでも接続方式ごとに異なります。S1、S2、親指ボタンの T、スクロールモードキーの SM、ホイールチルトの WL/WR と名前を付けることで、1 つの割り当てレシピが同シリーズのすべてのマウスで通用し、特定のモデルに縛られなくなります。"
+    "message": "マウス上の名前が付いた位置のことで、生のボタン番号ではありません。macOS はサイドボタンをインデックスで報告しますが、そのインデックスはデバイスごと、さらには同じデバイスでも接続方式ごとに異なります。S1、S2、T（親指ボタン、Lift / M850 L では天面の DPI・ポインター速度ボタン）、スクロールモードキーの SM、ホイールチルト／サムホイールの WL/WR と名前を付けることで、1 つの割り当てレシピを同シリーズのマウス全体で再利用できます。"
   },
   "compatTool.faq.missing.q": {
     "message": "自分のマウスが載っていません。使えないということですか?"
@@ -3160,7 +3160,7 @@
     "message": "実際にこれらのボタンを割り当てるには?"
   },
   "compatTool.faq.howto.a": {
-    "message": "LinguaX をインストールしてマウスを接続すれば、名前付きスロットが検出済みの状態で表示されます。各スロットはクリック、ダブルクリック、長押し、4 方向スワイプ、修飾キー保持に対応するため、1 つの物理ボタンに複数の動作を持たせられます。macOS 13 以降、ネイティブアプリ約 10 MB、30 日間の無料試用。"
+    "message": "LinguaX をインストールしてマウスを接続すると、名前付きスロットが検出済みの状態で表示されます。標準ボタンスロットはクリック、ダブルクリック、0.5 秒長押し、4 方向ドラッグ、修飾キー保持（Modifier Hold）に対応し、WL/WR（ホイールチルト／サムホイール）はクリックのみに対応します（未割り当て時はチルト長押しで連続横スクロールを継続）。macOS 13 以降、約 10 MB ネイティブ、30 日間無料試用。"
   },
   "compatTool.hero.chip": {
     "message": "USB／Bluetooth のどのマウスでも動作 · 掲載 {count} 機種は自動認識 · macOS 13+",
@@ -3448,5 +3448,93 @@
   "pairWidget.list.ctaButton": {
     "message": "LinguaX を無料ダウンロード",
     "description": "Post-list download CTA button"
+  },
+  "landing.download.hero.previousVersions": {
+    "message": "以前のバージョン",
+    "description": "Download previous versions link"
+  },
+  "landing.download.guides.item5": {
+    "message": "以前のバージョンをダウンロード＆ロールバック手順",
+    "description": "Download guide item 5"
+  },
+  "releaseArchive.filterAria": {
+    "message": "チャネルでリリースを絞り込む",
+    "description": "Aria label for release archive channel filter"
+  },
+  "releaseArchive.filter.all": {
+    "message": "すべて",
+    "description": "Release archive All filter tab"
+  },
+  "releaseArchive.filter.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable filter tab"
+  },
+  "releaseArchive.filter.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta filter tab"
+  },
+  "releaseArchive.feedSource": {
+    "message": "Sparkle appcast からリアルタイム取得",
+    "description": "Release archive feed source hint"
+  },
+  "releaseArchive.loading": {
+    "message": "公開中のビルドを読み込み中…",
+    "description": "Release archive loading state"
+  },
+  "releaseArchive.error": {
+    "message": "現在リリースフィードを読み込めませんでした。",
+    "description": "Release archive feed error message"
+  },
+  "releaseArchive.openAppcast": {
+    "message": "appcast.xml を直接開く",
+    "description": "Release archive direct appcast link"
+  },
+  "releaseArchive.empty": {
+    "message": "このチャネルに公開されているビルドはまだありません。",
+    "description": "Release archive empty state"
+  },
+  "releaseArchive.col.version": {
+    "message": "バージョン",
+    "description": "Release archive Version column"
+  },
+  "releaseArchive.col.channel": {
+    "message": "チャネル",
+    "description": "Release archive Channel column"
+  },
+  "releaseArchive.col.date": {
+    "message": "公開日",
+    "description": "Release archive Release date column"
+  },
+  "releaseArchive.col.macos": {
+    "message": "macOS",
+    "description": "Release archive macOS requirement column"
+  },
+  "releaseArchive.col.size": {
+    "message": "サイズ",
+    "description": "Release archive Size column"
+  },
+  "releaseArchive.col.download": {
+    "message": "ダウンロード",
+    "description": "Release archive Download column"
+  },
+  "releaseArchive.badge.latestStable": {
+    "message": "最新 Stable",
+    "description": "Release archive Latest Stable badge"
+  },
+  "releaseArchive.badge.latestBeta": {
+    "message": "最新 Beta",
+    "description": "Release archive Latest Beta badge"
+  },
+  "releaseArchive.badge.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta badge"
+  },
+  "releaseArchive.badge.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable badge"
+  },
+  "releaseArchive.downloadZip": {
+    "message": ".zip をダウンロード",
+    "description": "Release archive Download .zip link"
   }
 }

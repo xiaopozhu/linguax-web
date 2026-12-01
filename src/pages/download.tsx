@@ -16,6 +16,7 @@ export default function DownloadPage(): React.JSX.Element {
   const {siteConfig} = useDocusaurusContext();
   const pricingUrl = useBaseUrl('/pricing');
   const changelogUrl = useBaseUrl('/docs/reference/changelog');
+  const previousVersionsUrl = useBaseUrl('/docs/reference/previous-versions');
   const smoothScrollGuideUrl = useBaseUrl('/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos');
   const sideButtonGuideUrl = useBaseUrl('/docs/mouse-plus/recipes/map-mouse-side-buttons-macos');
   const inputAutomationGuideUrl = useBaseUrl('/docs/input-source/auto-switch-input-source-app-domain-mac');
@@ -280,6 +281,10 @@ export default function DownloadPage(): React.JSX.Element {
             <a href={changelogUrl}>
               <Translate id="landing.download.hero.changelog" description="Download changelog link">See latest changelog</Translate>
             </a>
+            {' · '}
+            <a href={previousVersionsUrl}>
+              <Translate id="landing.download.hero.previousVersions" description="Download previous versions link">Previous versions</Translate>
+            </a>
           </p>
           <div className="lx-actions">
             {betaDownloadButton}
@@ -437,6 +442,12 @@ export default function DownloadPage(): React.JSX.Element {
             <li>
               <a className="lx-guide-link" href={inputAutomationGuideUrl}>
                 ⌨️ <Translate id="landing.download.guides.item4" description="Download guide item 4">Auto switch input source by app and domain</Translate>
+                <span className="lx-guide-link-arrow">→</span>
+              </a>
+            </li>
+            <li>
+              <a className="lx-guide-link" href={previousVersionsUrl}>
+                🗂 <Translate id="landing.download.guides.item5" description="Download guide item 5">Download previous versions & rollback guide</Translate>
                 <span className="lx-guide-link-arrow">→</span>
               </a>
             </li>

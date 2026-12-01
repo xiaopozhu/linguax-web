@@ -74,5 +74,13 @@
   "item.label.Logitech Pairing": {
     "message": "Pemasangan Logitech",
     "description": "Navbar item with label Logitech Pairing"
+  },
+  "item.label.Keyboard & Automation": {
+    "message": "Keyboard & Otomatisasi",
+    "description": "Navbar item with label Keyboard & Automation"
+  },
+  "item.label.Use AIx Text Actions": {
+    "message": "Gunakan Aksi Teks AIx",
+    "description": "Navbar item with label Use AIx Text Actions"
   }
 }

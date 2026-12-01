@@ -1,68 +1,67 @@
 ---
-title: "よくある質問"
-description: "LinguaXの互換性、料金、プライバシー、30日間の無料体験、マウス機能と入力ソース自動切り替えについて、よくある質問に答えます。"
+title: "よくある質問（FAQ）"
+description: "LinguaXのよくある質問。マウス互換性、キーボード自動化、入力ソース自動切り替え、AIxテキストアクション、プライバシー境界、30日無料体験と$9.9買切りを解説します。"
 keywords:
-  - "LinguaX よくある質問"
-  - "LinguaX FAQ"
-  - "LinguaX ヘルプ"
+  - LinguaX FAQ
+  - LinguaX よくある質問
+  - LinguaX ヘルプ
+  - LinguaX 価格 FAQ
 ---
 
-## LinguaXとは？ {#what-is-linguax}
+# よくある質問（FAQ）
 
-LinguaXは、独立した2つの主要機能を持つ軽量なネイティブmacOSユーティリティです。**Mouse+**ではスムーズスクロール、サイドボタン・ジェスチャーの割り当て、アプリ別のSmooth Scrollオン・オフ、ポインタ速度を設定できます。**入力ソースの自動切り替え**では、アプリやWebサイトに合わせて入力言語を切り替えます。
+## LinguaX とは何ですか？
 
-約10 MBのネイティブアプリで、Electronは使いません。主要なマウス機能と入力ソース切り替えはローカルで動作します。AIxはAI操作を実行して転送に同意した場合のみ、送信したテキストを転送します。ダウンロード、更新、ライセンス検証には通信を使います。
+LinguaX は、4つの独立した機能を1つのアプリにまとめた約 10 MB のネイティブ macOS ユーティリティです。
 
-## どのような人に向いていますか？ {#who-is-it-for}
+- **Mouse** — スムーズスクロール、サイドボタン＆4方向ドラッグジェスチャー割り当て、Modifier Hold（プッシュトゥトーク）、アプリ別上書き、デバイス別 Pointer Speed、ネイティブ Logitech HID++ ハードウェア DPI / SmartShift 制御。
+- **Keyboard** — グローバルショートカット、9種類の Logitech HID コンシューマーキー、定型文ペースト、ローカル AppleScript（内蔵テンプレート3種）、Apple ショートカット。
+- **Input Sources** — アプリや Web サイトドメインに応じた入力ソース自動切り替え、ダイレクト切り替えショートカット。
+- **AIx** — **LinguaX AI** または **Your API** を使って選択テキストに実行する専門ライティングアクション（Polish、Proofread、Simplify、Expand、Translate、Summarize、およびカスタムプロンプト）。
 
-マウスを日常的に使う開発者、デザイナー、多言語ユーザーに向いています。繰り返すマウス操作を減らしたい方や、アプリ・Webサイト間の移動に合わせて入力ソースを切り替えたい方に役立ちます。
+4つのモジュールは内部的に疎結合になっているため、1つだけ使うことも、4つすべてを副作用なく併用することもできます。
 
-## マウス用ツールですか、入力ソース用ツールですか？ {#is-linguax-a-mouse-tool-or-an-input-method-tool}
+## LinguaX はどんなマウスでも使えますか？
 
-両方です。Mouse+と入力ソース自動切り替えは、それぞれ独立した主要機能です。紹介ではマウス機能を先に取り上げていますが、どちらかがもう一方の付属機能という関係ではありません。
+基本機能（スムーズスクロール、縦横独立スクロール反転、デバイス別 Pointer Speed、クリック系ボタン割り当て）は、ドライバ不要で **あらゆる USB / Bluetooth マウス** で動作します。そのうえで、**23モデル**（主に Logitech MX Master、MX Anywhere、M720、M750、M850 L、Lift、POP、G502、G305）では拡張認識と機種別ボタンレイアウトに対応します。詳細は[デバイス互換性](/docs/mouse-plus/device-compatibility)または[Mac マウス互換性データベース](/tools/mouse-compatibility)をご覧ください。
 
-## ブラウザでしか使えませんか？ {#does-linguax-only-work-in-browsers}
+## アカウント登録やクラウド処理は必要ですか？
 
-いいえ。Mouse+はシステム全体で使えます。入力ソースのアプリルールもmacOSアプリで使えます。対応ブラウザでは、ドメインルールを追加してWebサイト単位で設定できます。ドメインは完全一致を優先し、一致しなければ親ドメインへ戻って照合します。
+アカウント登録も行動テレメトリも不要です。マウス、キーボード、入力ソースの主要処理は **すべて Mac 上でローカル実行** されます。ダウンロード、Sparkle アップデート、ライセンス検証にはネットワークを使用します。**iCloud（CloudKit）** による設定同期は任意です。**AIx** は、ユーザーが明示的に AI アクションを実行し、選択中サービスのテキスト転送に同意した場合のみテキストを送信します。詳しくは[プライバシーとセキュリティ](/docs/reference/privacy-and-security)をご覧ください。
 
-## 主要機能にクラウド処理は必要ですか？ {#does-linguax-require-cloud-processing-for-core-behavior}
+## LinguaX の価格はいくらですか？ サブスクリプションですか？
 
-いいえ。主要なマウス機能と入力ソース切り替えはMac上で動作します。AIxは任意のオンライン機能で、AI操作を実行し転送に同意した場合だけテキストを送信します。ダウンロード、更新、ライセンス検証には通信を使います。設定のiCloud同期も任意です。詳しくは[プライバシーポリシー](/ja/terms/privacy-policy/)をご覧ください。
+LinguaX は **サブスクリプションではありません**。
 
-## 料金はいくらですか？ {#how-much-does-linguax-cost}
+- **無料トライアル：** 支払い情報やアカウント不要で、主要機能をすべて **30日間** お試しいただけます。
+- **Lifetime ライセンス：** **最大3台の Mac** で永久に使える **$9.9 一括払い** です。最新価格については[料金ページ](/pricing)および[トライアルと Lifetime の比較](/docs/reference/trial-vs-lifetime)をご確認ください。
+- **AIx の利用について：** AIx の利用には有効な LinguaX ライセンスが必要です。ホスト型 **LinguaX AI** はポイント制（$9.9 のアプリ本体ライセンスとは別枠）で、**Your API** に切り替えればご自身の OpenAI 互換エンドポイントを使い LinguaX ポイント消費ゼロで利用できます。
 
-Lifetimeライセンスは**$9.9の買い切り**で、**最大3台**まで利用できます。月額料金や更新料はありません。最新の金額は[料金](/ja/pricing)をご確認ください。
+## 1つのライセンスで何台の Mac に使えますか？
 
-## 無料体験はありますか？ {#is-there-a-free-trial}
+1つの Lifetime ライセンスで **最大3台の Mac** を同時にアクティベートできます。Mac を買い替えた場合は **General → About & License** からディアクティベートすれば、すぐに枠を解放できます。詳しくは[ライセンスのアクティベーション](/docs/reference/license-activation)をご覧ください。
 
-はい。支払いなしで**30日間、すべての機能**を試せます。普段の作業で使ってから購入を判断できます。[無料体験とLifetimeの違い](/ja/docs/reference/trial-vs-lifetime)をご覧ください。
+## マウスボタンやジェスチャーが動作しないのはなぜですか？
 
-## サブスクリプションですか？ {#is-it-a-subscription}
+最も多い原因は次の3つです。
 
-いいえ。1回購入すれば継続して使える買い切りです。定期的な請求はありません。
+1. **General → Permissions** で **Accessibility**（macOS 27.3 以降では **System & App Protection Override → Override System Protections**）または **Input Monitoring** 権限が未付与になっている。
+2. 別のマウスユーティリティ（Logi Options+、Mac Mouse Fix、BetterMouse、Mos、LinearMouse）が同じイベントストリームを奪っている — [他ツールとの競合](/docs/troubleshooting/conflicts-with-other-tools)を参照。
+3. 機種固有のボタンやジェスチャー制限に該当している（例：`WL/WR` は Click のみ対応、サムボタン長押しは Logitech HID++ 必須）。
 
-## 1つのライセンスで何台使えますか？ {#how-many-devices-does-one-license-cover}
+症状別の解決策は[マウスのトラブルシューティング](/docs/troubleshooting/mouse-issues)をご覧ください。
 
-Lifetimeライセンス1つで**最大3台**を有効化できます。[ライセンスの有効化](/ja/docs/reference/license-activation)をご覧ください。
+## Web サイトの入力ソースルールが発動しないのはなぜですか？
 
-## マウスの割り当てやジェスチャーが動かないのはなぜですか？ {#why-is-a-mouse-mapping-or-gesture-not-working}
+次の4点を確認してください。
 
-権限不足、ほかのマウスツールとの競合、機種や接続方式の制限が主な原因です。認識リスト外のマウスでも、基本機能は汎用HIDエンジンで使えます。[マウスの問題](/ja/docs/troubleshooting/mouse-issues)をご覧ください。
+- **対応ブラウザ：** Web ルールは **Safari、Chrome、Edge、Brave、Opera、Arc** に対応しています。**Firefox はドメインルール非対応** です。
+- **権限：** App Rules は Accessibility なしでも動作しますが、Web Rules には **Accessibility**（macOS 27.3 以降では **System & App Protection Override → Override System Protections**）が必要です。
+- **ドメイン形式：** `https://` やパスを省き、ドメインのみ（例：`google.com`）を入力してください。
+- **優先順位：** 完全一致ドメインの Web Rule > 親ドメインの Web Rule > App Rule > Default Source の順で適用されます。
 
-## Webサイトのルールが反応しないのはなぜですか？ {#why-is-a-website-rule-not-triggering}
+詳しくは[アプリ＆Web サイトルール](/docs/input-source/app-and-website-rules)と[macOS の権限設定](/docs/troubleshooting/permissions-on-macos)をご覧ください。
 
-主に次の原因が考えられます。
+## サポートへの問い合わせや不具合報告の方法は？
 
-- ドメインの入力が正しくない
-- ルールが重複している
-- 必要なmacOSの権限が許可されていない
-
-[アプリとWebサイトのルール](/ja/docs/input-source/app-and-website-rules)と[よくある問題](/ja/docs/troubleshooting/common-issues)をご覧ください。
-
-## 実用的な設定例はどこにありますか？ {#where-can-i-find-practical-setup-examples}
-
-次のガイドから始められます。
-
-- [macOSのマウススクロールのカクつきを改善する](/ja/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
-- [macOSでサイドボタンを割り当てる](/ja/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [アプリとドメインで入力ソースを自動切り替え](/ja/docs/input-source/auto-switch-input-source-app-domain-mac)
+**[hello@linguax.app](mailto:hello@linguax.app)** までメールでご連絡ください。**General → Support → Diagnostics Center** から書き出した診断バンドルを添付いただくと、より迅速に調査できます。手順は[ログと診断](/docs/troubleshooting/logs-and-diagnostics)をご覧ください。

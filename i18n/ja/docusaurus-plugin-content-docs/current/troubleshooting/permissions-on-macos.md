@@ -1,100 +1,106 @@
 ---
-title: "macOSの権限"
-description: "LinguaXに必要なAccessibilityとInput Monitoringの役割、アプリ・ドメインルールの権限の違い、設定確認と復旧手順を解説します。"
+title: "macOS の権限設定"
+description: "LinguaXに必要なmacOS権限と理由を解説。アクセシビリティ（macOS 27.3のSystem & App Protection Override）、入力監視、任意のオートメーションを案内します。"
+image: /img/linguax-permissions.png
 keywords:
-  - "LinguaX 権限"
-  - "Mac マウス アクセシビリティ"
-  - "Mac 入力監視 権限"
+  - LinguaX 権限
+  - アクセシビリティ 権限 Mac マウス
+  - 入力監視 権限 Mac
+  - macos 27.3 system and app protection override
 ---
 
-LinguaXでは、マウス操作やWebサイトの検出にmacOSの権限を使います。
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
-## よくある症状 {#common-symptoms}
+# macOS の権限設定
 
-- アプリを切り替えても入力ソースが変わらない
-- ブラウザのドメインルールが安定しない
-- 初回実行時にスクリプトアクションが失敗する
+LinguaX が使用するのは **2つの基本プライバシー権限**（**Accessibility（アクセシビリティ）** と **Input Monitoring（入力監視）**）、および AppleScript やブラウザテキスト読み取りが他アプリと連携する際に必要となる任意のアプリ別 **Automation（オートメーション）** 権限です。LinguaX が **フルディスクアクセス（Full Disk Access）** を要求することは **一切ありません**。
 
-LinguaXの主要な権限設定は、次の2つです。
+## 権限一覧マトリクス
 
-## 必要な権限 {#required-permissions}
+| 権限 | 有効になる機能 | 必要とするモジュール |
+| --- | --- | --- |
+| **Accessibility** *（macOS 27.3 以降：**System & App Protection Override**）* | マウスイベントタップ、スムーズスクロール、Pointer Speed、キーボードショートカット送信、アクティブブラウザタブの URL 取得、AIx 用の選択テキスト取得 | **Mouse**、**Keyboard 出力**、**Input Sources Web Rules**、**AIx 選択メニュー** |
+| **Input Monitoring** | HID デバイス管理、マウスボタンおよびグローバルキーボードショートカットの取得 | **Mouse** ボタン＆HID++ 取得、**Keyboard** ショートカット |
+| **Automation** *（任意・対象アプリごと）* | AppleScript による Finder / System Events 制御、または AIx / Web Rules 向けのブラウザテキスト取得 | それらを必要とするスクリプトやブラウザ機能を実行したときのみ macOS が確認 |
+| **Full Disk Access** | **未使用** | 一切不要です — トラブルシュート目的でも付与しないでください |
 
-- **Accessibility（アクセシビリティ）** — マウスイベントの取得、スムーズスクロール、ポインタ速度、キー操作の送信、Webサイトのルール用に前面タブのURLを読み取る処理。
-- **Input Monitoring（入力監視）** — HIDデバイスの管理。
+:::note アプリ単位の入力ソース切り替えには Accessibility 不要
+**Input Sources → App Rules** は Accessibility 権限なしで動作します。Accessibility が必要なのは **Web Rules**（アクティブタブ URL 取得）、Mouse 機能、Keyboard アクション、AIx 選択読み取りのみです。
+:::
 
-> アプリ単位の入力ソース切り替えにはAccessibilityは不要です。**Webサイト（ドメイン）のルール**でブラウザのURLを読み取る場合は必要です。
+## 権限の確認と許可手順
 
-## 確認すること {#required-checks}
+1. LinguaX を開き、**General → Permissions** に移動します。
+2. **Accessibility** と **Input Monitoring** それぞれの **Open Settings** をクリックし、該当する macOS システム設定パネルを直接開きます。
+3. 各パネルで **LinguaX** をオンにして LinguaX に戻ると、両方のカードが自動的に **Granted** に更新されます。
+4. オンにした直後も **Required** のままの場合は、LinguaX を一度終了して開き直してください。
 
-1. LinguaXの権限状態を開きます。
-2. macOSの**システム設定**で、必要な権限が有効か確認します。
-3. 権限を変更したらLinguaXを再起動します。
+<ThemedImage
+  alt={"Accessibility と Input Monitoring の両方が Granted と表示され Open Settings ボタンが並んだ LinguaX General → Permissions 画面"}
+  sources={{
+    light: useBaseUrl('/img/linguax-permissions.png'),
+    dark: useBaseUrl('/img/linguax-permissions-dark.png'),
+  }}
+  width="640"
+/>
 
-## macOS 27.3以降 {#macos-27-3}
+## macOS 27.3 以降について {#macos-27-3}
 
-macOS 27.3では、従来の**Device Control and Data Access**が**System & App Protection Override**と**Accessibility**の2つに分かれました。新しい**Accessibility**の一覧はスクリーンリーダーなどの支援技術向けで、LinguaXは表示されません。macOS 27.3では、LinguaXがAccessibilityと呼んでいる権限は**System & App Protection Override**で許可します。
+macOS 27.3 では、従来の **Device Control and Data Access** 設定が **System & App Protection Override** と **Accessibility** に分割されました。新しい **Accessibility** リストはスクリーンリーダーなどの支援技術専用となったため、LinguaX はそちらには表示されません。macOS 27.3 において LinguaX が **Accessibility** と呼んでいる権限は、**System & App Protection Override** で付与します。詳細は Apple の [macOS 27.3 リリースノート](https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes)を参照してください。
 
-macOS 27.3にアップグレードする前に許可した権限は引き続き有効です。LinguaXが正常に動作している場合、変更は不要です。
+macOS 27.3 へアップグレードする前に付与済みの権限はそのまま維持されます — すでに LinguaX が正常動作している場合は既存設定をそのままにしてください。新規インストールや権限が未付与の場合は次の手順で行います。
 
-新規インストール時や権限がない場合：
+1. **システム設定 → プライバシーとセキュリティ → System & App Protection Override** を開きます。
+2. 下にスクロールして **+** をクリックし、`/Applications/LinguaX.app` を選択します（このパネルでは macOS の自動許可プロンプトが表示されず、アプリのドラッグ＆ドロップも機能しません）。
+3. **Choose Apps** ではなく **Override System Protections** を選び、パスワードで確認します。
+4. LinguaX に戻ります。ステータスは自動で更新されますが、一部機能がまだ反応しない場合は LinguaX を一度終了して再起動してください。
 
-1. **システム設定 → プライバシーとセキュリティ → System & App Protection Override**を開きます。
-2. 下にスクロールして**+**をクリックし、インストール済みの**LinguaX.app**（通常は「アプリケーション」フォルダ）を選択します。この設定では許可を求めるダイアログは表示されず、一覧へのドラッグ＆ドロップもできません。
-3. **Choose Apps**ではなく**Override System Protections**を選び、表示される確認画面でパスワードを入力します。
-4. LinguaXに戻ります。権限の状態は自動で更新されます。機能が反応しない場合は、LinguaXを終了して開き直します。
+すでに **Choose Apps** で LinguaX を追加してしまった場合は、LinguaX の横にある **ⓘ** をクリックし、**Control Your Entire Mac and All Apps** を有効にしてください。
 
-**Choose Apps**で追加した場合は、LinguaXの横の**ⓘ**をクリックし、**Control Your Entire Mac and All Apps**をオンにします。
+**フル上書き（Override System Protections）が必要な理由：** マウスジェスチャー、ボタン割り当て、スムーズスクロール、グローバルショートカットは、最前面アプリに関係なくシステム全体のイベントをフックします。**Choose Apps** に制限された権限では、リストに LinguaX が並んでいても macOS がシステム全体のイベントを配信しなくなります。
 
-**フルアクセスが必要な理由：**マウスジェスチャ、ボタン割り当て、スムーズスクロール、ショートカット割り当ては、前面にあるどのアプリでもシステム全体のマウス・キーボードイベントを処理します。選択したアプリだけの許可ではこれらのイベントが対象外となるため、一覧にLinguaXが表示されていても機能は動作しません。
+macOS 27.3 に関するその他の注意点：
+- LinguaX が System & App Protection Override を使用している間、メニューバーに青いインジケーターが表示されるのは macOS の正常な仕様です。
+- **Input Monitoring** は引き続きプライバシーとセキュリティ内の独立した権限として存在します。
+- Apple のベータ版リリースノートには、System & App Protection Override を使うアプリが **Safari や他の WebKit アプリ** と正常に連携しにくい既知の不具合が記載されています。macOS 27.3 で Safari のみ Web Rules が動作しない場合は、Chrome / Edge / Arc で動作を試しつつ macOS のアップデートをお待ちください。
+- 背景の詳細は[macOS 27.3 の権限に関するブログ記事](/blog/macos-27-3-permissions-linguax)をご覧ください。
 
-そのほかの注意点：
-
-- LinguaXがこの権限を使っている間、メニューバーに青いインジケータが表示されることがあります。これはmacOSの正常な動作です。
-- **Input Monitoring（入力監視）**は引き続き別の権限です。LinguaXに**フルディスクアクセス**は不要です。マウス、ブラウザURL、入力ソースの問題を解決する目的で許可しないでください。
-- Appleのベータ版リリースノートには、System & App Protection Overrideを使うアプリがSafariなどのWebKitアプリとうまく連携できない既知の問題が記載されています。macOS 27.3でSafariのWebサイトルールだけが不安定な場合は、ほかの対応ブラウザで確認し、macOSのアップデートを確認してください。
-
-背景については[macOS 27.3の権限に関するブログ記事](/blog/macos-27-3-permissions-linguax)をご覧ください。
+## 症状から必要な権限を特定するフロー
 
 ```mermaid
 flowchart TD
-    S(["どの機能が動かない？"]) --> AS["アプリ単位の入力切り替え"]
-    S --> DS["ドメインルール<br/>ブラウザURLの読み取り"]
-    S --> MS["マウスの平滑化・割り当て"]
-    S --> SC["スクリプトアクション"]
-    AS --> OK1["追加権限は不要<br/>ルール自体を確認"]
-    DS --> N2{"Accessibilityを許可済み？"}
-    N2 -- "いいえ" --> R1["Accessibilityを許可して再起動"]
-    N2 -- "はい" --> OK2["対応ブラウザを確認<br/>Firefoxは非対応"]
-    MS --> N3{"Accessibilityと<br/>Input Monitoringを許可済み？"}
-    N3 -- "不足あり" --> R2["両方を許可して再起動"]
-    N3 -- "両方あり" --> OK3["割り当てと競合を確認"]
-    SC --> N4{"対象アプリへの<br/>オートメーション許可を承認済み？"}
-    N4 -- "いいえ" --> R3["アクションを再実行し<br/>表示される許可を承認"]
-    N4 -- "はい" --> OK4["スクリプト自体を確認"]
+    S(["どの機能が動作しない？"]) --> AS["アプリ単位の入力ソース切り替え"]
+    S --> DS["Web Rules / ブラウザドメイン"]
+    S --> MS["マウススクロール / ボタン / ショートカット"]
+    S --> AX["AIx 選択メニュー"]
+    S --> SC["AppleScript アクション"]
+    AS --> OK1["追加権限は不要 —<br/>App Rule と Automatic Switching を確認"]
+    DS --> N2{"Accessibility /<br/>Protection Override が許可済み？"}
+    N2 -- いいえ --> R1["Accessibility を許可して再起動"]
+    N2 -- はい --> OK2["対応ブラウザを確認<br/>（Firefox は非対応）"]
+    MS --> N3{"Accessibility と<br/>Input Monitoring の両方が許可済み？"}
+    N3 -- 片方不足 --> R2["両方を許可し、終了して再起動"]
+    N3 -- 両方あり --> OK3["Test Gestures と<br/>他ツールとの競合を確認"]
+    AX --> N5{"Accessibility + AIx 同意 &<br/>メニューが有効？"}
+    N5 -- いいえ --> R5["AIx → Overview & Service で有効化"]
+    N5 -- はい --> OK5["除外アプリとブラウザアクセスを確認"]
+    SC --> N4{"対象アプリの Automation<br/>ダイアログを承認済み？"}
+    N4 -- いいえ --> R3["プライバシーとセキュリティ → Automation で許可"]
+    N4 -- はい --> OK4["スクリプトエディタでスクリプトをテスト"]
 ```
 
-## スクリプト実行時の許可 {#about-script-action-prompts}
+## macOS アップデート後の復旧手順
 
-AppleScriptがSystem EventsやFinderなどのアプリを操作する場合、macOSが別途オートメーションの許可を求めることがあります。
+macOS のアップグレード後に権限スイッチがオンに見えるのに LinguaX が反応しなくなった場合（macOS TCC の既知の挙動）：
 
-該当する操作を使うには、表示された許可を承認します。
+1. LinguaX を完全に終了します。
+2. **システム設定 → プライバシーとセキュリティ** で **Input Monitoring** と **Accessibility**（macOS 27.3 以降は **System & App Protection Override**）を開き、**LinguaX** を選んで **−** で古いエントリを削除してから、**+** で `/Applications/LinguaX.app` を追加し直します。
+3. LinguaX を再度起動し、**General → Permissions** で両方とも **Granted** になることを確認します。
 
-## 復旧の手順 {#recovery-flow}
+## 関連ドキュメント
 
-1. LinguaXを終了します。
-2. LinguaXを開き直します。
-3. 不足している権限を許可し直します。
-4. アプリルールを1つ試します。
-5. ドメインルールを1つ試します。
-6. スクリプトを使う場合は、テンプレートを1つ再実行します。
-
-## 更新後について {#post-update-note}
-
-ストレージ構成を更新したバージョンでは、初回起動時のデータ移行に時間がかかる場合があります。移行が終わってから動作を確認してください。
-
-## 関連ドキュメント {#related-docs}
-
-- [初回設定](/ja/docs/getting-started/first-run)
-- [マウスの問題](/ja/docs/troubleshooting/mouse-issues)
-- [よくある問題](/ja/docs/troubleshooting/common-issues)
-- [ショートカットとホットキー](/ja/docs/concepts/shortcut-and-hotkeys)
+- [初回セットアップ](/docs/getting-started/first-run)
+- [マウスのトラブルシューティング](/docs/troubleshooting/mouse-issues)
+- [他ツールとの競合](/docs/troubleshooting/conflicts-with-other-tools)
+- [ログと診断](/docs/troubleshooting/logs-and-diagnostics)

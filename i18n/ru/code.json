@@ -3448,5 +3448,93 @@
   "pairWidget.list.ctaButton": {
     "message": "Скачать LinguaX бесплатно",
     "description": "Post-list download CTA button"
+  },
+  "landing.download.hero.previousVersions": {
+    "message": "Предыдущие версии",
+    "description": "Download previous versions link"
+  },
+  "landing.download.guides.item5": {
+    "message": "Скачать предыдущие версии и руководство по откату",
+    "description": "Download guide item 5"
+  },
+  "releaseArchive.filterAria": {
+    "message": "Фильтровать релизы по каналу",
+    "description": "Aria label for release archive channel filter"
+  },
+  "releaseArchive.filter.all": {
+    "message": "Все",
+    "description": "Release archive All filter tab"
+  },
+  "releaseArchive.filter.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable filter tab"
+  },
+  "releaseArchive.filter.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta filter tab"
+  },
+  "releaseArchive.feedSource": {
+    "message": "Напрямую из ленты Sparkle appcast",
+    "description": "Release archive feed source hint"
+  },
+  "releaseArchive.loading": {
+    "message": "Загрузка опубликованных сборок…",
+    "description": "Release archive loading state"
+  },
+  "releaseArchive.error": {
+    "message": "Не удалось загрузить ленту релизов прямо сейчас.",
+    "description": "Release archive feed error message"
+  },
+  "releaseArchive.openAppcast": {
+    "message": "Открыть appcast.xml напрямую",
+    "description": "Release archive direct appcast link"
+  },
+  "releaseArchive.empty": {
+    "message": "Для этого канала пока нет сборок.",
+    "description": "Release archive empty state"
+  },
+  "releaseArchive.col.version": {
+    "message": "Версия",
+    "description": "Release archive Version column"
+  },
+  "releaseArchive.col.channel": {
+    "message": "Канал",
+    "description": "Release archive Channel column"
+  },
+  "releaseArchive.col.date": {
+    "message": "Дата выхода",
+    "description": "Release archive Release date column"
+  },
+  "releaseArchive.col.macos": {
+    "message": "macOS",
+    "description": "Release archive macOS requirement column"
+  },
+  "releaseArchive.col.size": {
+    "message": "Размер",
+    "description": "Release archive Size column"
+  },
+  "releaseArchive.col.download": {
+    "message": "Скачать",
+    "description": "Release archive Download column"
+  },
+  "releaseArchive.badge.latestStable": {
+    "message": "Актуальная Stable",
+    "description": "Release archive Latest Stable badge"
+  },
+  "releaseArchive.badge.latestBeta": {
+    "message": "Актуальная Beta",
+    "description": "Release archive Latest Beta badge"
+  },
+  "releaseArchive.badge.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta badge"
+  },
+  "releaseArchive.badge.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable badge"
+  },
+  "releaseArchive.downloadZip": {
+    "message": "Скачать .zip",
+    "description": "Release archive Download .zip link"
   }
 }

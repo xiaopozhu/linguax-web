@@ -1,162 +1,163 @@
-# LinguaX 功能权威事实（基于源码，2026-06-12；§7 DPI 于 2026-07-27、§8 型号白名单与槽位于 2026-11-15 复核修订）
+# LinguaX 功能权威事实（2026-12-01 对齐 6000 系列新界面与 4850–6027 已发布能力）
 
-> 来源：`linguax-app` 源码深度调研。**这是文档/博客内容的唯一事实依据**，优先级高于 changelog 推断。changelog 描述与此冲突时以本文档为准。
+> 来源：`linguax-app` 源码调研（2026-06-12 基线；2026-07-27 / 10-28 / 11-15 / 12-01 复核）结合 `docs/reference/changelog.md`（至 `2025.12.6027`）与 6000 系列真实界面截图核对。**这是文档/博客内容的唯一事实依据**。
 
-## 1. 产品架构（重要纠偏）
+## 1. 产品架构与 6000 系列界面
 
-当前 6000 系列 Beta 使用左侧导航，含 **5 个平级入口**：Mouse、Keyboard、Input Sources、AIx、General（2026-10-28 按 `SettingsShell/SettingsPage.swift` 与实际界面复核）。旧版 Home / Mapping / Settings Tab 名称不应套用到新版 UI 介绍中。
+6000 系列采用左侧 5 栏平级导航：**Mouse**、**Keyboard**、**Input Sources**、**AIx**、**General**（窗口右上角带全局 **Pause** 暂停开关）。旧版 Home / Mapping / Mouse+ / Settings / Feel Adjustment 名称不应再套用到新版 UI 介绍中。
 
-- **鼠标增强 与 输入法自动切换是两大平级核心模块**，源码层面无耦合（仅共享 License gate 和 AppCoordinator 编排）。
-- **不要把输入法切换描述为「Mouse+ 的附加/companion 能力」或「baseline 之上的叠加层」**——这是架构性失实。
-- **营销叙事可以鼠标优先**（推广计划要求）：标题、排序、卖点侧重鼠标增强，输入法作为「另一大能力 / 差异化亮点」。但**机制描述要平级**，不能说输入法是鼠标的子功能。
-- 输入法切换还有独立的快捷键触发动作（`switchInputSource`）。
+- **Mouse、Keyboard、Input Sources、AIx** 均为独立平级能力模块，各自可独立启用或关闭，互不强制依赖。
+- **不要把输入法切换描述为「鼠标增强的附加/子功能」**；也**不要在面向用户的公开文档里出现“营销叙事优先写鼠标”之类的内部策略句式**。
+- 输入法切换既支持自动规则（App Rules / Web Rules），也支持在 **Input Sources → Shortcuts** 中绑定直达快捷键。
 
-## 2. 平滑滚动（Smooth Scroll）
+## 2. 平滑滚动与滚轮控制（Mouse → Pointer & Scroll）
 
-- UI 区块标题：**Mouse+**。开关：**Smooth Scroll**（描述 "Inertia effect like trackpad"）。
+- 位于 **Mouse** 页右栏 **Pointer & Scroll** 面板。
+- **SMOOTH SCROLL（GLOBAL）**：开关 **Enabled**（提示："Hold any modifier key (⌘ ⌥ ⌃ ⇧ Fn) to scroll without smoothing"，保证缩放等修饰滚轮交互精准）。
 - **三个全局滑块**（不是 Speed/Smoothness！）：
   - **Min Step**：范围 1.0–100.0，默认 **33.6**
   - **Speed Gain**：范围 1.0–10.0，默认 **2.70**
   - **Duration**：范围 1.0–5.0，默认 **4.35**
-- **Reverse Vertical Scroll** / **Reverse Horizontal Scroll**：两个**独立**全局开关（不是单一反转开关）。
-- **仅作用于鼠标滚轮，触控板被放行**（连续滚动事件 passthrough）。
-- 按住任一修饰键 `⌘⌥⌃⇧fn` 会**暂停**平滑滚动。
-- 文档措辞：用真实参数名 Min Step / Speed Gain / Duration；不要写 "Speed/Smoothness"。
+- **GLOBAL SCROLL**：**Reverse Vertical** / **Reverse Horizontal** 两个**独立**全局开关（仅作用于鼠标，触控板原生放行）。
+- **ACTIONS**：**Reset Defaults** 可一键恢复默认参数。
+- **横向滚动与侧键滚动**：
+  - 兼容罗技鼠标支持滚轮左右倾斜（`WL`/`WR`）与拇指滚轮横向滚动，按住未映射动作的滚轮倾斜方向可持续横向滚动（`6026`）。
+  - 动作库 **Gestures & Scrolling** 中支持组合横向滚动 **Scroll Left / Scroll Right**（`6012`）与 **Trackpad Zoom**（按住映射键并滚动滚轮缩放，`6017`）。
+  - 兼容罗技鼠标（如 Lift）支持**侧键滚动**（按住已配置的侧键并滚动滚轮触发动作，含平滑滚动与缩放，`6020`）。
 
-## 3. Per-App 覆盖（AppScrollOverride + AppGestureOverride）
+## 3. 作用域规则（Global / Per-Device / Per-App）
 
-- **仅 Smooth Scroll 开关** 支持 per-app 覆盖（按 bundleID 存 bool）。
-- **手势映射**也支持 app-specific override（`AppGestureOverrideStore`）。
-- **滚动三参数（Min Step/Speed Gain/Duration）和翻转方向是全局**，不支持 per-app。
-- 不要宣称"可 per-app 调滚动手感/速度/翻转"。
+- **Per-App 覆盖（App Scope）**：位于 **Mouse** 页中栏 **APP SCOPE**，支持：
+  - **Smooth Scroll 开关**（按 App 单独开/关平滑滚动）
+  - **按键与手势映射**（按 App 覆盖具体按键的手势绑定）
+- **Per-Device 持久化**：**Pointer Speed** 与兼容罗技硬件 **DPI** 按设备保存（同 VID:PID 的两台同型号设备无法区分，共享配置）。
+- **严格全局（不支持 Per-App / Per-Device）**：平滑滚动三参数（Min Step / Speed Gain / Duration）和两个滚动反转开关（Reverse Vertical / Reverse Horizontal）。
+- 不要宣称“可 per-app 调滚动手感/速度/翻转”，也不要把 Reverse Vertical/Horizontal 写成“per-device 开关”。
 
 ## 4. 按键映射 / 槽位
 
-- 槽名：Left/Right Button（不可配置）、Middle、Side 1–4、Scroll Mode(SM)、Thumb(T)、Extra 1–5、Actions Ring(AR)、G502 系列 G7/G8/G9、Wheel Tilt Left/Right(WL/WR)。
-- 中键左右倾斜（WL/WR）= 水平滚动触发，独立路径。
-- 不要给绝对 buttonID 数字（编号在不同设备/helper 不一致），用槽名。
+- 槽名：Left/Right Button（不可配置）、Middle (`M`)、Side 1–4 (`S1`–`S4`)、Scroll Mode (`SM`)、Thumb (`T`)、Extra 1–5、Actions Ring (`AR`，MX Master 4)、G502 系列 `G7/G8/G9`、Wheel Tilt / Thumb Wheel Left/Right (`WL`/`WR`)。
+- 不要给绝对 buttonID 数字（编号在不同设备/helper 不一致），统一用槽名。
+- 物理硬件注意：MX Master 3 / 3S / 4 的 `WL`/`WR` 对应**拇指滚轮**，不是侧按主滚轮；MX Anywhere 3 / 3S 没有独立拇指键；Logi Lift 与 M850 L 的 `T` 槽对应顶部 DPI/指针速度键。
+- Mouse 页左栏 **CONFIGURATION** 提供 **Test Gestures**、`Buttons or scrolling not working?`（直达冲突排查文档）、**Import**、**Export**，以及 **DANGER ZONE → Clear All Configurations**。
 
 ## 5. 手势类型（UI label）
 
-**Click / Double-Click / Drag Up / Drag Down / Drag Left / Drag Right / Long Press / Modifier Hold**
+**Click / Double-Click / Long Press / Modifier Hold / Drag Up / Drag Down / Drag Left / Drag Right**
 
-- Drag = swipe，方向 up/down/left/right。
-- Swipe 三种触发模式：**Release / Threshold / Interval**。
-- Long Press 时长 0.5s；拇指键(T)的长按**仅 Logitech HID++ 路径可用**。
-- 滚轮槽(WL/WR)只支持 Click。
+- **Click / Double-Click**：单击与双击。
+- **Long Press**：按住 **0.5s** 触发（不是 200ms！）；拇指键 (`T`) 的长按仅 Logitech HID++ 路径可用。
+- **Directional Drag（Drag Up / Down / Left / Right）**：按住并向四个方向拖动，支持三种触发模式：**Release / Threshold / Interval**，拖动时有屏幕模式指示。
+- **Modifier Hold**：按住鼠标键即刻生效（无 0.5s 延迟）、松开立即释放，与同一按键上的其他手势互斥（保存 Modifier Hold 会替换该键上原有的其他手势）。
+- 滚轮倾斜/拇指滚轮槽 (`WL`/`WR`) 仅支持 Click（未映射时按住滚轮倾斜可持续滚动）。
 
 ## 6. Modifier Hold / Push-to-Talk
 
-- 新版 Modifier Hold 支持 **Fn（Globe）** 及左右 Command / Control / Option / Shift；语音输入教程应选择 Fn。
-- 机制：按住鼠标键时注入 Fn 修饰键 flag，松开撤销。Push-to-talk 即「按住侧键 = 按住 Fn/Globe」→ 触发 macOS Dictation。**与音频/录音无关**，是注入修饰键。
-- 仅鼠标按钮可绑 modifierHold，键盘无此动作。
-- 描述语音输入时明确选择 Fn；其他修饰键用于相应的快捷键工作流。
+- 新版 Modifier Hold 支持 9 个选项：**Fn（Globe）** 以及 **Left/Right Command**、**Left/Right Control**、**Left/Right Shift**、**Left/Right Option**。
+- 机制：按住鼠标键时注入指定修饰键 flag，松开立即撤销。**与音频/录音无关**，纯修饰键状态注入。
+- **语音输入教程（macOS Dictation / Typeless 等）明确选择 `Fn`**；其他左右修饰键用于相应的快捷键工作流（如 Wispr Flow / superwhisper 选择 Right Option 或单手持键配合点击）。
+- 仅支持修饰键，**不支持普通按键（如 Space）作为 Modifier Hold**；仅鼠标按钮可绑 Modifier Hold，键盘无此动作。
+- 普通 **Keyboard Shortcut** 映射是瞬时触发组合键，**不会**在按住鼠标键期间持续按住普通按键。
 
-## 7. 指针速度（Pointer & Scroll）
+## 7. 指针速度与硬件 DPI / SmartShift（Pointer & Scroll）
 
-- 新版 UI 面板：**Pointer & Scroll**，其中 **Pointer Speed** 滑块（范围 0.1–5.0，默认 1.0）。
-- **per-device 持久化**（按设备 stableID 存），写入私有 `HIDMouseAcceleration`。
-- 同型号多台（同 VID:PID）无法区分。
-- **Pointer Speed 与硬件 DPI 是独立设置**：前者走 macOS 私有加速度接口；兼容 Logitech 型号可在 Pointer & Scroll 面板中显示独立的 DPI 滑块。
-- 但**不要据此说"无 DPI 调节功能"**:Logitech 硬件 DPI 是一项独立能力,经 HID++ 在 app 内直接调节(USB 与蓝牙均可),另有滚轮模式(SmartShift)切换。上线时间见 `docs/reference/changelog.md`。两者是两回事,描述时不要互相覆盖。
+- 新版 UI 面板：**Mouse → Pointer & Scroll → DEVICE**，其中 **Pointer Speed** 滑块（范围 **0.1–5.0**，默认 **1.0**）。
+- **per-device 持久化**（按设备 stableID 存），写入私有 `HIDMouseAcceleration`；同型号多台（同 VID:PID）无法区分。
+- Pointer Speed 调节 macOS 追踪响应，**不是**独立的“关闭鼠标加速开关”（macOS 14+ 系统设置已自带原生指针加速开关）。
+- **Pointer Speed 与硬件 DPI 是独立设置**：前者走 macOS 私有加速度接口；兼容 Logitech 型号（USB 接收器、蓝牙，以及 `6026` 起的有线 Logitech G 系列）在 **Pointer & Scroll → DEVICE** 面板中会显示独立的 **DPI** 滑块，经 HID++ 直接调节，休眠/重连后自动恢复。
+- **SmartShift / 滚轮模式**：鼠标动作列表提供独立的 **Toggle Scroll Wheel Mode** 动作，一键切换棘轮与无极滚动模式（`4850`）。
 
-## 8. 设备识别
+## 8. 设备识别与兼容清单
 
-- **基础鼠标功能（平滑滚动/指针速度/通用按键）适用于任意 USB/蓝牙鼠标，无需驱动**。
-- 但**增强型号识别 + profile（拇指键/特殊键/HID++）是白名单**，**23 款**（唯一数据源：linguax-app 的 `LinguaX/Resources/MouseDatabase.json`，改动后需同步本文件、README 与 `docs/mouse-plus/device-compatibility.md` 三处数字）。
+- **基础鼠标功能（平滑滚动 / Pointer Speed / 通用按键）适用于任意 USB/蓝牙鼠标，无需驱动**。
+- **增强型号识别 + 专属 profile（拇指键 / 特殊键 / HID++）** 白名单：**23 款**（唯一数据源：`linguax-app` 的 `LinguaX/Resources/MouseDatabase.json`，改动后同步本文件、`src/data/mouse-compatibility.json` 与 `docs/mouse-plus/device-compatibility.md`）。
   - Logitech 19 款：MX Master/2S/3/3S/4、MX Anywhere 2/2S/3/3S、M720 Triathlon、M750/M750 L、M850 L、M585/M590、Lift、POP、G502 X/HERO/Proteus Spectrum、G305 LIGHTSPEED
   - 其他 4 款：Microsoft Surface Precision、Razer Viper Ultimate、Razer DeathAdder V3、Apple Magic Mouse 2
-- **M850 L 仅包含普通版**（PID `0xB049`），提供四个可配置槽位：中键（M）、后退／前进侧键（S1／S2）和顶部 DPI／指针速度键（T，CID `0x00FD`）。T 在此型号上代表顶部键，并非独立拇指键；商用版不在当前识别列表。DPI 按键映射不等于硬件 DPI 调节，后者仍由连接时的能力探测确定。
-- **Magic Mouse 2 虽在白名单内，但 0 个可配置槽位，且被 `shouldHide` 从设备选择列表过滤掉**。不要宣称可以映射它。
-- **G102 LIGHTSYNC 当前不在型号数据库中**：专属 profile 已撤回；基础滚动与通用按键仍走 HID。板载 DPI 键默认由固件处理，不应承诺可直接映射。
-- **G502 X / HERO / Proteus Spectrum** 各有 9 个可配置槽位，包含命名槽位 **G7 / G8 / G9**，不再标作未命名按键。
-- **MX Ergo 与 G Pro X Superlight / Superlight 2 不在白名单**，但有型号落地页 —— 它们走通用 HID 引擎。不要把它们算进"识别列表"。
-- 识别机制：VID:PID 匹配 + Logitech HID++/BLE 解析 + 手动绑定型号。
+- **M850 L 仅包含普通版**（PID `0xB049`），4 个可配置槽位：`M`、`S1`、`S2`、`T`（顶部 DPI/指针速度键，非独立拇指键）；商用版不在列表。DPI 键映射 ≠ 硬件 DPI 调节。
+- **Magic Mouse 2** 虽在白名单内，但 0 个可配置槽位且被隐藏，不可映射。
+- **G102 LIGHTSYNC** 当前不在白名单；走通用 HID，板载 DPI 键默认由固件处理，不承诺直接映射。
+- **G502 X / HERO / Proteus Spectrum** 各有 9 个可配置槽位，含命名槽位 **G7 / G8 / G9**；有线 G 系列支持按键捕获（`5013`）、休眠恢复（`5200`）与硬件 DPI 调节（`6026`）。
+- **MX Ergo 与 G Pro X Superlight / Superlight 2** 不在白名单，走通用 HID 引擎（仅单击级基础按键映射 + 平滑滚动 + 指针速度；初代 Superlight 仅支持 Lightspeed 接收器，无蓝牙）。
 - 电量：仅 BLE（GATT 0x180F）与 Logitech HID++ 支持；有线/普通 USB 无电量。
-- Magic Mouse 在 UI 隐藏。
-- 措辞：可说"works with any USB/Bluetooth mouse"（基础功能），但型号识别/拇指键等高级能力是"enhanced support for 23 models, primarily Logitech"，不要笼统说"支持所有鼠标的所有功能"。
+- 无线接收器：兼容 Bolt / Unifying / Lightspeed 及直连蓝牙；官网提供浏览器内免驱动配对工具 `/tools/pair-logitech-receiver`（Chrome / Edge）。
 
-## 9. 动作类型（trigger → action）
+## 9. 键盘页面与动作类型（Keyboard & Mouse Actions）
 
-**真实可用 8 种**：switchInputSource、openApplication、pastePresetText、mediaControl、systemSetting（41 个预设）、customScript（**仅 AppleScript**）、keyboardShortcut、modifierHold（Fn 及左右 Command / Control / Option / Shift）。
+- **Keyboard** 页面按 **All Shortcuts / Media & System / Apps & Content / Automation** 分组管理全局快捷键，右栏显示 **Shortcut Overview** 就绪状态。
+- **鼠标按键动作下拉菜单分组**（对齐 6000 UI 真实截图）：System Features、Apps & Windows（含 Open Application）、Document Editing、Finder Actions、Screenshot & Recording、Tabs & Navigation、Gestures & Scrolling、Developer、Media Control、Automation（含 Apple Shortcuts）、Toggle Scroll Wheel Mode、Keyboard Shortcut；Modifier Hold 为独立手势行。
+- **核心动作能力**：
+  - **System Setting**（41+ 预设，覆盖系统控制、窗口管理、编辑、Finder、多套截图、Space/标签页切换、开发者工具 Inspect Element / Hard Refresh / Copy File Path / Open Terminal Here、Trackpad Zoom、Scroll Left/Right 等）
+  - **Media Control**（播放/暂停、切歌、音量）
+  - **Open Application**（启动或切换应用）
+  - **Paste Preset Text**（粘贴预设文本，键盘快捷方式）
+  - **Keyboard Shortcut**（录制并发送组合键，支持 `Fn` 组合、独立 `Delete (⌫)` / `Forward Delete (⌦)` 及左右修饰键区分）
+  - **Modifier Hold**（仅鼠标：按住 `Fn` 或左/右 `⌘⌥⌃⇧`）
+  - **Custom Script**（**仅 AppleScript**，`NSAppleScript` 本地执行，3 个内置模板：Restart Dock / Copy Current Path / Clear Pasteboard；Shell 需经 `do shell script` 间接调用；运行前有风险提示）
+  - **Run Apple Shortcuts**（运行系统「快捷指令」，鼠标和键盘均支持，`4850`）
+  - **Switch Input Source**（在 **Input Sources → Shortcuts** 中配置直达快捷键，不在鼠标按钮直接动作列表中）
+- **触发类型**：
+  - 标准键盘快捷键（修饰键组合，或 F1–F19 / 导航键 / Delete 等白名单单键）
+  - 9 个固定 Logitech 消费键（Calculator / Back / Forward / Play-Pause / Next / Prev / Vol Up / Vol Down / Mute，HID Consumer Page 监听，不要说“支持任意多媒体键”）
+  - 鼠标按键与手势
+- **限制**：`Switch Space Left/Right`（私有触控板手势 API）、`Empty Trash`、`Open Terminal Here` 仅限鼠标触发；占位动作 `browserNavigate` / `clipboard` / `mouseGesture` / `systemCommand` 未实现，不要写成已支持。
 
-- **占位未实现（不要写成已支持）**：browserNavigate、clipboard、mouseGesture、systemCommand。
-- systemSetting 41 预设含：Mission Control、Launchpad、Show Desktop、Control/Notification Center、Dark Mode、Lock Screen、Stage Manager、窗口操作、复制/粘贴/撤销等编辑、Finder 操作、截图、切换 Space/标签页/前进后退/缩放、开发者（Inspect Element、Hard Refresh、Copy File Path、Open Terminal Here）。
-- **切换 Space** 用私有触控板手势 API（非快捷键），且不允许键盘触发（仅鼠标）。emptyTrash/openTerminalHere 也不允许键盘触发。
+## 10. 输入法自动切换（Input Sources）
 
-### 触发类型（3 种）
-- **keyboard**：标准全局快捷键（需修饰键，或 F1-F19/导航键白名单单键）。
-- **keyboardSpecial**：**仅 9 个写死的 Logitech 消费键**（Calculator/Back/Forward/Play-Pause/Next/Prev/Vol Up/Vol Down/Mute），HID Consumer Page 监听。不要说"支持任意多媒体键"。
-- **mouse**：click/double-click/drag×4/long-press/modifier-hold/horizontal-scroll。
+- **界面结构**：左侧 `Overview / Shortcuts / App Rules / Web Rules`，右栏 **Source Settings**（`Automatic Switching` 总开关、`Default Source` 全局默认）。
+- **优先级**：**Web Rules（网站域名规则）> App Rules（应用规则）> Default Source（全局默认）**。
+- **域名匹配**：精确匹配 → 父域回退（`mail.google.com` → `google.com`），自动去除 `www.`。添加 Web Rule 直接填写域名与目标输入法，无需选择浏览器。
+- **权限**：**按 App 切换不需要辅助功能权限；按网站域名切换需要辅助功能权限**。
+- **支持浏览器**：**Safari、Chrome、Edge、Brave、Opera、Arc**（`5005` 起支持 Safari 标签页感知与 Chromium 事件驱动即时切换）。**Firefox 不支持按域名切换**。
 
-### 入口暴露的动作集不同
-- 键盘快捷键编辑器只可选 5 种：Open Application、Paste Text、Media Control、System Setting、Custom Script。
-- 鼠标按钮只可绑 5 种：System Setting、Media Control、Keyboard Shortcut、Modifier Hold、Open Application。
-- 不要笼统说"任何触发都能绑定任何动作"。
+## 11. 权限与 macOS 27.3
 
-## 10. 脚本（Custom Script）
+- **两项核心隐私权限**（在 **General → Permissions** 查看状态并通过 **Open Settings** 跳转）：
+  - **Accessibility（辅助功能）**：用于鼠标事件 tap、平滑滚动、指针速度、快捷键模拟、浏览器域名读取与 AIx 选区读取。
+    - **macOS 27.3+**：在 **System Settings → Privacy & Security → System & App Protection Override** 中点击 `+` 添加 `LinguaX.app` 并选择 **Override System Protections**（不要选 Choose Apps）。
+  - **Input Monitoring（输入监控）**：用于 HID 设备管理与鼠标按键/快捷键检测。
+- **按需权限**：运行控制其他 App 的 AppleScript 或读取浏览器上下文时，macOS 可能额外弹出 **Automation** 授权。**不需要 Full Disk Access**。
 
-- **仅 AppleScript**（`NSAppleScript`）。Shell 命令需经 AppleScript `do shell script` 间接执行。**不要写"支持 Shell 脚本"**。
-- 内置模板 **3 个**（不是 6 个）：Restart Dock（killall Dock）、Copy Current Path、Clear Pasteboard。
-- 有风险确认横幅。
+## 12. 通用设置、许可与支持（General）
 
-## 11. 输入法自动切换
+- **General → General**：`Enable LinguaX`（暂停而不退出）、`Launch at Login`、`Show Menu Bar Icon`（隐藏后可从 Finder/Spotlight 重新打开恢复，后台仍运行）、`Automatic Updates`、`Show Action Feedback`（屏幕底部轻量动作确认提示）、`App Language`；右栏 **Overview** 显示本会话切换次数与规则/设备/快捷键统计。
+- **商业事实（权威）**：**30 天免费试用 + $9.9 一次性买断（3 台设备），无订阅**。价格真相源指向官网 `/pricing`。
+- 试用期解锁全部核心功能，无需账号；License 验证周期 24 小时；在 **General → About & License** 查看与管理许可。
+- **AIx 许可说明**：AIx 需要有效的 LinguaX 许可，但 **LinguaX AI** 使用点数，**Your API** 直连用户自有兼容接口（不消耗 LinguaX 点数）。**不要宣称 $9.9 买断包含无限 AI 使用量**。
+- 官方支持邮箱：**`hello@linguax.app`**。作者：**Ermulin Studio**。
 
-- **优先级**：网站域名规则（WebInputMapping）> App 规则（AppInputMapping）> 全局默认。
-- 域名匹配：精确 → 父域回退（mail.google.com → google.com），去 www.。
-- **按 App 切换不需辅助功能权限；按网站域名切换需要辅助功能权限**。
-- 支持浏览器：Safari/Chrome/Edge/Brave/Opera。**Firefox 不支持按域名切换**（无 AppleScript 取 URL）。
-- 浏览器 URL 监控：鼠标抬起后 0.1s 经 AppleScript 读前台标签 URL。
+## 13. 同步、备份与导入导出
 
-## 12. 权限（仅 2 项）
+- **全量配置跨 Mac 自动同步**：通过 **iCloud（CloudKit）自动同步**（App 规则、网站规则、快捷键动作、鼠标设备等 Core Data 配置），同一 Apple Account 的多台 Mac 可自动同步（可选）。
+- **鼠标映射手动导入/导出**：在 **Mouse** 页左栏 **CONFIGURATION** 中提供 **Import / Export**，支持将鼠标映射导出为文件备份或在另一台 Mac 导入（含预览，可选合并或覆盖，默认 `~/Downloads`，`5005`）。
+- 不要写“LinguaX 没有云同步”，也不要把整套配置写成“必须手动导出迁移”。
 
-- **Accessibility（辅助功能）**：用于浏览器 URL 读取、鼠标事件 tap、平滑滚动、指针速度。
-- **Input Monitoring（输入监控）**：用于 HID 设备管理。
+## 14. 诊断（General → Support → Diagnostics Center）
 
-## 13. 许可 / 定价
-
-- 源码：服务器端 JWT License + 试用（试用天数由服务器下发，**客户端无硬编码天数/设备数/买断字段**）。
-- 商业事实（来自推广执行计划，权威）：**30 天免费试用 + $9.9 一次性买断（3 台设备），无订阅**。文档可用这些数字，价格真相源指向官网 `/pricing`。
-- License 验证周期 24 小时；License 详情显示 Email / Purchased / Expires。
-
-## 14. 备份恢复（重要纠偏）
-
-- **没有手动导入/导出配置功能**。
-- 实为 **iCloud（CloudKit）自动同步**：App/Web/Action/鼠标设备等 Core Data 配置跨设备自动同步。
-- **不要写"导出配置文件 / 导入 / 手动迁移到新 Mac"**。改为描述 iCloud 自动同步。
-
-## 15. 诊断
-
-- Diagnostics Center（诊断中心）：生命周期摘要、设备能力矩阵、实时事件流，可 Export。
-- 入口：**General → Support → Diagnostics Center**。打开诊断面板后自动开始采集，保持面板打开以复现问题，点击 **Export Diagnostics** 导出；关闭面板后自动停止采集。
+- 入口：**General → Support → Diagnostics Center**。
+- 机制：打开诊断面板后**自动开始采集**，保持面板打开并复现问题，点击 **Export Diagnostics** 导出诊断包；**关闭面板后自动停止采集**。
+- 隐私保障：导出包包含应用与设备日志（生命周期摘要、设备能力矩阵、实时事件流），**不包含键盘输入正文或授权文件内容**。
 - 反馈奖励：反馈被采纳并发布赠 1 年 License。
 
-## 16. UI 术语速查（对齐真实界面）
+## 15. AIx（6000 系列）
 
-Overview / Input Source Rules / Connected Mice / Shortcut Mapping；App Rules / Web Rules / Add Web Rule / Domain / Input Method；Mouse+ / Smooth Scroll / Min Step / Speed Gain / Duration / Reverse Vertical Scroll / Reverse Horizontal Scroll / Feel Adjustment / Pointer Speed；Click / Double-Click / Drag Up·Down·Left·Right / Long Press / Modifier Hold；Release / Threshold / Interval；Settings / Default IME / Launch at Login / Check for Updates / Permission: Accessibility / Permission: Input Monitoring / Language / View License；Diagnostics Center / Export。作者：**Ermulin Studio**。
+- 侧边栏独立入口 **AIx**，分 **Overview / Actions / Service / Activity** 四栏。
+- **Overview**：显示服务状态、选区菜单开关及 **Quick Test**（输入短文本试用动作，不保存测试正文；不是通用聊天窗口）。
+- **6 个内置动作**：**Polish**、**Proofread**、**Simplify**、**Expand**、**Translate**、**Summarize**。支持自定义提示词动作、固定到快捷菜单（`Show in quick actions`）并拖拽排序。
+- **语言控制**：Translate 支持指定目标语言或 **Automatic**（结合自然语言检测与语言偏好自动选择不同于原文的目标语言，`6013`/`6016`）；Summarize 支持指定输出语言（`6012`）。
+- **选区读取与隐私**：在支持读取选区的应用中通过辅助功能或已授权浏览器访问读取选中文字，仅在用户主动触发动作且**明确同意文字传输协议**后发送（切换服务或撤回同意会自动停用选区菜单，`6020`）；不监听剪贴板历史、不自动上传所有选区，支持排除指定应用。
+- **服务模式**：**LinguaX AI**（使用点数）与 **Your API**（OpenAI 兼容接口，可选 Temperature / Top P，不消耗 LinguaX 点数，API Key 存于 **macOS Keychain**）。
+- **限制与记录**：单次输入上限 **20,000 字符**；流式输出（支持 Markdown 标题/列表/代码块/表格渲染，`6026`），完成后可编辑、复制，结果窗可移动和调整大小。**Activity** 仅在本机保留最近 **7 天**动作元数据，不保存输入或输出正文。
+- 隐私表述红线：禁止绝对离线措辞（`nothing leaves your Mac` / `nothing is sent anywhere`）；准确表述为“核心鼠标与输入法切换在本地运行；下载、更新与许可校验使用网络；iCloud 同步可选；AIx 仅在用户主动调用并同意传输后发送所提交文本”。
 
-## 17. AIx 与新版 UI（6000 系列 Beta，2026-10-28 源码与界面复核）
-
-- 来源：`SettingsShell/SettingsPage.swift`、`Features/Home/HomeView.swift`、`AIxAction.swift`、`AIxActionLibrary.swift`、`AIxWorkspaceModel.swift`、`AIxProviderSettings.swift`、`AIxActivityStore.swift` 与 `AIxSelectionPanel.swift`。
-- AIx 页面分 **Overview / Actions / Service / Activity**。Overview 中的 **Quick Test** 可输入文字并试用动作；不要将其写成通用聊天窗口。
-- **6 个内置动作**：Polish、Proofread、Simplify、Expand、Translate、Summarize。支持自定义提示词动作、固定常用动作及调整顺序。
-- 翻译可指定目标语言或选 Automatic；摘要可设置输出语言。Automatic 翻译按语言偏好选择不同于原文的目标语言，不保证所有场景都准确。
-- 在可读取选区的应用中，通过辅助功能或已授权的浏览器访问读取选中文字，再由用户选择动作执行；不要承诺所有 App / 页面都能读取，也不要写成自动上传所有选区或监听剪贴板历史。
-- AIx 需要有效 LinguaX 许可与明确的文字传输同意。**LinguaX AI** 使用点数；**Your API** 请求直接发往用户配置的兼容接口，不消耗 LinguaX 点数，API Key 保存在 macOS Keychain。不要宣称基础买断含无限 AI 使用量。
-- 输入上限 **20,000 字符**。结果支持流式显示，完成后可编辑、复制；选区结果窗口可移动和调整大小。
-- Activity 仅在本机保存最近 **7 天**的动作元数据，不保存输入或结果正文。Quick Test 不保存测试正文。
-- 新版鼠标页并列展示设备示意图、所选按键的手势映射、Pointer & Scroll 设置；键盘页按 Media & System / Apps & Content / Automation 分组。描述 UI 时区分型号相关硬件控制与全局滚动参数。
-- 截图可用于介绍实际界面；若服务未连接，不要伪造成功的 AI 输出。
-
-## 必须修正的高频失实点清单
+## 必须严防的高频失实点清单
 
 1. ❌ "Speed / Smoothness" → ✅ Min Step / Speed Gain / Duration
-2. ❌ 输入法是 "companion/add-on/baseline 叠加层" → ✅ 平级核心能力（营销侧重鼠标可保留）
-3. ❌ backup-and-restore 导出/导入/迁移 → ✅ iCloud 自动同步
-4. ❌ "Shell scripts" / 6 模板 → ✅ 仅 AppleScript / 3 模板
-5. ❌ 语音输入可任选修饰键 → ✅ 按住说话教程选择 Fn/Globe，其他修饰键用于相应工作流
-6. ❌ "supports any mouse"（笼统）→ ✅ 基础功能任意鼠标；增强识别白名单 **23 款**（主要 Logitech）
-7. ❌ per-app 调三参数/翻转 → ✅ per-app 仅 Smooth Scroll 开关 + 手势
-8. ❌ 把 browserNavigate/clipboard 等当已实现 → ✅ 不提或标注未实现
-9. ❌ "任意多媒体键" → ✅ keyboardSpecial 仅 9 个 Logitech 消费键
-10. ❌ how-linguax-works 双层 baseline 模型 → ✅ 两大平级模块
+2. ❌ 捏造 "Profiles" 功能（Dev Daily / Design Review） → ✅ 只有 App Scope 覆盖与 App/Web Rules
+3. ❌ "LinguaX has no cloud sync" / "stores no cloud state" → ✅ 支持可选 iCloud (CloudKit) 自动同步，且鼠标配置支持 Import / Export
+4. ❌ "macOS has no off switch for mouse acceleration" / "LinguaX disables acceleration to 1:1" / "does not change DPI" → ✅ macOS 14+ 原生有关闭开关；Pointer Speed 调 macOS 私有追踪响应（非独立关加速开关）；兼容罗技鼠标在 Pointer & Scroll 中另有独立 HID++ 硬件 DPI 滑块
+5. ❌ Long Press "200 ms" 或与 Push-to-Talk 混为一谈 → ✅ Long Press 为 0.5s；按住说话走 Modifier Hold（即时生效；语音输入教程选择 Fn，其他左右修饰键用于相应快捷键工作流，不支持 Space 等普通键）
+6. ❌ 普通 Keyboard Shortcut 能持续按住按键 → ✅ 仅 Modifier Hold 保持按住状态；Keyboard Shortcut 为瞬时触发
+7. ❌ MX Master 4/3S 槽位数 10/9、把拇指滚轮写成“侧按滚轮”、WL/WR 支持全套手势、MX Anywhere 有拇指键 → ✅ 8/7 槽位、拇指滚轮、WL/WR 仅 Click（未映射时按住倾斜滚轮可持续滚动）、Anywhere 无拇指键
+8. ❌ 在鼠标按钮直接绑 `switchInputSource` 或在公开文档暴露内部营销话术（"Marketing leads with..." / "in our story"） → ✅ Switch Input Source 在 Input Sources → Shortcuts；面向用户用自然平级表述
+9. ❌ "Shell scripts" / 6 模板 / "任意多媒体键" → ✅ 仅 AppleScript（3 模板）+ Apple Shortcuts；消费键仅 9 个固定罗技键
+10. ❌ 宣称 $9.9 买断含无限 AI，或声称 "nothing leaves your Mac" → ✅ 明确区分买断许可与 AIx 点数 / Your API，并准确说明网络与隐私边界

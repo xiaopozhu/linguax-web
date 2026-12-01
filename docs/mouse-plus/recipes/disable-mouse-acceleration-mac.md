@@ -1,6 +1,8 @@
 ---
 title: "Disable Mouse Acceleration on Mac"
-description: "Turn off mouse acceleration on macOS for a consistent 1:1 cursor. Why the Terminal trick doesn't stick, and how to disable it per device so it survives reboots."
+sidebar_label: Disable mouse acceleration
+image: /img/linguax-mouse.png
+description: "Turn off mouse acceleration on macOS 14+ (built-in toggle) or macOS 13 (LinearMouse), plus how LinguaX adds per-device Pointer Speed and Logitech DPI."
 keywords:
   - disable mouse acceleration Mac
   - turn off mouse acceleration Mac
@@ -17,12 +19,10 @@ export const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    {'@type': 'Question', name: 'How do I turn off mouse acceleration on Mac?', acceptedAnswer: {'@type': 'Answer', text: 'There is no switch in System Settings — the Tracking speed slider only changes sensitivity. You can try the Terminal command "defaults write -g com.apple.mouse.scaling -1" followed by a re-login, but it is global and often resets after reboots or macOS updates. A mouse utility like LinguaX (or the free LinearMouse) gives you a persistent, per-device setting.'}},
-    {'@type': 'Question', name: 'What is pointer acceleration, exactly?', acceptedAnswer: {'@type': 'Answer', text: 'Pointer acceleration is a speed curve macOS applies to your mouse: the faster you move your hand, the further the cursor travels for the same physical distance. It helps casual use on small desks but makes cursor movement non-linear, so precise aim is impossible to learn by muscle memory.'}},
-    {'@type': 'Question', name: 'Does the Tracking speed slider in System Settings disable acceleration?', acceptedAnswer: {'@type': 'Answer', text: 'No. Tracking speed only scales overall sensitivity — the acceleration curve stays active underneath at every slider position.'}},
-    {'@type': 'Question', name: 'Does "defaults write com.apple.mouse.scaling -1" really work?', acceptedAnswer: {'@type': 'Answer', text: 'Partially. On many macOS versions it disables acceleration until the next reboot, mouse reconnect, or system update — then you have to re-apply it and log out again. It is also global, so every connected mouse is forced to the same behavior. Treat it as a temporary test, not a permanent fix.'}},
-    {'@type': 'Question', name: 'Can I disable acceleration for one mouse but keep it for another?', acceptedAnswer: {'@type': 'Answer', text: 'Not with macOS alone — its setting is global. LinguaX stores pointer behavior per device, so your gaming mouse can run flat 1:1 tracking while your travel mouse keeps the macOS default feel.'}},
-    {'@type': 'Question', name: 'Why does mouse acceleration come back after a reboot or macOS update?', acceptedAnswer: {'@type': 'Answer', text: 'macOS re-applies its default pointer parameters when devices re-enumerate and after system updates, overwriting values set via defaults write. Utilities that re-assert the setting on wake and reconnect (as LinguaX does) survive this; one-shot Terminal commands do not.'}}
+    {'@type': 'Question', name: 'How do I turn off mouse acceleration on Mac?', acceptedAnswer: {'@type': 'Answer', text: 'On macOS 14 (Sonoma) and later, open System Settings → Mouse → Advanced… and turn off Pointer Acceleration. On macOS 13 (Ventura), use LinearMouse or the Terminal command "defaults write -g com.apple.mouse.scaling -1" followed by logging out and back in. Pair with LinguaX if you also want per-device Pointer Speed, Logitech hardware DPI, smooth scrolling, and button mapping.'}},
+    {'@type': 'Question', name: 'What is pointer acceleration, exactly?', acceptedAnswer: {'@type': 'Answer', text: 'Pointer acceleration is a speed curve macOS applies to your mouse: moving your hand faster pushes the cursor further for the same physical distance. It helps on small desks, but makes cursor travel non-linear — which frustrates precision editing, design work, and gaming.'}},
+    {'@type': 'Question', name: 'Does LinguaX disable mouse acceleration on its own?', acceptedAnswer: {'@type': 'Answer', text: 'LinguaX Pointer Speed slider (0.1–5.0) adjusts macOS low-level tracking response per device — it is not a standalone acceleration-off toggle. Turn off Pointer Acceleration in macOS 14+ System Settings for flat tracking, and use LinguaX for per-device Pointer Speed and Logitech hardware DPI.'}},
+    {'@type': 'Question', name: 'Can I keep different speeds for two different mice on Mac?', acceptedAnswer: {'@type': 'Answer', text: 'Yes with LinguaX: each mouse model keeps its own Pointer Speed (and hardware DPI on compatible Logitech mice), applied automatically on connect and wake. Two units of the exact same model share one profile.'}}
   ]
 };
 
@@ -30,113 +30,105 @@ export const faqSchema = {
   <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
 </Head>
 
-# How to Disable Mouse Acceleration on Mac (Turn It Off for Good)
+# How to Disable Mouse Acceleration on Mac
 
-**Quick answer:** macOS has no "off" switch for mouse acceleration — the Tracking speed slider only changes sensitivity. The `defaults write -g com.apple.mouse.scaling -1` Terminal trick works temporarily but is global and rarely survives reboots or updates. For a fix that sticks, use a mouse utility with a persistent per-device setting: **LinguaX** (per-device Pointer Speed, auto-reapplied after wake/reconnect) or the free, open-source **LinearMouse**. Details and steps below.
+**Quick answer:** On **macOS 14 (Sonoma) and later**, Apple added a built-in off switch under **System Settings → Mouse → Advanced… → Pointer Acceleration**. On **macOS 13 (Ventura)**, or if you want per-device custom acceleration curves, use the open-source **LinearMouse** (the Terminal `defaults write` trick often resets after reboots). Where macOS still falls short is **per-device speed and hardware DPI** — System Settings forces one shared tracking speed across every mouse. That is where **LinguaX** complements macOS with per-device **Pointer Speed**, native **Logitech hardware DPI**, smooth scrolling, and button mapping in one ~10 MB app.
 
-## What is pointer acceleration, and why disable it
+## What pointer acceleration does (and why people turn it off)
 
-By default, macOS applies **pointer acceleration**: move your mouse fast and the cursor jumps further than the same physical motion does when you move slowly. It feels fine for everyday clicking, but it makes the pointer unpredictable for anything that needs muscle memory — design work, photo editing, and especially gaming. If you have ever overshot a target because the cursor "ran ahead" of you, that is acceleration.
+By default, macOS scales cursor travel by **hand speed**, not just hand distance: move the mouse quickly and the cursor travels further than moving the exact same physical distance slowly.
 
-- **Consistency.** With acceleration off, a given hand movement always moves the cursor the same distance, so aim becomes repeatable.
-- **Precision tasks.** Pixel-level work in editors and design tools is easier without the speed curve.
-- **Gaming.** Most players prefer a 1:1 (raw) relationship between hand and cursor.
+- **Design & precision editing:** Nudging anchor points or pixel selections feels more predictable without a variable speed curve.
+- **Gaming:** Most players prefer a consistent 1:1 relationship between hand movement and cursor distance.
+- **Switching from Windows/Linux:** macOS's default acceleration curve feels noticeably stronger than Windows' standard pointer curve.
 
-## What macOS offers (and its limits)
+## Option 1: Built-in macOS toggle (macOS 14 Sonoma and later)
 
-The System Settings "Tracking speed" slider only changes overall sensitivity — it does **not** turn acceleration off. The often-quoted Terminal trick can disable acceleration:
+If your Mac runs macOS 14 or newer, you do not need any third-party app just to turn off acceleration globally:
 
-```bash
-defaults write -g com.apple.mouse.scaling -1
-```
+1. Open **System Settings → Mouse**.
+2. Click **Advanced…** at the bottom right.
+3. Toggle **Pointer Acceleration** off.
 
-Then log out and back in. It has real limitations, though:
+**Where macOS still falls short:**
+- It is **global** — every connected mouse shares the same Tracking Speed slider.
+- macOS cannot adjust **hardware DPI** on Logitech mice or recover custom per-mouse profiles after switching between a desk mouse and a travel mouse.
 
-- It is **global**, so every mouse is forced to the same setting.
-- It often **does not survive reboots, reconnects, or macOS updates**, so you re-apply it repeatedly.
-- It gives you no per-device control, and no live feedback while tuning.
+## Option 2: macOS 13 Ventura (Terminal or LinearMouse)
 
-For a setting you want to "set once and forget," that is fragile.
+On macOS 13, System Settings does not expose the **Pointer Acceleration** toggle. You have two options:
 
-## Free alternative: LinearMouse
+- **Temporary Terminal test:**
+  ```bash
+  defaults write -g com.apple.mouse.scaling -1
+  ```
+  Log out and back in for it to take effect. Note that this is global and frequently resets after macOS updates or device re-enumeration.
+- **Per-device open-source tool (LinearMouse):** If your main goal is disabling acceleration per device on macOS 13 or crafting custom linear curves for free, **LinearMouse** does that well. Where it stops: no Logitech HID++ hardware controls (DPI, SmartShift, battery), no directional swipe gestures, and no automatic input-source switching. See [Mos vs LinearMouse vs Mac Mouse Fix](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix).
 
-If you only want acceleration gone and prefer open source, **LinearMouse** is the standard free answer — it can disable pointer acceleration per device and is genuinely good at it. Where it stops: no Logitech hardware features (DPI, battery), no gesture mapping, no input-source automation. If you need those alongside pointer control, one app beats a stack — see [Mos vs LinearMouse vs Mac Mouse Fix vs LinguaX](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix).
+## Option 3: Pairing with LinguaX for per-device Pointer Speed & DPI
 
-## The LinguaX way: Pointer Speed, persisted per device
+LinguaX is a ~10 MB native macOS utility built for users who want consistent feel across multiple mice without stacking separate tools. Inside **Mouse → Pointer & Scroll → DEVICE**:
 
-LinguaX is a native, ~10MB utility that controls pointer behavior through a lower-level system path (it writes a per-device pointer-acceleration value), so changes apply immediately without an app restart and stick across sessions:
+- **Per-device Pointer Speed (`0.1`–`5.0`, default `1.0`):** Applies immediately via macOS's low-level tracking path (`HIDMouseAcceleration`) with no restart, and remembers a separate speed for each mouse model. *(Two units of the exact same model share one profile.)*
+- **Independent Logitech Hardware DPI:** On compatible Logitech mice (Bluetooth, Bolt, Unifying, LIGHTSPEED, and wired Logitech G-series), a separate **DPI** slider sets the hardware sensor resolution directly over HID++ — completely independent of Pointer Speed — and recovers automatically after sleep/wake.
+- **Pairs cleanly with macOS 14+'s native toggle:** Turn off **Pointer Acceleration** in macOS System Settings if you want linear tracking, then use LinguaX to keep each mouse at its own ideal **Pointer Speed** and **DPI** alongside smooth scrolling and button gestures.
 
-- **Feel Adjustment with a Pointer Speed slider** — dial in a consistent, predictable cursor response per device. (LinguaX does not change DPI; it adjusts the system pointer-speed/acceleration value.)
-- **Per-device pointer speed persistence** — each mouse keeps its own speed profile, so your precise editing mouse and your fast travel mouse do not overwrite each other.
-- **Survives reconnects and wake.** Critical state refreshes on app activation and system wake, so you are not re-running Terminal commands after every update.
+### Setup steps
 
-### Steps
-
-1. Install LinguaX and grant **Accessibility** permission (and Input Monitoring if prompted).
-2. Open **Mouse+** and select your device.
-3. Under **Feel Adjustment**, set the **Pointer Speed** slider to the response you like.
-4. Move the cursor across the screen at different hand speeds to confirm it tracks consistently.
-5. If you use more than one mouse, switch devices and set each one — each profile is remembered separately.
-
-```mermaid
-flowchart TD
-    A[Same hand motion] --> B{macOS acceleration}
-    B -- on --> C[Cursor distance varies with speed —<br/>fast flicks overshoot, slow moves crawl]
-    B -- off via LinguaX --> D[Cursor moves the same distance<br/>every time — 1:1]
-    C --> E[Unpredictable aim]
-    D --> F[Repeatable muscle memory]
-```
+1. *(Optional, macOS 14+)* Turn off **Pointer Acceleration** in **System Settings → Mouse → Advanced…**.
+2. Install LinguaX and grant **Accessibility** and **Input Monitoring** in **General → Permissions**.
+3. Open **Mouse** in the left sidebar and look at **Pointer & Scroll → DEVICE** on the right.
+4. On compatible Logitech mice, set **DPI** first to match your display, then fine-tune **Pointer Speed** live while moving the cursor.
+5. Repeat when you connect a second mouse — LinguaX applies each device's saved values automatically whenever it connects.
 
 <ThemedImage
-  alt={"LinguaX Pointer & Scroll panel with Pointer Speed, hardware DPI, and scroll direction controls"}
+  alt={"LinguaX Mouse workspace showing Pointer & Scroll → DEVICE with per-device Pointer Speed and independent Logitech hardware DPI sliders"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="720"
+  width="640"
 />
 
-## macOS defaults vs LinguaX
+## Comparing your options
 
-| | `defaults write` trick | LinguaX |
-| --- | --- | --- |
-| Controls pointer acceleration | Yes (on/off only) | Yes (per-device Pointer Speed) |
-| Per-device profiles | No (global) | Yes |
-| Survives reboot / update | Often no | Yes |
-| Applies without restart | Needs re-login | Immediate |
-| Live tuning UI | No | Yes |
-| Cost | Free | Free 30-day trial, then $9.9 (3 devices) |
+| | macOS 14+ Built-in | `defaults write` (macOS 13) | LinearMouse | LinguaX |
+| --- | --- | --- | --- | --- |
+| Disables macOS acceleration curve | Yes (global) | Temporarily (global) | Yes (per-device) | Pairs with macOS 14+ toggle |
+| Per-device tracking speed | No (global) | No (global) | Yes | Yes (**Pointer Speed**, `0.1`–`5.0`) |
+| Logitech hardware DPI (wireless & wired G) | No | No | No | **Yes (HID++)** |
+| Survives reboot & sleep/wake | Yes | Often resets | Yes | Yes (auto-recovery) |
+| Smooth scrolling + button/swipe gestures | No | No | Limited | **Yes (all-in-one)** |
+| Cost | Built-in | Built-in | Free, open source | 30-day free trial, then $9.9 (3 devices) |
 
-## FAQ
+## Frequently asked questions
 
-**How do I turn off mouse acceleration on Mac?**
-There is no switch in System Settings — the Tracking speed slider only changes sensitivity. You can try the Terminal command `defaults write -g com.apple.mouse.scaling -1` followed by a re-login, but it is global and often resets after reboots or macOS updates. A mouse utility like LinguaX (or the free LinearMouse) gives you a persistent, per-device setting.
+### How do I turn off mouse acceleration on Mac?
 
-**What is pointer acceleration, exactly?**
-Pointer acceleration is a speed curve macOS applies to your mouse: the faster you move your hand, the further the cursor travels for the same physical distance. It helps casual use on small desks but makes cursor movement non-linear, so precise aim is impossible to learn by muscle memory.
+On macOS 14 (Sonoma) and later, open **System Settings → Mouse → Advanced…** and turn off **Pointer Acceleration**. On macOS 13 (Ventura), use **LinearMouse** or `defaults write -g com.apple.mouse.scaling -1`. Pair with LinguaX if you also want per-device Pointer Speed, Logitech hardware DPI, smooth scrolling, and button mapping.
 
-**Does the Tracking speed slider in System Settings disable acceleration?**
-No. Tracking speed only scales overall sensitivity — the acceleration curve stays active underneath at every slider position.
+### What is pointer acceleration, exactly?
 
-**Does `defaults write com.apple.mouse.scaling -1` really work?**
-Partially. On many macOS versions it disables acceleration until the next reboot, mouse reconnect, or system update — then you have to re-apply it and log out again. It is also global, so every connected mouse is forced to the same behavior. Treat it as a temporary test, not a permanent fix.
+Pointer acceleration is a speed curve macOS applies to your mouse: moving your hand faster pushes the cursor further for the same physical distance. It helps on small desks, but makes cursor travel non-linear — which frustrates precision editing, design work, and gaming.
 
-**Can I disable acceleration for one mouse but keep it for another?**
-Not with macOS alone — its setting is global. LinguaX stores pointer behavior per device, so your gaming mouse can run flat 1:1 tracking while your travel mouse keeps the macOS default feel.
+### Does LinguaX disable mouse acceleration on its own?
 
-**Why does mouse acceleration come back after a reboot or macOS update?**
-macOS re-applies its default pointer parameters when devices re-enumerate and after system updates, overwriting values set via `defaults write`. Utilities that re-assert the setting on wake and reconnect (as LinguaX does) survive this; one-shot Terminal commands do not.
+LinguaX's **Pointer Speed** slider (`0.1`–`5.0`) adjusts macOS's low-level tracking response per device — it is not a standalone acceleration-off toggle. Turn off **Pointer Acceleration** in macOS 14+ System Settings for flat tracking, and use LinguaX for per-device Pointer Speed and Logitech hardware DPI.
+
+### Can I keep different speeds for two different mice on Mac?
+
+Yes with LinguaX: each mouse model keeps its own Pointer Speed (and hardware DPI on compatible Logitech mice), applied automatically on connect and wake. Two units of the exact same model share one profile.
 
 ## Get started
 
-LinguaX is a free download with a **30-day trial** — no account, no telemetry. If it fits, it is a **$9.9 one-time purchase covering 3 devices** (no subscription).
+LinguaX is a free download with a **30-day trial** — no account and no behavioral telemetry. If it fits, it is a **$9.9 one-time purchase covering 3 devices** (no subscription).
 
-**[Download LinguaX](/download)** and get a consistent cursor free for 30 days.
+**[Download LinguaX](/download)** and dial in per-device pointer speed and Logitech DPI free for 30 days.
 
-## Related guides
+## Related docs
 
-- [Pointer Speed & Acceleration](/docs/mouse-plus/fundamentals/pointer-speed)
-- [Mouse+ — Mouse Enhancement for macOS](/docs/mouse-plus/overview)
+- [Pointer Speed & Hardware DPI](/docs/mouse-plus/fundamentals/pointer-speed)
+- [Mouse Overview](/docs/mouse-plus/overview)
 - [Device Compatibility](/docs/mouse-plus/device-compatibility)
-- [Mos vs LinearMouse vs Mac Mouse Fix vs LinguaX](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix)
+- [Mos vs LinearMouse vs Mac Mouse Fix](/docs/comparisons/mos-vs-linearmouse-vs-mac-mouse-fix)
 - [Reverse Mouse Scroll Direction (Mouse Only)](/docs/mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac)

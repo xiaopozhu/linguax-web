@@ -1,6 +1,8 @@
 ---
 title: "MX Master 3S on Mac: Migrate from Logi Options+"
+sidebar_label: MX Master 3S without Options+
 description: "Uninstall Logi Options+ and switch your MX Master 3S to LinguaX on macOS — mapping equivalence, clean removal, migration pitfalls, and post-move recipes."
+image: /img/linguax-mouse.png
 keywords:
   - uninstall logi options plus mac
   - migrate from logi options plus mac
@@ -19,20 +21,20 @@ If you never installed Options+ and want the full setup from scratch, skip this 
 :::
 
 :::tip Not ready to uninstall Options+ yet?
-If you want to keep Options+ for its device-level settings (SmartShift, DPI, backlight, Flow) but let LinguaX own button mapping, you can revoke Options+'s Input Monitoring permission instead of uninstalling — see [Resolve mouse-utility conflicts on macOS](/docs/troubleshooting/conflicts-with-other-tools#mouse-utility-conflict).
+LinguaX handles hardware DPI and SmartShift natively on supported Logitech models, so you do not need Options+ for mouse tuning. If you want to keep Options+ for **Logitech Flow**, Logitech keyboard backlighting, or vendor firmware updates while letting LinguaX own your mouse, revoke Options+'s Input Monitoring permission instead of uninstalling — see [Resolve mouse-utility conflicts on macOS](/docs/troubleshooting/conflicts-with-other-tools#mouse-utility-conflict).
 :::
 
 ## Why migrate off Logi Options+
 
-The MX Master 3S is a fantastic mouse. The software Logitech ships for it on macOS is the weakest part of the experience:
+The MX Master 3S is great hardware, though on macOS many users switch to a lighter native utility for a few practical reasons:
 
-- **Electron overhead.** Options+ ships as a full Electron app plus daemons — hundreds of megabytes on disk, always-running background processes.
-- **Account gate.** Options+ frequently pushes you to sign in before you can configure anything, and cloud sync is on by default.
-- **Sleep/wake churn.** Users report having to unplug the Bolt receiver or toggle Bluetooth after resume before the mouse behaves.
-- **Mac-only gaps.** Options+ on macOS has never matched its Windows counterpart for gesture-fluency, per-app overrides, or long-press behaviour on the Thumb button.
-- **Forced updates.** Options+ likes to update itself; a mapping tool that quietly changes under you is a mapping tool you cannot trust.
+- **Electron overhead.** Options+ ships as an Electron app plus background daemons — hundreds of megabytes on disk and persistent background processes.
+- **Account prompts.** Options+ regularly encourages signing into a Logitech account for cloud backup and bundled extras.
+- **Sleep/wake friction.** Some setups need a Bolt receiver replug or Bluetooth toggle after resume before button mappings respond again.
+- **Different gesture and scrolling model.** Options+ does not include a damped smooth-scrolling curve or a dedicated hold-to-talk Modifier Hold gesture.
+- **Background updaters.** Options+ installs persistent launch agents and automatic updaters that keep running even if you only use basic button mappings.
 
-LinguaX is native, ~10 MB, no account, no cloud sync, no background telemetry. It replicates every MX Master 3S input Options+ handles, adds the ones Options+ never got right on macOS (push-to-talk long-press, four-directional swipe on the Thumb button, real per-app overrides), and works with your non-Logitech mice at the same time.
+LinguaX is native, ~10 MB, local-first, with no account and no behavioral telemetry — plus optional **iCloud (CloudKit)** sync across Macs and manual **Import / Export** for mouse configs. It covers every MX Master 3S input, adds **Modifier Hold** for instant push-to-talk, configurable directional drag gestures (Release / Threshold / Interval), in-app hardware DPI and SmartShift control via HID++, and app-scoped overrides, while also working with any USB or Bluetooth mouse alongside your Logitech hardware.
 
 ## Migration steps
 
@@ -78,26 +80,26 @@ The Bolt receiver is protocol, not software — LinguaX supports it out of the b
 
 ### 4. Install LinguaX and re-apply your mappings
 
-Download LinguaX from the [Installation guide](/docs/getting-started/installation), grant Accessibility permission (and Input Monitoring if prompted), then open the Mouse+ panel. Your 3S appears immediately, recognised by VID:PID with proper HID++ 2.0 support.
+Download LinguaX from the [Installation guide](/docs/getting-started/installation), grant **Accessibility** and **Input Monitoring** permissions, then open the **Mouse** workspace. Your 3S appears immediately, recognised by VID:PID with HID++ 2.0 support.
 
 For each button you wrote down in step 1, find the equivalent slot in the table below and re-apply the binding.
 
 ## Mapping equivalence: Options+ → LinguaX
 
-| Logi Options+ name | LinguaX slot | Notes |
+| Logi Options+ name | LinguaX slot / control | Notes |
 |---|---|---|
-| Left / Right click | `Left` / `Right` | Handled by macOS directly; usually no need to remap |
-| Wheel click (middle) | `Middle` | Same |
-| Back / Forward (thumb-side) | `Side 1` / `Side 2` | Full gesture support (click / double / long-press / swipe) |
-| Gesture button | `T` (Thumb) | LinguaX exposes long-press and four-directional swipe as first-class gestures — Options+ only fires on press |
-| Wheel tilt left / right | `WL` / `WR` | LinguaX treats these as discrete buttons, not just horizontal-scroll events |
-| MagSpeed toggle key | `SM` (Scroll Mode) | Can carry a second action while still toggling wheel mode |
-| SmartShift auto-mode | LinguaX's smooth-scrolling profile | Not a 1:1 replacement; tune Min Step / Speed Gain / Duration instead |
-| DPI stage buttons | Bind to `Change DPI` action on any button | Only relevant for G-series; MX Master 3S has fixed 8000 DPI |
+| Left / Right click | `Left` / `Right` | Handled by macOS directly (not remappable) |
+| Wheel click (middle) | `Middle` (`M`) | Supports Click, Double-Click, Long Press, Directional Drag, or Modifier Hold |
+| Back / Forward (thumb-side) | `Side 1` / `Side 2` (`S1` / `S2`) | Full gesture support (Click, Double-Click, Long Press, Directional Drag, or Modifier Hold) |
+| Gesture button | `Thumb` (`T`) | Options+ uses click + 4-way drag; LinguaX exposes Click, Double-Click, Long Press (0.5s via HID++), 4-way Directional Drag (Release / Threshold / Interval), and Modifier Hold |
+| Horizontal thumb wheel | `WL` / `WR` | MX Master 3S uses a horizontal thumb wheel (not a tilting main wheel). Unmapped, it scrolls horizontally; mapped, `WL` / `WR` support Click actions |
+| MagSpeed toggle key | `Scroll Mode` (`SM`) | Supports button/gesture mapping; you can also bind **Toggle Scroll Wheel Mode** (SmartShift / ratchet vs. free-spin) from the Mouse action menu |
+| SmartShift / wheel mode toggle | **Toggle Scroll Wheel Mode** (`Mouse` action menu) | Toggles ratchet and free-spin wheel modes over HID++. Pair with LinguaX's global smooth scrolling (**Min Step / Speed Gain / Duration**, per-app on/off) for fine scroll feel |
+| Hardware DPI | **Mouse → Pointer & Scroll → DEVICE → DPI** slider | Adjusts hardware DPI directly in-app over HID++ (Bluetooth or Bolt receiver) — saved per device and restored after sleep/reconnect, independent of the macOS **Pointer Speed** slider |
 
 ## Common migration pitfalls
 
-- **Both tools active at once.** If Options+ is still running when you first launch LinguaX, whichever loads later wins the mapping — behaviour becomes unpredictable. Fully uninstall Options+ before configuring LinguaX.
+- **Both tools active at once.** If Options+ is still running when you first launch LinguaX, whichever loads later wins the mapping — behaviour becomes unpredictable. Fully uninstall Options+ (or revoke its Input Monitoring permission) before configuring LinguaX.
 - **Sleep/wake state.** Right after removing Options+, macOS may take one sleep cycle to fully release the HID device. If the 3S looks stuck, put the Mac to sleep and wake it once.
 - **Easy-Switch state.** The three Easy-Switch slots on the mouse (1/2/3) are stored on the mouse itself, not by any software — they survive migration.
 - **Cloud-synced Options+ profiles.** If you had cloud sync on, deleting Options+ locally does not delete the profile from Logitech's servers. Sign in to Options+ on another device to purge those if you want a clean cloud slate.
@@ -105,15 +107,15 @@ For each button you wrote down in step 1, find the equivalent slot in the table 
 
 ## After migration — build on top
 
-Once you've reproduced your Options+ mappings, the migration is technically done. But the reason to move to LinguaX is what Options+ can't do:
+Once you've reproduced your Options+ mappings, the migration is done — and you can add workflows that Options+ doesn't include on macOS:
 
-- **Push-to-talk on the Thumb button.** Long-press T as a physical PTT switch for Superwhisper, Wispr Flow, Zoom, Discord, or macOS dictation.
-- **Directional swipe.** Swipe the Thumb button left/right to switch macOS Spaces without lifting your hand.
-- **App-scoped overrides.** Same button, different action per bundle ID (Zoom = mute, Terminal = tmux prefix).
+- **Push-to-talk on the Thumb button (`T`).** Assign **Modifier Hold** (instant hold-and-release, with no 0.5s delay) — use `Fn` for macOS Dictation or Typeless, or a left/right modifier such as `Right Option` for Wispr Flow or superwhisper. (Modifier Hold injects modifier keys only, not regular keys like `Space`.)
+- **Directional drag.** Hold and drag `T` left or right to switch macOS Spaces without lifting your hand.
+- **App-scoped overrides (App Scope).** Give the same button a different action per app, and toggle smooth scrolling on or off per app.
 
 The full walkthrough with copy-paste recipes lives in [MX Master 3S on Mac — Full Control with LinguaX](/docs/mouse-plus/models/mx-master-3s).
 
-## Related guides
+## Related docs
 
 - [MX Master 3S on Mac (complete setup guide)](/docs/mouse-plus/models/mx-master-3s)
 - **Upgraded to the MX Master 4?** See [MX Master 4 on Mac](/docs/mouse-plus/models/mx-master-4) — same migration flow with the added Actions Ring (`AR`) input.

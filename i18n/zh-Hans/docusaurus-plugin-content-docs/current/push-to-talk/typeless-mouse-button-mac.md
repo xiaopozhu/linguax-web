@@ -1,119 +1,138 @@
 ---
-title: "Typeless 用鼠标触发：把按住说话绑到鼠标侧键（Mac）"
-description: "Mac 上把 Typeless 的按住说话触发键从 Fn 搬到鼠标侧键：按住侧键说话、松开插入文字，手不用离开鼠标。附 macOS Globe 键冲突的解决方法。"
+title: 用鼠标侧键触发 Typeless
+description: "在 macOS 上通过 LinguaX Modifier Hold（Fn）将鼠标侧键设为 Typeless 按住说话开关：按住说话，松开自动上屏。"
+image: /img/linguax-push-to-voice-fn-mapping.png
 keywords:
-  - typeless 鼠标触发
-  - typeless 用鼠标触发
-  - typeless 按住说话 鼠标
-  - typeless 快捷键 mac
-  - typeless 鼠标侧键
-  - typeless 语音输入 鼠标
-  - typeless fn 键 触发
+  - Typeless 鼠标触发
+  - Typeless 鼠标按键
+  - Typeless Mac 快捷键
+  - Typeless 按住说话
+  - 用鼠标触发 Typeless
+  - Typeless Fn 键鼠标侧键
 ---
 
-# Typeless 用鼠标触发：把按住说话绑到鼠标侧键
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import Head from '@docusaurus/Head';
 
-**Typeless** 默认用 **Fn（Globe，地球）键**做按住说话：按住 Fn 说话、松开出字。但 Fn 是键盘上最不顺手的键之一，而且它是硬件级按键，很多外设和宏工具根本发不出来。用 LinguaX 可以把 **Typeless 的触发搬到鼠标侧键**上：按住侧键说话、松开插入文字，右手全程不用离开鼠标。
+export const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {'@type': 'Question', name: '可以用鼠标按键触发 Typeless 吗？', acceptedAnswer: {'@type': 'Answer', text: '可以。Typeless 默认以 Fn（Globe）键作为按住说话热键。LinguaX 的 Modifier Hold 可以让鼠标侧键在按住期间持续模拟按下 Fn，因此按住鼠标键即开启 Typeless 听写，松开即自动插入文本。'}},
+    {'@type': 'Question', name: '为什么按 Fn 时 Typeless 没有反应？', acceptedAnswer: {'@type': 'Answer', text: 'macOS 默认会抢占 Globe/Fn 键（用于显示表情与符号或切换输入法）。请打开「系统设置 → 键盘」，将「按下 🌐/Fn 键时」设为「无操作」（Do Nothing），让 Typeless 干净地接收按键信号。'}},
+    {'@type': 'Question', name: '支持 Typeless 的免提（hands-free）开关模式吗？', acceptedAnswer: {'@type': 'Answer', text: '支持。如果你偏好按一下开始、再按一下结束的开关模式，请将 Click 手势绑定为 Keyboard Shortcut，并录制 Typeless 的免提快捷键（默认为 Fn + Space），不要使用 Modifier Hold。'}},
+    {'@type': 'Question', name: '必须使用罗技鼠标吗？', acceptedAnswer: {'@type': 'Answer', text: '不需要。任何带空闲侧键的 USB 或蓝牙鼠标都可以。已识别的罗技型号会显示交互示意图，而 Modifier Hold 跨品牌通用。'}},
+    {'@type': 'Question', name: 'LinguaX 怎么收费？', acceptedAnswer: {'@type': 'Answer', text: 'LinguaX 提供 30 天全功能免费试用（无需账号），试用后为 $9.9 一次性买断的 Lifetime 许可，覆盖 3 台设备，无订阅。'}}
+  ]
+};
 
-## 为什么把 Typeless 触发键搬到鼠标上
+export const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: '如何在 macOS 上用鼠标按键触发 Typeless 听写',
+  description: '通过 LinguaX Modifier Hold 将鼠标侧键绑定为持续按住 Fn（Globe），实现在鼠标上按住说话驱动 Typeless 听写。',
+  totalTime: 'PT2M',
+  step: [
+    {'@type': 'HowToStep', name: '取消 macOS 对 Globe 键的默认占用', text: '打开「系统设置 → 键盘」，将「按下 🌐/Fn 键时」设为「无操作」（Do Nothing）。'},
+    {'@type': 'HowToStep', name: '在 Typeless 中保持默认 Fn 热键', text: '打开 Typeless → Settings → Shortcuts，保持默认的 Fn 按住说话热键不变。'},
+    {'@type': 'HowToStep', name: '授予 LinguaX 权限并打开 Mouse', text: '在 General → Permissions 确认 Accessibility 与 Input Monitoring 均已显示 Granted，然后打开左侧边栏的 Mouse。'},
+    {'@type': 'HowToStep', name: '在侧键上绑定 Modifier Hold → Fn', text: '选中一颗空闲侧键或拇指键，点击 Modifier Hold，选择 Fn，再点击 Save。'},
+    {'@type': 'HowToStep', name: '在文本输入框中测试', text: '点进备忘录或文本编辑，按住鼠标按键说话并松开——Typeless 会将整理好的文字插入光标处。'}
+  ]
+};
 
-- 浏览、阅读、审稿时右手本来就在鼠标上，伸手去够 Fn 会打断节奏。
-- 拇指侧键比键盘上任何键都快。
-- 侧键按住说话像对讲机一样自然，不用惦记"现在是不是还在录音"。
-- Fn 是硬件级按键，很多遥控器和宏工具发不出来——LinguaX 的**修饰键按住（Modifier Hold）**是在系统层面真实按住 Fn，Typeless 收到的就是它期望的信号。
+<Head>
+  <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+  <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
+</Head>
 
-## 工作原理
+# 用鼠标侧键触发 Typeless
 
-LinguaX 的 **Mouse+** 提供**修饰键按住（Modifier Hold）**手势。绑到鼠标按键后：
+**Typeless** 默认需要按住 **Fn (Globe) 键**来开启按住说话听写——但手在鼠标上时伸手去按键盘角落的 `Fn` 并不顺手，许多外接键盘与宏工具甚至无法发出真正的 macOS `Fn` 标志位。LinguaX 的 **Modifier Hold** 把真正的 `Fn` 按住信号直接放到了鼠标侧键上：按住即说，松开即上屏。
 
-- **按下并按住鼠标侧键** → 系统持续接收 **Fn（Globe）** 键按下信号，Typeless 开始听写。
-- **松开侧键** → Fn 释放，Typeless 把整理好的文字插入光标处。
+## 四步快速配置
 
-动作只在按住期间生效，和 Typeless 的 hold-to-talk 模型一一对应。
+### 1. 取消 macOS 对 Globe 键的默认占用
 
-## 设置步骤
+默认情况下，macOS 会拦截 Globe/Fn 键用于**显示表情与符号**或**更改输入法**，导致 Typeless 无法稳定收到按键事件：
 
-### 1. 先解除 macOS 对 Globe 键的占用
+1. 打开 **系统设置 → 键盘**（System Settings → Keyboard）。
+2. 找到 **按下 🌐/Fn 键时**（Press 🌐/Fn key to）。
+3. 将其设为 **无操作**（Do Nothing）。
 
-macOS 默认把 Globe/Fn 键分配给**显示表情符号**或**切换输入法**，会在 Typeless 之前把按键吞掉：
+### 2. 确认 Typeless 保持使用 Fn
 
-1. 打开**系统设置 → 键盘**。
-2. 找到**"按下 🌐/Fn 键以"**。
-3. 改成**不执行任何操作**。
+打开 **Typeless → Settings → Shortcuts**，保留默认的 **Fn** 按住说话热键。*（如果你之后把 Typeless 改成了左/右修饰键如 Right Option，LinguaX 的 Modifier Hold 同样支持。）*
 
-### 2. 确认 Typeless 使用 Fn
+### 3. 在 LinguaX 中绑定鼠标按键
 
-在 **Typeless → 设置 → Shortcuts（快捷键）**里，保持默认的 **Fn** 按住说话快捷键。（Typeless 的每个快捷键都可以在这里改，以后想换布局也行。）
+1. 在 **General → Permissions** 确认 **Accessibility** 与 **Input Monitoring** 均显示 **Granted**（macOS 27.3+ 请参考 [macOS 27.3 权限说明](/docs/troubleshooting/permissions-on-macos#macos-27-3)）。
+2. 点击左侧边栏的 **Mouse**，选中一颗空闲的侧键或拇指键（`S1`、`S2` 或 `T`）。
+3. 点击 **BUTTON PRESS** 下的 **Modifier Hold** 行。
+4. 在右侧 **ACTION** 下拉菜单选择 **Fn**，然后点击 **Save**。
 
-### 3. 在 LinguaX 里绑定鼠标按键
+<ThemedImage
+  alt={"LinguaX Mouse 工作区，展示包含 Fn 以及左/右修饰键选项的 Modifier Hold 动作选择器"}
+  sources={{
+    light: useBaseUrl('/img/linguax-push-to-voice-fn-mapping.png'),
+    dark: useBaseUrl('/img/linguax-push-to-voice-fn-mapping-dark.png'),
+  }}
+  width="640"
+/>
 
-1. 打开 LinguaX，进入 **Mouse+** 设置。
-2. 选中一颗闲置的侧键（拇指键最合手）。
-3. 手势选**修饰键按住（Modifier Hold）**，修饰键选 **Fn**。
-4. 保存。
+:::note 单键独占模式
+**Modifier Hold** 会独占当前按键，确保按住与松开零延迟。保存后会替换该按键原有的其他手势。
+:::
 
-> Modifier Hold 会独占这颗按键。保存后，该按键之前绑定的其他手势会被替换。
+### 4. 实测体验
 
-### 4. 测试
+点进备忘录或任意输入框，**按住**刚才绑定的鼠标按键说话，说完**松开**——Typeless 就会将整理后的文字插入光标位置。
 
-点进任意文本框，**按住**鼠标侧键说话，**松开**——Typeless 会把整理后的文字插入到光标处。
+## 偏好开关模式？试试 Typeless 免提模式
 
-## 更喜欢切换式？用免手持模式
+说长段内容时如果不想一直按住按键，可以使用 Typeless 的免提模式（默认 **`Fn + Space`**——按一下开始，再按一下结束）：
 
-长段落一直按着累的话，Typeless 还有免手持模式（默认 **Fn + 空格**：按一下开始、再按 Fn 结束）。用鼠标触发它：
+1. 在 LinguaX 的 **Mouse** 页面选中你想用的侧键。
+2. 点击 **Click** 行，选择 **Keyboard Shortcut**。
+3. 录制 **`Fn + Space`**（LinguaX 的快捷键录制器原生支持捕获 `Fn` 组合键），点击 **Save**。
 
-1. 在 LinguaX **Mouse+** 里选中侧键。
-2. 手势选普通点击，动作选**键盘快捷键（Keyboard Shortcut）**。
-3. 录制 **Fn + 空格**（或你在 Typeless 里自定义的免手持快捷键）。
-4. 保存——按一下开始听写，再按一下结束。
+你也可以用同样的方法绑定 Typeless 的其他快捷键，例如 **Translate**（`Fn + Left Shift`）或 **Ask AI**（`⌘ + ⇧ + A`）。
 
-同样的方法也适用于 Typeless 的其他快捷键，比如**翻译**（Fn + 左 Shift）和 **Ask AI**（Cmd + Shift + A）。
+## 常见问题排查
 
-## 让设置更稳的几个建议
-
-- 选一颗平时不用于点击、滚动或浏览器"前进/后退"的按键。
-- LinguaX 需要**辅助功能（Accessibility）**权限才能全局按住修饰键；Typeless 那一侧需要**麦克风**和**输入监听**权限，一次授全。
-- 先在纯文本框里测稳了，再到浏览器、IDE、聊天软件里用。
-- 别让 LinguaX 和别的鼠标工具（Logi Options+、Karabiner 等）同时绑同一颗按键，冲突时会丢事件。
-
-## 排错清单
-
-- **按住侧键 Typeless 没反应** → 检查 macOS 是否还占用着 Globe 键（第 1 步），以及 LinguaX 是否有辅助功能权限。
-- **能开始听写但不出字** → 检查 Typeless 的麦克风 / 输入监听权限。
-- **按键触发的还是旧动作** → 重新保存一次 Modifier Hold，它会替换该按键上的旧映射。
-- **记事本里正常、某个应用里不行** → 回到纯文本框复测，确认是不是该应用本身拦截输入的问题。
+- **按住鼠标按键后 Typeless 没启动：** 确认已将 macOS 的 **按下 🌐/Fn 键时** 设为 **无操作**（第 1 步），确认 LinguaX 的 **Accessibility** 与 **Input Monitoring** 均为已授权，并在 **Mouse → Test Gestures** 中测试按键是否正常响应。
+- **开始录音了但文字没插进去：** 在 macOS 系统设置中检查 Typeless 自身的**麦克风**与 **Accessibility / Input Monitoring** 权限。
+- **按键被其他鼠标工具截胡：** 请参阅[与其他工具冲突](/docs/troubleshooting/conflicts-with-other-tools)，确保只有 LinguaX 在处理该按键。
 
 ## 常见问题
 
-### Typeless 可以用鼠标触发吗？
+### 可以用鼠标按键触发 Typeless 吗？
 
-可以。Typeless 默认用 Fn（Globe）键做按住说话的快捷键。LinguaX 的 Modifier Hold 手势能让鼠标侧键在你按住期间一直按住 Fn，所以按住侧键就开始听写、松开就插入文字。
+可以。Typeless 默认使用 **Fn (Globe)** 作为按住说话热键，而 LinguaX 的 **Modifier Hold** 会在你按住鼠标按键期间持续发送真正的 `Fn` 修饰键信号。
 
-### 为什么按 Fn 时 Typeless 没反应？
+### 为什么按 Fn 时 Typeless 没有反应？
 
-macOS 默认把 Globe/Fn 键分给了"显示表情符号"或"切换输入法"。去**系统设置 → 键盘**，把**"按下 🌐/Fn 键以"**改成**不执行任何操作**，Typeless 才能收到这个键。
+macOS 默认把 Globe 键留给了表情符号或切换输入法。在 **系统设置 → 键盘 → 按下 🌐/Fn 键时** 选择 **无操作**（Do Nothing）即可。
 
-### 免手持（hands-free）模式也能用鼠标触发吗？
+### 支持 Typeless 的免提（hands-free）开关模式吗？
 
-能。喜欢切换式听写的话，用 LinguaX 的键盘快捷键动作把侧键映射到 Typeless 的免手持快捷键（默认 Fn + 空格）即可，不用 Modifier Hold。
+支持——为 **Click** 手势绑定 **Keyboard Shortcut** 并录制 `Fn + Space` 即可。
 
-### 需要罗技鼠标吗？
+### 必须使用罗技鼠标吗？
 
-不需要。任何 USB 或蓝牙鼠标只要有闲置侧键都能用。罗技已识别的型号（MX Master 2S/3/3S/4、MX Anywhere、G502 X、M720、M585 等）有额外的默认映射优化，但 Typeless 触发不依赖罗技硬件。
+不需要。任何带有空闲侧键的 USB 或蓝牙鼠标都支持。
 
-### LinguaX 免费吗？
+## 立即体验
 
-有 30 天完整功能免费试用，无需注册账号。之后是**一次性 9.9 美元、可授权 3 台设备**，没有订阅。
+LinguaX 免费下载，提供 **30 天全功能试用**——无需账号，不收集行为遥测。如果契合你的工作流，只需 **$9.9 一次性买断，覆盖 3 台设备**（无订阅）。
 
-## 开始使用
+**[下载 LinguaX](/download)**，免费试用 30 天，把 Typeless 触发键装到鼠标上。
 
-**[下载 LinguaX](/download)**，30 秒把 Typeless 的按住说话绑到鼠标侧键上。
+## 相关文档
 
-## 延伸阅读
-
-- [Mac 按住说话语音输入：把 Fn 键绑到鼠标侧键](/docs/push-to-talk/push-to-talk-voice-typing-mac)
-- [Wispr Flow 与 superwhisper 快捷键设置](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)
-- [Mac 上最好的按住说话（Push-to-Talk）应用推荐](/docs/push-to-talk/best-push-to-talk-app-mac)
+- [Mac 鼠标按住说话语音输入](/docs/push-to-talk/push-to-talk-voice-typing-mac)
+- [Wispr Flow 与 superwhisper 快捷键配置](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)
+- [Mac 上好用的按住说话语音应用](/docs/push-to-talk/best-push-to-talk-app-mac)
 - [用鼠标按键触发 macOS 听写](/docs/mouse-plus/recipes/macos-dictation-mouse-button)
-- [Mac 鼠标侧键映射方法](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [按键映射基础](/docs/mouse-plus/fundamentals/button-mapping)
+- [按键与侧键映射](/docs/mouse-plus/fundamentals/button-mapping)

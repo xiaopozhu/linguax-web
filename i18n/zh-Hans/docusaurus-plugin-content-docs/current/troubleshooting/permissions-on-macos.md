@@ -1,100 +1,106 @@
 ---
-title: "macOS 权限设置"
-description: "了解 LinguaX 所需的 Accessibility 与 Input Monitoring 权限、各自用途、脚本自动化提示，以及功能失效时的恢复步骤。"
+title: macOS 权限设置
+description: "了解 LinguaX 所需的 macOS 权限及用途：Accessibility（含 macOS 27.3 系统与应用保护覆盖）、Input Monitoring 与可选 Automation。"
+image: /img/linguax-permissions.png
 keywords:
-  - "LinguaX 权限"
-  - "Mac 鼠标辅助功能权限"
-  - "Mac 输入监控权限"
+  - LinguaX 权限
+  - Mac 鼠标辅助功能权限
+  - Mac 输入监控权限
+  - macOS 27.3 系统与应用保护覆盖
 ---
 
-LinguaX 的鼠标功能与网站上下文识别需要对应的 macOS 权限；仅按应用切换输入法无需 Accessibility。
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
-## 常见表现 {#common-symptoms}
+# macOS 权限设置
 
-- 切换应用后输入法没有变化。
-- 浏览器中的域名规则表现不稳定。
-- 首次运行快捷键脚本动作失败。
+LinguaX 需要**两项核心 macOS「隐私与安全性」权限**——**Accessibility（辅助功能）** 与 **Input Monitoring（输入监控）**——此外在 AppleScript 或浏览器文本读取与其他应用交互时，macOS 会按需弹出**Automation（自动化）**授权提示。LinguaX **从不需要**「完全磁盘访问权限」（Full Disk Access）。
 
-LinguaX 的常规权限设置包含以下两项：
+## 权限对照表
 
-## 所需权限 {#required-permissions}
+| 权限 | 提供的能力 | 对应功能模块 |
+| --- | --- | --- |
+| **Accessibility** *（macOS 27.3+：**System & App Protection Override**）* | 鼠标事件拦截、平滑滚动、Pointer Speed、快捷键注入、读取前台浏览器标签页 URL，以及读取 AIx 选中文本 | **Mouse**、**Keyboard 输出**、**Input Sources Web Rules**、**AIx 选区菜单** |
+| **Input Monitoring** | HID 设备管理以及捕获鼠标按键与全局键盘快捷键 | **Mouse** 按键与 HID++ 捕获、**Keyboard** 快捷键 |
+| **Automation** *（可选，按目标应用单独授权）* | 通过 AppleScript 控制访达 / System Events，或读取浏览器文本供 AIx / Web Rules 使用 | 仅在运行需要该权限的脚本或浏览器功能时由 macOS 弹窗请求 |
+| **完全磁盘访问权限（Full Disk Access）** | **不使用** | 永远不需要——排查问题时切勿授予 |
 
-- **Accessibility**（辅助功能）——用于鼠标事件 tap、平滑滚动、指针速度、模拟按键，以及读取前台浏览器标签页 URL 来匹配网站规则。
-- **Input Monitoring**（输入监控）——用于 HID 设备管理。
+:::note 按应用切换输入法无需 Accessibility
+**Input Sources → App Rules** 无需 Accessibility 权限即可工作。只有 **Web Rules**（读取当前浏览器标签页 URL）、Mouse 功能、Keyboard 动作以及 AIx 选区读取需要 Accessibility。
+:::
 
-> 按应用切换输入法无需 Accessibility；读取浏览器 URL 来匹配**网站域名规则**需要 Accessibility。
+## 如何检查与授予权限
 
-## 必要检查 {#required-checks}
+1. 打开 LinguaX，进入 **General → Permissions**。
+2. 分别点击 **Accessibility** 与 **Input Monitoring** 旁的 **Open Settings**，直接跳转到对应的 macOS 系统设置页面。
+3. 在对应页面开启 **LinguaX** 后切回应用——两张权限卡片会自动刷新为 **Granted**。
+4. 如果刚开启后仍显示 **Required**，请退出并重新打开 LinguaX。
 
-1. 打开 LinguaX 的权限状态设置。
-2. 打开 macOS **System Settings**（系统设置），确认所需权限已启用。
-3. 更改权限后重新启动 LinguaX。
+<ThemedImage
+  alt={"LinguaX General → Permissions 页面，展示 Accessibility 与 Input Monitoring 均显示 Granted 及对应的 Open Settings 按钮"}
+  sources={{
+    light: useBaseUrl('/img/linguax-permissions.png'),
+    dark: useBaseUrl('/img/linguax-permissions-dark.png'),
+  }}
+  width="640"
+/>
 
 ## macOS 27.3 及更高版本 {#macos-27-3}
 
-macOS 27.3 把原来的 **Device Control and Data Access**（设备控制与数据访问）拆分为 **System & App Protection Override**（系统与应用保护覆盖）和 **Accessibility**（辅助功能）两项。新的「辅助功能」列表只显示读屏等辅助技术类 App，LinguaX 不会出现在那里。在 macOS 27.3 上，LinguaX 所说的 Accessibility 权限需要在「系统与应用保护覆盖」中授予。
+macOS 27.3 将原先的 **Device Control and Data Access** 拆分为 **System & App Protection Override（系统与应用保护覆盖）** 和 **Accessibility（辅助功能）** 两项。新的「辅助功能」列表仅限屏幕阅读器等辅助技术类 App，LinguaX 不会出现在那里。在 macOS 27.3 上，LinguaX 所指的 **Accessibility** 权限必须在「系统与应用保护覆盖」中授予。详情可参阅 Apple 官方 [macOS 27.3 发行说明](https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes)。
 
-升级到 macOS 27.3 之前已经授予的权限会继续有效。如果 LinguaX 工作正常，无需任何调整。
+升级到 macOS 27.3 之前已授予的权限会继续有效——如果 LinguaX 运行正常，保持现状即可。若是全新安装或权限缺失：
 
-全新安装或权限缺失时：
+1. 打开「**系统设置 → 隐私与安全性 → 系统与应用保护覆盖**」（System Settings → Privacy & Security → System & App Protection Override）。
+2. 向下滚动，点击 **+**，选中 `/Applications/LinguaX.app`（该页面不再弹出自动请求，也不支持直接拖入 App）。
+3. 选择「**覆盖系统保护**」（Override System Protections）——**不要**选择「**选择 App**」（Choose Apps）——并输入密码确认。
+4. 返回 LinguaX。状态会自动更新；如果功能仍无响应，请退出并重新打开 LinguaX。
 
-1. 打开「**系统设置 → 隐私与安全性 → 系统与应用保护覆盖**」（System & App Protection Override）。
-2. 向下滚动，点击 **+**，选择已安装的 **LinguaX.app**（通常位于「应用程序」文件夹）。该设置不再弹出授权请求，也不支持把 App 拖入列表。
-3. 选择「**覆盖系统保护**」（Override System Protections），不要选择「**选择 App**」（Choose Apps），然后按提示输入密码确认。
-4. 回到 LinguaX，权限状态会自动更新；如果功能仍无响应，请退出并重新打开 LinguaX。
+如果此前误选了「选择 App」，请点击 LinguaX 旁的 **ⓘ**，开启「**控制整台 Mac 和所有 App**」（Control Your Entire Mac and All Apps）。
 
-如果添加时选择了「选择 App」，请点击 LinguaX 旁的 **ⓘ**，打开「**控制整台 Mac 和所有 App**」（Control Your Entire Mac and All Apps）。
+**为什么必须授予整机覆盖权限：** 鼠标手势、按键映射、平滑滚动与全局快捷键需要在任意前台应用中拦截系统级输入事件。若仅授权给「选择 App」，macOS 不会向 LinguaX 分发这些系统级事件，即便 LinguaX 出现在列表中，相关功能也无法生效。
 
-**为什么需要整机授权：**鼠标手势、按键映射、平滑滚动和快捷键映射需要在前台的任意 App 中处理系统级的鼠标与键盘事件。仅授权选定 App 时，这些系统级事件不在授权范围内，即使 LinguaX 出现在列表中，相关功能也无法工作。
+macOS 27.3 其他注意事项：
+- LinguaX 使用「系统与应用保护覆盖」时，菜单栏可能出现蓝色指示灯，属于 macOS 正常提示。
+- **Input Monitoring（输入监控）** 仍是「隐私与安全性」中的独立权限。
+- Apple 的测试版发行说明记录了一个已知问题：使用「系统与应用保护覆盖」的 App 与 **Safari 及其他 WebKit 应用**交互时可能受限。如果在 macOS 27.3 上仅 Safari 的 Web Rules 异常，可先用 Chrome / Edge / Arc 验证，并留意后续 macOS 更新。
+- 完整背景请阅读博客文章：[macOS 27.3 权限变化与 LinguaX 设置指南](/blog/macos-27-3-permissions-linguax)。
 
-另外请注意：
-
-- LinguaX 使用该权限时，菜单栏可能显示蓝色指示器，这是系统的正常行为。
-- **Input Monitoring**（输入监控）仍是单独的权限。LinguaX 不需要「**完全磁盘访问权限**」，排查鼠标、浏览器网址或输入法问题时不要授予它。
-- Apple 的测试版发行说明列出了一个已知问题：使用「系统与应用保护覆盖」的 App 与 Safari 及其他 WebKit App 交互时可能出现问题。如果在 macOS 27.3 上只有 Safari 中的网站规则异常，可以换用其他受支持的浏览器测试，并留意 macOS 更新。
-
-更多背景请参阅 [macOS 27.3 权限博客文章](/blog/macos-27-3-permissions-linguax)。
+## 按症状定位所需权限
 
 ```mermaid
 flowchart TD
-    S(["哪个功能停止工作？"]) --> AS["按应用切换输入法"]
-    S --> DS["域名规则<br/>需要读取浏览器 URL"]
-    S --> MS["鼠标平滑滚动与映射"]
-    S --> SC["脚本动作"]
-    AS --> OK1["无需额外权限<br/>检查规则本身"]
-    DS --> N2{"是否已授予 Accessibility？"}
-    N2 -- "否" --> R1["授予 Accessibility 并重新启动"]
-    N2 -- "是" --> OK2["检查浏览器支持<br/>不支持 Firefox 域名规则"]
-    MS --> N3{"是否已授予 Accessibility<br/>与 Input Monitoring？"}
-    N3 -- "缺少一项" --> R2["授予两项权限并重新启动"]
-    N3 -- "均已授予" --> OK3["检查映射与工具冲突"]
-    SC --> N4{"是否批准了目标应用的<br/>Automation 提示？"}
-    N4 -- "否" --> R3["重新运行动作并批准提示"]
-    N4 -- "是" --> OK4["检查脚本本身"]
+    S([哪个功能不生效？]) --> AS[按应用切换输入法]
+    S --> DS[Web Rules / 浏览器域名规则]
+    S --> MS[鼠标滚动 / 按键 / 快捷键]
+    S --> AX[AIx 选区菜单]
+    S --> SC[AppleScript 动作]
+    AS --> OK1[无需额外权限——<br/>检查 App Rule 与 Automatic Switching]
+    DS --> N2{是否已授予 Accessibility /<br/>系统与应用保护覆盖？}
+    N2 -- 否 --> R1[授予权限并重启 LinguaX]
+    N2 -- 是 --> OK2[检查浏览器支持<br/>不支持 Firefox]
+    MS --> N3{Accessibility 与 Input Monitoring<br/>是否均已授予？}
+    N3 -- 缺少一项 --> R2[两项全部授予后退出重开]
+    N3 -- 均已授予 --> OK3[检查 Test Gestures 与<br/>与其他工具冲突]
+    AX --> N5{是否已授予 Accessibility<br/>且开启并同意 AIx？}
+    N5 -- 否 --> R5[在 AIx → Overview 与 Service 中开启]
+    N5 -- 是 --> OK5[检查应用排除列表与浏览器访问]
+    SC --> N4{是否批准了目标应用的<br/>Automation 授权提示？}
+    N4 -- 否 --> R3[在 隐私与安全性 → 自动化 中开启]
+    N4 -- 是 --> OK4[在脚本编辑器中单独测试脚本]
 ```
 
-## 关于脚本动作的权限提示 {#about-script-action-prompts}
+## 系统升级后的权限修复流程
 
-脚本动作控制其他应用（例如 System Events 或 Finder）时，macOS 可能另外显示 Automation（自动化）授权提示。
+如果在 macOS 大版本或小版本更新后，开关明明显示已打开但 LinguaX 却没反应（常见 macOS TCC 缓存异常）：
 
-批准对应提示后，相关脚本动作才能执行。
+1. 完全退出 LinguaX。
+2. 打开 **系统设置 → 隐私与安全性**，在 **Input Monitoring** 和 **Accessibility**（macOS 27.3+ 为 **System & App Protection Override**）中选中 **LinguaX**，点 **−** 删除旧条目，再点 **+** 重新添加 `/Applications/LinguaX.app`。
+3. 重新启动 LinguaX，确认 **General → Permissions** 中两张卡片均显示 **Granted**。
 
-## 恢复流程 {#recovery-flow}
+## 相关文档
 
-1. 退出 LinguaX。
-2. 重新打开 LinguaX。
-3. 重新授予缺失的权限。
-4. 测试一条应用规则。
-5. 测试一条域名规则。
-6. 如使用脚本动作，再运行一次内置模板。
-
-## 更新后注意事项 {#post-update-note}
-
-部分版本包含存储架构升级。升级后首次启动时，数据迁移可能需要额外时间，请等待迁移完成后再验证各项功能。
-
-## 相关文档 {#related-docs}
-
-- [首次运行](/zh-Hans/docs/getting-started/first-run)
-- [鼠标问题排查](/zh-Hans/docs/troubleshooting/mouse-issues)
-- [常见问题排查](/zh-Hans/docs/troubleshooting/common-issues)
-- [快捷键与热键](/zh-Hans/docs/concepts/shortcut-and-hotkeys)
+- [首次运行](/docs/getting-started/first-run)
+- [鼠标问题排查](/docs/troubleshooting/mouse-issues)
+- [与其他工具冲突](/docs/troubleshooting/conflicts-with-other-tools)
+- [日志与诊断](/docs/troubleshooting/logs-and-diagnostics)

@@ -3448,5 +3448,93 @@
   "pairWidget.list.ctaButton": {
     "message": "Unduh LinguaX Gratis",
     "description": "Post-list download CTA button"
+  },
+  "landing.download.hero.previousVersions": {
+    "message": "Versi sebelumnya",
+    "description": "Download previous versions link"
+  },
+  "landing.download.guides.item5": {
+    "message": "Unduh versi sebelumnya & panduan rollback",
+    "description": "Download guide item 5"
+  },
+  "releaseArchive.filterAria": {
+    "message": "Filter rilis berdasarkan kanal",
+    "description": "Aria label for release archive channel filter"
+  },
+  "releaseArchive.filter.all": {
+    "message": "Semua",
+    "description": "Release archive All filter tab"
+  },
+  "releaseArchive.filter.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable filter tab"
+  },
+  "releaseArchive.filter.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta filter tab"
+  },
+  "releaseArchive.feedSource": {
+    "message": "Langsung dari Sparkle appcast",
+    "description": "Release archive feed source hint"
+  },
+  "releaseArchive.loading": {
+    "message": "Memuat versi yang dirilis…",
+    "description": "Release archive loading state"
+  },
+  "releaseArchive.error": {
+    "message": "Tidak dapat memuat daftar rilis langsung saat ini.",
+    "description": "Release archive feed error message"
+  },
+  "releaseArchive.openAppcast": {
+    "message": "Buka appcast.xml langsung",
+    "description": "Release archive direct appcast link"
+  },
+  "releaseArchive.empty": {
+    "message": "Belum ada versi untuk kanal ini.",
+    "description": "Release archive empty state"
+  },
+  "releaseArchive.col.version": {
+    "message": "Versi",
+    "description": "Release archive Version column"
+  },
+  "releaseArchive.col.channel": {
+    "message": "Kanal",
+    "description": "Release archive Channel column"
+  },
+  "releaseArchive.col.date": {
+    "message": "Tanggal rilis",
+    "description": "Release archive Release date column"
+  },
+  "releaseArchive.col.macos": {
+    "message": "macOS",
+    "description": "Release archive macOS requirement column"
+  },
+  "releaseArchive.col.size": {
+    "message": "Ukuran",
+    "description": "Release archive Size column"
+  },
+  "releaseArchive.col.download": {
+    "message": "Unduh",
+    "description": "Release archive Download column"
+  },
+  "releaseArchive.badge.latestStable": {
+    "message": "Stable Terbaru",
+    "description": "Release archive Latest Stable badge"
+  },
+  "releaseArchive.badge.latestBeta": {
+    "message": "Beta Terbaru",
+    "description": "Release archive Latest Beta badge"
+  },
+  "releaseArchive.badge.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta badge"
+  },
+  "releaseArchive.badge.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable badge"
+  },
+  "releaseArchive.downloadZip": {
+    "message": "Unduh .zip",
+    "description": "Release archive Download .zip link"
   }
 }

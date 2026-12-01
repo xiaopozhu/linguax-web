@@ -1,56 +1,77 @@
 ---
-title: "按应用覆盖鼠标设置"
-description: "为每个 Mac 应用单独配置 Smooth Scroll 开关与手势动作。滚动手感参数和方向保持全局，Pointer Speed 则按设备保存。"
+title: 按应用覆盖设置
+description: "在 LinguaX 中按应用覆盖 Smooth Scroll 开关与鼠标按键手势，并附 Global、按设备与按应用作用域完整对照表。"
+image: /img/linguax-mouse-settings.png
 keywords:
-  - "Mac 按应用鼠标设置"
-  - "macOS 应用专属鼠标映射"
-  - "Mac 按应用平滑滚动"
-  - "按应用鼠标规则"
+  - Mac 按应用鼠标设置
+  - macOS 分应用鼠标映射
+  - Mac 按应用平滑滚动
+  - 鼠标分应用规则
 ---
 
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# 按应用覆盖鼠标设置 {#app-scoped-overrides}
+# 按应用覆盖设置
 
-一套鼠标设置未必适合所有应用。浏览器中舒适的平滑滚动，在 Xcode 中可能并不合适；编辑器里常用的手势也未必适合其他应用。按应用覆盖设置能让特定应用采用专属行为，其余应用继续使用全局默认设置。
+一套鼠标设置很难通吃所有软件。在 Safari 里丝滑顺手的平滑滚动，到了 Xcode 或 3D 视口里可能会显得不够干脆；在浏览器里用来前进/后退的侧键，切进 Figma 后往往更适合改成「适应窗口」与「切换界面」。
 
-## 哪些设置可以按应用覆盖 {#what-you-can-override-per-app}
+**按应用覆盖设置（App-Scoped Overrides）**让你保留一套干净的 **Global** 全局基线，只针对真正需要差异化行为的少数应用单独覆写。
 
-- **平滑滚动开关**——为应用单独开启或关闭 **Smooth Scroll**。Min Step、Speed Gain、Duration 三个手感参数和反向滚动开关仍为全局设置；只有平滑滚动的开关状态可按应用覆盖。
-- **手势**——为特定应用单独设置单击、长按和方向拖动等动作，覆盖全局配置。
+## 作用域对照表：Global、按设备与按应用
 
-滚动手感参数和反向滚动开关是全局设置。**Pointer Speed**（指针速度）按设备保存，不按应用保存。应用专属的单击和其他按键动作通过手势覆盖设置配置。
+摸清每项设置归属的层级，配置时就不用靠猜：
+
+| 设置项 | Global（全局） | 按设备（Per-Device） | 按应用（`APP SCOPE`） |
+| --- | :---: | :---: | :---: |
+| **Smooth Scroll 开关** | 默认值 | — | **支持（可按应用覆盖）** |
+| **按键与手势映射**（`Click`、`Double-Click`、`Long Press`、`Modifier Hold`、四向 `Drag`） | 默认值 | — | **支持（可按应用覆盖）** |
+| **Smooth Scroll 滑块**（`Min Step`、`Speed Gain`、`Duration`） | **仅全局** | — | — |
+| **Reverse Vertical / Reverse Horizontal** | **仅全局** | — | — |
+| **Pointer Speed** | — | **按设备保存** | — |
+| **罗技硬件 DPI** | — | **按设备保存** | — |
 
 ```mermaid
 flowchart TD
-    E["鼠标事件触发"] --> F["检测前台应用的 bundle ID"]
-    F --> M{"该 bundle ID 是否有<br/>按应用覆盖设置？"}
-    M -- "是" --> AS["应用专属设置<br/>平滑滚动开关与手势"]
-    M -- "否" --> G["应用全局默认设置"]
-    AS --> D["将事件传递给应用"]
+    E[触发鼠标事件] --> F[识别前台应用 Bundle ID]
+    F --> M{该应用是否存在<br/>按应用覆盖？}
+    M -- 是 --> AS[应用该软件专属的 Smooth Scroll 开关<br/>和/或按键手势映射]
+    M -- 否 --> G[应用 Global 全局基线]
+    AS --> D[发送到应用]
     G --> D
 ```
 
 <ThemedImage
-  alt={"LinguaX 鼠标工作区中的应用范围、按键手势与动作选择器"}
+  alt={"LinguaX Mouse 工作区，展示按键手势列表上方包含 Global 与各应用图标的 APP SCOPE 栏"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="720"
+  width="640"
 />
 
-## 配置步骤 {#configuration-steps}
+## 如何添加按应用覆盖
 
-1. 打开 Mouse+ 中的应用范围切换器。
-2. 选择要自定义的应用。运行中应用列表会随应用启动或退出自动刷新。
-3. 为该应用切换 **Smooth Scroll**，或设置手势行为。
-4. 其他应用继续使用全局默认设置。
+1. 在左侧边栏打开 **Mouse**，并在鼠标示意图上选中要调整的按键槽位。
+2. 在中间栏的 **APP SCOPE** 下，点击要单独定制的应用图标（运行中的应用会随启动或退出自动更新）。
+3. 按需配置以下一项或两项：
+   - **Smooth Scroll 开关：** 在右侧切换 **SMOOTH SCROLL → Enabled**，仅对该应用开启或关闭平滑滚动。
+   - **手势映射：** 为该应用单独编辑任意手势行（`Click`、`Double-Click`、`Long Press`、`Modifier Hold`、`Drag Up/Down/Left/Right`）。
+4. 其余应用保持不动，它们会继续沿用你的 **Global** 配置。
 
-尽量减少覆盖规则：只在全局行为不合适时添加。少量明确的覆盖规则更便于维护。关于覆盖设置与全局设置的解析方式，请见[规则与优先级](/zh-Hans/docs/concepts/rules-and-priority)。
+## 实用的覆盖示例
 
-## 相关文档 {#related-docs}
+| 目标应用 | 建议覆盖项 | 原因 |
+| --- | --- | --- |
+| **Xcode / VS Code / Terminal** | Smooth Scroll **关闭**；`S2 · Long Press` → **Open Terminal Here** | 代码与终端保持利落逐行滚动，浏览器继续丝滑 |
+| **Figma / Illustrator** | `S1 · Click` → `⇧1`（适应窗口）；`S2 · Click` → `⌘\`（切换界面） | 将浏览器前进/后退替换为画布原生高频操作 |
+| **远程桌面 / 游戏**（Parsec、Moonlight、Steam） | Smooth Scroll **关闭**；清空自定义侧键覆盖 | 将原始滚轮刻度与原生侧键直接透传给远程端或游戏 |
 
-- [Mouse+ 概览](/zh-Hans/docs/mouse-plus/overview)
-- [规则与优先级](/zh-Hans/docs/concepts/rules-and-priority)
+建议让覆盖保持克制和明确——在一套稳健的 Global 基线上叠加两三条精准覆盖，远比几十条互相牵制的规则更好记、更好维护。
+
+## 相关文档
+
+- [规则与优先级](/docs/concepts/rules-and-priority)
+- [平滑滚动](/docs/mouse-plus/fundamentals/smooth-scrolling)
+- [手势映射](/docs/mouse-plus/fundamentals/gesture-mapping)
+- [Mouse 概览](/docs/mouse-plus/overview)

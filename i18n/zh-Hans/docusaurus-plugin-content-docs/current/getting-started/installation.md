@@ -1,66 +1,68 @@
 ---
-title: "安装 LinguaX"
-description: "通过 Homebrew Cask 或官网下载，在 macOS 上安装约 10 MB 的原生 LinguaX 应用，并了解首次启动与更新方式。"
+title: 安装 LinguaX
+description: "不到一分钟在 macOS 安装约 10 MB 原生 LinguaX 应用：无需驱动，支持 Homebrew Cask 或官网直接下载，附更新与卸载步骤。"
 keywords:
-  - "安装 LinguaX"
-  - "LinguaX 下载"
-  - "LinguaX Homebrew Cask"
-  - "brew install linguax"
-  - "Mac 鼠标工具安装"
+  - 安装 LinguaX
+  - LinguaX 下载
+  - LinguaX Homebrew Cask
+  - brew install linguax
+  - Mac 鼠标工具安装
 ---
 
-本指南介绍 LinguaX 支持的两种安装方式。LinguaX 是一款约 10 MB 的原生 macOS 应用，无需驱动或安装向导。两种方式安装的是同一份经过签名和公证的应用。
+# 安装 LinguaX
 
-## 系统要求 {#requirements}
+LinguaX 是一款经过代码签名与公证的约 10 MB 原生 macOS 应用。它不安装任何内核扩展、厂商驱动或独立后台守护进程——卸载就像把应用拖进废纸篓一样干净。
 
-- macOS 13.0（Ventura）或更新版本
-- Apple Silicon 或 Intel Mac
-- 下载时需要网络连接
-- 无需驱动或内核扩展
+两种安装方式获取的都是同一份通用二进制包（同时支持 Apple Silicon 与 Intel）。
 
-## 通过 Homebrew Cask 安装 {#install-with-homebrew-cask}
+## 系统要求
 
-如果你使用 [Homebrew](https://brew.sh/)，一条命令即可安装 LinguaX：
+- **macOS 13.0 (Ventura) 或更高版本**（macOS 27.3 的权限变化请参阅 [macOS 权限设置](/docs/troubleshooting/permissions-on-macos#macos-27-3)）
+- **Apple Silicon**（M 系列）或 **Intel** Mac
+- 下载、Sparkle 更新检查及许可验证需要网络连接
+- 无需厂商驱动或内核扩展
+
+## 方式一：通过 Homebrew Cask 安装
+
+如果你使用 [Homebrew](https://brew.sh/)，一条命令即可从官方 [`homebrew/cask`](https://github.com/Homebrew/homebrew-cask) 安装 LinguaX：
 
 ```bash
 brew install --cask linguax
 ```
 
-Cask 位于官方 [`homebrew/cask`](https://github.com/Homebrew/homebrew-cask) 仓库，无需额外执行 `brew tap`。Homebrew 会下载已签名的 `.zip` 文件、校验文件，并自动将 `LinguaX.app` 移到 `/Applications`。
+Homebrew 会下载已签名的 `.zip` 包、校验哈希，并自动将 `LinguaX.app` 移入 `/Applications`。
 
-后续更新可运行：
+- **更新：** `brew upgrade --cask linguax`（Homebrew 的 autobump 会在新版本发布后不久同步 LinguaX 的 Sparkle appcast）
+- **卸载：** `brew uninstall --cask linguax`
 
-```bash
-brew upgrade --cask linguax
-```
+## 方式二：官网直接下载
 
-Homebrew 的 autobump 机器人会跟踪 Sparkle appcast，因此新版本通常会在发布后不久提供。卸载可运行 `brew uninstall --cask linguax`。
+1. 打开[下载页面](/download)，点击 **Download Free**（若想抢先体验最新特性，也可选择公测版）。
+2. 双击下载的 `.zip` 压缩包，解压出约 10 MB 的 `LinguaX.app`。
+3. 将 `LinguaX.app` 拖入 **Applications**（应用程序）文件夹。**不要**直接从 `~/Downloads` 启动——如果应用不在 `/Applications`，macOS 的 App Translocation 机制可能会干扰权限授予与自动更新。
 
-## 从官网下载 {#install-from-the-official-website}
+## 首次启动
 
-1. 打开[下载页面](/zh-Hans/download)。
-2. 选择 **Download Free**（免费下载）。
-3. 等待 `.zip` 下载完成。
-4. 打开下载的 `.zip`，解压出约 10 MB 的 `LinguaX.app`。
-5. 将 `LinguaX.app` 拖入 **Applications**（应用程序），无需运行安装程序或配置驱动。
+1. 从 `/Applications` 打开 **LinguaX**。
+2. 确认 macOS 菜单栏中出现 LinguaX 图标。
+3. 继续阅读[首次运行](/docs/getting-started/first-run)，授予 **Accessibility** 与 **Input Monitoring** 权限并测试第一条配置。
 
-## 首次启动 {#first-launch}
+:::tip 静默后台启动
+在 **General → General → Launch at Login** 中开启开机自启，登录后 LinguaX 会在后台自动启动，不会弹出设置窗口。如果你想保持菜单栏极简，可关闭 **Show Menu Bar Icon**——LinguaX 仍会继续运行，随时从访达或聚焦搜索（Spotlight）重新打开即可唤出窗口。
+:::
 
-1. 从 **Applications** 打开 LinguaX。
-2. 确认菜单栏出现应用图标。
-3. 授予所需的 macOS 权限。
-4. 继续阅读[首次运行](/zh-Hans/docs/getting-started/first-run)。
+## 更新 LinguaX
 
-## 更新方式 {#update-method}
+- **内置更新器（Sparkle）：** 开启 **General → General → Automatic Updates**，或在收到提示时直接安装更新。
+- **Homebrew Cask：** 运行 `brew upgrade --cask linguax`。
+- **手动覆盖：** 从[下载页面](/download)获取最新版本（如需回退或获取旧版，可前往[历史版本下载](/docs/reference/previous-versions)），退出 LinguaX 后覆盖 `/Applications` 中的 `LinguaX.app`。
 
-- Homebrew Cask 用户：运行 `brew upgrade --cask linguax`。
-- 直接下载的用户：从[下载页面](/zh-Hans/download)获取最新版本，覆盖现有应用。LinguaX 也会通过 Sparkle 自动检查更新。
-- 两种更新方式都会保留现有规则和设置。配置使用 Core Data 存储；启用 LinguaX 的 iCloud 后可自动同步。
+所有已配置的鼠标映射、键盘快捷键与输入法规则在更新后均会保留（本地存储，并可选通过 iCloud 同步）。
 
-## 安装失败时 {#if-installation-fails}
+## 安装或启动失败怎么办
 
-- 重新下载安装包后重试。
-- 检查 macOS 安全提示。
-- 如果安装状态卡住，尝试重启 Mac。
+- **提示“LinguaX 已损坏”或 Gatekeeper 警告：** 从[下载页面](/download)重新下载压缩包以排除下载不完整，再将 `LinguaX.app` 移至 `/Applications` 后打开。
+- **每次启动后权限反复失效：** 确认已删除 `~/Downloads` 中的重复副本，并严格只从 `/Applications/LinguaX.app` 启动。
+- **新版本刚发布时 Homebrew Cask 校验和不匹配：** 等待 Homebrew 同步新版本后运行 `brew update && brew install --cask linguax`。
 
-然后查看[常见问题排查](/zh-Hans/docs/troubleshooting/common-issues)。
+如果问题仍未解决，请查阅[常见问题排查](/docs/troubleshooting/common-issues)或联系 [hello@linguax.app](mailto:hello@linguax.app)。

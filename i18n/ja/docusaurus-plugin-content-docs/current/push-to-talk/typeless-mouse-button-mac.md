@@ -1,118 +1,138 @@
 ---
-title: "Typeless をマウスでトリガー：押して話すをサイドボタンに割り当てる（Mac）"
-description: "Mac で Typeless の押して話すトリガーを Fn キーからマウスのサイドボタンに移す方法。ボタンを押している間だけ話して、離せばテキストが挿入される。macOS の Globe キー競合の解決方法も解説。"
+title: "マウスボタンで Typeless を起動する"
+description: "LinguaXのModifier Hold (Fn)でマウスのサイドボタンをTypelessのプッシュトゥトークに設定。長押しで話し、離してテキスト入力する手順を解説します。"
+image: /img/linguax-push-to-voice-fn-mapping.png
 keywords:
   - Typeless マウス トリガー
-  - Typeless マウス サイドボタン
-  - Typeless 押して話す マウス
-  - Typeless ショートカット Mac
-  - Typeless 音声入力 マウス
-  - Typeless Fn キー 割り当て
+  - Typeless マウスボタン
+  - Typeless ホットキー Mac
+  - Typeless プッシュトゥトーク
+  - Typeless マウス起動
+  - Typeless Fn キー マウスボタン
 ---
 
-# Typeless をマウスでトリガー：押して話すをサイドボタンに割り当てる
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import Head from '@docusaurus/Head';
 
-**Typeless** はデフォルトで **Fn（Globe / 地球）キー**を押して話すトリガーに使います。Fn を押している間話して、離せばテキストが挿入されます。ただ Fn はキーボードで最も押しにくいキーのひとつで、しかもハードウェアレベルのキーなので、多くの外部デバイスやマクロツールからは送信できません。LinguaX を使えば、**Typeless のトリガーをマウスのサイドボタン**に移せます。ボタンを押して話し、離せばテキスト挿入。右手はマウスから離れません。
+export const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {'@type': 'Question', name: 'Typeless をマウスボタンで起動できますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。Typeless の既定のホールドトゥトークキーは Fn (Globe) です。LinguaX の Modifier Hold を使えばマウスサイドボタンを押している間だけ Fn を押し続けられるため、長押しで Typeless 音声入力を開始し、離すとテキストが挿入されます。'}},
+    {'@type': 'Question', name: 'Fn を押しても Typeless が反応しなくなるのはなぜですか？', acceptedAnswer: {'@type': 'Answer', text: 'macOS が既定で Globe / Fn キーを「絵文字と記号を表示」や「入力ソースを変更」に割り当てているためです。システム設定 → キーボードで「🌐/Fn キーを押して」を「何もしない」にすると Typeless へ確実に届きます。'}},
+    {'@type': 'Question', name: 'Typeless のハンズフリーモードにも対応しますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。トグル式の音声入力を好む場合は、Modifier Hold の代わりに Click ジェスチャーへ LinguaX の Keyboard Shortcut アクションを割り当て、Typeless のハンズフリーショートカット（既定は Fn + Space）を記録してください。'}},
+    {'@type': 'Question', name: 'Logitech マウスが必要ですか？', acceptedAnswer: {'@type': 'Answer', text: 'いいえ。空いているサイドボタンがある任意の USB / Bluetooth マウスで動作します。認識済み Logitech モデルではインタラクティブな図も表示されますが、Modifier Hold 自体はメーカーを問いません。'}},
+    {'@type': 'Question', name: 'LinguaX の価格はいくらですか？', acceptedAnswer: {'@type': 'Answer', text: 'アカウント登録不要の30日間全機能無料トライアルがあり、その後は3台まで使える $9.9 一括払いの Lifetime ライセンスです（サブスクリプションはありません）。'}}
+  ]
+};
 
-## なぜ Typeless のトリガーをマウスに移すのか
+export const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'macOS でマウスボタンから Typeless 音声入力を起動する方法',
+  description: 'LinguaX の Modifier Hold でマウスサイドボタンに Fn (Globe) 長押しを割り当て、マウス操作だけで Typeless 音声入力を使う手順です。',
+  totalTime: 'PT2M',
+  step: [
+    {'@type': 'HowToStep', name: 'macOS による Globe キーの横取りを止める', text: 'システム設定 → キーボードを開き、「🌐/Fn キーを押して」を「何もしない」に設定します。'},
+    {'@type': 'HowToStep', name: 'Typeless 側の Fn 設定を維持する', text: 'Typeless → Settings → Shortcuts で既定の Fn ホールドトゥトークホットキーをそのままにします。'},
+    {'@type': 'HowToStep', name: 'LinguaX の権限を確認して Mouse を開く', text: 'General → Permissions で Accessibility と Input Monitoring が Granted であることを確認し、左サイドバーで Mouse を開きます。'},
+    {'@type': 'HowToStep', name: 'サイドボタンに Modifier Hold → Fn を割り当てる', text: '空いているサイドボタンまたはサムボタンを選び、Modifier Hold をクリックして Fn を選択し Save をクリックします。'},
+    {'@type': 'HowToStep', name: 'テキスト入力欄でテストする', text: 'メモやテキストエディットをクリックし、マウスボタンを押したまま話して離すと Typeless がテキストを挿入します。'}
+  ]
+};
 
-- ブラウジングや読書、レビュー中、右手はすでにマウスの上にあります。Fn まで手を伸ばすと流れが途切れます。
-- 親指のサイドボタンはキーボードのどのキーより速く押せます。
-- ボタンの hold-to-talk はトランシーバーの感覚で自然です。「今録音中だっけ？」と状態を覚える必要がありません。
-- Fn はハードウェアレベルのキーで、多くのリモコンやマクロツールは送信できません。LinguaX の**Modifier Hold（修飾キーホールド）**はシステムレベルで本物の Fn を押し続けるので、Typeless は期待通りの信号を受け取ります。
+<Head>
+  <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+  <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
+</Head>
 
-## 仕組み
+# マウスボタンで Typeless を起動する
 
-LinguaX の **Mouse+** には**Modifier Hold** ジェスチャーがあります。マウスボタンに割り当てると：
+**Typeless** は既定で **Fn (Globe) キー** の長押しをプッシュトゥトーク音声入力に使いますが、作業中に `Fn` キーへ手を伸ばすのは手間がかかり、外付けキーボードやマクロツールの多くは本物の macOS `Fn` フラグを送信できません。LinguaX の **Modifier Hold** なら、本物の `Fn` 長押しをそのままマウスのサイドボタンへ載せられます — 押して話し、離してテキスト入力です。
 
-- **サイドボタンを押し続ける** → システムが **Fn（Globe）** キーの押下を受け続け、Typeless がディクテーションを開始。
-- **ボタンを離す** → Fn が解放され、Typeless が整形済みのテキストをカーソル位置に挿入。
+## 4ステップの簡単セットアップ
 
-アクションはボタンを押している間だけ有効で、Typeless の hold-to-talk モデルと 1 対 1 で対応します。
+### 1. macOS による Globe キーの横取りを止める
 
-## 設定手順
+既定では macOS が Globe / Fn キーを **絵文字と記号を表示** や **入力ソースを変更** に割り当てており、Typeless が安定して受け取れないことがあります。
 
-### 1. macOS による Globe キーの占有を解除する
+1. **システム設定 → キーボード** を開きます。
+2. **🌐/Fn キーを押して** を探します。
+3. **何もしない** に設定します。
 
-macOS はデフォルトで Globe/Fn キーを**絵文字と記号の表示**や**入力ソースの切り替え**に割り当てており、Typeless より先にキーを取り込んでしまいます：
+### 2. Typeless が Fn を使う設定であることを確認する
 
-1. **システム設定 → キーボード**を開く。
-2. **「🌐/Fn キーを押したとき」**を探す。
-3. **何もしない**に変更する。
-
-### 2. Typeless が Fn を使っていることを確認する
-
-**Typeless → 設定 → Shortcuts（ショートカット）**で、デフォルトの **Fn** の hold-to-talk ショートカットをそのまま使います。（Typeless のショートカットはすべてここで変更可能です。）
+**Typeless → Settings → Shortcuts** で、既定の **Fn** ホールドトゥトークホットキーをそのまま維持します。（後から Right Option などの左右修飾キーに変更しても、LinguaX の Modifier Hold はそのまま対応できます。）
 
 ### 3. LinguaX でマウスボタンを割り当てる
 
-1. LinguaX を開き、**Mouse+** 設定へ進む。
-2. 使っていないサイドボタン（親指ボタンがおすすめ）を選択。
-3. ジェスチャーに **Modifier Hold** を選び、修飾キーを **Fn** に設定。
-4. 保存。
+1. **General → Permissions** で **Accessibility** と **Input Monitoring** が **Granted** になっていることを確認します（macOS 27.3 以降の場合は[macOS 27.3 の注意点](/docs/troubleshooting/permissions-on-macos#macos-27-3)を参照）。
+2. 左サイドバーで **Mouse** を開き、空いているサイドボタンまたはサムボタン（`S1`、`S2`、`T` など）を選びます。
+3. **BUTTON PRESS** にある **Modifier Hold** 行をクリックします。
+4. **ACTION** ドロップダウンから **Fn** を選び、**Save** をクリックします。
 
-> Modifier Hold はそのボタンを排他的に使用します。保存すると、そのボタンに以前割り当てられた他のジェスチャーは置き換えられます。
+<ThemedImage
+  alt={"Fn と左右修飾キーの選択肢を表示した LinguaX Mouse ワークスペースの Modifier Hold アクション選択メニュー"}
+  sources={{
+    light: useBaseUrl('/img/linguax-push-to-voice-fn-mapping.png'),
+    dark: useBaseUrl('/img/linguax-push-to-voice-fn-mapping-dark.png'),
+  }}
+  width="640"
+/>
 
-### 4. テスト
+:::note ボタン単位で排他動作
+押下・解放の遅延をゼロにするため、**Modifier Hold** はそのボタンを排他利用します。保存すると、そのボタンに以前割り当てられていたジェスチャーは置き換わります。
+:::
 
-任意のテキストフィールドをクリックし、**サイドボタンを押しながら**話して、**離す**。Typeless が整形済みのテキストをカーソル位置に挿入します。
+### 4. 動作テスト
 
-## トグル式が好みならハンズフリーモード
+メモなどのテキスト入力欄をクリックし、マウスボタンを **押したまま** 話して **離します**。カーソル位置に Typeless が整形したテキストを挿入します。
 
-長い文章で押し続けるのがつらい場合、Typeless にはハンズフリーモードもあります（デフォルト **Fn + スペース**：一度押して開始、もう一度 Fn で終了）。これをマウスでトリガーするには：
+## トグル方式がお好みですか？ Typeless ハンズフリーモードを使う
 
-1. LinguaX の **Mouse+** でサイドボタンを選択。
-2. 通常のクリックジェスチャーを選び、アクションを**キーボードショートカット**に設定。
-3. **Fn + スペース**（または Typeless でカスタマイズしたハンズフリーショートカット）を録画。
-4. 保存——ワンクリックで開始、もう一度クリックで停止。
+長文を話すときにボタンを押し続けるのが疲れる場合は、Typeless のハンズフリーモード（既定は **`Fn + Space`** — 1回押して開始、もう1回押して終了）が便利です。
 
-同じ方法で、**翻訳**（Fn + 左 Shift）や **Ask AI**（Cmd + Shift + A）など Typeless の他のショートカットもトリガーできます。
+1. LinguaX の **Mouse** で対象のサイドボタンを選択します。
+2. **Click** 行をクリックし、**Keyboard Shortcut** を選びます。
+3. **`Fn + Space`** を記録し（LinguaX のショートカット記録は `Fn` の組み合わせをネイティブ認識します）、**Save** をクリックします。
 
-## 安定した設定のためのヒント
-
-- クリック、スクロール、ブラウザの「戻る/進む」に使っていないボタンを選ぶ。
-- LinguaX には**アクセシビリティ**権限が必要です（修飾キーをシステム全体で押し続けるため）。Typeless 側には**マイク**と**入力監視**の権限が必要。まとめて許可しておきましょう。
-- まずプレーンなテキストフィールドで安定することを確認してから、ブラウザや IDE、チャットアプリで使う。
-- LinguaX と他のマウスツール（Logi Options+、Karabiner など）で同じボタンを二重に割り当てない。競合するとイベントが失われます。
+同じ手順で、**Translate**（`Fn + Left Shift`）や **Ask AI**（`⌘ + ⇧ + A`）など他の Typeless ショートカットも割り当てられます。
 
 ## トラブルシューティング
 
-- **ボタンを押しても Typeless が開始しない** → macOS が Globe キーを占有していないか（手順 1）、LinguaX にアクセシビリティ権限があるかを確認。
-- **ディクテーションは始まるがテキストが挿入されない** → Typeless のマイク / 入力監視の権限を確認。
-- **ボタンが古いアクションのまま動く** → Modifier Hold を保存し直す。そのボタンの古いマッピングが置き換えられます。
-- **メモ帳では動くが特定のアプリで動かない** → プレーンなテキストフィールドで再テストし、そのアプリ固有の入力インターセプトの問題かを切り分ける。
+- **ボタンを長押ししても Typeless が起動しない：** ステップ 1 の macOS **🌐/Fn キーを押して** が **何もしない** になっているか確認し、LinguaX に **Accessibility** と **Input Monitoring** が付与されていること、および **Mouse → Test Gestures** でボタンが反応することを確認してください。
+- **録音は始まるがテキストが挿入されない：** macOS のシステム設定で Typeless 自身の **マイク** と **アクセシビリティ／入力監視** 権限を確認してください。
+- **別のマウスツールがボタンを奪っている：** LinguaX だけがそのボタンを処理するよう[他ツールとの競合](/docs/troubleshooting/conflicts-with-other-tools)を確認してください。
 
 ## よくある質問
 
-### Typeless をマウスボタンでトリガーできますか？
+### Typeless をマウスボタンで起動できますか？
 
-はい。Typeless はデフォルトで Fn（Globe）キーを hold-to-talk のホットキーに使っています。LinguaX の Modifier Hold ジェスチャーは、マウスのサイドボタンを押している間ずっと Fn を押し続けるので、ボタンを押せばディクテーション開始、離せばテキスト挿入になります。
+はい。Typeless の既定のホールドトゥトークキーは **Fn (Globe)** であり、LinguaX の **Modifier Hold** はマウスボタンを押している間だけ本物の `Fn` 修飾キーを押し続けます。
 
-### Fn を押しても Typeless が反応しないのはなぜ？
+### Fn を押しても Typeless が反応しなくなるのはなぜですか？
 
-macOS がデフォルトで Globe/Fn キーを占有しているためです（絵文字と記号の表示、または入力ソースの切り替え）。**システム設定 → キーボード**で**「🌐/Fn キーを押したとき」**を**何もしない**に変更すれば、Typeless がキーを受け取れます。
+macOS が既定で Globe キーを絵文字ピッカーや入力ソース切り替えに使用しているためです。**システム設定 → キーボード → 🌐/Fn キーを押して** を **何もしない** に変更してください。
 
-### ハンズフリーモードもマウスでトリガーできますか？
+### Typeless のハンズフリーモードにも対応しますか？
 
-はい。トグル式のディクテーションがお好みなら、LinguaX のキーボードショートカットアクションで Typeless のハンズフリーショートカット（デフォルト Fn + スペース）をサイドボタンにマッピングしてください。Modifier Hold は不要です。
+はい。**Click** ジェスチャーに **Keyboard Shortcut** を割り当て、`Fn + Space` を記録するだけです。
 
-### Logicool（Logitech）のマウスが必要ですか？
+### Logitech マウスが必要ですか？
 
-いいえ。予備のサイドボタンがある USB / Bluetooth マウスなら何でも使えます。認識済みの Logicool モデル（MX Master 2S/3/3S/4、MX Anywhere、G502 X、M720、M585 など）にはデフォルトマッピングの最適化がありますが、Typeless のトリガー自体は Logicool ハードウェアに依存しません。
+いいえ。空いているサイドボタンがある任意の USB / Bluetooth マウスで動作します。
 
-### LinguaX は無料ですか？
+## はじめる
 
-30 日間のフル機能無料トライアルがあり、アカウント登録も不要です。その後は**9.9 ドルの買い切り（3 台まで）**で、サブスクリプションはありません。
+LinguaX はアカウント登録・行動テレメトリなしの **30日間無料トライアル** で試せます。ワークフローに合えば **3台まで使える $9.9 一括払い**（サブスクリプションなし）で購入できます。
 
-## はじめに
+**[LinguaX をダウンロード](/download)** して、30日間無料で Typeless トリガーをマウスボタンに設定しましょう。
 
-**[LinguaX をダウンロード](/download)** して、30 秒で Typeless の押して話すをマウスのサイドボタンに割り当てましょう。
+## 関連ドキュメント
 
-## 関連ガイド
-
-- [Mac の押して話す音声入力：マウスのサイドボタンに Fn キーを割り当てる](/docs/push-to-talk/push-to-talk-voice-typing-mac)
-- [Wispr Flow・superwhisper のホットキー設定](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)
-- [Mac でおすすめの押して話す（Push-to-Talk）アプリ](/docs/push-to-talk/best-push-to-talk-app-mac)
-- [マウスボタンで macOS ディクテーションをトリガーする](/docs/mouse-plus/recipes/macos-dictation-mouse-button)
-- [macOS でマウスのサイドボタンをマッピングする](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [ボタンマッピングの基礎](/docs/mouse-plus/fundamentals/button-mapping)
+- [Mac のプッシュトゥトーク音声入力](/docs/push-to-talk/push-to-talk-voice-typing-mac)
+- [Wispr Flow ＆ superwhisper のホットキー設定](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)
+- [Mac 向けおすすめプッシュトゥトークアプリ](/docs/push-to-talk/best-push-to-talk-app-mac)
+- [マウスボタンで macOS 音声入力を起動する](/docs/mouse-plus/recipes/macos-dictation-mouse-button)
+- [ボタン・サイドボタン割り当て](/docs/mouse-plus/fundamentals/button-mapping)

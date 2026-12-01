@@ -1,142 +1,106 @@
 ---
-title: "マウスボタンで macOS ディクテーションを起動する（Fn 割り当て）"
-description: "macOS の標準ディクテーションが使う Fn（Globe）キーをマウスのサイドボタンに割り当てる方法。同じ設定で Wispr Flow・superwhisper など hold-to-talk 音声入力ツールも押している間だけ動きます。"
+title: "マウスボタンで macOS 音声入力を起動する"
+description: "LinguaXのModifier HoldでマウスボタンにFn (Globe)を割り当て、macOS標準の音声入力や音声アプリのプッシュトゥトークを任意のマウスから操作します。"
+image: /img/linguax-push-to-voice-fn-mapping.png
 keywords:
-  - macOS ディクテーション マウス
-  - Mac ディクテーション ショートカット
-  - Fn グローブキー マウス Mac
-  - マウスサイドボタン 音声入力
-  - Wispr Flow マウス Mac
-  - superwhisper マウス Mac
-  - Mac 音声入力 サイドボタン
-  - Modifier Hold Fn Mac
-  - ディクテーション ホットキー Mac
-  - 押して話す 音声入力 Mac
+  - macOS 音声入力 マウスボタン
+  - Mac 音声入力 起動 マウス
+  - Globe キー 音声入力 Mac
+  - Fn 音声入力 ショートカット Mac
+  - ディクテーション マウス Mac
+  - 音声入力 ホットキー Mac
 ---
 
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Head from '@docusaurus/Head';
 
-export const faqSchema = {
+export const howToSchema = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {'@type': 'Question', name: 'macOS ディクテーション以外の音声入力アプリでも動きますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。Fn / Globe をトリガーに使うツール（macOS ディクテーション、Wispr Flow、superwhisper、Typeless など）はすべてそのまま動きます。独自ホットキーを使うツールでも、LinguaX の通常のキーボードショートカット割り当てで同じ「押している間だけ有効」動作を実現できます。'}},
-    {'@type': 'Question', name: 'ロジクール以外のマウスでも使えますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。USB / Bluetooth 接続の任意のマウスで、空いているサイドボタンがあれば動作します。認識される Logitech モデル（MX Master 2S / 3 / 3S / 4、MX Anywhere、G502 X、M720、M585 など）ではデフォルトマッピングが最適化されますが、押して話す機能はロジクールに依存しません。'}},
-    {'@type': 'Question', name: 'Mac のスリープ / 復帰後もマッピングは効きますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。Bluetooth マウスは自動で再接続され、LinguaX は復帰時に入力サービスをリフレッシュするので、マッピングは維持されます。アプリの再起動は不要です。'}},
-    {'@type': 'Question', name: 'トグルではなく、本当の押して話す（hold-to-talk）が欲しいのですが？', acceptedAnswer: {'@type': 'Answer', text: 'hold-to-talk 対応の音声入力アプリを使ってください（Typeless、Wispr Flow、superwhisper）。標準ディクテーションはトグル式のため、押している間だけ録音する動作にはなりません。'}},
-    {'@type': 'Question', name: 'LinguaX は無料ですか？', acceptedAnswer: {'@type': 'Answer', text: '30 日間のフル機能無料トライアル、アカウント登録不要。以降は買い切り $9.9、3 台まで利用可能。サブスクリプションではありません。'}}
+  '@type': 'HowTo',
+  name: 'マウスボタンで macOS 音声入力を起動する方法',
+  description: 'LinguaX の Modifier Hold を使ってマウスのサイドボタンに Fn (Globe) を割り当て、macOS 音声入力や長押し型音声入力アプリをマウスから操作する手順です。',
+  totalTime: 'PT2M',
+  step: [
+    {'@type': 'HowToStep', name: 'LinguaX の Mouse ワークスペースを開く', text: 'LinguaX を起動し、Accessibility と Input Monitoring が許可されていることを確認して左サイドバーの Mouse を開きます。'},
+    {'@type': 'HowToStep', name: '専用のサイドボタンまたはサムボタンを選ぶ', text: 'Modifier Hold はボタンを排他利用するため、他のジェスチャーに使っていないボタンスロットを選択します。'},
+    {'@type': 'HowToStep', name: 'Modifier Hold に Fn を割り当てる', text: 'Modifier Hold ジェスチャー行をクリックし、ドロップダウンから Fn を選んで Save をクリックします。'},
+    {'@type': 'HowToStep', name: 'macOS 音声入力のショートカットを設定する', text: 'システム設定 → キーボード → 音声入力を開き、音声入力をオンにして Globe / Fn 系ショートカット（Globe キーを2回押す など）を選択します。'},
+    {'@type': 'HowToStep', name: 'テキスト入力欄でテストする', text: 'メモやテキストエディットをクリックし、割り当てたマウスボタンで音声入力を起動します（2回押し設定ならダブルクリック。Typeless などの長押し型アプリでは押しっぱなしで使用）。'}
   ]
 };
 
 <Head>
-  <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+  <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
 </Head>
 
-# マウスボタンで macOS ディクテーションを起動する
+# マウスボタンで macOS 音声入力を起動する
 
-macOS の**ディクテーション（音声入力）**は **Fn（Globe / 地球）キー**でトリガーされますが、作業の途中でそのキーに手を伸ばすのは動線が悪い。**LinguaX** を使えば、**マウスのサイドボタン**を Fn キーに割り当てられるので、親指ひとつで音声入力を起動できます。同じボタンで、hold-to-talk 型の音声入力アプリ（Wispr Flow、superwhisper、Typeless）でも「押している間だけ話す」が使えます。
+文章の途中でキーボード隅の **Globe（`Fn`）** キーへ手を伸ばすと、姿勢も集中力も途切れがちです。LinguaX の **Modifier Hold** を使えば、空いているマウスのサイドボタンやサムボタンを専用の **Fn (Globe)** キーとして使え、macOS 標準の **音声入力** にも長押し型の音声入力アプリにもそのまま対応できます。
 
-## マウスボタン → ディクテーションの仕組み
+## トグル型音声入力と長押し型（Hold-to-Talk）アプリの違い
 
-LinguaX の**修飾キー押下（Modifier Hold）**ジェスチャは、マウスボタンを **Fn（Globe）キー**として振る舞わせます：
-
-- **短く押す** → Fn キーのタップが送信される → macOS ディクテーションはこれを聞いています。
-- **押し続ける** → Fn キーが押下されたまま → hold-to-talk 音声入力アプリはこれで録音します。
-
-つまり、ひとつのマウスボタンで、標準ディクテーションと外部の音声入力ツール、両方がカバーできます。
+マウスボタンに **Modifier Hold → Fn** を割り当てると、ボタンを押している間だけ macOS の本物の `Fn / Globe` 修飾フラグが送信されます。
 
 ```mermaid
 flowchart TD
-    P[マウスボタンを押す] --> L{押し方は？}
-    L -- 短く押す --> T[Fn / Globe キーのタップ送信]
-    T --> D1[macOS ディクテーションが ON<br/>もう一度押すと停止]
-    L -- 押し続ける --> H[Fn / Globe を長さ分だけ保持]
-    H --> D2[hold-to-talk 音声入力アプリが録音<br/>Typeless / Wispr Flow / superwhisper]
-    L -- 離す --> R[Fn / Globe が即座に解放]
-    R --> S[音声入力アプリが録音停止]
+    P["Modifier Hold → Fn を割り当てた<br/>マウスボタン"] --> T{"使う音声ツールは？"}
+    T -- macOS 標準の音声入力<br/>トグル方式 --> D1["macOS 音声入力ショートカットに合わせる<br/>例：Globe 2回押し設定ならボタンを2回押す"]
+    T -- 長押し型音声入力アプリ<br/>Typeless / Wispr Flow / superwhisper --> D2["ボタンを押している間だけ発話<br/>離した瞬間に録音停止して入力"]
 ```
 
+- **macOS 標準の音声入力** は **トグル方式** です。macOS バージョンにもよりますが、Globe ショートカットは通常 **Globe キーを2回押す**（割り当てたマウスボタンを2回押して開始、もう一度押して終了）になります。
+- **長押し型アプリ**（Typeless、Wispr Flow、superwhisper など）は修飾キーの長押しを監視するため、マウスボタンを押したまま話し、離した瞬間に録音を停止します。
+
 <ThemedImage
-  alt={"LinguaXのModifier Holdアクション選択：マウスボタンで音声入力するにはFnを選択"}
+  alt={"Side 1 の Modifier Hold アクション選択メニューに Fn と左右の Command、Control、Shift、Option を表示した LinguaX Mouse ワークスペース"}
   sources={{
     light: useBaseUrl('/img/linguax-push-to-voice-fn-mapping.png'),
     dark: useBaseUrl('/img/linguax-push-to-voice-fn-mapping-dark.png'),
   }}
-  width="720"
+  width="640"
 />
 
-## マウスボタンを設定する
+## ステップ 1：LinguaX でマウスボタンを割り当てる
 
-1. LinguaX を起動し、**Mouse+** 設定を開く。
-2. クリックやスクロールに使っていない**サイドボタン**を選ぶ。
-3. ジェスチャに**修飾キー押下（Modifier Hold）**を選び、修飾キーを **Fn** にする。
-4. 保存。
+1. **General → Permissions** で **Accessibility** と **Input Monitoring** が許可されていることを確認します（macOS 27.3 以降の場合は[macOS の権限設定](/docs/troubleshooting/permissions-on-macos#macos-27-3)を参照）。
+2. 左サイドバーで **Mouse** を開き、空いているボタンスロット（`S1`、`S2`、`T` など）をクリックします。
+3. **BUTTON PRESS** にある **Modifier Hold** 行をクリックします。
+4. **ACTION** ドロップダウンから **Fn** を選び、**Save** をクリックします。
 
-> Modifier Hold はそのボタンを占有します。保存すると、以前そのボタンに設定していた他のジェスチャは置き換わります。
+:::note ボタン単位で排他動作
+押下・解放の遅延をゼロにするため、**Modifier Hold** はそのボタンを排他利用します。保存すると、そのボタンに以前割り当てられていた他ジェスチャーは置き換わります。
+:::
 
-## macOS ディクテーションを設定する
+## ステップ 2：macOS 音声入力を有効にする
 
-1. **システム設定 → キーボード → 音声入力**を開き、音声入力を ON にする。
-2. **ショートカット**を Globe（🌐）を含むいずれかに設定する。
-3. 任意のテキストフィールドをクリックし、割り当てたマウスボタンを押すとディクテーションが起動。もう一度押すと停止。
+1. **システム設定 → キーボード → 音声入力** を開き、**音声入力** をオンにします。
+2. **ショートカット** で **🌐（Globe）キーを2回押す**（またはお使いの macOS バージョンで選べる Globe / Fn ショートカット）を選びます。
+3. メモなどのテキスト入力欄をクリックし、設定したショートカットに合わせてマウスボタンを押し、話してからもう一度押して終了します。
 
-> **標準ディクテーションはトグル式**（押すと開始、もう一度押すと停止）。macOS のバージョンによって選べるショートカットは異なりますが、Globe / Fn を含むオプションを選んでください。**押している間だけ録音**（本来の push-to-talk）が欲しい場合は、次の hold-to-talk アプリの節を参照。
+## 真の「押している間だけ話す」音声入力を使いたい場合
 
-## hold-to-talk アプリで使いたい場合
+macOS 標準の音声入力はオン／オフのトグル方式のみです。サイドボタンを押している間だけ話し、離すと自動で文章を貼り付ける **長押し式プッシュトゥトーク** を使いたい場合は、専用の音声入力アプリと組み合わせてください。
 
-押している間だけ録音したい場合は、hold-to-talk ホットキーに対応した音声入力アプリを使います（Typeless、Wispr Flow、superwhisper など）。アプリ側のホットキーを **Fn / Globe** にし、マウスボタンを話している間だけ押し続けます。詳細は [Mac の押して話す音声入力（マウスサイドボタン）](/docs/push-to-talk/push-to-talk-voice-typing-mac) を参照。
+- **Typeless（既定で `Fn` を使用）：** [マウスボタンで Typeless を起動する](/docs/push-to-talk/typeless-mouse-button-mac)をご覧ください。
+- **Wispr Flow / superwhisper（`Fn` または `Right Option` などの左右修飾キーを使用）：** LinguaX の Modifier Hold は左右区別付きの **Left / Right Command・Control・Shift・Option** にも対応しているため、`Fn` でも任意の修飾キーでもそのまま合わせられます。詳しくは[Wispr Flow ＆ superwhisper のホットキー設定](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)をご覧ください。
 
-Fn / Globe 以外の独自ショートカットを使うツールでは、[Wispr Flow と superwhisper のショートカット設定](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac) を参照し、そのアプリのショートカットをマウスボタンに割り当ててください。
+## うまく動かないときのクイックチェック
 
-## よくあるミス
+- **ボタンを押しても何も起きない：** **General → Permissions** で **Accessibility** と **Input Monitoring** が両方 **Granted** になっているか確認し、**Mouse → Test Gestures** で反応を確かめます。
+- **Globe キーで音声入力ではなく絵文字ピッカーが開く：** **システム設定 → キーボード** で **🌐キーを押して** を **何もしない** に変更すると、単発の Globe 押下が macOS に奪われなくなります。
+- **他のマウスツールがボタンを奪っている：** [他ツールとの競合](/docs/troubleshooting/conflicts-with-other-tools)を確認してください。
 
-- **クリックにも使うボタン**を割り当ててしまう → 空いているサイドボタンを選ぶ。
-- **アクセシビリティ**権限を LinguaX に付与し忘れている → 修飾キーを押下し続けられません。
-- 標準ディクテーションに hold-to-talk を期待する → 標準はトグル式。押している間だけが欲しいなら hold-to-talk アプリを使う。
-- 別のユーティリティ（Logi Options+、Karabiner-Elements など）が同じボタンに割り当てられたまま → 片方のイベントが必ず取りこぼされます。
+## はじめる
 
-## トラブルシューティング
+LinguaX はアカウント登録・行動テレメトリなしの **30日間無料トライアル** で試せます。気に入れば **3台まで使える $9.9 一括払い**（サブスクリプションなし）で購入できます。
 
-- LinguaX にアクセシビリティ権限が付与されているか確認。
-- ディクテーションのショートカットが Globe / Fn を含むオプションに設定されているか確認。
-- まずはプレーンなテキストフィールド（メモ、テキストエディット、ブラウザのアドレスバー等）でテスト。
-- 過去に別のジェスチャがそのボタンに割り当てられていた場合、Modifier Hold で保存し直す。
-
-## よくある質問
-
-### macOS ディクテーション以外の音声入力アプリでも動きますか？
-
-はい。Fn / Globe をトリガーに使うツール（macOS ディクテーション、Wispr Flow、superwhisper、Typeless など）はすべてそのまま動きます。独自ホットキーを使うツールでも、LinguaX の通常のキーボードショートカット割り当てで同じ「押している間だけ有効」動作を実現できます。
-
-### ロジクール以外のマウスでも使えますか？
-
-はい。USB / Bluetooth 接続の任意のマウスで、空いているサイドボタンがあれば動作します。認識される Logitech モデル（MX Master 2S / 3 / 3S / 4、MX Anywhere、G502 X、M720、M585 など）ではデフォルトマッピングが最適化されますが、押して話す機能はロジクールに依存しません。
-
-### Mac のスリープ / 復帰後もマッピングは効きますか？
-
-はい。Bluetooth マウスは自動で再接続され、LinguaX は復帰時に入力サービスをリフレッシュするので、マッピングは維持されます。アプリの再起動は不要です。
-
-### トグルではなく、本当の「押して話す（hold-to-talk）」が欲しいのですが？
-
-hold-to-talk 対応の音声入力アプリを使ってください（Typeless、Wispr Flow、superwhisper）。標準ディクテーションはトグル式のため、押している間だけ録音する動作にはなりません。→ [Mac の押して話す音声入力（マウスサイドボタン）](/docs/push-to-talk/push-to-talk-voice-typing-mac)
-
-### LinguaX は無料ですか？
-
-30 日間のフル機能無料トライアル、アカウント登録不要。以降は**買い切り $9.9、3 台まで利用可能**。サブスクリプションではありません。
-
-## Get started
-
-**[LinguaX をダウンロード](/download)** して、マウスから音声入力を 30 日間無料で試す。
+**[LinguaX をダウンロード](/download)** して、30日間無料でマウスから macOS 音声入力を起動しましょう。
 
 ## 関連ドキュメント
 
-- [Mac の押して話す音声入力：マウスのサイドボタンに Fn を割り当てる](/docs/push-to-talk/push-to-talk-voice-typing-mac)
-- [マウスのサイドボタンを Mac で割り当てる方法](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [Mac マウスのスクロールがカクつく？第三者マウスをスムーズにする方法](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
-- [ボタンマッピングの基礎（英語）](/docs/mouse-plus/fundamentals/button-mapping)
-- [Mac の Push-to-Talk アプリまとめ（英語）](/docs/push-to-talk/best-push-to-talk-app-mac)
-- [Wispr Flow と superwhisper のショートカット設定（英語）](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)
-- [マウスのサイドボタンを Mac で割り当てる方法（英語）](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [Mouse+ 概要（英語）](/docs/mouse-plus/overview)
+- [Mac のプッシュトゥトーク音声入力](/docs/push-to-talk/push-to-talk-voice-typing-mac)
+- [マウスボタンで Typeless を起動する](/docs/push-to-talk/typeless-mouse-button-mac)
+- [Mac 向けおすすめプッシュトゥトークアプリ](/docs/push-to-talk/best-push-to-talk-app-mac)
+- [Wispr Flow ＆ superwhisper のホットキー設定](/docs/push-to-talk/wispr-flow-superwhisper-hotkey-mac)
+- [ボタン・サイドボタン割り当て](/docs/mouse-plus/fundamentals/button-mapping)

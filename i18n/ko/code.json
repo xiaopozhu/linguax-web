@@ -3448,5 +3448,93 @@
   "pairWidget.list.ctaButton": {
     "message": "LinguaX 무료 다운로드",
     "description": "Post-list download CTA button"
+  },
+  "landing.download.hero.previousVersions": {
+    "message": "이전 버전",
+    "description": "Download previous versions link"
+  },
+  "landing.download.guides.item5": {
+    "message": "이전 버전 다운로드 및 롤백 가이드",
+    "description": "Download guide item 5"
+  },
+  "releaseArchive.filterAria": {
+    "message": "채널별 릴리스 필터링",
+    "description": "Aria label for release archive channel filter"
+  },
+  "releaseArchive.filter.all": {
+    "message": "전체",
+    "description": "Release archive All filter tab"
+  },
+  "releaseArchive.filter.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable filter tab"
+  },
+  "releaseArchive.filter.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta filter tab"
+  },
+  "releaseArchive.feedSource": {
+    "message": "Sparkle appcast 실시간 연동",
+    "description": "Release archive feed source hint"
+  },
+  "releaseArchive.loading": {
+    "message": "배포된 빌드를 불러오는 중…",
+    "description": "Release archive loading state"
+  },
+  "releaseArchive.error": {
+    "message": "지금은 실시간 릴리스 피드를 불러올 수 없습니다.",
+    "description": "Release archive feed error message"
+  },
+  "releaseArchive.openAppcast": {
+    "message": "appcast.xml 직접 열기",
+    "description": "Release archive direct appcast link"
+  },
+  "releaseArchive.empty": {
+    "message": "이 채널에 등록된 빌드가 아직 없습니다.",
+    "description": "Release archive empty state"
+  },
+  "releaseArchive.col.version": {
+    "message": "버전",
+    "description": "Release archive Version column"
+  },
+  "releaseArchive.col.channel": {
+    "message": "채널",
+    "description": "Release archive Channel column"
+  },
+  "releaseArchive.col.date": {
+    "message": "출시일",
+    "description": "Release archive Release date column"
+  },
+  "releaseArchive.col.macos": {
+    "message": "macOS",
+    "description": "Release archive macOS requirement column"
+  },
+  "releaseArchive.col.size": {
+    "message": "크기",
+    "description": "Release archive Size column"
+  },
+  "releaseArchive.col.download": {
+    "message": "다운로드",
+    "description": "Release archive Download column"
+  },
+  "releaseArchive.badge.latestStable": {
+    "message": "최신 Stable",
+    "description": "Release archive Latest Stable badge"
+  },
+  "releaseArchive.badge.latestBeta": {
+    "message": "최신 Beta",
+    "description": "Release archive Latest Beta badge"
+  },
+  "releaseArchive.badge.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta badge"
+  },
+  "releaseArchive.badge.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable badge"
+  },
+  "releaseArchive.downloadZip": {
+    "message": ".zip 다운로드",
+    "description": "Release archive Download .zip link"
   }
 }

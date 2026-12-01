@@ -1,116 +1,85 @@
 ---
 title: Conflicts with Other Tools
-description: "Resolve conflicts between LinguaX and other mouse or input tools — isolation tests, one owner per responsibility, and a recovery sequence."
+description: "Resolve conflicts between LinguaX and other mouse or IME utilities on macOS — isolation test, revoking Input Monitoring, and clean migration."
 keywords:
   - mouse tool conflict mac
   - linearmouse conflict linguax
   - logi options conflict mac
+  - mac mouse fix conflict
 ---
 
-Running LinguaX alongside other mouse utilities or input automation tools can cause conflicting behavior. Because several tools can all intercept the same low-level mouse and keyboard events, only one should own each responsibility.
+# Conflicts with Other Tools
 
-## Mouse tool conflicts
+Running two utilities that hook the same macOS low-level mouse or keyboard event stream — such as **Logi Options+**, **Mos**, **LinearMouse**, **BetterMouse**, **Mac Mouse Fix**, **SteerMouse**, or **Scroll Reverser** alongside LinguaX — causes fighting event taps. Assign **one owner per responsibility** to eliminate conflicts permanently.
 
-Tools like **Logi Options+**, **Mos**, **LinearMouse**, **BetterMouse**, and **Mac Mouse Fix** also hook into scrolling, button mapping, and pointer behavior. Running them at the same time as LinguaX can produce:
+## Mouse tool conflict symptoms
 
-- scrolling that double-smooths, stutters, or feels inverted
-- side-button or gesture actions firing twice, or one tool overriding the other
-- pointer speed that fights between two tools
-- a button that works in one app but not another, because another tool claims it first
+- Scrolling double-smooths, stutters, or flips direction unexpectedly.
+- Side-button or gesture mappings fire twice, or never reach LinguaX.
+- Pointer Speed or DPI jumps back to another value after moving the mouse.
+- A button works in some apps and fails in others because another tool claims it first.
 
-### Isolation test (mouse)
+### Quick isolation test
 
-1. Quit other mouse utilities (including ones running only in the menu bar or as login items).
+1. Quit all other mouse utilities (including menu-bar helpers and background agents).
 2. Keep only LinguaX running.
-3. Test smooth scrolling, one side-button mapping, and one gesture.
+3. Open **Mouse → Test Gestures** and test smooth scrolling, one side button, and one gesture.
 
-If behavior stabilizes, a mouse-tool conflict is likely.
+If behavior immediately stabilizes, another utility was intercepting the event stream.
 
-### Mitigation (mouse)
+## Resolve mouse-utility conflicts (Options+, Mac Mouse Fix, …) {#mouse-utility-conflict}
 
-- Choose one tool as the source of truth for each responsibility:
-  - smooth scrolling owned by one tool only
-  - button/gesture mapping owned by one tool only
-  - pointer speed owned by one tool only
-- In the other tool, disable the overlapping feature rather than the whole app, if you still need its other features.
-- Avoid mapping the same button to actions in two tools at once.
+Choose either Option A (fast and reversible) or Option B (cleanest long-term):
 
-### Resolve mouse-utility conflicts on macOS (Options+, Mac Mouse Fix, …) {#mouse-utility-conflict}
+### Option A — Revoke Input Monitoring from the other tool (reversible)
 
-When two mouse utilities intercept the same events, only one can own each event stream. Two ways to enforce that, in order of reversibility:
-
-#### Option A — Revoke Input Monitoring from the other tool (reversible)
-
-Fastest fix, undo in one click if you change your mind.
-
-1. Open **System Settings → Privacy & Security → Input Monitoring** (repeat for **Accessibility**).
+1. Open **System Settings → Privacy & Security → Input Monitoring** (and **Accessibility** — or **System & App Protection Override** on [macOS 27.3+](/docs/troubleshooting/permissions-on-macos#macos-27-3)).
 
    <img src="/img/macos-privacy-input-monitoring-panel.jpg" alt="macOS Privacy & Security showing Input Monitoring and Accessibility" width="80%" />
 
-2. Turn OFF the toggle next to the other tool. Keep LinguaX ON.
+2. Toggle the conflicting tool **OFF** and keep **LinguaX ON**.
 
    <img src="/img/revoke-conflict-tool-input-monitoring.jpg" alt="Turn off Input Monitoring for the conflicting tool" width="80%" />
 
-3. **Verify:** LinguaX → Diagnostics Center → Realtime Events → press the side button → the event should flow in.
+3. **Verify:** Open **Mouse → Test Gestures** (or **General → Support → Diagnostics Center → Realtime Events**, see [Logs and Diagnostics](/docs/troubleshooting/logs-and-diagnostics)) and press your side button to confirm events flow straight into LinguaX.
 
-**Trade-off:** hardware-level settings the other tool wrote to the device (Options+ SmartShift, DPI, backlight) persist even after Input Monitoring is revoked — those aren't tied to system permissions. LinguaX has its own [pointer-speed and DPI controls](/docs/mouse-plus/fundamentals/pointer-speed) that cover the same ground natively — see [MX Master 3S setup without Logi Options+](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options).
+**Good to know:** Hardware settings already stored on the mouse firmware (such as keyboard backlighting or receiver pairing) remain intact even when Options+ loses Input Monitoring. For **Pointer Speed**, **hardware DPI**, and **SmartShift** wheel mode on compatible Logitech mice, LinguaX controls them natively — see [Pointer Speed & Hardware DPI](/docs/mouse-plus/fundamentals/pointer-speed).
 
-#### Option B — Uninstall the other tool (clean slate)
+### Option B — Uninstall the other tool (clean slate)
 
-If you don't rely on any of the other tool's remaining features, uninstall is the cleanest fix — nothing to flip back on the next macOS update.
+If you no longer need the other tool's remaining features, uninstalling prevents background agents from waking back up after future macOS updates:
 
-- **Logi Options+:** use the app's built-in uninstaller, then remove any leftover LaunchAgents at `~/Library/LaunchAgents/com.logi.optionsplus.*`. Full step-by-step in the [migration guide](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options#2-quit-and-uninstall-options).
-- **Mac Mouse Fix:** run *Uninstall* from the app's menu.
-- **Others:** consult the vendor's uninstall docs.
+- **Logi Options+:** Run Logitech's built-in uninstaller and clear leftover LaunchAgents in `~/Library/LaunchAgents/com.logi.optionsplus.*`. Full steps in [MX Master 3S Mac Setup Without Logi Options+](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options#2-quit-and-uninstall-options).
+- **Mac Mouse Fix:** Use **Uninstall** from the Mac Mouse Fix menu.
+- **Others:** Quit the app, remove it from Login Items, and move it to the Trash.
 
-Verify with the same Diagnostics Center step as Option A.
+### Which option should you pick?
 
-#### Which one should I use?
+- **Revoke permission (Option A):** You still keep Logi Options+ specifically for **Logitech Flow**, keyboard backlighting, or vendor firmware updates.
+- **Uninstall (Option B):** LinguaX already covers your scrolling, button/gesture mapping, Pointer Speed, hardware DPI, and SmartShift — you want one clean native tool.
 
-- **Revoke permission** — you still want the other tool for something specific (device-level DPI/SmartShift, Options+ Flow, KVM keyboard sharing).
-- **Uninstall** — LinguaX now covers everything you were using the other tool for; you want a permanent clean state.
+## Input-method switcher conflicts
 
-## Input method tool conflicts
+Running another automatic input-source switcher (such as Input Source Pro or Karabiner IME rules) alongside LinguaX **Input Sources** can cause layouts to bounce back and forth after switching windows:
 
-Running multiple input automation tools (other IME switchers or input automation utilities) can cause:
-
-- input source flips unexpectedly
-- rules feel delayed or inconsistent
-- behavior differs by app without clear logic
-
-### Isolation test (input)
-
-1. Quit other IME/automation tools.
-2. Keep only LinguaX running.
-3. Test one app rule and one browser domain rule.
-
-If behavior stabilizes, an input-tool conflict is likely.
-
-### Mitigation (input)
-
-- Choose one tool as the source of truth for input switching.
-- Disable overlapping automation in other tools.
-- Avoid duplicate rules across tools.
+1. Quit or disable automatic switching in the other utility.
+2. Keep one single owner for automatic input-source switching.
+3. Test one App Rule and one Web Rule to confirm transitions settle cleanly.
 
 ## Recovery sequence
 
-This order works for both mouse and input conflicts:
-
-1. Simplify LinguaX to a minimal baseline (one mapping, or one app/domain rule).
-2. Confirm the baseline is stable on its own.
-3. Re-enable other tools one by one.
-4. Stop when the conflict reappears, and narrow that tool's scope (disable just the overlapping feature).
+Follow this isolation loop whenever two mouse or input utilities appear to fight over events:
 
 ```mermaid
 flowchart TD
-    S([Weird / doubled / fighting behaviour]) --> Q[Quit ALL other mouse & IME tools]
-    Q --> B[Test LinguaX alone<br/>one mapping + one rule]
-    B --> R{Baseline stable?}
-    R -- No --> LG[LinguaX-specific issue<br/>capture diagnostics]
-    R -- Yes --> E[Re-enable other tools one by one]
-    E --> C{Conflict reappears?}
-    C -- No --> D[Done — no conflict]
-    C -- Yes --> N[Narrow the culprit tool's scope:<br/>disable ONLY the overlapping feature<br/>not the whole app]
+    S([Doubled or fighting behavior]) --> Q[Quit other mouse & IME utilities]
+    Q --> B[Verify LinguaX alone<br/>Test Gestures + one rule]
+    B --> R{Stable on its own?}
+    R -- No --> LG[Open General → Support →<br/>Diagnostics Center & export logs]
+    R -- Yes --> E[Re-enable other tools one at a time]
+    E --> C{Conflict returns?}
+    C -- No --> D[Done — clean coexistence]
+    C -- Yes --> N[Revoke Input Monitoring or disable<br/>only the overlapping feature in that tool]
     N --> E
 ```
 

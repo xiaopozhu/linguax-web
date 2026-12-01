@@ -1,12 +1,17 @@
 ---
-title: "Mos vs LinearMouse vs Mac Mouse Fix (2026)"
-description: "Mos・LinearMouse・Mac Mouse Fix を 2026 年視点で正直に横断比較 —— スクロール、サイドボタン、ジェスチャー、HID++。LinguaX の位置づけも。"
+title: "Mos vs LinearMouse vs Mac Mouse Fix"
+sidebar_label: Mos / LinearMouse / MMF 比較
+description: "2026 年の macOS 向け Mos、LinearMouse、Mac Mouse Fix を率直に比較。スクロール、サイドボタン、ジェスチャー、HID++ と LinguaX の立ち位置を解説します。"
+image: /img/linguax-mouse.png
 keywords:
   - mos vs linearmouse
   - linearmouse vs mos
   - mac mouse fix vs mos
-  - mac マウス アプリ 比較
-  - mac スムーズスクロール アプリ
+  - mos vs mac mouse fix
+  - linearmouse vs mac mouse fix
+  - mac mouse fix vs linearmouse
+  - mac mouse fix 代替
+  - mac おすすめ マウス アプリ
 ---
 
 import Head from '@docusaurus/Head';
@@ -15,11 +20,11 @@ export const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    {'@type': 'Question', name: 'Mos は無料でスムーズスクロールも優秀。なぜ LinguaX に乗り換えるの？', acceptedAnswer: {'@type': 'Answer', text: 'スクロールだけが目的なら乗り換えなくて構いません — Mos で十分です。ジェスチャー、ハードウェア DPI、バッテリー表示、アプリ別の挙動、マウスサイドボタンでのプッシュトゥトークや IME 切替まで欲しい場合に LinguaX を選んでください。Mos にはそれらがありません。'}},
-    {'@type': 'Question', name: 'Mos + LinearMouse + Mac Mouse Fix を同時に入れると競合する？', acceptedAnswer: {'@type': 'Answer', text: 'おそらく競合します。3 つともマウスイベントを横取りするため、同じスクロールティックが三重に処理されたり途中で落ちたりして、カクつきやクリック抜けとして現れます。マウス拡張は 1 つに絞るか、LinguaX で置き換えてください。'}},
-    {'@type': 'Question', name: 'LinguaX は Logicool MX Master 3S / 4 を Logicool Options+ なしで使える？', acceptedAnswer: {'@type': 'Answer', text: '使えます。BLE HID++ 経由で完全なジェスチャーとボタン割り当てが可能で、Logicool Options+ は不要です。'}},
-    {'@type': 'Question', name: 'Logicool 以外のマウスでも使える？', acceptedAnswer: {'@type': 'Answer', text: '使えます。任意の USB / Bluetooth マウスにドライバ不要で対応。一般的な Logicool モデル（MX Master、G502 X、M720、M585 など）には最適化されたデフォルト割り当ても付きます。'}},
-    {'@type': 'Question', name: 'LinguaX の入力ソース自動切替は実際に何をするの？', acceptedAnswer: {'@type': 'Answer', text: 'アプリや Web サイトのドメインごとに、指定した入力ソース / キーボード配列へ自動で切り替えます — 例えば Xcode では英語、チャットアプリでは中国語、特定の Google ドキュメントでは特定の配列、といった具合です。ルールはアプリの入力ソース設定で行い、セッションをまたいで保持されます。'}}
+    {'@type': 'Question', name: 'Mos は無料でスムーズスクロールも優秀ですが、なぜ LinguaX に乗り換えるのですか？', acceptedAnswer: {'@type': 'Answer', text: 'スクロールだけが必要なら乗り換える必要はありません。Mos で十分です。ジェスチャー、ハードウェア DPI、SmartShift 切り替え、バッテリー表示、マウスサイドボタンでの Modifier Hold プッシュトゥトーク、あるいはアプリや Web サイトドメイン別の入力ソース自動切り替えもまとめて使いたい場合に LinguaX を選ぶ価値があります。Mos はそれらをカバーしていません。'}},
+    {'@type': 'Question', name: 'Mos + LinearMouse + Mac Mouse Fix を一緒にインストールすると競合しますか？', acceptedAnswer: {'@type': 'Answer', text: '競合する可能性が高いです。3 つともマウスイベントをフックするため、同じスクロール入力が 3 回処理されたり途中で取りこぼされたりして、フレーム落ち、ガタつき、クリック抜けにつながることがあります。マウス強化ツールは 1 つに絞るか、LinguaX 1 本にまとめるのがおすすめです。'}},
+    {'@type': 'Question', name: 'LinguaX は Logi Options+ なしで MX Master 3S / 4 に対応していますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。ボタン・ジェスチャー割り当て、ハードウェア DPI、SmartShift 切り替えは Bluetooth または Bolt レシーバー経由の HID++ で動作し、Logi Options+ は不要です。'}},
+    {'@type': 'Question', name: 'ロジクール以外のマウスでも使えますか？', acceptedAnswer: {'@type': 'Answer', text: 'はい。任意の USB・Bluetooth マウスがドライバ不要で基本スクロール、ポインター速度、ボタン割り当てに対応します。拡張認識は 23 モデル（ロジクール製中心：MX Master 2S/3/3S/4、MX Anywhere 2/2S/3/3S、G502 X、M720、M585 など）をカバーし、最適化されたデフォルト割り当てを提供します。'}},
+    {'@type': 'Question', name: 'LinguaX の入力ソース自動切り替えは実際に何をしますか？', acceptedAnswer: {'@type': 'Answer', text: 'アプリや Web サイトのドメインに応じて、指定した入力ソースやキーボードレイアウトへ自動で切り替えます（例：Xcode では英語、Slack やチャットでは日本語、特定の Web アプリでは指定レイアウト）。さらに Input Sources → Shortcuts で直接切り替えホットキーも設定できます。'}}
   ]
 };
 
@@ -29,99 +34,99 @@ export const faqSchema = {
 
 # Mos vs LinearMouse vs Mac Mouse Fix vs LinguaX
 
-macOS には優れたマウスユーティリティがいくつもあり、機能が分かりにくい形で重なっています。**Mos** は定番の無料スムーズスクローラー。**LinearMouse** はポインタ加速度とデバイス別設定に特化。**Mac Mouse Fix** はジェスチャーとキーの再割り当てを追加します。厄介なのは、多くの人が結局これらを 2〜3 個同時に動かしてしまうことです——スクロール用に 1 つ、加速度用に 1 つ、ジェスチャー用に 1 つ。これはまさに競合を引き起こす構成です。このページでは 4 つを正直に比較し、**LinguaX** が 1 アプリとしてどこに位置するかを示します。
+macOS には優秀なマウスユーティリティがいくつもありますが、機能が微妙に重なっているため迷いやすいのが実情です。**Mos** は定番の無料スムーズスクロールツール、**LinearMouse** はポインター加速度やデバイス別調整に特化、**Mac Mouse Fix** はジェスチャーとボタン再割り当てに強みがあります。厄介なのは、スクロール用に 1 つ、加速度用に 1 つ、ジェスチャー用に 1 つと 2〜3 本を併用しがちなことで、まさにそれが競合の原因になります。このページでは 4 つのツールを率直に比較し、単一アプリとしての **LinguaX** の立ち位置を整理します。
 
-## 各ツールの概要
+## 4 ツールの概要
 
-- **Mos** — 無料、オープンソース。定番のスムーズスクローラー。最近の 4.x 系（2026）ではマウスボタン割り当てと Logicool HID++ ボタン処理も追加。ジェスチャー、DPI 制御、入力ソース切替は依然なし。
-- **LinearMouse** — 無料、オープンソース。ポインタ速度/加速度とデバイス別チューニングに特化し、ボタン再割り当ても一部可能。スクロール平滑化やジェスチャーは守備範囲外。
-- **Mac Mouse Fix** — 手頃な価格。ジェスチャーとボタン再割り当てに強く、スムーズスクロールも良好。優れたオールラウンダー。
-- **LinguaX** — ネイティブ、約 10MB。1 アプリに 2 つの中核機能：マウス拡張（スムーズスクロール、ボタン/ジェスチャー割り当て、ポインタ速度、アプリ別オーバーライド）**と**入力ソースの自動切替。
+- **Mos**：無料・オープンソース。定番のスムーズスクロールツールです。近年の 4.x リリース（2026）でマウスボタン割り当てとロジクール HID++ ボタン処理が追加されましたが、ジェスチャー、ハードウェア DPI 制御、入力ソース切り替えはありません。
+- **LinearMouse**：無料・オープンソース。ポインター速度・加速度やデバイス別・アプリ別チューニングに特化し、一部のボタン再割り当てにも対応します。スクロールの滑らかさやジェスチャーは中心ではありません。
+- **Mac Mouse Fix**：30 日間の無料トライアルと低価格な買い切りライセンスを提供するオープンソースアプリ（v3。v2 は無料）。ジェスチャーとボタン再割り当てが強力で、スムーズスクロールも優秀です。
+- **LinguaX**：約 10MB のネイティブアプリ。独立した **Mouse** 強化（スムーズスクロール、ボタン・ジェスチャー割り当て、ポインター速度、ロジクール HID++ DPI・SmartShift、アプリ別上書き）と **Input Sources** 自動切り替え（さらに **Keyboard** ショートカットとオプションの **AIx**）を 1 つのアプリにまとめています。
 
-## 比較表
+## 機能比較表
 
 | | Mos | LinearMouse | Mac Mouse Fix | LinguaX |
 | --- | --- | --- | --- | --- |
-| スムーズスクロール | 対応（中核） | 限定的 | 対応 | 対応 — Min Step / Speed Gain / Duration |
-| スクロール反転 | 対応 | 対応 | 対応 | 対応 — 軸別 |
-| ポインタ速度 / 加速度 | 非対応 | 対応（中核） | 限定的 | 対応 — デバイス別に保持 |
-| ボタン / サイドボタン割り当て | 対応（4.x） | 一部 | 対応 | 対応 |
-| Logicool HID++ ボタン | 対応（4.x） | 非対応 | 非対応 | 対応 |
-| ジェスチャー（スワイプ、長押し） | 非対応 | 非対応 | 対応 | 対応 |
-| DPI 調整（ハードウェア） | 非対応 | 非対応 | 非対応 | 対応 — Logicool HID++ |
-| バッテリー表示 | 非対応 | 非対応 | 非対応 | 対応 — BLE / Logicool HID++ |
-| アプリ別オーバーライド | 限定的 | 一部 | 対応 | 対応 |
-| モデル認識 | Logicool のみ（HID++） | 一部 | 一部 | 幅広い（MX Master、G502 X、M720、M585…） |
-| スリープ/復帰の自動回復 | まちまち | まちまち | 対応 | 対応 |
-| 入力ソース自動化 | 非対応 | 非対応 | 非対応 | 対応（中核機能） |
-| 複数ツールの積み重ねを置き換え | 非対応 | 非対応 | ほぼ可 | 対応 — 1 アプリ |
-| 価格 | 無料 | 無料 | 手頃な買い切り | $9.9 買い切り（3 台） |
+| スムーズスクロール | 対応（中核） | 限定的 | 対応 | 対応（Min Step / Speed Gain / Duration はグローバル、アプリ別オン／オフ） |
+| スクロール反転 | 対応 | 対応 | 対応 | 対応（マウス専用のグローバル軸別スイッチ） |
+| ポインター速度・加速度 | 非対応 | 対応（中核） | 限定的 | 対応（デバイス別 Pointer Speed 0.1–5.0 を保持） |
+| ボタン・サイドボタン割り当て | 対応（4.x） | 一部対応 | 対応 | 対応 |
+| ロジクール HID++ ボタン | 対応（4.x） | 非対応 | 非対応 | 対応 |
+| ジェスチャー（スワイプ・長押し） | 非対応 | 非対応 | 対応 | 対応 |
+| ハードウェア DPI 調整 | 非対応 | 非対応 | 非対応 | 対応（ロジクール HID++） |
+| バッテリー表示 | 非対応 | 非対応 | 非対応 | 対応（BLE / ロジクール HID++） |
+| アプリ別上書き | 限定的 | 一部対応 | 対応 | 対応（App Scope：ボタン割り当て＆スムーズスクロールのオン／オフ） |
+| モデル認識 | ロジクールのみ（HID++） | 一部 | 一部 | 任意の USB / BT マウスで基本機能対応。23 モデル（ロジクール製中心）で拡張認識 |
+| スリープ復帰の自動回復 | 環境による | 環境による | 対応 | 対応 |
+| 入力ソース自動切り替え | 非対応 | 非対応 | 非対応 | 対応（独立した Input Sources ワークスペース） |
+| 複数ツールの置き換え | 不可 | 不可 | 大部分可 | 可（1 アプリで完結） |
+| 価格 | 無料 | 無料 | 30 日試用・低価格買い切り（v3） | $9.9 買い切り（3 台まで） |
 
-## ツール選びの分岐
+## ツール選びの判断フロー
 
 ```mermaid
 flowchart TD
-    S([いちばんの要件は?]) --> A{スクロールを滑らかにしたいだけ?}
-    A -- はい --> M[Mos — 軽量なスクロール改善]
-    A -- いいえ --> B{ポインタと加速度を細かく調整?}
-    B -- はい --> L[LinearMouse — チューニング専門]
-    B -- いいえ --> C{マウスでトラックパッド風ジェスチャー<br/>+ オープンソース?}
-    C -- はい --> MMF[Mac Mouse Fix — ジェスチャー / OSS 派]
-    C -- いいえ --> D{スクロール + サイドボタン割り当て +<br/>プッシュトゥトーク + IME 切替を 1 つで?}
-    D -- はい --> LX[LinguaX — オールインワン]
-    D -- いいえ --> E[複数ツールの併用 —<br/>重複機能はオフに]
+    S(["一番解決したい悩みは？"]) --> A{"スクロールを滑らかにしたいだけ？"}
+    A -- はい --> M["Mos：軽量な無料スクロール改善"]
+    A -- いいえ --> B{"ポインター速度・加速度を細かく調整したい？"}
+    B -- はい --> L["LinearMouse：ポインター調整の専門ツール"]
+    B -- いいえ --> C{"マウスでトラックパッド風ジェスチャー＋<br/>オープンソースを重視？"}
+    C -- はい --> MMF["Mac Mouse Fix：ジェスチャー＆OSS 向け"]
+    C -- いいえ --> D{"スクロール＋サイドボタン割り当て＋<br/>プッシュトゥトーク＋入力ソース自動切り替えを<br/>1 本でまとめたい？"}
+    D -- はい --> LX["LinguaX：オールインワン選択"]
+    D -- いいえ --> E["複数ツールを併用<br/>（重複機能はオフに設定）"]
 ```
 
-## 本当の決め手：1 つで済ませるか、3 つ使うか
+## 本当の選択：1 本にまとめるか、3 本を併用するか
 
-スムーズスクロールだけが必要なら、**Mos** は良い無料の選択です。加速度調整だけなら、**LinearMouse** が優秀で無料です。問題は、平滑化**と**加速度**と**ジェスチャー**と**アプリ別の挙動**の*すべて*が必要になった時です——Mos + LinearMouse + 再割り当てツールの積み重ねは、同じ入力を奪い合う 3 つのイベントタップを意味し、カクつきやクリック抜けの典型的な原因になります。
+スムーズスクロールだけが目的なら **Mos** は素晴らしい無料選択肢ですし、加速度調整だけが目的なら **LinearMouse** が無料で優秀です。問題が起きるのは、スムーズスクロール**も**ポインター調整**も**ジェスチャー**も**アプリ別挙動**も**全部欲しいときです。Mos + LinearMouse + ボタン再割り当てツールを重ねると、3 つのイベントタップが同じ入力を取り合う形になり、ガタつきやクリック抜けの原因になりやすくなります。
 
-**LinguaX** はそのスロットを 1 アプリで担うために作られています：
+**LinguaX** は、その枠を 1 つのアプリで担うために作られています。
 
-- スクロール、速度、ボタン、ジェスチャーのための単一のイベントパイプライン——ツール間競合なし。
-- 幅広いモデル認識による正確なデバイス別セットアップ。
-- 無料ツールがグローバル設定のみの部分で、アプリ別・軸別の制御。
-- そして他にはまったくない 2 つ目の中核機能：アプリと Web サイトによる入力ソースの自動切替。
+- スクロール、ポインター速度、ボタン、ジェスチャーを単一のイベントパイプラインで処理するため、ツール間の競合がありません。
+- 任意の USB・Bluetooth マウスがドライバ不要で基本機能に対応し、**23 モデル（ロジクール製中心）**で拡張認識を提供します。
+- スムーズスクロール、4 方向ドラッグジェスチャー、Modifier Hold プッシュトゥトーク、ロジクールハードウェア DPI・SmartShift、アプリ別上書きを複数ツールに分散させず 1 本に統合します。
+- さらに他の 3 ツールにはない独立した **Input Sources** ワークスペースを備え、アプリ別・Web サイトドメイン別の入力ソース自動切り替えと **Input Sources → Shortcuts** の直接ホットキーを提供します。
 
-正直なまとめ：無料のスクロールと基本的なボタン割り当てだけで足りるなら、Mos や LinearMouse をそのまま使ってください。ジェスチャー、ハードウェア DPI、バッテリー表示、幅広いデバイス別制御を 1 つのネイティブアプリで——さらに他にない第 2 の中核機能として入力ソース自動切替も——欲しいなら、LinguaX を選んでください。
+率直にまとめると、無料のスクロール改善、ポインター調整、基本的なボタン割り当てだけで足りるなら Mos や LinearMouse のままで十分です。スムーズスクロール、ジェスチャー、ハードウェア DPI・SmartShift、バッテリー表示、アプリ別上書きを 1 つのネイティブアプリにまとめ、さらに独立ワークスペースとして入力ソース自動切り替えも使いたいなら LinguaX が適しています。
 
 ## よくある質問
 
-### Mos は無料でスムーズスクロールも優秀。なぜ LinguaX に乗り換えるの？
+### Mos は無料でスムーズスクロールも優秀ですが、なぜ LinguaX に乗り換えるのですか？
 
-スクロールだけが目的なら乗り換えなくて構いません——Mos で十分です。ジェスチャー、ハードウェア DPI、バッテリー表示、アプリ別の挙動、マウスサイドボタンでのプッシュトゥトークや IME 切替まで欲しい場合に LinguaX を選んでください。Mos にはそれらがありません。
+スクロールだけが必要なら乗り換える必要はありません。Mos で十分です。ジェスチャー、ハードウェア DPI、SmartShift 切り替え、バッテリー表示、マウスサイドボタンでの Modifier Hold プッシュトゥトーク、あるいはアプリや Web サイトドメイン別の入力ソース自動切り替えもまとめて使いたい場合に LinguaX を選ぶ価値があります。Mos はそれらをカバーしていません。
 
-### Mos + LinearMouse + Mac Mouse Fix を同時に入れると競合する？
+### Mos + LinearMouse + Mac Mouse Fix を一緒にインストールすると競合しますか？
 
-おそらく競合します。3 つともマウスイベントを横取りするため、同じスクロールティックが三重に処理されたり途中で落ちたりして、カクつきやクリック抜けとして現れます。マウス拡張は 1 つに絞るか、LinguaX で置き換えてください。
+競合する可能性が高いです。3 つともマウスイベントをフックするため、同じスクロール入力が 3 回処理されたり途中で取りこぼされたりして、フレーム落ち、ガタつき、クリック抜けにつながることがあります。マウス強化ツールは 1 つに絞るか、LinguaX 1 本にまとめるのがおすすめです。
 
-### LinguaX は Logicool MX Master 3S / 4 を Logicool Options+ なしで使える？
+### LinguaX は Logi Options+ なしで MX Master 3S / 4 に対応していますか？
 
-使えます。BLE HID++ 経由で完全なジェスチャーとボタン割り当てが可能で、Logicool Options+ は不要です。モデル別のセットアップは [MX Master 4](/docs/mouse-plus/models/mx-master-4)、[MX Master 3S](/docs/mouse-plus/models/mx-master-3s)、[MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) を参照してください。
+はい。ボタン・ジェスチャー割り当て、ハードウェア DPI、SmartShift 切り替えは Bluetooth または Bolt レシーバー経由の HID++ で動作し、Logi Options+ は不要です。モデル別設定ガイドは [MX Master 4](/docs/mouse-plus/models/mx-master-4)、[MX Master 3S](/docs/mouse-plus/models/mx-master-3s)、[MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) をご覧ください。
 
-### Logicool 以外のマウスでも使える？
+### ロジクール以外のマウスでも使えますか？
 
-使えます。任意の USB / Bluetooth マウスにドライバ不要で対応。一般的な Logicool モデル（MX Master、G502 X、M720、M585 など）には最適化されたデフォルト割り当てが付き、他ブランドは汎用認識で動作します。
+はい。任意の USB・Bluetooth マウスがドライバ不要で基本スクロール、ポインター速度、ボタン割り当てに対応します。拡張認識は 23 モデル（ロジクール製中心：MX Master 2S/3/3S/4、MX Anywhere 2/2S/3/3S、G502 X、M720、M585 など）をカバーし、最適化されたデフォルト割り当てを提供します。
 
-### LinguaX の入力ソース自動切替は実際に何をするの？
+### LinguaX の入力ソース自動切り替えは実際に何をしますか？
 
-アプリや Web サイトのドメインごとに、指定した入力ソース / キーボード配列へ自動で切り替えます——例えば Xcode では英語、WeChat や Slack のチャットでは中国語、特定の Google ドキュメントでは特定の配列、といった具合です。ルールはアプリの入力ソース設定で行い、セッションをまたいで保持されます。
+アプリや Web サイトのドメインに応じて、指定した入力ソースやキーボードレイアウトへ自動で切り替えます（例：Xcode では英語、Slack やチャットでは日本語、特定の Web アプリでは指定レイアウト）。ルールは **Input Sources** ワークスペース（`App Rules` と `Web Rules`）で設定でき、**Input Sources → Shortcuts** で直接切り替えホットキーも設定できます。
 
-## はじめる
+## 始める
 
-LinguaX は無料ダウンロードで **30 日トライアル**——アカウント不要、テレメトリなし。合えば **$9.9 の買い切り（3 台まで）**、サブスクリプションはありません。
+LinguaX は無料でダウンロードでき、**30 日間の無料トライアル**を利用できます（アカウント不要・行動テレメトリなし）。気に入ったら、**3 台まで使える $9.9 の買い切りライセンス**（サブスクリプションなし）で購入できます。
 
-**[LinguaX をダウンロード](/download)** して、オールインワンのセットアップを 30 日無料で試してみてください。
+**[LinguaX をダウンロード](/download)**して、30 日間無料でオールインワン構成をお試しください。
 
-## 関連ガイド
+## 関連ドキュメント
 
-- [Mouse+ — macOS マウス拡張](/docs/mouse-plus/overview)
+- [macOS マウス強化の概要](/docs/mouse-plus/overview)
 - [スムーズスクロール](/docs/mouse-plus/fundamentals/smooth-scrolling)
-- [ポインタ速度と加速度](/docs/mouse-plus/fundamentals/pointer-speed)
-- [マウスのスクロールがカクつく場合の直し方](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
-- [Mac Mouse Fix の代替](/docs/comparisons/mac-mouse-fix-alternative-macos)
-- [BetterMouse の代替](/docs/comparisons/bettermouse-alternative-mac)
-- [Logicool Options+ の代替](/docs/comparisons/logi-options-plus-alternative-macos)
-- [SteerMouse の代替](/docs/comparisons/steermouse-alternative-mac)
-- [USB Overdrive の代替](/docs/comparisons/usb-overdrive-alternative-mac)
-- [BetterTouchTool の代替（マウス用途）](/docs/comparisons/bettertouchtool-alternative-for-mouse-mac)
+- [ポインター速度と加速度](/docs/mouse-plus/fundamentals/pointer-speed)
+- [macOS でカクつくマウススクロールを改善する](/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos)
+- [macOS 向け Mac Mouse Fix 代替ツール](/docs/comparisons/mac-mouse-fix-alternative-macos)
+- [Mac 向け BetterMouse 代替ツール](/docs/comparisons/bettermouse-alternative-mac)
+- [macOS 向け Logi Options+ 代替ツール](/docs/comparisons/logi-options-plus-alternative-macos)
+- [Mac 向け SteerMouse 代替ツール](/docs/comparisons/steermouse-alternative-mac)
+- [Mac 向け USB Overdrive 代替ツール](/docs/comparisons/usb-overdrive-alternative-mac)
+- [Mac マウス用途の BetterTouchTool 代替](/docs/comparisons/bettertouchtool-alternative-for-mouse-mac)

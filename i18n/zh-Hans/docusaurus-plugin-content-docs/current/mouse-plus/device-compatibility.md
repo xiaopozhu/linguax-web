@@ -1,81 +1,76 @@
 ---
-title: "鼠标设备兼容性"
-sidebar_label: "兼容性概览"
-description: "了解 Mouse+ 的通用鼠标支持、23 款增强识别型号、HID++ 与 BLE、电量显示、接收器兼容性及无需驱动的工作方式。"
+title: 鼠标设备兼容性
+sidebar_label: 兼容性概览
+description: "了解 LinguaX 如何在 macOS 识别鼠标：USB/蓝牙通用支持、23 款增强识别型号、无线与有线罗技 HID++ 硬件控制及接收器配对。"
 keywords:
-  - "Mac 鼠标无需驱动"
-  - "Logitech HID++ macOS"
-  - "Mac 蓝牙鼠标电量"
-  - "Mac Logi Options+ 替代"
-  - "macOS Logitech 接收器"
+  - Mac 鼠标无需驱动
+  - Logitech HID++ macOS
+  - Mac 蓝牙鼠标电量
+  - Mac Logi Options+ 替代
+  - macOS Logitech 接收器
 ---
 
-# 鼠标设备兼容性 {#device-compatibility}
+# 鼠标设备兼容性
 
-Mouse+ 的基础功能适用于 macOS 上的 USB 或蓝牙鼠标，无需驱动、内核扩展，也不会在系统层安装组件。连接或配对鼠标后即可使用基础增强；特殊按键和硬件控制能力取决于型号与连接方式。
+LinguaX 支持 macOS 上的**任意 USB 或蓝牙鼠标**——无需内核扩展、无需厂商驱动，也无需账号。插上或配对鼠标即可立刻使用平滑滚动、按设备独立保存的 Pointer Speed 与标准按键映射，而 **23 款已识别型号**还会进一步解锁专属按键布局与硬件控制。
 
-## 各型号 Mac 设置指南 {#per-model-mac-setup-guides}
+## 三档兼容能力对照
 
-需要某个型号的分步说明？**兼容型号**系列介绍常见 Mac 鼠标的配对、侧键配置和按住说话设置：
+| 能力 | 罗技 HID++（无线与有线 G 系列） | VID:PID 配置（非罗技） | Universal HID（任意未列型号） |
+| --- | :---: | :---: | :---: |
+| 平滑滚动与 Reverse Vertical / Reverse Horizontal | 支持 | 支持 | 支持 |
+| 按设备保存的 Pointer Speed | 支持 | 支持 | 支持 |
+| 标准按键（`M`、`S1`、`S2`） | 支持 | 支持 | 支持（基于点击） |
+| 型号示意图与命名扩展槽位（`T`、`SM`、`WL/WR`、`AR`、`G7–G9`） | 支持（因型号而异） | 支持（因型号而异） | 仅标准槽位 |
+| 拇指键（`T`）长按 | 支持 | — | — |
+| 硬件 **DPI** 与 **SmartShift** 滚轮模式 | 兼容罗技型号（蓝牙、Bolt、Unifying、Lightspeed 及有线 G 系列） | — | — |
+| 电量显示 | 支持（HID++ 与 BLE Battery Service） | 仅 BLE Battery Service | 仅 BLE Battery Service（有线 USB 无电量） |
 
-- [MX Master 4](/zh-Hans/docs/mouse-plus/models/mx-master-4)——2025 年旗舰型号，在七槽位基础上增加 Actions Ring（`AR`）。
-- [MX Master 3S](/zh-Hans/docs/mouse-plus/models/mx-master-3s)
-- [MX Master 3](/zh-Hans/docs/mouse-plus/models/mx-master-3)
-- [MX Anywhere 3S](/zh-Hans/docs/mouse-plus/models/mx-anywhere-3s)
-- [MX Anywhere 3](/zh-Hans/docs/mouse-plus/models/mx-anywhere-3)
-- [Logitech G Pro X Superlight](/zh-Hans/docs/mouse-plus/models/logitech-g-pro-x-superlight)
-- [Logitech G Pro X Superlight 2](/zh-Hans/docs/mouse-plus/models/logitech-g-pro-x-superlight-2)
-- [Logi Lift](/zh-Hans/docs/mouse-plus/models/logitech-lift)
-- [MX Ergo](/zh-Hans/docs/mouse-plus/models/mx-ergo)
+## 23 款增强识别型号 {#any-mouse-plus-enhanced-recognition-for-23-models}
 
-型号支持会持续扩充。完整列表与各型号按键槽位请见 [Mac 鼠标兼容性数据库](/zh-Hans/tools/mouse-compatibility)。
+LinguaX 内置了 **23 款型号**的增强识别列表（与交互式 **[Mac 鼠标兼容性数据库](/tools/mouse-compatibility)** 同步，可在数据库中查询每款型号的 USB ID 与具体可配置槽位）：
 
-## 通用基础支持与 23 款型号的增强识别 {#any-mouse-plus-enhanced-recognition-for-23-models}
+- **Logitech（19 款）：** MX Master、MX Master 2S、MX Master 3、MX Master 3S、MX Master 4；MX Anywhere 2、MX Anywhere 2S、MX Anywhere 3、MX Anywhere 3S；M720 Triathlon、M750、M750 L、M850 L（标准版）、M585 / M590、Lift、POP Mouse；G502 X、G502 HERO、G502 Proteus Spectrum、G305 LIGHTSPEED。
+- **其他品牌（4 款）：** Microsoft Surface Precision、Razer Viper Ultimate、Razer DeathAdder V3、Apple Magic Mouse 2（识别后有意隐藏——见下文）。
 
-平滑滚动、指针速度和通用按键映射等基础增强，适用于 USB 或蓝牙鼠标，无需驱动。Mouse+ 另有包含 **23 款特定型号**的识别列表，提供相应型号配置；拇指键、滚轮模式、滚轮倾斜或拇指滚轮、特殊按键的具体支持取决于设备。
+### 值得了解的型号细节
 
-设备识别分为两个层级，其他设备使用通用路径：
+- **Logitech M850 L（标准版，PID `0xB049`）：** 提供四个可配置槽位——中键（`M`）、后退（`S1`）、前进（`S2`），以及顶部 DPI/指针速度键（`T`）。在此型号上 `T` 代表顶部按键，而非拇指托按键。商业版（Business）目前不在识别列表中，且重新映射顶部 DPI 键与硬件 DPI 调节彼此独立。
+- **G502 X、G502 HERO 与 G502 Proteus Spectrum：** 提供九个可配置槽位，包括命名的 **G7 / G8 / G9** 键。有线 USB G 系列型号（例如 G502 HERO）支持按键捕获、唤醒恢复以及应用内硬件 **DPI** 调节。
+- **G102 LIGHTSYNC：** 目前不在 23 款增强识别列表中。基础滚动、Pointer Speed 与标准按键通过 Universal HID 正常工作；其板载 DPI 键默认由固件处理，不保证可直接重映射。
+- **Apple Magic Mouse 2：** 内部识别该型号是为了在设备列表中有意隐藏它——它暴露 **0** 个可映射按键槽位，且 macOS 原生已完整驱动其多点触控表面。
+- **MX Ergo、G Pro X Superlight 与 G Pro X Superlight 2：** 不在 23 款识别列表中，因此通过 **Universal HID** 引擎工作（提供平滑滚动、Pointer Speed 与基于点击的侧键映射，不含型号专属扩展槽位）。由于许多 Mac 用户日常使用这几款鼠标，下文仍专门提供了它们的设置指南。
 
-- **HID++ 配置**——通过蓝牙或 Bolt、Unifying、Lightspeed 接收器连接的兼容 Logitech 鼠标。命名槽位（S1 / S2 / T / SM / WL / WR）、电量显示和硬件控制能力取决于型号与连接方式，并非每台设备都有全部槽位和功能。
-- **VID:PID 配置**——按 USB 或蓝牙标识符匹配非 Logitech 鼠标。提供命名槽位和基于单击的侧键映射，不提供 Logitech HID++ 硬件控制。只有设备公开标准 BLE 电池服务时才能显示电量。
-- **Universal HID**——识别列表之外的设备通过通用 HID 引擎获得平滑滚动、指针速度和基于单击的侧键映射。
+设备通过 VID:PID 与罗技 HID++ / BLE 检测自动识别；若某个未识别变体与已知型号布局一致，也可以使用手动型号绑定选项。
 
-### 具体包含哪些型号 {#which-models-exactly}
+## 分型号 Mac 设置指南
 
-完整列表位于 **[Mac 鼠标兼容性数据库](/zh-Hans/tools/mouse-compatibility)**，列出全部 23 款已识别型号、USB ID 及具体槽位配置，包括可映射的侧键、拇指键、滚轮模式键与滚轮倾斜输入。该页面直接从应用内识别列表生成。
+想直接参考自己手头鼠标的专属方案？
 
-**Logitech M850 L 普通版**提供四个可配置按键：中键、后退／前进侧键，以及顶部 DPI／指针速度键。在该型号上，`T` 槽位对应顶部按键，并非独立拇指键。本次配置不包含商用版。
+- [MX Master 4](/docs/mouse-plus/models/mx-master-4)——8 个可配置槽位，含 **Actions Ring (`AR`)**
+- [MX Master 3S](/docs/mouse-plus/models/mx-master-3s) 与 [MX Master 3](/docs/mouse-plus/models/mx-master-3)——7 个槽位，含拇指键（`T`）、拇指滚轮（`WL/WR`）与 MagSpeed（`SM`）
+- [MX Anywhere 3S](/docs/mouse-plus/models/mx-anywhere-3s) 与 [MX Anywhere 3](/docs/mouse-plus/models/mx-anywhere-3)——轻便差旅布局与 MagSpeed（`SM`）
+- [Logi Lift](/docs/mouse-plus/models/logitech-lift)——垂直人体工学鼠标，支持侧键滚轮与顶部 `T` 键
+- [Logitech G Pro X Superlight](/docs/mouse-plus/models/logitech-g-pro-x-superlight) 与 [G Pro X Superlight 2](/docs/mouse-plus/models/logitech-g-pro-x-superlight-2)——无需 G HUB 的 Universal HID 设置
+- [MX Ergo](/docs/mouse-plus/models/mx-ergo)——基于 Universal HID 的轨迹球配置
 
-**G502 X、G502 HERO 和 G502 Proteus Spectrum** 各有九个可配置槽位，其中包含已命名的 **G7 / G8 / G9** 按键。**G102 LIGHTSYNC** 当前不在增强识别列表中，平滑滚动、指针速度与标准按键事件通过通用 HID 引擎处理；板载 DPI 键默认由固件处理，不保证能直接映射。
+## 无线接收器、蓝牙与有线连接
 
-型号匹配使用 VID:PID，并结合 Logitech HID++ / BLE 解析与手动型号绑定。已识别设备在检测后会自动应用侧键映射；**Clear model binding**（清除型号绑定）可随时重置识别。没有单独设置指南的列表内型号也仍受识别支持，连接后会应用默认映射。
+无需安装 Logi Options+ 或 G HUB，LinguaX 即可覆盖罗技全部连接方式：
 
-有两个例外需要区分。**Magic Mouse 2** 在识别列表中，但没有可映射按键，因此会从设备选择列表中隐藏；它的触控表面和手势由 macOS 原生处理。**MX Ergo** 与两款 **G Pro X Superlight** 则有设置指南，但不在增强识别列表中：它们通过通用 HID 引擎使用平滑滚动、指针速度和基于单击的侧键映射，不具备型号专属槽位。
+- **Logi Bolt**——MX Master 3S/4、MX Anywhere 3S 与 Lift 使用的新一代安全接收器。
+- **Logitech Unifying**——M720、M585/M590 及早期 MX 系列标配的优联接收器。
+- **LIGHTSPEED**——G 系列低延迟接收器（G502 X / G305 支持增强 HID++；G Pro X Superlight / Superlight 2 走 Universal HID）。
+- **蓝牙（BLE）**——在兼容罗技型号上提供完整 HID++ 支持，具备自动休眠/唤醒恢复与显示器休眠低功耗暂停。
+- **有线 USB**——任意有线鼠标开箱即用，包括有线罗技 G 系列的按键捕获与硬件 DPI 调节。
 
-**鼠标不在列表中？**通用 HID 引擎仍可提供平滑滚动、指针速度和基于单击的按键映射。新增型号会持续加入，你也可以提交问题反馈所需型号。
+想在不安装厂商软件的情况下配对或解绑罗技 Bolt / Unifying 接收器？可以使用我们的**[网页版罗技接收器配对工具](/tools/pair-logitech-receiver)**（支持 Chrome 与 Edge）。
 
-## HID++、BLE 与电量 {#hid--ble-and-battery}
+**你的鼠标不在 23 款列表里？** 仍然可以通过 Universal HID 使用平滑滚动、Pointer Speed 与基于点击的按键映射。如需申请新增型号支持，可将设备名称与诊断日志导出包发送至 [hello@linguax.app](mailto:hello@linguax.app)。
 
-对于支持 HID++ 的 Logitech 蓝牙鼠标，Mouse+ 可读取设备支持的按键与手势事件，而不局限于基础单击。事件驱动的 HID++ 读取有助于降低延迟。电量仅对主动提供数据的设备显示：BLE 鼠标通过标准电池服务提供，Logitech 鼠标也可通过 HID++ 提供。有线鼠标和普通 USB 鼠标没有电量读数。
+## 相关文档
 
-## 支持的接收器系列 {#receiver-families-we-cover}
-
-如果 Logitech 设备使用无线接收器，LinguaX 可与下列系列配合使用，具体功能仍取决于鼠标型号：
-
-- **Bolt**——Logitech 新一代安全接收器，用于 2021 年以来多数 MX 系列及商务型号。
-- **Unifying**——长期使用的小型接收器，仍随 M720、M585/M590 及较早的 MX 型号提供。
-- **Lightspeed**——G 系列低延迟接收器，用于 G Pro X Superlight、G502 X Lightspeed 等型号。
-- **Bluetooth**——无需接收器；LinguaX 可通过 BLE 读取兼容 Logitech 型号的 HID++ 数据。
-
-需要在不安装 Logi Options+ 或 G HUB 的情况下配对新接收器？可使用[浏览器内配对工具](/zh-Hans/tools/pair-logitech-receiver)，仅支持 Chrome 和 Edge，无需安装软件。
-
-## 与 Logi Options+ 相比 {#compared-to-logi-options}
-
-- **无需账号。**Mouse+ 不要求登录。
-- **支持睡眠与唤醒恢复。**蓝牙设备会在睡眠后自动恢复，无需手动重新连接。
-- **约 10 MB，原生实现。**无需 Electron 或庞大的后台代理。
-
-## 相关文档 {#related-docs}
-
-- [macOS 的 Logi Options+ 替代方案](/zh-Hans/docs/comparisons/logi-options-plus-alternative-macos)
-- [不使用 Logi Options+ 设置 MX Master 3S](/zh-Hans/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)
+- [Mac 鼠标兼容性数据库](/tools/mouse-compatibility)
+- [指针速度与硬件 DPI](/docs/mouse-plus/fundamentals/pointer-speed)
+- [macOS 上的 Logi Options+ 替代方案](/docs/comparisons/logi-options-plus-alternative-macos)
+- [MX Master 3S 脱离 Logi Options+ 配置指南](/docs/comparisons/mx-master-3s-mac-setup-without-logi-options)

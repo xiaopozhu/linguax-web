@@ -1,146 +1,111 @@
 ---
 title: Mouse Issues
-description: "Fix LinguaX mouse problems by symptom — scrolling not smooth, side buttons not responding, gestures not triggering, device not recognized."
+description: "Fix LinguaX mouse issues by symptom — choppy scrolling, dead side buttons, gestures, Pointer Speed vs Logitech DPI, wheel tilt, and sleep/wake recovery."
 keywords:
   - mouse side buttons not working mac
   - smooth scrolling stopped mac
   - mouse not recognized mac
+  - logitech dpi not working mac
 ---
 
 # Mouse Issues
 
-Mouse+ enhancement is the core of LinguaX. This page groups the most common mouse problems by symptom. For each one, follow the order: **symptom → checks → fix**.
+This page groups common mouse issues by symptom. Follow the order **symptom → checks → fix**.
 
-If a symptom looks permission-related, start with [Permissions on macOS](/docs/troubleshooting/permissions-on-macos). If another mouse utility is running at the same time, see [Conflicts with Other Tools](/docs/troubleshooting/conflicts-with-other-tools) first.
+If the issue started right after installing LinguaX or upgrading macOS, check [Permissions on macOS](/docs/troubleshooting/permissions-on-macos) and [Conflicts with Other Tools](/docs/troubleshooting/conflicts-with-other-tools) first.
 
 ```mermaid
 flowchart TD
-    S([Mouse symptom]) --> T{Which category?}
-    T --> SC[Scrolling not smooth]
-    T --> SB[Side buttons don't respond]
-    T --> G[Gestures don't trigger]
+    S([Mouse symptom]) --> T{Category?}
+    T --> SC[Scrolling choppy / stops]
+    T --> SB[Side buttons dead]
+    T --> G[Gestures / Modifier Hold]
+    T --> DP[Pointer Speed / DPI]
     T --> DR[Device not recognized]
-    SC --> SC1{Modifier held?<br/>Cmd/Opt/Ctrl/Shift/Fn}
-    SC1 -- Yes --> SCF[By design — smoothing pauses<br/>release modifier to resume]
-    SC1 -- No --> SC2[Toggle smooth-scroll off/on<br/>check per-app override<br/>relaunch LinguaX after sleep]
-    SB --> SB1{Button has action?}
-    SB1 -- No --> SBF[Assign action in Mouse+]
-    SB1 -- Yes --> SB2{Model recognized?<br/>T needs Logitech HID++}
-    SB2 -- No --> SB3[Use Side 1/2 instead of T,<br/>or bind Logitech model manually]
-    SB2 -- Yes --> SB4[Check per-app override,<br/>test in another app to isolate]
-    G --> G1[Check the gesture mapping,<br/>watch on-screen mode indicator,<br/>check the current app override]
-    DR --> DR1{Vendor + PID<br/>in recognition list?}
-    DR1 -- No --> DR2[Falls back to universal HID —<br/>basic click mapping still works]
-    DR1 -- Yes --> DR3[Reconnect device,<br/>relaunch LinguaX,<br/>clear model binding then re-detect]
+    SC --> SC1{Modifier key held?<br/>⌘ ⌥ ⌃ ⇧ Fn}
+    SC1 -- Yes --> SCF[By design — release modifier]
+    SC1 -- No --> SC2[Check APP SCOPE Smooth Scroll toggle<br/>& quit competing scroll tools]
+    SB --> SB1[Check Test Gestures & APP SCOPE<br/>+ Permissions / Conflicts]
+    G --> G1[Check 0.5s hold / drag threshold<br/>& Modifier Hold exclusivity]
+    DP --> DP1[Separate Pointer Speed vs HID++ DPI<br/>confirm active device]
+    DR --> DR1[Check 23-model list vs Universal HID<br/>reconnect or rebind]
 ```
 
-## Scrolling is not smooth or stops working
+## 1. Scrolling is not smooth or stops working
 
-Symptom: scrolling feels stepped instead of fluid, or smoothing stops after a while or after sleep.
+**Checks:**
+- **SMOOTH SCROLL → Enabled** is on under **Mouse → Pointer & Scroll**, and the active app in **APP SCOPE** has not toggled Smooth Scroll off.
+- **Accessibility** and **Input Monitoring** both show **Granted** in **General → Permissions** (on macOS 27.3+, confirm **Override System Protections**, not **Choose Apps**).
+- You are scrolling with a **mouse wheel** — Apple Trackpad scrolling is intentionally passed through untouched.
+- No modifier key (`⌘`, `⌥`, `⌃`, `⇧`, or `Fn`) is held down (holding any modifier pauses smoothing by design for zoom).
+- No competing scroll tool (Mos, LinearMouse, Mac Mouse Fix, BetterMouse, Logi Options+) is running.
 
-Checks:
+**Fix:**
+1. Toggle **SMOOTH SCROLL → Enabled** off and back on once.
+2. Test in a plain app like Finder or Safari to rule out an **APP SCOPE** override.
+3. If smoothing stopped after sleep/wake, quit and reopen LinguaX once to refresh the event tap.
 
-- Smooth scrolling is enabled globally, and the per-app **Smooth Scroll** toggle is on for the affected app.
-- The affected app does not have a per-app override that turns smoothing off.
-- `Accessibility` and `Input Monitoring` permissions are granted (smooth scrolling needs the event tap).
-- You are using a mouse wheel — trackpad scrolling is intentionally passed through unmodified.
+## 2. Side buttons or thumb button do not respond
 
-Fix:
+**Checks:**
+- The button slot has an action assigned in **Mouse** (check both **Global** and the current app in **APP SCOPE**).
+- The top-right **Pause** pill is not active.
+- No other mouse utility is grabbing the same button — click **Buttons or scrolling not working?** below **Test Gestures** to review conflicts.
 
-1. Toggle smooth scrolling off and on once.
-2. Confirm the per-app **Smooth Scroll** toggle for the current app is not turning smoothing off. (Note: the Min Step / Speed Gain / Duration values and reverse-direction toggles are global; only the Smooth Scroll on/off switch is per-app.)
-3. If it stopped after sleep/wake, relaunch LinguaX so the event tap and HID services re-initialize.
-4. Retest in a plain app (for example Finder or TextEdit) to confirm the baseline works.
-5. If smoothing pauses while you hold a modifier key (`⌘⌥⌃⇧` or Fn), that is by design — smoothing resumes when you release it.
+**Fix:**
+1. Open **Mouse → Test Gestures** and press the physical button to see whether LinguaX receives the event at all.
+2. If **Test Gestures** shows nothing, revoke Input Monitoring from competing utilities (such as Logi Options+ or Mac Mouse Fix) and re-check **General → Permissions**.
+3. For the **Thumb (`T`)** slot, confirm your mouse is recognized on the Logitech HID++ path — thumb-button long-press requires a recognized Logitech HID++ model.
 
-## Side buttons do not respond
+## 3. Gestures, Modifier Hold, or side-button scroll misbehave
 
-Symptom: pressing a side or thumb button does nothing, or only works in some apps.
+**Checks:**
+- **Long Press** requires holding still for **0.5 seconds**; moving early triggers **Directional Drag** instead.
+- **Modifier Hold** takes exclusive ownership of a button (saving it replaces other gestures on that slot) and supports **Fn** plus **Left / Right Command, Control, Shift, and Option** (not letter keys or Space).
+- **Wheel tilt / thumbwheel (`WL` / `WR`)** supports **Click** only. When unmapped, holding a tilting wheel continues scrolling smoothly.
+- **Trackpad Zoom / side-button scrolling:** Hold the mapped mouse button **and** roll the scroll wheel at the same time.
 
-Checks:
+**Fix:**
+1. Test the exact timing and drag direction in **Mouse → Test Gestures**.
+2. Watch the on-screen mode indicator during directional drags and switch between **Release / Threshold / Interval** if the trigger feels too early or late.
+3. Confirm no **APP SCOPE** override is replacing the global gesture in your current app.
 
-- The button is actually mapped to an action in button mapping.
-- The mouse model is recognized (see device recognition below).
-- No per-app gesture override is intercepting or clearing the mapping for the current app.
+## 4. Pointer Speed or Hardware DPI feels wrong or resets
 
-Fix:
+**Checks:**
+- **Pointer Speed** (`0.1`–`5.0`) and **Logitech Hardware DPI** are two independent sliders under **Mouse → Pointer & Scroll → DEVICE** — both persist per device.
+- Two units of the exact same mouse model (identical VID:PID) share one profile.
+- Hardware **DPI** is available only on compatible Logitech HID++ mice (Bluetooth, Bolt/Unifying/LIGHTSPEED receivers, and wired Logitech G-series such as G502 HERO).
 
-1. Open button mapping and confirm the side button has an assigned action.
-2. Check whether the current app has a per-app gesture override; if so, align or remove it.
-3. For the thumb button (the `T` slot), confirm the device is recognized; thumb-button long-press relies on the Logitech HID++ path, so it needs a recognized Logitech model.
-4. Test the same button in another app to isolate whether it is global or app-specific.
+**Fix:**
+1. Confirm the intended mouse is selected in **Mouse** before moving the slider.
+2. On compatible Logitech mice, set **DPI** first, then fine-tune **Pointer Speed**.
+3. Click **Reset Defaults** under **ACTIONS** to restore a Logitech mouse to its hardware default DPI and default Pointer Speed (`1.0`).
 
-## Gestures do not trigger
+## 5. Device not recognized or missing extra slots
 
-Symptom: swipe, long-press, or modifier-hold gestures fire inconsistently or not at all.
+**Checks:**
+- Check whether your mouse is in the **23-model enhanced recognition list** in the [Mac Mouse Compatibility Database](/tools/mouse-compatibility). Unlisted mice (including **MX Ergo**, **G Pro X Superlight / Superlight 2**, and **G102 LIGHTSYNC**) run on **Universal HID** (smooth scrolling, Pointer Speed, and click-based standard buttons — no extra model-specific slots).
+- **Apple Magic Mouse 2** has 0 configurable slots and is intentionally hidden from the device list.
+- **Logitech M850 L:** Standard edition (PID `0xB049`) is supported (`M`, `S1`, `S2`, and `T` = top button); Business edition is not in the list.
 
-Checks:
+**Fix:**
+1. Wake Bluetooth mice by clicking once and wait a few seconds for HID++ discovery to finish.
+2. Unplug and replug USB receivers or wired mice if the device list did not refresh.
+3. If your Logitech mouse is on a Bolt or Unifying receiver that needs pairing, use our [in-browser pairing tool](/tools/pair-logitech-receiver).
 
-- The gesture is mapped for that button.
-- You are completing the gesture within the expected timing (long-press needs a hold; swipe needs a clear direction).
-- The expected **Drag Up / Drag Down / Drag Left / Drag Right** action is assigned for the current app.
+## 6. Mappings fail after sleep/wake
 
-Fix:
-
-1. Re-record or re-confirm the gesture mapping for the button.
-2. For swipe gestures, perform a clear directional drag and watch the on-screen mode indicator.
-3. For modifier-hold, LinguaX injects the **Fn (Globe)** modifier while the button is held and releases it when you let go (this is by design, e.g. push-to-talk dictation). Fn is the only modifier exposed for this action.
-4. If a directional drag triggers the wrong action, check the **Drag Left / Drag Right** bindings and the current app override. The wheel-tilt slots (`WL`/`WR`) support Click only.
-
-## Pointer Speed is wrong or resets
-
-Symptom: pointer feels too fast or too slow, or the speed resets after switching mice.
-
-Checks:
-
-- Pointer speed is set per device, so each mouse keeps its own profile.
-- The intended device is the one currently active.
-
-Fix:
-
-1. Adjust pointer speed while the affected mouse is the active device; the change applies immediately without restart.
-2. If you use multiple mice, confirm each device has its own intended speed profile.
-3. If speed seems stuck, relaunch LinguaX so the low-level speed path re-applies.
-
-## Device not recognized
-
-Symptom: the mouse is not detected, or auto button mapping does not appear for a known model.
-
-Checks:
-
-- The mouse is connected (Bluetooth, receiver, or wired).
-- For Logitech wireless devices, BLE HID++ recognition needs the device paired and awake.
-- A previous "Clear model binding" may have reset recognition.
-
-Fix:
-
-1. Confirm the device appears in the device list; check battery/connection for Bluetooth mice.
-2. Wake the mouse and let the device list refresh (it updates automatically on connect).
-3. If recognition is stuck on the wrong model, use "Clear model binding" in device settings and reconnect.
-4. See [Device Compatibility](/docs/mouse-plus/device-compatibility) for supported models.
-
-## Mappings fail after sleep/wake
-
-Symptom: buttons, gestures, or smooth scrolling stop working after the Mac wakes from sleep.
-
-Checks:
-
-- Bluetooth devices may need a moment to reconnect after wake.
-- The event tap can time out during long sessions.
-
-Fix:
-
-1. Wait a few seconds after wake for Bluetooth devices to recover automatically.
-2. If behavior does not return, relaunch LinguaX; this refreshes permissions and critical services.
-3. Confirm `Accessibility` and `Input Monitoring` are still granted after the wake.
+1. Wait 2–3 seconds after waking your Mac for Bluetooth mice to reconnect (LinguaX pauses Bluetooth checks while the display sleeps to save battery and reconnects automatically on wake).
+2. If buttons still do not respond, quit and reopen LinguaX and verify **General → Permissions**.
 
 ## Still not resolved?
 
-If a single mouse problem persists, collect diagnostics and contact support.
+Open **General → Support → Diagnostics Center**, reproduce the problem while the panel stays open, click **Export Diagnostics**, and email the bundle with your mouse model and connection type (Bluetooth / Bolt / Unifying / LIGHTSPEED / Wired USB) to **[hello@linguax.app](mailto:hello@linguax.app)**. See [Logs and Diagnostics](/docs/troubleshooting/logs-and-diagnostics).
 
 ## Related docs
 
 - [Permissions on macOS](/docs/troubleshooting/permissions-on-macos)
 - [Conflicts with Other Tools](/docs/troubleshooting/conflicts-with-other-tools)
+- [Device Compatibility](/docs/mouse-plus/device-compatibility)
 - [Logs and Diagnostics](/docs/troubleshooting/logs-and-diagnostics)
-- [Mouse+ Overview](/docs/mouse-plus/overview)

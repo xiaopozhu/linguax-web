@@ -1,71 +1,94 @@
 ---
-title: "ボタンとサイドボタンの割り当て"
-description: "Macでマウスのサイドボタン、ホイールチルト、親指ボタンにアプリ起動・システム操作・メディア・ショートカット・Fn長押しを割り当てます。"
+title: "ボタン・サイドボタン割り当て"
+description: "マウスのサイドボタン、サムボタン、ホイールチルト、Logitech拡張キーにmacOS操作、ショートカット、Appleショートカット、SmartShift、Modifier Holdを割り当てます。"
+image: /img/linguax-mouse-settings.png
 keywords:
-  - "macOS マウス ボタン割り当て"
-  - "Mac サイドボタン 設定"
-  - "MX Master 親指ボタン"
-  - "マウス Fn プッシュトゥトーク"
+  - マウスボタン 割り当て macOS
+  - サイドボタン 割り当て Mac
+  - MX Master サムボタン Mac
+  - マウス Modifier Hold プッシュトゥトーク
 ---
 
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-# ボタンとサイドボタンの割り当て {#button--side-button-mapping}
+# ボタン・サイドボタン割り当て
 
-Mouse+では、マウスの追加ボタンを、戻る・進む、アプリ起動、ウインドウ操作、メディア操作、記録したショートカットなどに割り当てられます。
+macOS 標準状態では、マウスの追加ボタンのほとんどが活かされません。LinguaX の **Mouse** ワークスペースでは、マウス図上でハイライトされたボタンスロットをクリックするだけで、サイドボタン、ミドルクリック、サムボタン、ホイールチルト、機種固有キーを実用的な macOS 操作へ割り当てられます。
 
-## 設定できるボタン {#mappable-buttons}
+## 統一されたボタンスロット名
 
-機種に応じて、次の名前付きスロットが表示されます。
+LinguaX ではハードウェアやドライバごとに番号が変わる生のボタン番号ではなく、一貫したスロット名を採用しています。誤操作によるロックアウトを防ぐため、プライマリの **左クリック** と **右クリック** は意図的に設定対象外となっています。
 
-- `Left Button` / `Right Button` — 左右の主ボタン。表示されますが、変更できません。
-- `Middle` — 中ボタン。
-- `Side 1`–`Side 4` — サイドボタン。
-- `Wheel Tilt Left` / `Wheel Tilt Right`（`WL` / `WR`）— ホイールを左右に傾ける水平スクロール入力。
-- `Scroll Mode`（`SM`）— 対応するMX Master・MX Anywhereのスクロールモードボタン。
-- `Thumb`（`T`）— MX Masterなどの親指ボタン。MX Anywhereにはこの物理ボタンがありません。
-- `Thumb`や`Extra 1`–`Extra 5`などの追加スロット — 機種により対応する物理ボタンが異なります。Lift、POP Mouse、MX Master 4などの位置は機種別ガイドをご覧ください。
+| スロット | 物理コントロール | 対応マウス | 対応ジェスチャー |
+| --- | --- | --- | --- |
+| `M` | ミドルボタン（ホイールクリック） | 全マウス | フルジェスチャー対応 |
+| `S1` – `S4` | サイドボタン（戻る／進む／追加サイドキー） | サイドボタン搭載マウス | フルジェスチャー対応 |
+| `T` | サムレストボタン（MX Master）または上部 DPI／速度キー（Logi Lift、M850 L） | 認識済み Logitech モデル | フルジェスチャー対応（サムボタン長押しは Logitech HID++ 必須） |
+| `SM` | ホイール後方のスクロールモード切替キー | MX Master および MX Anywhere シリーズ | フルジェスチャー対応 |
+| `WL` / `WR` | 水平サムホイール（MX Master 3 / 3S / 4）またはホイールチルト左右（M720、G502 など） | 対応 Logitech モデル | **クリックのみ**（未割り当てのチルトは倒し続けると連続スクロール） |
+| `AR` | Actions Ring ボタン | MX Master 4 | フルジェスチャー対応 |
+| `G7` / `G8` / `G9` | 追加 G キー | G502 X / HERO / Proteus Spectrum | フルジェスチャー対応 |
+| `Extra 1` – `Extra 5` | 追加メーカー独自ボタン | 対応多ボタンモデル | 機種依存 |
 
-認識対象のマウスでは、検出後にサイドボタンへ既定の割り当てが適用されます。
+お使いのマウスの対応スロットは[Mac マウス互換性データベース](/tools/mouse-compatibility)で確認できます。
 
-## アクションの種類 {#action-types}
+## 利用できるアクションカテゴリ
 
-設定可能なマウスボタンやジェスチャーには、次の5種類を割り当てられます。
+左側でボタンスロットを選び、中央カラムのジェスチャー行をクリックして、右側からアクションを選択します。
 
-- **Open Application** — 指定したアプリを開きます。
-- **System Setting** — ウインドウ操作、Mission Control、Switch Space Left/Right、コントロールセンター、通知センター、スクリーンショット、Finder操作、開発向け操作など。
-- **Media Control** — 再生・一時停止や音量などのメディア操作。
-- **Keyboard Shortcut** — 内蔵レコーダーで、単独キーやシステム予約キーを含むキー操作を記録します。
-- **Modifier Hold** — ボタンを押している間、Fn（Globe）を押した状態にします。
+- **System Features & Apps & Windows** — Mission Control、Launchpad、デスクトップを表示、コントロール／通知センター、ダークモード、画面ロック、ステージマネージャ、ウィンドウ操作、**Open Application**。
+- **Document Editing & Finder Actions** — コピー／ペースト／取り消しコマンド、Finder ナビゲーション、**Empty Trash**、素早いファイル操作。
+- **Screenshot & Recording** — クリップボードコピー版を含む macOS ネイティブのスクリーンショット操作。
+- **Tabs & Navigation** — 戻る、進む、タブ切り替え、ページ移動。
+- **Gestures & Scrolling** — macOS ネイティブのトラックパッドジェスチャー遷移を使った滑らかな **Switch Space Left / Right**、**Trackpad Zoom**（割り当てたボタンを押しながらホイール回転）、および **Scroll Left / Scroll Right**。
+- **Developer** — **Inspect Element**、**Hard Refresh**、**Copy File Path**、**Open Terminal Here**。
+- **Media Control** — 再生／一時停止、次／前のトラック、音量アップ／ダウン、ミュート。
+- **Automation** — macOS の「ショートカット」アプリで作った任意の **Apple Shortcut** を実行。
+- **Toggle Scroll Wheel Mode** — 対応 Logitech マウスでラチェットとフリースピン（SmartShift）を切り替え。
+- **Keyboard Shortcut** — `Fn` コンボ（`Fn + Space` など）、単体の **Delete（`⌫`）/ Forward Delete（`⌦`）**、すでに割り当て済みのシステムショートカット、さらに **左右区別付きの Command / Option / Control / Shift** を含む任意のキー組み合わせを記録可能。記録を消すときは `×` をクリックします。
+- **Modifier Hold** *（専用ジェスチャー行）* — マウスボタンを押している間だけ `Fn (Globe)` または任意の **左右** `Command`、`Control`、`Shift`、`Option` キーを押し続けます。
 
 ```mermaid
 flowchart TD
-    P["ボタンを押す"] --> D{"アクションの種類"}
-    D --> O["Open Application：アプリ起動"]
-    D --> SS["System Setting<br/>Mission Control・Space・スクリーンショット"]
-    D --> M["Media Control<br/>再生・一時停止・音量"]
-    D --> KS["Keyboard Shortcut"]
-    D --> MH["Modifier Hold<br/>押し続ける修飾キーを選択"]
-    MH -. "押す・離すタイミングに連動" .-> PTT["プッシュトゥトークに利用"]
+    P["ボタンスロットとジェスチャーを選択"] --> A{"アクションカテゴリ"}
+    A --> SYS["System / Apps & Windows /<br/>Finder / Screenshot / Developer"]
+    A --> NAV["Tabs & Navigation /<br/>Gestures & Scrolling / SmartShift"]
+    A --> MED["Media Control ＆<br/>Apple Shortcuts"]
+    A --> KS["Keyboard Shortcut<br/>Fn・Delete・左右修飾キー対応"]
+    A --> MH["Modifier Hold 行<br/>Fn または左右 ⌘ ⌥ ⌃ ⇧"]
+    MH -. 押下と解放に連動 .-> PTT["プッシュトゥトーク＆片手修飾キー操作"]
 ```
 
 <ThemedImage
-  alt={"LinguaXのマウス画面にあるアプリ範囲、ボタンジェスチャ、アクション選択"}
+  alt={"MX Master 3S のボタンスロット、Side 2 ジェスチャー、展開された Action メニュー（System Features、Apps & Windows、Gestures & Scrolling、Developer、Media Control、Automation、Toggle Scroll Wheel Mode、Keyboard Shortcut）を表示した LinguaX Mouse ワークスペース"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="720"
+  width="640"
 />
 
-AppleScriptを使うカスタムアクションは、[ショートカットとホットキー](/ja/docs/concepts/shortcut-and-hotkeys)をご覧ください。
+:::note AppleScript と入力ソース切り替えの場所
+- **Custom Script (AppleScript)** は **Keyboard** ワークスペースで設定します — [AppleScript と Apple ショートカット](/docs/keyboard/applescript-and-shortcuts)を参照してください。
+- **入力ソースの直接切り替え** は **Input Sources → Shortcuts** で設定します — [アプリ＆Web サイトルール](/docs/input-source/app-and-website-rules)を参照してください。
+:::
 
-## Modifier Hold {#modifier-hold}
+## Modifier Hold（プッシュトゥトークと修飾キー操作）
 
-**Modifier Hold**は、ボタンを押している間だけ**Fn（Globe）**を押した状態にし、離すと解除します。Fnに加え、左右のCommand、Control、Option、Shiftも選択できます。macOSの音声入力など、キーを押している間だけ動作するツールに利用できます。LinguaX自体が録音する機能ではなく、修飾キーの状態を送る仕組みです。[マウスボタンでプッシュトゥトーク音声入力](/ja/docs/push-to-talk/push-to-talk-voice-typing-mac)をご覧ください。
+ボタンに **Modifier Hold** を選ぶと、ボタンを押した瞬間に指定した修飾キーが入力され、離した瞬間に解放されます。
 
-## 関連ドキュメント {#related-docs}
+- **音声入力／プッシュトゥトーク：** macOS 音声入力や Typeless では **Fn** を選び、他の音声ツールで指定キーがある場合は **Right Option** などの修飾キーを選びます。詳しくは[マウスボタンでプッシュトゥトーク音声入力](/docs/push-to-talk/push-to-talk-voice-typing-mac)をご覧ください。
+- **片手ショートカット：** サイドボタンに **Left Command** や **Left Shift** を割り当てると、片手でリンクの `⌘`-クリックや項目範囲の `⇧`-選択ができます。
+- **ボタン単位で排他：** `Modifier Hold` を保存すると、同じボタンの他ジェスチャーは置き換えられるため、押下・解放の遅延がゼロになります。
 
-- [macOSでサイドボタンを割り当てる](/ja/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
-- [ジェスチャーの割り当て](/ja/docs/mouse-plus/fundamentals/gesture-mapping)
+## Test Gestures で確認する
+
+割り当てを変更したら、**Mouse** ワークスペース左カラムの **Test Gestures** をクリックして期待通りに反応するか確認します。ボタンが認識されない場合は、すぐ下の **Buttons or scrolling not working?** をクリックするか[他ツールとの競合](/docs/troubleshooting/conflicts-with-other-tools)を確認してください。
+
+## 関連ドキュメント
+
+- [ジェスチャー割り当て](/docs/mouse-plus/fundamentals/gesture-mapping)
+- [macOS でマウスサイドボタンを割り当てる方法](/docs/mouse-plus/recipes/map-mouse-side-buttons-macos)
+- [アプリ別上書き設定](/docs/mouse-plus/fundamentals/app-scoped-overrides)
+- [ショートカットとホットキー](/docs/concepts/shortcut-and-hotkeys)

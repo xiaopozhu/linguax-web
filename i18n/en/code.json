@@ -3062,7 +3062,7 @@
     "message": "Side button 4"
   },
   "compatTable.slot.T": {
-    "message": "Thumb button"
+    "message": "Thumb button (or top DPI / pointer-speed button on Lift & M850 L)"
   },
   "compatTable.slot.M": {
     "message": "Wheel click"
@@ -3071,10 +3071,10 @@
     "message": "Scroll-mode key (ratchet / free-spin)"
   },
   "compatTable.slot.WL": {
-    "message": "Wheel tilt left"
+    "message": "Wheel tilt / thumb wheel left"
   },
   "compatTable.slot.WR": {
-    "message": "Wheel tilt right"
+    "message": "Wheel tilt / thumb wheel right"
   },
   "compatTable.slot.AR": {
     "message": "Actions Ring"
@@ -3130,7 +3130,7 @@
     "message": "What is a “slot”?"
   },
   "compatTool.faq.slot.a": {
-    "message": "A named position on the mouse rather than a raw button number. macOS reports side buttons by index, and those indices differ between devices and even between connection types. Naming them — S1, S2, T for the thumb button, SM for the scroll-mode key, WL/WR for wheel tilt — means one mapping recipe works across every mouse in a family instead of being tied to one model."
+    "message": "A named position on the mouse rather than a raw button number. macOS reports side buttons by index, and those indices differ between devices and even between connection types. Naming them — S1, S2, T for the thumb button (or top DPI/pointer-speed button on Lift and M850 L), SM for the scroll-mode key, WL/WR for wheel tilt or thumb wheel — means one mapping recipe works across every mouse in a family instead of being tied to one model."
   },
   "compatTool.faq.missing.q": {
     "message": "My mouse is not listed. Does that mean it will not work?"
@@ -3160,7 +3160,7 @@
     "message": "How do I actually map these buttons?"
   },
   "compatTool.faq.howto.a": {
-    "message": "Install LinguaX, connect the mouse, and it appears with its named slots already detected. Each slot accepts click, double-click, long press, four-directional swipe and modifier-hold, so one physical button can carry several actions. macOS 13+, ~10 MB native, 30-day free trial."
+    "message": "Install LinguaX, connect the mouse, and it appears with its named slots already detected. Standard button slots accept Click, Double-Click, 0.5s Long Press, four-directional Drag, and Modifier Hold, while WL/WR (wheel tilt / thumb wheel) supports Click only (leaving WL/WR unmapped keeps continuous horizontal scrolling while held). macOS 13+, ~10 MB native, 30-day free trial."
   },
   "compatTool.hero.chip": {
     "message": "Works with any USB or Bluetooth mouse · {count} models auto-detected · macOS 13+",
@@ -3459,5 +3459,93 @@
   "pairWidget.list.ctaButton": {
     "message": "Download LinguaX Free",
     "description": "Post-list download CTA button"
+  },
+  "landing.download.hero.previousVersions": {
+    "message": "Previous versions",
+    "description": "Download previous versions link"
+  },
+  "landing.download.guides.item5": {
+    "message": "Download previous versions & rollback guide",
+    "description": "Download guide item 5"
+  },
+  "releaseArchive.filterAria": {
+    "message": "Filter releases by channel",
+    "description": "Aria label for release archive channel filter"
+  },
+  "releaseArchive.filter.all": {
+    "message": "All",
+    "description": "Release archive All filter tab"
+  },
+  "releaseArchive.filter.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable filter tab"
+  },
+  "releaseArchive.filter.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta filter tab"
+  },
+  "releaseArchive.feedSource": {
+    "message": "Live from Sparkle appcast",
+    "description": "Release archive feed source hint"
+  },
+  "releaseArchive.loading": {
+    "message": "Loading published builds…",
+    "description": "Release archive loading state"
+  },
+  "releaseArchive.error": {
+    "message": "Could not load the live release feed right now.",
+    "description": "Release archive feed error message"
+  },
+  "releaseArchive.openAppcast": {
+    "message": "Open appcast.xml directly",
+    "description": "Release archive direct appcast link"
+  },
+  "releaseArchive.empty": {
+    "message": "No builds listed for this channel yet.",
+    "description": "Release archive empty state"
+  },
+  "releaseArchive.col.version": {
+    "message": "Version",
+    "description": "Release archive Version column"
+  },
+  "releaseArchive.col.channel": {
+    "message": "Channel",
+    "description": "Release archive Channel column"
+  },
+  "releaseArchive.col.date": {
+    "message": "Release date",
+    "description": "Release archive Release date column"
+  },
+  "releaseArchive.col.macos": {
+    "message": "macOS",
+    "description": "Release archive macOS requirement column"
+  },
+  "releaseArchive.col.size": {
+    "message": "Size",
+    "description": "Release archive Size column"
+  },
+  "releaseArchive.col.download": {
+    "message": "Download",
+    "description": "Release archive Download column"
+  },
+  "releaseArchive.badge.latestStable": {
+    "message": "Latest Stable",
+    "description": "Release archive Latest Stable badge"
+  },
+  "releaseArchive.badge.latestBeta": {
+    "message": "Latest Beta",
+    "description": "Release archive Latest Beta badge"
+  },
+  "releaseArchive.badge.beta": {
+    "message": "Beta",
+    "description": "Release archive Beta badge"
+  },
+  "releaseArchive.badge.stable": {
+    "message": "Stable",
+    "description": "Release archive Stable badge"
+  },
+  "releaseArchive.downloadZip": {
+    "message": "Download .zip",
+    "description": "Release archive Download .zip link"
   }
 }

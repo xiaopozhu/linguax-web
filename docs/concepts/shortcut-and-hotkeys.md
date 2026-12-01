@@ -1,90 +1,84 @@
 ---
-title: Shortcut and Hotkeys
-description: "Trigger LinguaX actions from a global keyboard shortcut or a mapped mouse button — action types, AppleScript custom scripts, conflict handling."
+title: Shortcuts and Hotkeys
+sidebar_label: Shortcuts & Actions
+description: "Configure global keyboard shortcuts, 9 Logitech consumer keys, preset text, AppleScript, and Apple Shortcuts in LinguaX — with full action matrix."
+image: /img/linguax-keyboard.png
 keywords:
   - linguax shortcuts
   - mac hotkey actions
   - applescript mouse button mac
+  - logitech consumer keys mac
 ---
 
-LinguaX lets you trigger actions without leaving your current task. Triggers come from the keyboard or from a mapped mouse button, and each entry point exposes its own set of action types (the available actions differ between the keyboard editor and mouse mapping).
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
-## What you can do
+# Shortcuts and Hotkeys
 
-- trigger actions from a global keyboard shortcut or from a mapped mouse button
-- automate common system and app operations
-- reduce repetitive pointer navigation
+The **Keyboard** workspace lets you trigger macOS system controls, app launches, preset text snippets, **Apple Shortcuts**, and local **AppleScript** from global hotkeys — organized into **All Shortcuts**, **Media & System**, **Apps & Content**, and **Automation**, with live status in **Shortcut Overview**.
 
-## Action types
+<ThemedImage
+  alt={"LinguaX Keyboard workspace showing All Shortcuts grouped into Media & System, Apps & Content, and Automation with Global Shortcuts Ready status"}
+  sources={{
+    light: useBaseUrl('/img/linguax-keyboard.png'),
+    dark: useBaseUrl('/img/linguax-keyboard-dark.png'),
+  }}
+  width="640"
+/>
 
-```mermaid
-flowchart LR
-    T{Trigger source}
-    T --> K[Keyboard shortcut editor]
-    T --> M[Mouse button mapping]
-    K --> KA[Open Application]
-    K --> KP[Paste Preset Text]
-    K --> KC[Media Control]
-    K --> KS[System Setting]
-    K --> KX[Custom Script<br/>AppleScript]
-    M --> MS[System Setting]
-    M --> MC[Media Control]
-    M --> MK[Keyboard Shortcut]
-    M --> MH[Modifier Hold Fn]
-    M --> MO[Open Application]
-```
+## Trigger types
 
-LinguaX supports the following action types overall:
+LinguaX supports three trigger sources:
 
-- **Switch Input Source** — switch to a specific input method
-- **Open Application** — launch or activate an app
-- **Paste Preset Text** — paste a saved text snippet
-- **Media Control** — play/pause, next, previous, volume
-- **System Setting** — built-in macOS operations (Mission Control, Launchpad, Dark Mode, screenshots, window operations, editing commands, Finder operations, and more)
-- **Custom Script** — run an AppleScript (see below)
-- **Keyboard Shortcut** — send a key combination
-- **Modifier Hold** — hold the Fn (Globe) modifier while a mouse button is held
+1. **Standard global keyboard shortcuts** — any modifier combination (`⌘`, `⌥`, `⌃`, `⇧`, `Fn`, including separate Left/Right modifiers), plus single-key triggers on whitelisted keys (**F1–F19**, navigation keys, and standalone **Delete `⌫` / Forward Delete `⌦`**). Use the `×` button in the recorder to clear a recorded shortcut.
+2. **Logitech HID consumer keys (9 fixed keys)** — LinguaX listens on the HID Consumer Page specifically for **Calculator**, **Back**, **Forward**, **Play/Pause**, **Next**, **Previous**, **Volume Up**, **Volume Down**, and **Mute** on compatible Logitech keyboards. *(Arbitrary non-standard media keys outside these 9 are not guaranteed.)*
+3. **Mouse buttons and gestures** — configured in the **Mouse** workspace (see [Button & Side-Button Mapping](/docs/mouse-plus/fundamentals/button-mapping)).
 
-Different entry points expose different subsets:
+## Action availability by workspace
 
-- **Keyboard shortcut editor**: Open Application, Paste Text, Media Control, System Setting, Custom Script.
-- **Mouse button mapping**: System Setting, Media Control, Keyboard Shortcut, Modifier Hold, Open Application.
+Different entry points expose the actions that make sense for that trigger:
 
-Modifier Hold is mouse-only and uses **Fn (Globe)** as the modifier. It is the mechanism behind push-to-talk dictation.
+| Action | Keyboard workspace | Mouse workspace | Input Sources → Shortcuts |
+| --- | :---: | :---: | :---: |
+| **System Features / Settings** (Mission Control, Dark Mode, screenshots, window & Finder controls, Developer tools) | Yes *(see mouse-only note)* | Yes | — |
+| **Media Control** (Play/Pause, Next/Prev, Volume, Mute) | Yes | Yes | — |
+| **Open Application** | Yes | Yes | — |
+| **Run Apple Shortcuts** | Yes | Yes | — |
+| **Paste Preset Text** | **Yes** | — | — |
+| **Custom Script (AppleScript)** | **Yes** | — | — |
+| **Keyboard Shortcut** (send recorded key combo) | — | **Yes** | — |
+| **Modifier Hold** (`Fn` or Left/Right `⌘ ⌥ ⌃ ⇧`) | — | **Yes** | — |
+| **Toggle Scroll Wheel Mode (SmartShift)** | — | **Yes** (compatible Logitech) | — |
+| **Switch Input Source** (direct layout jump) | — | — | **Yes** |
 
-## Custom Script (AppleScript only)
+:::note Mouse-only system actions
+Three system presets are intentionally mouse-only and are not exposed on keyboard triggers: **Switch Space Left / Right** (uses native trackpad gesture transitions), **Empty Trash**, and **Open Terminal Here**.
+:::
 
-Custom Script actions run **AppleScript** locally via the system AppleScript engine. Shell commands are not run directly; if you need a shell command, invoke it indirectly from AppleScript with `do shell script`.
+## Adding a keyboard shortcut
 
-### Built-in templates
+1. Confirm **Input Monitoring** and **Accessibility** show **Granted** in **General → Permissions**.
+2. Open **Keyboard** in the left sidebar and click **+ Add**.
+3. Click the shortcut field and press your desired key combination (or one of the 9 Logitech consumer keys).
+4. Pick an action category (**Media & System**, **Apps & Content**, or **Automation**) and save.
+5. Verify **Global Shortcuts · Ready** appears in the right **Shortcut Overview** column, then test your shortcut in another app.
 
-LinguaX ships **three** built-in script templates as starting points:
+## Custom Script & Apple Shortcuts
 
-- **Restart Dock** (`killall Dock`)
-- **Copy Current Path**
-- **Clear Pasteboard**
+- **Custom Script** executes **AppleScript** locally (`NSAppleScript`) and ships **3 built-in templates**: **Restart Dock**, **Copy Current Path**, and **Clear Pasteboard**. Shell commands can be invoked via AppleScript's `do shell script`.
+- **Run Apple Shortcuts** triggers any workflow from macOS's built-in **Shortcuts** app on both keyboard and mouse triggers.
 
-A risk-confirmation banner is shown before running custom scripts.
+For examples, permissions, and troubleshooting, read [AppleScript & Apple Shortcuts](/docs/keyboard/applescript-and-shortcuts).
 
-## Safety and permissions
+## Avoiding shortcut collisions
 
-- scripts run locally on your Mac
-- first run may request Automation permission for the apps a script controls (for example System Events or Finder)
-
-## Conflict handling
-
-LinguaX warns when a keyboard shortcut conflicts with macOS or with an existing app-level shortcut.
-
-## Setup checklist
-
-1. pick high-frequency actions first
-2. avoid collisions with macOS and IDE shortcuts
-3. test in your real workflow apps
+- Avoid overriding core macOS shortcuts (`⌘ Space`, `⌘ Tab`, `⌘ Q`, `⌘ W`) or essential IDE bindings.
+- If a shortcut you want to record is already bound to another action, LinguaX's recorder captures the key combination cleanly without triggering menu commands, and lets you reassign it deliberately.
+- Enable **General → General → Show Action Feedback** while testing new shortcuts so a brief on-screen badge confirms each trigger fired.
 
 ## Related docs
 
-- [Button Mapping](/docs/mouse-plus/fundamentals/button-mapping)
+- [AppleScript & Apple Shortcuts](/docs/keyboard/applescript-and-shortcuts)
+- [Button & Side-Button Mapping](/docs/mouse-plus/fundamentals/button-mapping)
 - [Setup for Developers](/docs/getting-started/setup-for-developers)
-- [Setup for Designers](/docs/getting-started/setup-for-designers)
-- [Push-to-Talk Voice Typing with a Mouse Button](/docs/push-to-talk/push-to-talk-voice-typing-mac)
 - [Permissions on macOS](/docs/troubleshooting/permissions-on-macos)
