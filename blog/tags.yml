@@ -1,84 +1,84 @@
 linguax:
   label: LinguaX
   permalink: /linguax
-  description: Articles about LinguaX features and updates
+  description: Explore LinguaX feature guides, release announcements, and practical ways to improve mouse controls, keyboard shortcuts, and input switching on Mac.
 
 macos:
   label: macOS
   permalink: /macos
-  description: macOS tips, tricks, and productivity tools
+  description: Browse macOS guides for mouse setup, smooth scrolling, keyboard shortcuts, and input-source switching, with practical fixes and Mac app comparisons.
 
 input-method:
   label: Input Method
   permalink: /input-method
-  description: Input method switching and multilingual typing
+  description: Learn how to switch Mac input sources by app or website, set keyboard shortcuts, and troubleshoot layout changes with LinguaX guides.
 
 productivity:
   label: Productivity
   permalink: /productivity
-  description: Tools and tips to boost your productivity
+  description: Find practical Mac productivity guides covering mouse shortcuts, input-source automation, voice typing, and tools for everyday work.
 
 multilingual:
   label: Multilingual
   permalink: /multilingual
-  description: Working with multiple languages and locales
+  description: Build a multilingual Mac workflow with input-source rules, keyboard shortcuts, and practical tips for moving between languages in everyday apps.
 
 menu-bar:
   label: Menu Bar
   permalink: /menu-bar
-  description: macOS Menu Bar applications and utilities
+  description: Discover Mac menu bar utilities and LinguaX guides for mouse controls, input-source switching, and shortcuts that stay close while you work.
 
 automatic-input-switcher:
   label: Automatic Input Switcher
   permalink: /automatic-input-switcher
-  description: Automatic input method switching tools and techniques
+  description: Compare automatic input-source switching tools for Mac and learn how app and website rules keep the right keyboard layout ready as you work.
 
 developers:
   label: Developers
   permalink: /developers
-  description: Tools and tips for software developers
+  description: Explore Mac setup guides for developers, including input-source rules for editors and terminals, mouse shortcuts, and tools for multilingual coding.
 
 programming:
   label: Programming
   permalink: /programming
-  description: Programming-related tools and productivity tips
+  description: Find Mac programming workflow tips for keyboard layouts, editor shortcuts, terminal navigation, and mouse controls that reduce repetitive actions.
 
 coding:
   label: Coding
   permalink: /coding
-  description: Coding productivity and development tools
+  description: Improve your Mac coding setup with input-source automation, useful mouse mappings, keyboard shortcuts, and guides for working across apps.
 
 guide:
   label: Guide
   permalink: /guide
-  description: Step-by-step guides and tutorials
+  description: Follow step-by-step Mac guides for smooth scrolling, mouse button mapping, push-to-talk voice input, and automatic input-source switching.
 
 tutorial:
   label: Tutorial
   permalink: /tutorial
-  description: Detailed tutorials and how-to articles
+  description: Work through Mac tutorials for configuring LinguaX, setting mouse and keyboard actions, and troubleshooting scrolling or input-source rules.
 
 tools:
   label: Tools
   permalink: /tools
-  description: Productivity tools and software recommendations
+  description: Explore Mac utility comparisons and setup guides for mouse enhancement, input-source switching, voice typing, and everyday productivity tools.
 
 workflow:
   label: Workflow
   permalink: /workflow
-  description: Workflow optimization and productivity systems
+  description: Build smoother Mac workflows with app-specific mouse mappings, keyboard shortcuts, push-to-talk voice input, and automatic input-source rules.
 
 mouse:
   label: Mouse
   permalink: /mouse
-  description: Mouse enhancement and scroll optimization for macOS
+  description: Set up your mouse on Mac with guides to smooth scrolling, side-button mapping, gestures, device compatibility, and alternatives to vendor utilities.
 
 voice-input:
   label: Voice Input
   permalink: /voice-input
-  description: Voice dictation, speech-to-text, and hands-free typing on macOS
+  description: Explore voice typing on Mac with mouse-button dictation guides, push-to-talk setups, and tips for using macOS Dictation and compatible voice apps.
 
 push-to-talk:
   label: Push-to-Talk
   permalink: /push-to-talk
-  description: Hold-to-talk voice input and hotkey setups on macOS
+  description: Set up push-to-talk on Mac with a mouse side button, macOS Dictation, and compatible voice apps, with practical guides to held-modifier shortcuts.

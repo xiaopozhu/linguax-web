@@ -47,6 +47,12 @@ for (const file of await walk(build)) {
 for (const [url, page] of pages) {
   if (!pages.has(page.canonical)) errors.push(`${page.relative}: canonical target does not exist: ${page.canonical}`);
   if (url === page.canonical && !page.noindex) {
+    const firstPage = pages.get(url.replace(/\/page\/\d+$/, ''));
+    if (firstPage && firstPage !== page &&
+      page.meta.find((item) => item.name === 'description')?.content ===
+      firstPage.meta.find((item) => item.name === 'description')?.content) {
+      errors.push(`${page.relative}: paginated description must differ from the first page`);
+    }
     for (const property of ['og:title', 'og:description', 'og:image', 'og:url', 'og:type']) {
       const tags = page.meta.filter((item) => item.property === property);
       if (tags.length !== 1 || !tags[0].content?.trim()) {

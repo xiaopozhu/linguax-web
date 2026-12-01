@@ -1,0 +1,84 @@
+linguax:
+  label: LinguaX
+  permalink: /linguax
+  description: 阅读 LinguaX 功能指南、版本动态与实际使用案例，了解如何在 Mac 上配置鼠标按键、键盘快捷键、输入法自动切换和 AIx 文字动作。
+
+macos:
+  label: macOS
+  permalink: /macos
+  description: 浏览 macOS 鼠标设置、平滑滚动、键盘快捷键与输入法切换指南，结合常见问题排查和工具对比，找到适合日常工作的 Mac 配置。
+
+input-method:
+  label: Input Method
+  permalink: /input-method
+  description: 了解如何在 Mac 上按应用和网站自动切换输入法、设置直达快捷键，并通过 LinguaX 配置指南排查键盘布局切换问题。
+
+productivity:
+  label: Productivity
+  permalink: /productivity
+  description: 探索适合日常工作的 Mac 效率指南，涵盖鼠标快捷操作、输入法自动切换、语音输入与实用工具，减少重复操作和工作中断。
+
+multilingual:
+  label: Multilingual
+  permalink: /multilingual
+  description: 为多语言工作配置 Mac 输入法规则和键盘快捷键，了解在编辑器、聊天工具与浏览器之间切换时，如何保持合适的输入语言。
+
+menu-bar:
+  label: Menu Bar
+  permalink: /menu-bar
+  description: 了解 Mac 菜单栏实用工具与 LinguaX 使用方法，将鼠标控制、输入法切换和常用快捷操作融入日常工作，减少频繁打开设置的步骤。
+
+automatic-input-switcher:
+  label: Automatic Input Switcher
+  permalink: /automatic-input-switcher
+  description: 对比 Mac 输入法自动切换工具，了解应用规则、网站规则与默认输入法的配置方式，让切换工作场景时的键盘布局更符合预期。
+
+developers:
+  label: Developers
+  permalink: /developers
+  description: 面向开发者的 Mac 配置指南，涵盖编辑器和终端的输入法规则、鼠标快捷操作与多语言编程工具，帮助减少编码过程中的重复操作。
+
+programming:
+  label: Programming
+  permalink: /programming
+  description: 阅读 Mac 编程工作流技巧，了解键盘布局、编辑器快捷键、终端导航与鼠标控制的搭配方式，减少跨应用开发时的重复操作。
+
+coding:
+  label: Coding
+  permalink: /coding
+  description: 优化 Mac 编码环境，结合输入法自动切换、鼠标按键映射和键盘快捷键，让编辑器、终端与浏览器之间的操作更加顺畅。
+
+guide:
+  label: Guide
+  permalink: /guide
+  description: 按步骤配置 Mac 平滑滚动、鼠标侧键映射、按住说话语音输入与输入法自动切换，结合 LinguaX 使用指南完成设置和验证。
+
+tutorial:
+  label: Tutorial
+  permalink: /tutorial
+  description: 跟随 Mac 实操教程配置 LinguaX、设置鼠标与键盘动作，并排查滚动体验、输入法规则和应用权限等常见使用问题。
+
+tools:
+  label: Tools
+  permalink: /tools
+  description: 浏览 Mac 实用工具对比与配置指南，了解鼠标增强、输入法切换和语音输入方案，按实际使用场景选择适合自己的效率工具。
+
+workflow:
+  label: Workflow
+  permalink: /workflow
+  description: 通过按应用设置鼠标映射、配置键盘快捷键、启用按住说话和输入法自动切换，优化 Mac 上跨应用、多语言的日常工作流程。
+
+mouse:
+  label: Mouse
+  permalink: /mouse
+  description: 为 Mac 配置平滑滚动、鼠标侧键和手势，查看设备兼容性与厂商工具替代方案，结合具体教程改善第三方鼠标的日常使用体验。
+
+voice-input:
+  label: Voice Input
+  permalink: /voice-input
+  description: 探索 Mac 语音输入方法，了解鼠标按键听写、按住说话的配置步骤，以及 macOS 听写和兼容语音应用的实际使用技巧。
+
+push-to-talk:
+  label: Push-to-Talk
+  permalink: /push-to-talk
+  description: 在 Mac 上将鼠标侧键配置为按住说话入口，结合 macOS 听写与兼容语音应用，了解修饰键保持动作的设置步骤和使用限制。

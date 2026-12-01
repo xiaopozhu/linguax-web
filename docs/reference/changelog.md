@@ -1,6 +1,6 @@
 ---
 title: Changelog
-description: Latest LinguaX release notes for macOS input switching and mouse enhancement updates.
+description: Track LinguaX releases for Mac, including mouse controls, keyboard shortcuts, input-source switching, AIx improvements, and fixes in stable and beta builds.
 image: /img/linguax-mouse.png
 keywords:
   - LinguaX changelog
