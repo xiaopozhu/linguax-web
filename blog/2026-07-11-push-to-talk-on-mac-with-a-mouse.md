@@ -12,7 +12,7 @@ keywords:
   - wispr flow mouse hotkey
   - superwhisper mouse hotkey
 description: "How I moved push-to-talk voice input from a keyboard hotkey to a mouse side button on macOS in 30 seconds — demo, setup, and which voice tools it works with."
-image: /img/demo-push-to-talk2-poster.jpg
+image: /img/demo-push-to-talk3-poster.jpg
 ---
 
 import Head from '@docusaurus/Head';
@@ -30,12 +30,12 @@ export const videoSchema = {
   '@type': 'VideoObject',
   name: 'Push-to-Talk on Mac With a Mouse Side Button — 30-Second Setup Demo',
   description: 'Screen recording of binding a mouse side button to the macOS Fn/Globe key with LinguaX Modifier Hold, then holding that button to start macOS Dictation and releasing to stop.',
-  thumbnailUrl: ['https://linguax.app/img/demo-push-to-talk2-poster.jpg'],
-  contentUrl: 'https://st.linguax.app/video/demo-push-to-talk2.mp4',
-  uploadDate: '2026-11-30T22:51:27+08:00',
-  duration: 'PT16.7S',
-  width: 1108,
-  height: 720,
+  thumbnailUrl: ['https://linguax.app/img/demo-push-to-talk3-poster.jpg'],
+  contentUrl: 'https://st.linguax.app/video/demo-push-to-talk3.mp4',
+  uploadDate: '2026-12-01T15:29:14+08:00',
+  duration: 'PT12.633333S',
+  width: 740,
+  height: 480,
   isFamilyFriendly: true,
   inLanguage: 'en',
   publisher: {
@@ -57,19 +57,19 @@ Here is what it looks like once the button is bound. Hold the side button, talk,
     且 autoPlay+loop+无 controls 的视频会被判定为背景装饰，直接不建索引。 */}
 <figure style={{ margin: '1.5rem auto', maxWidth: '100%' }}>
   <video
-    src="https://st.linguax.app/video/demo-push-to-talk2.mp4"
-    poster="/img/demo-push-to-talk2-poster.jpg"
+    src="https://st.linguax.app/video/demo-push-to-talk3.mp4"
+    poster="/img/demo-push-to-talk3-poster.jpg"
     controls
     muted
     playsInline
     preload="metadata"
-    width="1108"
-    height="720"
+    width="740"
+    height="480"
     style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px', display: 'block' }}
     aria-label="Holding a mouse side button triggers voice dictation on macOS"
   />
   <figcaption style={{ fontSize: '0.9rem', opacity: 0.75, textAlign: 'center', marginTop: '0.5rem' }}>
-    Binding a mouse side button to Fn/Globe, then holding it to dictate into a text editor on macOS (17s).
+    Binding a mouse side button to Fn/Globe, then holding it to dictate into a text editor on macOS (13s).
   </figcaption>
 </figure>
 
