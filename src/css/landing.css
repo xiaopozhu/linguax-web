@@ -122,6 +122,7 @@
 
 .lx-hero-beta-preview {
   width: 100%;
+  height: auto;
   max-width: none;
   margin: 0;
   opacity: 0.94;
