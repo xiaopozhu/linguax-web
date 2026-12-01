@@ -10,7 +10,7 @@ keywords:
   - macOS AI 文字处理
   - Mac 鼠标按键映射
 description: "了解 LinguaX Beta 的全新鼠标与键盘设置界面，以及 AIx 的划词翻译、润色、总结、自定义动作和服务设置。"
-image: /img/linguax-new-ui-mouse.jpg
+image: /img/linguax-mouse.png
 ---
 
 新版 LinguaX Beta 带来了两项直观的变化：**重新设计的设置界面**，以及用于翻译、润色和总结文字的 **AIx**。
@@ -26,7 +26,7 @@ image: /img/linguax-new-ui-mouse.jpg
 新的鼠标页把配置过程分成并排的三部分：设备、按键映射，以及指针和滚动设置。
 
 <figure>
-  <img src="/img/linguax-new-ui-mouse.jpg" alt="新版 LinguaX 鼠标界面：左侧为 MX Master 3S 示意图，中间为拇指键手势，右侧为指针速度与滚动设置" width="1760" height="1168" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
+  <img src="/img/linguax-mouse.png" alt="新版 LinguaX 鼠标界面：左侧为 MX Master 3S 示意图，中间为侧键手势，右侧为指针速度与滚动设置" width="992" height="696" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
   <figcaption style={{fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', marginTop: '0.5rem'}}>Beta 鼠标页实拍：在设备上选择按键，查看手势，同时保留右侧的指针与滚动设置。</figcaption>
 </figure>
 
@@ -41,7 +41,7 @@ image: /img/linguax-new-ui-mouse.jpg
 键盘页按 **Media & System（媒体与系统）**、**Apps & Content（应用与内容）**、**Automation（自动化）**组织映射，也保留 **All Shortcuts（全部快捷键）**视图。每一行都能看到动作和对应组合键，右侧则显示快捷键状态与权限。
 
 <figure>
-  <img src="/img/linguax-new-ui-keyboard.jpg" alt="LinguaX 新版键盘页：按媒体与系统、应用与内容、自动化分类展示快捷键，右侧显示权限状态" width="1760" height="1168" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
+  <img src="/img/linguax-keyboard.png" alt="LinguaX 新版键盘页：按媒体与系统、应用与内容、自动化分类展示快捷键，右侧显示权限状态" width="992" height="696" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
   <figcaption style={{fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', marginTop: '0.5rem'}}>按用途整理快捷键，方便回顾已经配置过的动作。</figcaption>
 </figure>
 

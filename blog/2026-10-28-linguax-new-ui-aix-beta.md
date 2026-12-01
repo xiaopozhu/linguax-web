@@ -10,7 +10,7 @@ keywords:
   - macOS AI text actions
   - Mac mouse button mapping
 description: "Explore the LinguaX beta's redesigned mouse and keyboard settings, plus AIx actions for translating, polishing, and summarizing selected text."
-image: /img/linguax-new-ui-mouse.jpg
+image: /img/linguax-mouse.png
 ---
 
 The latest LinguaX beta brings two changes you can see immediately: a redesigned settings window and **AIx**, a workspace for translating, polishing, and summarizing text.
@@ -26,7 +26,7 @@ Here is a look at the new interface and how AIx fits into everyday reading and w
 The new mouse page puts three parts of setup side by side: the device, its button mappings, and pointer and scroll controls.
 
 <figure>
-  <img src="/img/linguax-new-ui-mouse.jpg" alt="New LinguaX mouse interface showing an MX Master 3S, thumb-button gestures, and pointer and scrolling controls side by side" width="1760" height="1168" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
+  <img src="/img/linguax-mouse.png" alt="New LinguaX mouse interface showing an MX Master 3S, side-button gestures, and pointer and scrolling controls side by side" width="992" height="696" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
   <figcaption style={{fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', marginTop: '0.5rem'}}>The beta mouse page: choose a button on the device, inspect its gestures, and keep pointer and scroll controls in view.</figcaption>
 </figure>
 
@@ -41,7 +41,7 @@ For a setup recipe, see [button mapping](/docs/mouse-plus/fundamentals/button-ma
 The keyboard page groups mappings into **Media & System**, **Apps & Content**, and **Automation**, alongside an **All Shortcuts** view. Each row shows the action and its assigned shortcut, while the inspector keeps shortcut readiness and permissions nearby.
 
 <figure>
-  <img src="/img/linguax-new-ui-keyboard.jpg" alt="LinguaX keyboard interface with shortcuts grouped into Media and System, Apps and Content, and Automation, alongside permission status" width="1760" height="1168" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
+  <img src="/img/linguax-keyboard.png" alt="LinguaX keyboard interface with shortcuts grouped into Media and System, Apps and Content, and Automation, alongside permission status" width="992" height="696" loading="lazy" style={{width: '100%', height: 'auto', display: 'block'}} />
   <figcaption style={{fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', marginTop: '0.5rem'}}>Grouped shortcuts make it easier to review the actions you have already configured.</figcaption>
 </figure>
 
