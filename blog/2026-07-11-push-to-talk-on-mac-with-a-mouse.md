@@ -12,7 +12,7 @@ keywords:
   - wispr flow mouse hotkey
   - superwhisper mouse hotkey
 description: "How I moved push-to-talk voice input from a keyboard hotkey to a mouse side button on macOS in 30 seconds — demo, setup, and which voice tools it works with."
-image: /img/demo-push-to-talk3-poster.jpg
+image: /img/demo-push-to-talk3-poster-hd.jpg
 ---
 
 import Head from '@docusaurus/Head';
@@ -30,7 +30,7 @@ export const videoSchema = {
   '@type': 'VideoObject',
   name: 'Push-to-Talk on Mac With a Mouse Side Button — 30-Second Setup Demo',
   description: 'Screen recording of binding a mouse side button to the macOS Fn/Globe key with LinguaX Modifier Hold, then holding that button to start macOS Dictation and releasing to stop.',
-  thumbnailUrl: ['https://linguax.app/img/demo-push-to-talk3-poster.jpg'],
+  thumbnailUrl: ['https://linguax.app/img/demo-push-to-talk3-poster-hd.jpg'],
   contentUrl: 'https://st.linguax.app/video/demo-push-to-talk3.mp4',
   uploadDate: '2026-12-01T15:29:14+08:00',
   duration: 'PT12.633333S',
@@ -58,7 +58,7 @@ Here is what it looks like once the button is bound. Hold the side button, talk,
 <figure style={{ margin: '1.5rem auto', maxWidth: '100%' }}>
   <video
     src="https://st.linguax.app/video/demo-push-to-talk3.mp4"
-    poster="/img/demo-push-to-talk3-poster.jpg"
+    poster="/img/demo-push-to-talk3-poster-hd.jpg"
     controls
     muted
     playsInline

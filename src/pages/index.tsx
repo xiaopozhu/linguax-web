@@ -285,7 +285,7 @@ export default function Home(): ReactNode {
               <figure className="lx-demo-video lx-stagger">
                 <LazyVideo
                   src="https://st.linguax.app/video/demo-smooth-scroll3.mp4"
-                  poster={useBaseUrl('/img/demo-smooth-scroll3-poster.jpg')}
+                  poster={useBaseUrl('/img/demo-smooth-scroll3-poster-hd.jpg')}
                   width={740}
                   height={480}
                   autoPlay
@@ -299,7 +299,7 @@ export default function Home(): ReactNode {
               <figure className="lx-demo-video lx-stagger">
                 <LazyVideo
                   src="https://st.linguax.app/video/demo-button-map3.mp4"
-                  poster={useBaseUrl('/img/demo-button-map3-poster.jpg')}
+                  poster={useBaseUrl('/img/demo-button-map3-poster-hd.jpg')}
                   width={740}
                   height={480}
                   autoPlay
@@ -373,7 +373,7 @@ export default function Home(): ReactNode {
               <LazyVideo
                 className="lx-ptt-video"
                 src="https://st.linguax.app/video/demo-push-to-talk3.mp4"
-                poster={useBaseUrl('/img/demo-push-to-talk3-poster.jpg')}
+                poster={useBaseUrl('/img/demo-push-to-talk3-poster-hd.jpg')}
                 width={740}
                 height={480}
                 autoPlay
