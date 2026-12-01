@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import {mkdtemp, mkdir, writeFile, rm} from 'node:fs/promises';
+import {mkdtemp, mkdir, readFile, writeFile, rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {test} from 'node:test';
+import {fileURLToPath} from 'node:url';
 
 const locales = {
   en: {path: '', language: 'en'},
@@ -75,5 +76,64 @@ test('localized build metadata resolves the same translation availability as Eng
     assert.deepEqual(manifest.routes['/docs/guide'], ['en', 'zh-Hans']);
   } finally {
     await rm(root, {recursive: true, force: true});
+  }
+});
+
+test('new Chinese translations keep independent canonicals and reciprocal alternates', async () => {
+  const {buildLocaleManifest} = await import('../plugins/seo/manifest.mjs');
+  const {getPageSeoPolicy} = await import('../src/utils/seoPolicy.mjs');
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const facts = JSON.parse(await readFile(path.join(root, 'data/public-product-facts.json'), 'utf8'));
+  // Existing English routes that received their first zh-Hans translation in
+  // the December 2026 docs refresh. These must not regress to English fallback.
+  const routes = [
+    'comparisons/mx-master-3s-mac-setup-without-logi-options',
+    'concepts/how-linguax-works',
+    'concepts/rules-and-priority',
+    'concepts/shortcut-and-hotkeys',
+    'input-source/app-and-website-rules',
+    'input-source/auto-switch-input-source-app-domain-mac',
+    'input-source/auto-switch',
+    'input-source/multilingual-workflow',
+    'mouse-plus/recipes/disable-mouse-acceleration-mac',
+    'mouse-plus/recipes/macos-dictation-mouse-button',
+    'mouse-plus/recipes/reverse-scroll-direction-mouse-only-mac',
+    'push-to-talk/best-push-to-talk-app-mac',
+    'push-to-talk/wispr-flow-superwhisper-hotkey-mac',
+    'reference/backup-and-restore',
+    'reference/license-activation',
+    'reference/privacy-and-security',
+    'reference/refunds-and-invoice',
+    'reference/trial-vs-lifetime',
+  ];
+  for (const currentLocale of ['en', 'zh-Hans']) {
+    const prefix = currentLocale === 'en' ? '' : '/zh-Hans';
+    const manifest = await buildLocaleManifest({
+      root, locales: facts.locales, currentLocale,
+      allContent: {
+        'docusaurus-plugin-content-docs': {default: {loadedVersions: [{docs: routes.map((route) => ({
+          source: currentLocale === 'en'
+            ? `@site/docs/${route}.md`
+            : `@site/i18n/zh-Hans/docusaurus-plugin-content-docs/current/${route}.md`,
+          permalink: `${prefix}/docs/${route}`,
+        }))}]}},
+      },
+    });
+    for (const route of routes) {
+      const englishUrl = new URL(`/docs/${route}`, facts.urls.home).href;
+      const chineseUrl = new URL(`/zh-Hans/docs/${route}`, facts.urls.home).href;
+      const chinese = getPageSeoPolicy(manifest, `/zh-Hans/docs/${route}`, facts.urls.home);
+      const english = getPageSeoPolicy(manifest, `/docs/${route}`, facts.urls.home);
+      assert.equal(chinese.canonicalUrl, chineseUrl, route);
+      assert.equal(chinese.contentLanguage, 'zh-CN', route);
+      assert.equal(chinese.indexable, true, route);
+      assert.equal(english.canonicalUrl, englishUrl, route);
+      assert(chinese.alternates.some((item) => item.language === 'en' && item.url === englishUrl), route);
+      assert(english.alternates.some((item) => item.language === 'zh-CN' && item.url === chineseUrl), route);
+      const fallback = getPageSeoPolicy(manifest, `/de/docs/${route}`, facts.urls.home);
+      assert.equal(fallback.canonicalUrl, englishUrl, route);
+      assert.equal(fallback.indexable, false, route);
+      assert(!chinese.alternates.some((item) => item.language === 'de'), route);
+    }
   }
 });

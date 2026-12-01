@@ -11,5 +11,5 @@ if (errors.length) {
   for (const error of errors) console.error(`[structured-data] ${error}`);
   process.exitCode = 1;
 } else {
-  console.log('[structured-data] all JSON-LD and core entity graphs are valid');
+  console.log('[structured-data] JSON-LD syntax and core entity graph consistency checks passed (Google rich-result eligibility is not checked)');
 }

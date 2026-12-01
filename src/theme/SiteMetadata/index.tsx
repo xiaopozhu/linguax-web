@@ -24,6 +24,7 @@ export default function SiteMetadata(): ReactNode {
         <body className={keyboardFocusedClassName} />
         <html lang={policy.contentLanguage} />
         <link rel="canonical" href={policy.canonicalUrl} />
+        <meta property="og:type" content="website" />
         <meta property="og:url" content={policy.canonicalUrl} />
         <meta property="og:locale" content={ogLocale(policy.contentLanguage)} />
         {policy.alternates.map(({language, url}) => (

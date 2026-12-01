@@ -1,4 +1,4 @@
-import {readFile, readdir} from 'node:fs/promises';
+import {access, readFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {loadFacts} from './product-facts-lib.mjs';
 
@@ -37,6 +37,7 @@ for (const file of await walk(build)) {
   }
   const page = {
     relative, canonical: canonical[0]?.href,
+    meta,
     alternates: links.filter((link) => link.hreflang),
     noindex: meta.some((item) => item.name === 'robots' && /noindex/.test(item.content)),
   };
@@ -45,6 +46,28 @@ for (const file of await walk(build)) {
 
 for (const [url, page] of pages) {
   if (!pages.has(page.canonical)) errors.push(`${page.relative}: canonical target does not exist: ${page.canonical}`);
+  if (url === page.canonical && !page.noindex) {
+    for (const property of ['og:title', 'og:description', 'og:image', 'og:url', 'og:type']) {
+      const tags = page.meta.filter((item) => item.property === property);
+      if (tags.length !== 1 || !tags[0].content?.trim()) {
+        errors.push(`${page.relative}: expected one nonempty ${property}`);
+      }
+    }
+    const ogUrl = page.meta.find((item) => item.property === 'og:url')?.content;
+    if (ogUrl !== page.canonical) errors.push(`${page.relative}: og:url must match canonical`);
+    const image = page.meta.find((item) => item.property === 'og:image')?.content;
+    if (image) {
+      try {
+        const imageUrl = new URL(image);
+        if (!['https:', 'http:'].includes(imageUrl.protocol)) throw new Error('unsupported image protocol');
+        if (imageUrl.origin === new URL(facts.urls.home).origin) {
+          await access(path.join(build, decodeURIComponent(imageUrl.pathname)));
+        }
+      } catch {
+        errors.push(`${page.relative}: og:image must be an absolute HTTP(S) URL with an existing local asset`);
+      }
+    }
+  }
   for (const alternate of page.alternates) {
     const target = pages.get(alternate.href);
     if (!target || target.canonical !== alternate.href) {
@@ -61,6 +84,7 @@ for (const [url, page] of pages) {
 
 const robots = await readFile(path.join(build, 'robots.txt'), 'utf8');
 let sitemapEntries = 0;
+const sitemapUrls = new Set();
 for (const locale of Object.values(facts.locales)) {
   const prefix = locale.path ? `${locale.path}/` : '';
   const sitemapUrl = new URL(`${prefix}sitemap.xml`, facts.urls.home).href;
@@ -70,9 +94,15 @@ for (const locale of Object.values(facts.locales)) {
     const url = decode(value);
     const page = pages.get(url);
     sitemapEntries++;
+    sitemapUrls.add(url);
     if (!page || page.canonical !== url || page.noindex) {
       errors.push(`${prefix}sitemap.xml: includes missing, noncanonical or noindex URL ${url}`);
     }
+  }
+}
+for (const [url, page] of pages) {
+  if (url === page.canonical && !page.noindex && !sitemapUrls.has(url)) {
+    errors.push(`${page.relative}: indexable canonical page is missing from sitemaps`);
   }
 }
 const publicFacts = JSON.parse(await readFile(path.join(build, 'product-facts.json'), 'utf8'));
@@ -86,5 +116,5 @@ if (errors.length) {
   for (const error of errors) console.error(`[seo] ${error}`);
   process.exitCode = 1;
 } else {
-  console.log(`[seo] ${pages.size} HTML pages, ${sitemapEntries} sitemap URLs, all locale alternates and product artifacts agree`);
+  console.log(`[seo] ${pages.size} HTML pages, ${sitemapEntries} sitemap URLs, Open Graph metadata, locale alternates and product artifacts agree`);
 }

@@ -53,7 +53,7 @@ flowchart TD
 
 Options+ 没有好用的配置导出功能。打开它，进入 **MX Master 3S → Buttons**，把每颗按键当前的绑定记在纸上或备忘录里；同样记下拇指键（Options+ 中称为“手势按钮 / Gesture button”）上的手势。这里花两分钟，能省掉后面一小时回忆“哪个键原本是调度中心来着”。
 
-### 2. 退出并彻底卸载 Options+
+### 2. 退出并彻底卸载 Options+ {#2-quit-and-uninstall-options}
 
 先从菜单栏图标退出 Options+，然后在终端执行：
 
