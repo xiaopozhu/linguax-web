@@ -45,9 +45,9 @@ The next five sections walk each step in detail.
 
 ## Step 2: Grant permissions
 
-1. Open LinguaX **Settings** and tick **Permission: Accessibility** and **Permission: Input Monitoring**.
-2. macOS opens the matching System Settings pane automatically — toggle LinguaX on there.
-3. Return to LinguaX; both rows stay checked.
+1. Open LinguaX **General → Permissions**.
+2. Click **Open Settings** for **Accessibility** and **Input Monitoring**, then enable LinguaX in the corresponding macOS System Settings pane.
+3. Return to LinguaX and confirm both permissions show **Granted**.
 
 Accessibility enables mouse event handling and browser domain rules; Input Monitoring enables HID device management. App-level input-source switching works without Accessibility permission.
 
@@ -56,12 +56,12 @@ On macOS 27.3, Accessibility for LinguaX is granted under **System Settings → 
 :::
 
 <ThemedImage
-  alt={"LinguaX Settings tab with Permission: Accessibility and Permission: Input Monitoring both checked — ticking each opens the corresponding macOS System Settings pane"}
+  alt={"LinguaX General → Permissions with Accessibility and Input Monitoring both Granted"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-permission.png'),
-    dark: useBaseUrl('/img/linguax-mouse-permission-dark.png'),
+    light: useBaseUrl('/img/linguax-permissions.png'),
+    dark: useBaseUrl('/img/linguax-permissions-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## Step 3: Start with one Mouse+ win
@@ -71,12 +71,12 @@ On macOS 27.3, Accessibility for LinguaX is granted under **System Settings → 
 3. Confirm pointer and scrolling feel stable in your main app.
 
 <ThemedImage
-  alt={"LinguaX Mouse+ tab showing the current device and clickable button map"}
+  alt={"LinguaX Pointer & Scroll panel with Pointer Speed, hardware DPI, and scroll direction controls"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## Step 4: Verify

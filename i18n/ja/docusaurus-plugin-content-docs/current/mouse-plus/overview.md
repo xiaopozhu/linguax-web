@@ -33,12 +33,12 @@ flowchart LR
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse+のMX Master 3S設定画面。上部で対象アプリを切り替え、マウス図のボタンをクリックして設定できます"}
+  alt={"LinguaXのPointer & Scrollパネルにあるポインタ速度、ハードウェアDPI、スクロール方向の設定"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## Mouse+でできること {#what-mouse-does}

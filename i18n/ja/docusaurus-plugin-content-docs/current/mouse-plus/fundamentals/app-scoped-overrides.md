@@ -32,12 +32,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaXのマウス設定。Globalと、Chrome・Finder・WeChatなどのアプリ別タブが同じ行に並びます"}
+  alt={"LinguaXのマウス画面にあるアプリ範囲、ボタンジェスチャ、アクション選択"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 設定手順 {#configuration-steps}

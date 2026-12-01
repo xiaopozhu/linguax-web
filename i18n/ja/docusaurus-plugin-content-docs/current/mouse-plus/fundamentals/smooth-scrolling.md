@@ -32,8 +32,8 @@ flowchart TD
 <ThemedImage
   alt={"LinguaXのSmooth Scroll設定。Min Step、Speed Gain、Durationのスライダーと、⌘⌥⌃⇧またはFnを押すと一時停止する案内"}
   sources={{
-    light: useBaseUrl('/img/linguax-smooth-scroll.png'),
-    dark: useBaseUrl('/img/linguax-smooth-scroll-dark.png'),
+    light: useBaseUrl('/img/linguax-smooth-scroll.jpg'),
+    dark: useBaseUrl('/img/linguax-smooth-scroll-dark.jpg'),
   }}
   width="420"
 />

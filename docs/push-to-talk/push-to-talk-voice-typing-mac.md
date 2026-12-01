@@ -91,12 +91,12 @@ sequenceDiagram
 4. Save. The button now holds Fn for as long as you hold it.
 
 <ThemedImage
-  alt={"LinguaX Mouse+ side-2 binding: Gesture = Modifier Hold, Action = Fn, with Cancel and Save buttons"}
+  alt={"LinguaX Modifier Hold action selector: choose Fn for mouse-button voice typing"}
   sources={{
     light: useBaseUrl('/img/linguax-push-to-voice-fn-mapping.png'),
     dark: useBaseUrl('/img/linguax-push-to-voice-fn-mapping-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 > Modifier Hold uses the button exclusively. Saving it will replace any other gestures previously mapped to that button.

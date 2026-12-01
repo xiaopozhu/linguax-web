@@ -47,17 +47,17 @@
 
 ## 6. Modifier Hold / Push-to-Talk
 
-- UI **只开放 Fn（Globe）** 一种修饰键（枚举有 Cmd/Opt/Ctrl/Shift 但未暴露）。
+- 新版 Modifier Hold 支持 **Fn（Globe）** 及左右 Command / Control / Option / Shift；语音输入教程应选择 Fn。
 - 机制：按住鼠标键时注入 Fn 修饰键 flag，松开撤销。Push-to-talk 即「按住侧键 = 按住 Fn/Globe」→ 触发 macOS Dictation。**与音频/录音无关**，是注入修饰键。
 - 仅鼠标按钮可绑 modifierHold，键盘无此动作。
-- 不要写"可按住 Command/Option/Control/Shift"。
+- 描述语音输入时明确选择 Fn；其他修饰键用于相应的快捷键工作流。
 
-## 7. 指针速度（Feel Adjustment）
+## 7. 指针速度（Pointer & Scroll）
 
-- UI 区块：**Feel Adjustment**，单滑块 **Pointer Speed**（范围 0.1–5.0，默认 1.0）。
+- 新版 UI 面板：**Pointer & Scroll**，其中 **Pointer Speed** 滑块（范围 0.1–5.0，默认 1.0）。
 - **per-device 持久化**（按设备 stableID 存），写入私有 `HIDMouseAcceleration`。
 - 同型号多台（同 VID:PID）无法区分。
-- **Feel Adjustment 区块内没有 DPI 滑块** —— Pointer Speed 走的是 macOS 私有加速度接口,与硬件 DPI 无关。
+- **Pointer Speed 与硬件 DPI 是独立设置**：前者走 macOS 私有加速度接口；兼容 Logitech 型号可在 Pointer & Scroll 面板中显示独立的 DPI 滑块。
 - 但**不要据此说"无 DPI 调节功能"**:Logitech 硬件 DPI 是一项独立能力,经 HID++ 在 app 内直接调节(USB 与蓝牙均可),另有滚轮模式(SmartShift)切换。上线时间见 `docs/reference/changelog.md`。两者是两回事,描述时不要互相覆盖。
 
 ## 8. 设备识别
@@ -78,7 +78,7 @@
 
 ## 9. 动作类型（trigger → action）
 
-**真实可用 8 种**：switchInputSource、openApplication、pastePresetText、mediaControl、systemSetting（41 个预设）、customScript（**仅 AppleScript**）、keyboardShortcut、modifierHold（仅 Fn）。
+**真实可用 8 种**：switchInputSource、openApplication、pastePresetText、mediaControl、systemSetting（41 个预设）、customScript（**仅 AppleScript**）、keyboardShortcut、modifierHold（Fn 及左右 Command / Control / Option / Shift）。
 
 - **占位未实现（不要写成已支持）**：browserNavigate、clipboard、mouseGesture、systemCommand。
 - systemSetting 41 预设含：Mission Control、Launchpad、Show Desktop、Control/Notification Center、Dark Mode、Lock Screen、Stage Manager、窗口操作、复制/粘贴/撤销等编辑、Finder 操作、截图、切换 Space/标签页/前进后退/缩放、开发者（Inspect Element、Hard Refresh、Copy File Path、Open Terminal Here）。
@@ -128,7 +128,7 @@
 ## 15. 诊断
 
 - Diagnostics Center（诊断中心）：生命周期摘要、设备能力矩阵、实时事件流，可 Export。
-- 入口：Mouse / Keyboard 页打开；会话级诊断开关 = Settings 的 Logo **2 秒内点 3 次**。
+- 入口：**General → Support → Diagnostics Center**。打开诊断面板后自动开始采集，保持面板打开以复现问题，点击 **Export Diagnostics** 导出；关闭面板后自动停止采集。
 - 反馈奖励：反馈被采纳并发布赠 1 年 License。
 
 ## 16. UI 术语速查（对齐真实界面）
@@ -154,7 +154,7 @@ Overview / Input Source Rules / Connected Mice / Shortcut Mapping；App Rules / 
 2. ❌ 输入法是 "companion/add-on/baseline 叠加层" → ✅ 平级核心能力（营销侧重鼠标可保留）
 3. ❌ backup-and-restore 导出/导入/迁移 → ✅ iCloud 自动同步
 4. ❌ "Shell scripts" / 6 模板 → ✅ 仅 AppleScript / 3 模板
-5. ❌ modifier-hold 多修饰键 → ✅ 仅 Fn/Globe
+5. ❌ 语音输入可任选修饰键 → ✅ 按住说话教程选择 Fn/Globe，其他修饰键用于相应工作流
 6. ❌ "supports any mouse"（笼统）→ ✅ 基础功能任意鼠标；增强识别白名单 **23 款**（主要 Logitech）
 7. ❌ per-app 调三参数/翻转 → ✅ per-app 仅 Smooth Scroll 开关 + 手势
 8. ❌ 把 browserNavigate/clipboard 等当已实现 → ✅ 不提或标注未实现

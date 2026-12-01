@@ -45,9 +45,9 @@ flowchart TD
 
 ## 步驟 2：授予權限 {#step-2-grant-permissions}
 
-1. 開啟 LinguaX 的 **Settings**（設定），勾選 **Permission: Accessibility**（輔助使用）與 **Permission: Input Monitoring**（輸入監控）。
-2. macOS 會自動開啟「系統設定」中的對應頁面，請開啟 LinguaX 的權限開關。
-3. 返回 LinguaX，確認兩項權限都保持勾選。
+1. 開啟 LinguaX **General → Permissions**（一般 → 權限）。
+2. 分別點按 **Accessibility**（輔助使用）和 **Input Monitoring**（輸入監控）下的 **Open Settings**，在對應的 macOS 系統設定頁面中開啟 LinguaX。
+3. 返回 LinguaX，確認兩項權限都顯示 **Granted**（已授予）。
 
 輔助使用權限用於滑鼠事件處理與網站網域規則；輸入監控權限用於 HID 裝置管理。依 App 自動切換輸入法本身不需要輔助使用權限。
 
@@ -56,12 +56,12 @@ flowchart TD
 :::
 
 <ThemedImage
-  alt={"LinguaX Settings 頁面，兩項 Permission: Accessibility 與 Permission: Input Monitoring 均已勾選；點選各項可開啟對應的 macOS 系統設定"}
+  alt={"LinguaX 一般 → 權限：輔助使用與輸入監控均已授予"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-permission.png'),
-    dark: useBaseUrl('/img/linguax-mouse-permission-dark.png'),
+    light: useBaseUrl('/img/linguax-permissions.png'),
+    dark: useBaseUrl('/img/linguax-permissions-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 步驟 3：先體驗一項 Mouse+ 功能 {#step-3-start-with-one-mouse-win}
@@ -71,12 +71,12 @@ flowchart TD
 3. 確認主要 App 中的指標與捲動手感穩定。
 
 <ThemedImage
-  alt={"LinguaX Mouse+ 頁面，顯示目前裝置與可點選的按鍵映射圖"}
+  alt={"LinguaX Pointer & Scroll 面板中的指標速度、硬體 DPI 與捲動方向設定"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 步驟 4：驗證 {#step-4-verify}

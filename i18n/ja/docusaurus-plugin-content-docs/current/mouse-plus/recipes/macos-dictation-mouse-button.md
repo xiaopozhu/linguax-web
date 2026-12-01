@@ -59,12 +59,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse+ サイドボタン設定：ジェスチャ = Modifier Hold、アクション = Fn。macOS システム設定 > キーボード > 音声入力 のショートカットを Fn / Globe にすると連携する"}
+  alt={"LinguaXのModifier Holdアクション選択：マウスボタンで音声入力するにはFnを選択"}
   sources={{
     light: useBaseUrl('/img/linguax-push-to-voice-fn-mapping.png'),
     dark: useBaseUrl('/img/linguax-push-to-voice-fn-mapping-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## マウスボタンを設定する

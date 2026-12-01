@@ -69,12 +69,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX 鼠标设置：选中 S1（侧键 1）并绑定一个「单击」动作"}
+  alt={"LinguaX 鼠标工作区中的应用范围、按键手势与动作选择器"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 推荐的映射顺序

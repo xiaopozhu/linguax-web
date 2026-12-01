@@ -46,24 +46,24 @@ flowchart TD
     D --> SS["System Setting<br/>Mission Control・Space・スクリーンショット"]
     D --> M["Media Control<br/>再生・一時停止・音量"]
     D --> KS["Keyboard Shortcut"]
-    D --> MH["Modifier Hold<br/>Fn／Globeのみ"]
+    D --> MH["Modifier Hold<br/>押し続ける修飾キーを選択"]
     MH -. "押す・離すタイミングに連動" .-> PTT["プッシュトゥトークに利用"]
 ```
 
 <ThemedImage
-  alt={"LinguaXのマウス設定。Globalとアプリ別の切り替え、ボタンの選択、TのClickにLaunchpadを割り当てた例"}
+  alt={"LinguaXのマウス画面にあるアプリ範囲、ボタンジェスチャ、アクション選択"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 AppleScriptを使うカスタムアクションは、[ショートカットとホットキー](/ja/docs/concepts/shortcut-and-hotkeys)をご覧ください。
 
 ## Modifier Hold {#modifier-hold}
 
-**Modifier Hold**は、ボタンを押している間だけ**Fn（Globe）**を押した状態にし、離すと解除します。選べる修飾キーはFnのみです。macOSの音声入力など、キーを押している間だけ動作するツールに利用できます。LinguaX自体が録音する機能ではなく、修飾キーの状態を送る仕組みです。[マウスボタンでプッシュトゥトーク音声入力](/ja/docs/push-to-talk/push-to-talk-voice-typing-mac)をご覧ください。
+**Modifier Hold**は、ボタンを押している間だけ**Fn（Globe）**を押した状態にし、離すと解除します。Fnに加え、左右のCommand、Control、Option、Shiftも選択できます。macOSの音声入力など、キーを押している間だけ動作するツールに利用できます。LinguaX自体が録音する機能ではなく、修飾キーの状態を送る仕組みです。[マウスボタンでプッシュトゥトーク音声入力](/ja/docs/push-to-talk/push-to-talk-voice-typing-mac)をご覧ください。
 
 ## 関連ドキュメント {#related-docs}
 

@@ -36,12 +36,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX Side 2 手勢選擇器：同一按鍵可設定 Click、Double-Click、四個方向的 Drag、Long Press 與 Modifier Hold"}
+  alt={"LinguaX Pointer & Scroll 面板中的指標速度、硬體 DPI 與捲動方向設定"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 方向拖曳（滑動手勢）提供三種觸發模式：**Release**（放開）、**Threshold**（達到門檻）與 **Interval**（依間隔）。手勢進行時會在畫面顯示模式指示。側鍵、長按與手勢都由統一的執行機制處理，維持跨裝置的一致行為。滾輪傾斜槽位僅支援 Click。

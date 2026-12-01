@@ -1,57 +1,33 @@
 ---
 title: "ログと診断"
-description: "LinguaXの診断を有効にしてDiagnostics Centerから情報をエクスポートする手順と、再現手順・画面・設定をそろえた不具合報告の作り方。"
+description: "LinguaXの診断センターでログを記録・エクスポートし、再現手順とともに不具合を報告する方法。"
 keywords:
   - "LinguaX ログ"
   - "LinguaX 診断"
   - "LinguaX 不具合報告"
 ---
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 
 診断情報と再現手順をそろえると、問題の調査を進めやすくなります。
 
-## リリース版で診断を有効にする {#how-to-enable-diagnostics-in-release-build}
+## 診断センターを開く {#how-to-enable-diagnostics-in-release-build}
 
-### Settingsから現在のセッションで有効にする {#session-unlock-from-settings}
+### 記録とエクスポート {#session-unlock-from-settings}
 
-1. LinguaXの**Settings**を開きます。
-2. アプリのロゴを**2秒以内に3回以上**クリックします。
-3. ロゴにレンチの印が表示されたら、現在のセッションで診断が有効になっています。
-4. **Mouse**または**Keyboard**を開き、オレンジ色の指のアイコン（**Diagnostics Center**）をクリックします。診断情報をエクスポートしてサポートに送れます。
+1. LinguaXを開き、**General → Support**を選びます。
+2. **Diagnostics**セクションの**Diagnostics Center**をクリックします。パネルを開くと記録が自動で始まります。
+3. 診断パネルを開いたまま、問題を再現します。
+4. **Export Diagnostics**をクリックして診断ファイルを保存し、再現手順とともにサポートへ送ります。
 
 ```mermaid
 flowchart TD
-    S["Settingsのロゴを2秒以内に3回クリック"] --> W["レンチの印が表示<br/>このセッションで診断が有効"]
-    W --> D["Mouse／Keyboardのオレンジ色のアイコンから<br/>Diagnostics Centerを開く"]
-    D --> E["診断情報をExport"]
-    E --> A["サポートに送る"]
-    A -. "アプリ再起動で解除" .-> S
+    S["General → Support"] --> D["Diagnostics Centerを開く"]
+    D --> R["パネルを開いたまま問題を再現"]
+    R --> E["Export Diagnostics"]
+    E --> A["診断ファイルと再現手順をサポートへ送る"]
 ```
 
-補足：
-
-- この有効化は**一時的**で、アプリを再起動すると解除されます。
-- ターミナルのコマンドは不要です。
-- 以前のターミナルによる切り替え方法は非推奨で、新しいmacOSでは安定して動かない場合があります。
-
-<ThemedImage
-  alt={"更新を実行する前のDiagnostics Center"}
-  sources={{
-    light: useBaseUrl('/img/linguax-diagnostics-before.png'),
-    dark: useBaseUrl('/img/linguax-diagnostics-before-dark.png'),
-  }}
-  width="256"
-/>
-<ThemedImage
-  alt={"更新を実行した後のDiagnostics Center"}
-  sources={{
-    light: useBaseUrl('/img/linguax-diagnostics-after.png'),
-    dark: useBaseUrl('/img/linguax-diagnostics-after-dark.png'),
-  }}
-  width="256"
-/>
+診断パネルを閉じると記録は自動で停止します。エクスポートにはアプリとデバイスのログが含まれますが、入力した文字やライセンスファイルの内容は含まれません。
 
 ## 集める情報 {#what-to-collect}
 

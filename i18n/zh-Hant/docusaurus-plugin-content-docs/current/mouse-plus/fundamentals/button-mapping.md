@@ -52,12 +52,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse Settings 對話框：全域與個別 App 範圍、按鍵槽位，以及 T 的 Click 點按映射到 Launchpad"}
+  alt={"LinguaX 滑鼠工作區中的 App 範圍、按鍵手勢與動作選擇器"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 AppleScript 自訂動作透過鍵盤快速鍵編輯器設定，詳見[快速鍵與熱鍵](/zh-Hant/docs/concepts/shortcut-and-hotkeys)。滑鼠動作選單不直接提供 Custom Script。

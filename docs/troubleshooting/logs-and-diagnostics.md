@@ -1,57 +1,33 @@
 ---
 title: Logs and Diagnostics
-description: "Enable LinguaX diagnostics, export logs from the Diagnostics Center, and prepare a reproducible report that speeds up support."
+description: "Open LinguaX Diagnostics Center, capture and export logs, and prepare a reproducible report that speeds up support."
 keywords:
   - linguax logs
   - linguax diagnostics
   - linguax bug report
 ---
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Good diagnostics significantly reduce support turnaround time.
 
-## How to enable diagnostics in release build
+## Open Diagnostics Center {#how-to-enable-diagnostics-in-release-build}
 
-### Session unlock from settings
+### Capture and export {#session-unlock-from-settings}
 
-1. Open LinguaX and go to the `Settings` page.
-2. Click the app logo at least **3 times within 2 seconds**.
-3. When the wrench badge appears on the logo, diagnostics is enabled for the current session.
-4. Go to the mouse or keyboard page, click the orange finger icon (`Diagnostics Center`), export diagnostics, and send it to support.
+1. Open LinguaX and choose **General → Support**.
+2. Click **Diagnostics Center** in the **Diagnostics** section. Capture starts automatically when the panel opens.
+3. Keep the panel open while reproducing the issue.
+4. Click **Export Diagnostics** to save the diagnostic bundle, then send it with your reproduction steps to support.
 
 ```mermaid
 flowchart TD
-    S[Settings page — click the app logo 3× within 2s] --> W[Wrench badge appears<br/>diagnostics unlocked for this session]
-    W --> D[Open Diagnostics Center<br/>orange icon on the Mouse / Keyboard page]
-    D --> E[Export the diagnostics bundle]
-    E --> A[Send to support]
-    A -. resets after app restart .-> S
+    S["General → Support"] --> D["Open Diagnostics Center"]
+    D --> R["Keep the panel open and reproduce the issue"]
+    R --> E["Export Diagnostics"]
+    E --> A["Send the bundle and reproduction steps to support"]
 ```
 
-Notes:
-
-- This session unlock is **temporary** and resets after app restart.
-- No terminal command is required.
-- The old terminal toggle method is deprecated and may not work reliably on newer macOS environments.
-
-<ThemedImage
-  alt={"Diagnostics Center — before running an update"}
-  sources={{
-    light: useBaseUrl('/img/linguax-diagnostics-before.png'),
-    dark: useBaseUrl('/img/linguax-diagnostics-before-dark.png'),
-  }}
-  width="256"
-/>
-<ThemedImage
-  alt={"Diagnostics Center — after running an update"}
-  sources={{
-    light: useBaseUrl('/img/linguax-diagnostics-after.png'),
-    dark: useBaseUrl('/img/linguax-diagnostics-after-dark.png'),
-  }}
-  width="256"
-/>
+Capture stops automatically when you close the diagnostics panel. Exports include application and device logs; they do not include typed text or license-file contents.
 
 ## What to collect
 

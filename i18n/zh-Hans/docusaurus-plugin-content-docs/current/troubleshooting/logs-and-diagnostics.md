@@ -1,58 +1,33 @@
 ---
 title: "日志与诊断"
-description: "在 LinguaX 中启用会话诊断，通过 Diagnostics Center 导出诊断包，并整理复现步骤、规则截图与问题信息，加快支持处理。"
+description: "打开 LinguaX 诊断中心，采集并导出日志，整理复现步骤与问题信息，加快支持处理。"
 keywords:
   - "LinguaX 日志"
   - "LinguaX 诊断"
   - "LinguaX 问题反馈"
 ---
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 
 完善的诊断信息能明显缩短问题处理时间。
 
-## 如何在正式版启用诊断 {#how-to-enable-diagnostics-in-release-build}
+## 打开诊断中心 {#how-to-enable-diagnostics-in-release-build}
 
-### 从设置中解锁当前会话 {#session-unlock-from-settings}
+### 采集与导出 {#session-unlock-from-settings}
 
-1. 打开 LinguaX，进入 **Settings**（设置）页面。
-2. 在 **2 秒内至少点击应用 Logo 3 次**。
-3. Logo 上出现扳手标记后，当前会话的诊断功能即已启用。
-4. 前往 **Mouse** 或 **Keyboard** 页面，点击橙色手指图标 **Diagnostics Center**（诊断中心），导出诊断信息并发送给支持团队。
+1. 打开 LinguaX，进入 **General → Support**（通用 → 支持）。
+2. 点击 **Diagnostics** 区域中的 **Diagnostics Center**（诊断中心）。面板打开后会自动开始采集。
+3. 保持诊断面板打开，复现遇到的问题。
+4. 点击 **Export Diagnostics**（导出诊断），保存诊断包，并连同复现步骤发送给支持团队。
 
 ```mermaid
 flowchart TD
-    S["Settings 页面<br/>2 秒内点击应用 Logo 3 次"] --> W["出现扳手标记<br/>当前会话诊断已解锁"]
-    W --> D["打开 Diagnostics Center<br/>Mouse 或 Keyboard 页的橙色图标"]
-    D --> E["Export（导出）诊断包"]
-    E --> A["发送给支持团队"]
-    A -. "应用重启后需重新解锁" .-> S
+    S["General → Support"] --> D["打开 Diagnostics Center"]
+    D --> R["保持面板打开并复现问题"]
+    R --> E["Export Diagnostics 导出诊断"]
+    E --> A["将诊断包与复现步骤发送给支持团队"]
 ```
 
-说明：
-
-- 诊断解锁为**临时会话设置**，重启应用后会重置。
-- 无需运行终端命令。
-- 旧版终端开关方式已弃用，在较新的 macOS 环境下可能无法可靠工作。
-
-<ThemedImage
-  alt={"Diagnostics Center 诊断中心：运行更新前"}
-  sources={{
-    light: useBaseUrl('/img/linguax-diagnostics-before.png'),
-    dark: useBaseUrl('/img/linguax-diagnostics-before-dark.png'),
-  }}
-  width="256"
-/>
-
-<ThemedImage
-  alt={"Diagnostics Center 诊断中心：运行更新后"}
-  sources={{
-    light: useBaseUrl('/img/linguax-diagnostics-after.png'),
-    dark: useBaseUrl('/img/linguax-diagnostics-after-dark.png'),
-  }}
-  width="256"
-/>
+关闭诊断面板后会自动停止采集。导出内容包括应用与设备日志，不包含键入的文字或许可证文件内容。
 
 ## 需要收集的信息 {#what-to-collect}
 

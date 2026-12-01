@@ -33,8 +33,8 @@ flowchart TD
 <ThemedImage
   alt={"LinguaX Smooth Scroll panel: Min Step / Speed Gain / Duration sliders, plus a note that holding ⌘⌥⌃⇧ or Fn pauses smooth scroll"}
   sources={{
-    light: useBaseUrl('/img/linguax-smooth-scroll.png'),
-    dark: useBaseUrl('/img/linguax-smooth-scroll-dark.png'),
+    light: useBaseUrl('/img/linguax-smooth-scroll.jpg'),
+    dark: useBaseUrl('/img/linguax-smooth-scroll-dark.jpg'),
   }}
   width="420"
 />

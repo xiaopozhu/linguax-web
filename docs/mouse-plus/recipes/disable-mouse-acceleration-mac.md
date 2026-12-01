@@ -88,12 +88,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX Feel Adjustment section — per-device Pointer Speed slider that overrides macOS pointer acceleration and persists across reboots"}
+  alt={"LinguaX Pointer & Scroll panel with Pointer Speed, hardware DPI, and scroll direction controls"}
   sources={{
-    light: useBaseUrl('/img/linguax-pointerspeed-dpi-reverse-scroll.png'),
-    dark: useBaseUrl('/img/linguax-pointerspeed-dpi-reverse-scroll-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## macOS defaults vs LinguaX

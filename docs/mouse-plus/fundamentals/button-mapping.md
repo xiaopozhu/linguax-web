@@ -46,17 +46,17 @@ flowchart TD
     D --> SS[System Setting<br/>Mission Control / Space / Screenshot]
     D --> M[Media Control<br/>Play/Pause/Volume]
     D --> KS[Keyboard Shortcut]
-    D --> MH[Modifier Hold<br/>Fn Globe only]
+    D --> MH[Modifier Hold<br/>Hold a modifier]
     MH -.press-and-release timing.-> PTT[Push-to-Talk ready]
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse Settings dialog: Global vs per-app scope, button pills (M / ML / MR / S1 / S2 / T), and a Click → Launchpad binding on T"}
+  alt={"LinguaX Mouse workspace with app scopes, button gestures, and the action selector"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 For AppleScript-based custom actions, see [Shortcuts & Hotkeys](/docs/concepts/shortcut-and-hotkeys).

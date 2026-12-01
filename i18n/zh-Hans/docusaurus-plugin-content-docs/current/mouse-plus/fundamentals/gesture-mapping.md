@@ -36,12 +36,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX Side 2 手势选择器：同一按键可配置 Click、Double-Click、Drag Up / Down / Left / Right、Long Press 和 Modifier Hold"}
+  alt={"LinguaX Pointer & Scroll 面板中的指针速度、硬件 DPI 与滚动方向设置"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 方向拖动（滑动手势）支持三种触发模式：**Release**（松开时触发）、**Threshold**（达到阈值时触发）和 **Interval**（按间隔触发）。手势进行时，屏幕会显示模式指示。侧键、长按与手势共用统一的运行时处理路径，让不同设备上的行为保持一致。滚轮倾斜槽位仅支持 **Click**。

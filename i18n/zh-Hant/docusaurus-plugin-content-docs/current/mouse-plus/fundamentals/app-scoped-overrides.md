@@ -32,12 +32,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse Settings：同一列顯示 Global 全域分頁，以及 Chrome、Finder、WeChat 等個別 App 分頁"}
+  alt={"LinguaX 滑鼠工作區中的 App 範圍、按鍵手勢與動作選擇器"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 設定步驟 {#configuration-steps}

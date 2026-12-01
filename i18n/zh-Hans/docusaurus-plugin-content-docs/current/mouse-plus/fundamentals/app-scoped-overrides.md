@@ -33,12 +33,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse Settings：Global 标签与 Chrome、Finder、WeChat 等应用专属覆盖标签位于同一行"}
+  alt={"LinguaX 鼠标工作区中的应用范围、按键手势与动作选择器"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 配置步骤 {#configuration-steps}

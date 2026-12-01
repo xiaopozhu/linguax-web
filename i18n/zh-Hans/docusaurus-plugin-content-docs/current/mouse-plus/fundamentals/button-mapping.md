@@ -46,17 +46,17 @@ flowchart TD
     D --> SS["System Setting（系统设置）<br/>Mission Control、Space、截图"]
     D --> M["Media Control（媒体控制）<br/>播放、暂停、音量"]
     D --> KS["Keyboard Shortcut（键盘快捷键）"]
-    D --> MH["Modifier Hold（按住修饰键）<br/>仅 Fn（Globe）"]
+    D --> MH["Modifier Hold（按住修饰键）<br/>选择要按住的修饰键"]
     MH -. "按下与松开控制时机" .-> PTT["可用于按住说话"]
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse Settings 对话框：Global 与应用范围、按键槽位 M / ML / MR / S1 / S2 / T，以及 T 槽位的 Click → Launchpad 映射"}
+  alt={"LinguaX 鼠标工作区中的应用范围、按键手势与动作选择器"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 需要基于 AppleScript 的自定义动作时，请查看[快捷键与热键](/zh-Hans/docs/concepts/shortcut-and-hotkeys)；Custom Script 属于键盘快捷键编辑器提供的动作，并非鼠标动作类型。

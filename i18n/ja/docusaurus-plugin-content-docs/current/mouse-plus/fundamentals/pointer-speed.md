@@ -1,6 +1,6 @@
 ---
 title: "ポインタ速度と応答の調整"
-description: "Feel AdjustmentのPointer SpeedでMacのマウス応答を調整。0.1〜5.0の値をデバイス別に保存し、変更をすぐに反映します。ハードウェアDPIとは別の設定です。"
+description: "Pointer & ScrollのPointer SpeedでMacのマウス応答を調整。0.1〜5.0の値をデバイス別に保存し、変更をすぐに反映します。ハードウェアDPIとは別の設定です。"
 keywords:
   - "Mac マウス ポインタ速度"
   - "macOS マウス 加速度"
@@ -12,13 +12,13 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # ポインタ速度と応答の調整 {#pointer-speed--acceleration}
 
-macOS標準の設定より細かくマウスの操作感を調整したい場合は、Mouse+の**Feel Adjustment**を使います。
+macOS標準の設定より細かくマウスの操作感を調整したい場合は、Mouse+の**Pointer & Scroll**を使います。
 
 ## Pointer Speed {#pointer-speed}
 
-Feel Adjustmentには**Pointer Speed**という1つのスライダーがあります。範囲は0.1–5.0、既定値は1.0です。macOSのポインタ応答を調整し、変更はすぐに反映されます。アプリを再起動せず、ポインタを動かしながら感触を確かめられます。値を下げると動きが遅くなり、細かな操作をしやすくなります。[Macでマウス加速度を調整する](/ja/docs/mouse-plus/recipes/disable-mouse-acceleration-mac)もご覧ください。
+Pointer & Scrollには**Pointer Speed**という1つのスライダーがあります。範囲は0.1–5.0、既定値は1.0です。macOSのポインタ応答を調整し、変更はすぐに反映されます。アプリを再起動せず、ポインタを動かしながら感触を確かめられます。値を下げると動きが遅くなり、細かな操作をしやすくなります。[Macでマウス加速度を調整する](/ja/docs/mouse-plus/recipes/disable-mouse-acceleration-mac)もご覧ください。
 
-Pointer SpeedはmacOSの`HIDMouseAcceleration`を通じて動作し、ハードウェアDPIとは異なります。Feel AdjustmentにDPIスライダーはありません。対応Logitechマウスでは、別のHID++機能でハードウェアDPIを調整でき、USBとBluetoothの両方に対応します。
+Pointer SpeedはmacOSの`HIDMouseAcceleration`を通じて動作し、ハードウェアDPIとは異なります。対応モデルでは同じパネルにハードウェアDPIのスライダーも表示されます。対応Logitechマウスでは、別のHID++機能でハードウェアDPIを調整でき、USBとBluetoothの両方に対応します。
 
 ## デバイス別の保存 {#per-device-persistence}
 
@@ -34,12 +34,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaXのポインタ関連設定。Feel AdjustmentのPointer Speedは、対応Logitech機種のハードウェアDPIとは別の設定です"}
+  alt={"LinguaXのPointer & Scrollパネルにあるポインタ速度、ハードウェアDPI、スクロール方向の設定"}
   sources={{
-    light: useBaseUrl('/img/linguax-pointerspeed-dpi-reverse-scroll.png'),
-    dark: useBaseUrl('/img/linguax-pointerspeed-dpi-reverse-scroll-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 関連ドキュメント {#related-docs}

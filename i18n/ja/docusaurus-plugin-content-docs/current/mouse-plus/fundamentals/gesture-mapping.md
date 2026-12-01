@@ -35,12 +35,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaXのSide 2のジェスチャー選択。同じボタンにClick、Double-Click、上下左右のDrag、Long Press、Modifier Holdを設定できます"}
+  alt={"LinguaXのPointer & Scrollパネルにあるポインタ速度、ハードウェアDPI、スクロール方向の設定"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 方向別ドラッグ（スワイプ）は、**Release**（離したとき）、**Threshold**（しきい値到達時）、**Interval**（一定間隔）の3モードから選べます。操作中は画面にモード表示が出ます。サイドボタン、長押し、ジェスチャーは共通の実行処理を使います。ホイールチルトの`WL` / `WR`スロットは**Clickのみ**に対応します。

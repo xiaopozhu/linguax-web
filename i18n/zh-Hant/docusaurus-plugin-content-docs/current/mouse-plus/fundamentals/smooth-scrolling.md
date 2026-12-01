@@ -33,8 +33,8 @@ flowchart TD
 <ThemedImage
   alt={"LinguaX Smooth Scroll 面板：Min Step、Speed Gain 與 Duration 滑桿，以及按住 ⌘⌥⌃⇧ 或 Fn 暫停平滑捲動的提示"}
   sources={{
-    light: useBaseUrl('/img/linguax-smooth-scroll.png'),
-    dark: useBaseUrl('/img/linguax-smooth-scroll-dark.png'),
+    light: useBaseUrl('/img/linguax-smooth-scroll.jpg'),
+    dark: useBaseUrl('/img/linguax-smooth-scroll-dark.jpg'),
   }}
   width="420"
 />

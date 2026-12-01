@@ -57,12 +57,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse+ side-button binding: Gesture = Modifier Hold, Action = Fn — pair this with macOS System Settings > Keyboard > Dictation set to hold Fn / Globe"}
+  alt={"LinguaX Modifier Hold action selector: choose Fn for mouse-button voice typing"}
   sources={{
     light: useBaseUrl('/img/linguax-push-to-voice-fn-mapping.png'),
     dark: useBaseUrl('/img/linguax-push-to-voice-fn-mapping-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## Set up the mouse button

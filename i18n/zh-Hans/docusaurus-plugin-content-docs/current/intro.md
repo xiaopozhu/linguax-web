@@ -75,12 +75,12 @@ LinguaX 是一款约 10 MB 的原生 macOS 工具，包含两大独立核心模�
 ## 产品预览 {#product-preview}
 
 <ThemedImage
-  alt={"LinguaX Mouse+ 面板中的设备和按键映射"}
+  alt={"LinguaX Pointer & Scroll 面板中的指针速度、硬件 DPI 与滚动方向设置"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 <ThemedImage

@@ -35,12 +35,12 @@ flowchart LR
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse+ panel: MX Master 3S with per-app scope switcher on top and mouse silhouette below for tap-to-configure any button"}
+  alt={"LinguaX Pointer & Scroll panel with Pointer Speed, hardware DPI, and scroll direction controls"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## What Mouse+ does

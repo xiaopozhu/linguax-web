@@ -55,12 +55,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX マウス設定：S1（サイドボタン 1）を選択して「クリック」アクションを割り当てる"}
+  alt={"LinguaXのマウス画面にあるアプリ範囲、ボタンジェスチャ、アクション選択"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 割り当て順序の推奨

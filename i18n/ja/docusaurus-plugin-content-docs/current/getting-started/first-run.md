@@ -45,9 +45,9 @@ flowchart TD
 
 ## 手順2：権限を許可する {#step-2-grant-permissions}
 
-1. LinguaXの**Settings**で**Permission: Accessibility**と**Permission: Input Monitoring**を選びます。
-2. 対応するmacOSのシステム設定が開くので、LinguaXをオンにします。
-3. LinguaXに戻り、両方の項目にチェックが付いていることを確認します。
+1. LinguaXの**General → Permissions**を開きます。
+2. **Accessibility**と**Input Monitoring**の**Open Settings**をそれぞれクリックし、対応するmacOSのシステム設定でLinguaXをオンにします。
+3. LinguaXに戻り、両方の権限が**Granted**になっていることを確認します。
 
 Accessibility（アクセシビリティ）はマウス機能やWebサイトのドメイン検出に、Input Monitoring（入力監視）はHIDデバイスの管理に使います。アプリ単位の入力ソース切り替えにはAccessibilityは不要です。
 
@@ -56,12 +56,12 @@ macOS 27.3では、LinguaXのAccessibility権限は**システム設定 → プ�
 :::
 
 <ThemedImage
-  alt={"LinguaXのSettings画面でPermission: AccessibilityとPermission: Input Monitoringが許可済みの状態。各項目からmacOSの対応する設定画面を開けます"}
+  alt={"LinguaXのGeneral → PermissionsでAccessibilityとInput Monitoringが許可された状態"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-permission.png'),
-    dark: useBaseUrl('/img/linguax-mouse-permission-dark.png'),
+    light: useBaseUrl('/img/linguax-permissions.png'),
+    dark: useBaseUrl('/img/linguax-permissions-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 手順3：Mouse+を1つ試す {#step-3-start-with-one-mouse-win}
@@ -71,12 +71,12 @@ macOS 27.3では、LinguaXのAccessibility権限は**システム設定 → プ�
 3. よく使うアプリでポインタとスクロールの動作を確認します。
 
 <ThemedImage
-  alt={"接続中のデバイスと、クリックして設定できるボタン図を表示するLinguaX Mouse+画面"}
+  alt={"LinguaXのPointer & Scrollパネルにあるポインタ速度、ハードウェアDPI、スクロール方向の設定"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 手順4：動作を確認する {#step-4-verify}

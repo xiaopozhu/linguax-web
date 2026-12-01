@@ -1,6 +1,6 @@
 ---
 title: "指针速度与加速度"
-description: "使用 Feel Adjustment 中的 Pointer Speed 调整 Mac 鼠标响应，设置即时生效并按设备保存；了解指针速度与 Logitech 硬件 DPI 的区别。"
+description: "使用 Pointer & Scroll 中的 Pointer Speed 调整 Mac 鼠标响应，设置即时生效并按设备保存；了解指针速度与 Logitech 硬件 DPI 的区别。"
 keywords:
   - "Mac 鼠标指针速度"
   - "macOS 鼠标加速度设置"
@@ -13,11 +13,11 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # 指针速度与加速度 {#pointer-speed--acceleration}
 
-macOS 为第三方鼠标提供的指针控制较有限，系统滑块通常由设备共用。Mouse+ 在独立的 **Feel Adjustment**（手感调整）区块中提供更细致的控制。
+macOS 为第三方鼠标提供的指针控制较有限，系统滑块通常由设备共用。Mouse+ 在独立的 **Pointer & Scroll**（手感调整）区块中提供更细致的控制。
 
 ## Pointer Speed（指针速度） {#pointer-speed}
 
-Feel Adjustment 只有一个 **Pointer Speed** 滑块，范围为 0.1–5.0，默认 1.0，用于调整 macOS 系统界面范围之外的指针响应。设置通过底层系统接口即时生效，无需重启应用，因此可以边移动指针边调整。较低数值会让指针更慢、更稳，适合需要精细操作的用户。此滑块不提供独立的关闭加速度开关，也不是硬件 DPI 滑块。另见 [Mac 鼠标加速度设置指南](/zh-Hans/docs/mouse-plus/recipes/disable-mouse-acceleration-mac)。
+Pointer & Scroll 只有一个 **Pointer Speed** 滑块，范围为 0.1–5.0，默认 1.0，用于调整 macOS 系统界面范围之外的指针响应。设置通过底层系统接口即时生效，无需重启应用，因此可以边移动指针边调整。较低数值会让指针更慢、更稳，适合需要精细操作的用户。此滑块不提供独立的关闭加速度开关，也不是硬件 DPI 滑块。另见 [Mac 鼠标加速度设置指南](/zh-Hans/docs/mouse-plus/recipes/disable-mouse-acceleration-mac)。
 
 兼容 Logitech 鼠标还可通过 HID++ 调整硬件 DPI。这是一项独立能力，与 macOS 的 Pointer Speed 设置不同。
 
@@ -35,12 +35,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX 鼠标控制中的按设备 Pointer Speed 设置；兼容 Logitech 鼠标的硬件 DPI 单独配置"}
+  alt={"LinguaX Pointer & Scroll 面板中的指针速度、硬件 DPI 与滚动方向设置"}
   sources={{
-    light: useBaseUrl('/img/linguax-pointerspeed-dpi-reverse-scroll.png'),
-    dark: useBaseUrl('/img/linguax-pointerspeed-dpi-reverse-scroll-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 相关文档 {#related-docs}

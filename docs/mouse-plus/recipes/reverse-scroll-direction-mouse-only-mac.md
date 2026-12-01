@@ -69,12 +69,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX mouse scroll settings: Reverse Vertical Scroll and Reverse Horizontal Scroll toggles — reverses only mouse scrolling, trackpad unchanged"}
+  alt={"LinguaX Pointer & Scroll panel with Pointer Speed, hardware DPI, and scroll direction controls"}
   sources={{
-    light: useBaseUrl('/img/linguax-pointerspeed-dpi-reverse-scroll.png'),
-    dark: useBaseUrl('/img/linguax-pointerspeed-dpi-reverse-scroll-dark.png'),
+    light: useBaseUrl('/img/linguax-mouse.png'),
+    dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 After sleep/wake, the mouse scroll settings recover automatically, so the direction stays correct through the day.

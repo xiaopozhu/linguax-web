@@ -84,12 +84,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse Settings: pick S1 (side button) and assign a Click action"}
+  alt={"LinguaX Mouse workspace with app scopes, button gestures, and the action selector"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## Recommended setup order

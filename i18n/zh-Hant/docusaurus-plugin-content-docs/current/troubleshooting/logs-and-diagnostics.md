@@ -1,58 +1,33 @@
 ---
 title: "記錄與診斷"
-description: "啟用 LinguaX 診斷、從 Diagnostics Center 匯出診斷記錄，並準備可重現問題的回報資料。"
+description: "開啟 LinguaX 診斷中心，擷取並匯出記錄，準備可重現問題的回報資料。"
 keywords:
   - LinguaX 記錄
   - LinguaX 診斷
   - LinguaX 問題回報
 ---
 
-import ThemedImage from '@theme/ThemedImage';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 
 完整的診斷資料能大幅縮短問題處理時間。
 
-## 如何在正式版本啟用診斷 {#how-to-enable-diagnostics-in-release-build}
+## 開啟診斷中心 {#how-to-enable-diagnostics-in-release-build}
 
-### 從設定解鎖目前工作階段 {#session-unlock-from-settings}
+### 擷取與匯出 {#session-unlock-from-settings}
 
-1. 開啟 LinguaX，進入 **Settings**（設定）頁面。
-2. 在 **2 秒內點按 App 標誌至少 3 次**。
-3. 標誌出現扳手徽章時，代表目前工作階段已啟用診斷。
-4. 前往 Mouse 或 Keyboard 頁面，點按橘色手指圖示開啟 **Diagnostics Center**（診斷中心），匯出診斷資料後提供給支援人員。
+1. 開啟 LinguaX，進入 **General → Support**（一般 → 支援）。
+2. 點按 **Diagnostics** 區域中的 **Diagnostics Center**（診斷中心）。面板開啟後會自動開始擷取。
+3. 保持診斷面板開啟，重現遇到的問題。
+4. 點按 **Export Diagnostics**（匯出診斷），儲存診斷包，並連同重現步驟提供給支援人員。
 
 ```mermaid
 flowchart TD
-    S[Settings 頁面：2 秒內點按 App 標誌 3 次] --> W[出現扳手徽章<br/>目前工作階段已解鎖診斷]
-    W --> D[開啟 Diagnostics Center<br/>Mouse 或 Keyboard 頁面的橘色圖示]
-    D --> E[匯出診斷資料]
-    E --> A[提供給支援人員]
-    A -.重新啟動 App 後重設.-> S
+    S["General → Support"] --> D["開啟 Diagnostics Center"]
+    D --> R["保持面板開啟並重現問題"]
+    R --> E["Export Diagnostics 匯出診斷"]
+    E --> A["將診斷包與重現步驟提供給支援人員"]
 ```
 
-注意事項：
-
-- 工作階段解鎖是**暫時性**的，重新啟動 App 後會重設。
-- 無須執行終端機指令。
-- 舊版的終端機切換方式已淘汰，在較新的 macOS 環境中可能無法穩定運作。
-
-<ThemedImage
-  alt={"Diagnostics Center 診斷中心：執行更新前"}
-  sources={{
-    light: useBaseUrl('/img/linguax-diagnostics-before.png'),
-    dark: useBaseUrl('/img/linguax-diagnostics-before-dark.png'),
-  }}
-  width="256"
-/>
-
-<ThemedImage
-  alt={"Diagnostics Center 診斷中心：執行更新後"}
-  sources={{
-    light: useBaseUrl('/img/linguax-diagnostics-after.png'),
-    dark: useBaseUrl('/img/linguax-diagnostics-after-dark.png'),
-  }}
-  width="256"
-/>
+關閉診斷面板後會自動停止擷取。匯出內容包含 App 與裝置記錄，不包含輸入的文字或授權檔案內容。
 
 ## 需要收集的資料 {#what-to-collect}
 

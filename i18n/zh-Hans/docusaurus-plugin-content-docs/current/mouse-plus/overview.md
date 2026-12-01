@@ -35,12 +35,12 @@ flowchart LR
 ```
 
 <ThemedImage
-  alt={"LinguaX Mouse+ 面板：顶部为应用范围切换器，下方为 MX Master 3S 鼠标图示，点击支持的按键即可配置"}
+  alt={"LinguaX Pointer & Scroll 面板中的指针速度、硬件 DPI 与滚动方向设置"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## Mouse+ 提供哪些功能 {#what-mouse-does}

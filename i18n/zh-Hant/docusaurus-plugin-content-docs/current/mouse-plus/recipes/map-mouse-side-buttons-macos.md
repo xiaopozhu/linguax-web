@@ -52,12 +52,12 @@ flowchart TD
 ```
 
 <ThemedImage
-  alt={"LinguaX 滑鼠設定：選中 S1（側鍵 1）並綁定一個「單擊」動作"}
+  alt={"LinguaX 滑鼠工作區中的 App 範圍、按鍵手勢與動作選擇器"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse-settings.png'),
     dark: useBaseUrl('/img/linguax-mouse-settings-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 推薦的映射順序

@@ -45,9 +45,9 @@ flowchart TD
 
 ## 第 2 步：授予权限 {#step-2-grant-permissions}
 
-1. 打开 LinguaX **Settings**（设置），勾选 **Permission: Accessibility**（辅助功能权限）和 **Permission: Input Monitoring**（输入监控权限）。
-2. macOS 会自动打开对应的 System Settings（系统设置）页面，在其中开启 LinguaX。
-3. 返回 LinguaX，确认两项权限均保持勾选。
+1. 打开 LinguaX **General → Permissions**（通用 → 权限）。
+2. 分别点击 **Accessibility**（辅助功能）和 **Input Monitoring**（输入监控）下的 **Open Settings**，在对应的 macOS 系统设置页面中开启 LinguaX。
+3. 返回 LinguaX，确认两项权限均显示 **Granted**（已授予）。
 
 Accessibility 用于鼠标事件、平滑滚动、指针速度以及读取浏览器 URL；Input Monitoring 用于 HID 设备管理。仅按应用切换输入法无需 Accessibility，按网站域名切换则需要。
 
@@ -56,12 +56,12 @@ Accessibility 用于鼠标事件、平滑滚动、指针速度以及读取浏览
 :::
 
 <ThemedImage
-  alt={"LinguaX Settings 中已勾选 Permission: Accessibility 和 Permission: Input Monitoring；勾选后会打开对应的 macOS 系统设置页面"}
+  alt={"LinguaX 通用 → 权限：辅助功能与输入监控均已授予"}
   sources={{
-    light: useBaseUrl('/img/linguax-mouse-permission.png'),
-    dark: useBaseUrl('/img/linguax-mouse-permission-dark.png'),
+    light: useBaseUrl('/img/linguax-permissions.png'),
+    dark: useBaseUrl('/img/linguax-permissions-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 第 3 步：先完成一项 Mouse+ 设置 {#step-3-start-with-one-mouse-win}
@@ -71,12 +71,12 @@ Accessibility 用于鼠标事件、平滑滚动、指针速度以及读取浏览
 3. 在主要使用的应用中，确认指针与滚动表现稳定。
 
 <ThemedImage
-  alt={"LinguaX Mouse+ 页面中的当前设备与可点击按键图"}
+  alt={"LinguaX Pointer & Scroll 面板中的指针速度、硬件 DPI 与滚动方向设置"}
   sources={{
     light: useBaseUrl('/img/linguax-mouse.png'),
     dark: useBaseUrl('/img/linguax-mouse-dark.png'),
   }}
-  width="420"
+  width="720"
 />
 
 ## 第 4 步：验证 {#step-4-verify}
