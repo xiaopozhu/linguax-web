@@ -12,6 +12,23 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6029
+
+_Summary: This beta adds held-button trackpad-style scrolling, lets Hold actions coexist with single and double clicks, and improves mouse setup and macOS permission guidance._
+
+### Improvements
+
+- **Trackpad-style scrolling:** Hold a configured mouse button and move the mouse to scroll horizontally or vertically, including at the edge of the screen.
+- **More flexible button mappings:** Keep single and double clicks alongside Hold actions, with more reliable transitions between clicking, held modifiers, and scrolling.
+- **Easier mouse setup:** Drag mouse device tabs to reorder them, and choose actions from menus tailored to the selected gesture.
+- **Updated permission guidance:** Clearer setup instructions and updated guidance for macOS 27.3.
+- **Streamlined system actions:** Refined Finder, Terminal, Empty Trash, appearance switching, and desktop-switching actions.
+
+### Fixes
+
+- **Logitech Bluetooth controls:** Improved reliability of mouse controls after running diagnostics.
+- **Diagnostic reports:** Improved report layout and made capture status easier to identify.
+
 ## 2025.12.6027
 
 _Summary: This beta fixes modifier-key state after shortcuts and preset-text pasting, and improves how compatible Logitech mouse controls become available._
