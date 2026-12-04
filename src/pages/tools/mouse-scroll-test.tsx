@@ -1,3 +1,5 @@
+import ToolPageSchema from '@site/src/components/StructuredData/ToolPageSchema';
+import {serializeJsonLd} from '@site/src/utils/pageSchema.mjs';
 import React from 'react';
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
@@ -98,9 +100,10 @@ export default function MouseScrollTestPage() {
 
   return (
     <Layout title={pageTitle} description={pageDescription}>
+      <ToolPageSchema pagePath="/tools/mouse-scroll-test" name={pageTitle} description={pageDescription} />
       <Head>
         <script type="application/ld+json">
-          {JSON.stringify({
+          {serializeJsonLd({
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
             mainEntity: FAQ.map(({ q, a }) => ({

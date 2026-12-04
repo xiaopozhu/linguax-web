@@ -3,6 +3,7 @@ import {mkdtemp, mkdir, readFile, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import {buildPageSchema} from '../src/utils/pageSchema.mjs';
 import {validateBuild} from './structured-data-lib.mjs';
 
 const facts = JSON.parse(await readFile('data/public-product-facts.json', 'utf8'));
@@ -68,6 +69,15 @@ async function buildFixture(transform = (schema) => schema) {
       );
     }
   }
+  for (const locale of Object.values(facts.locales)) {
+    const home = new URL(locale.path ? `/${locale.path}/` : '/', facts.urls.home).href;
+    for (const tool of ['mouse-scroll-test', 'mouse-compatibility', 'pair-logitech-receiver']) {
+      const target = path.join(root, 'build', locale.path, 'tools', `${tool}.html`);
+      await mkdir(path.dirname(target), {recursive: true});
+      await writeFile(target, html(buildPageSchema({facts, url: new URL(`tools/${tool}`, home).href,
+        home, language: locale.language, name: tool, description: 'Browser tool description', homeName: 'Home'})));
+    }
+  }
   return root;
 }
 
@@ -101,4 +111,10 @@ test('reports malformed JSON-LD anywhere in the build', async () => {
     (await validateBuild(root, facts)).join('\n'),
     /build\/broken\.html.*invalid JSON-LD/,
   );
+});
+
+test('rejects missing tool entity graphs and broken locale identities', async () => {
+  const root = await buildFixture();
+  await writeFile(path.join(root, 'build/zh-Hans/tools/mouse-scroll-test.html'), html({}));
+  assert.match((await validateBuild(root, facts)).join('\n'), /zh-Hans.*mouse-scroll-test.*localized tool WebPage/);
 });

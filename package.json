@@ -36,7 +36,7 @@
     "generate:product-artifacts": "node scripts/generate-product-artifacts.mjs",
     "check:product-facts": "node scripts/check-product-facts.mjs",
     "test:product-facts": "node --test scripts/test-product-facts.mjs",
-    "test:structured-data": "node --test scripts/test-structured-data.mjs",
+    "test:structured-data": "node --test scripts/test-structured-data.mjs scripts/test-page-schema.mjs",
     "check:structured-data": "node scripts/check-structured-data.mjs",
     "test:geo-entities": "npm run test:product-facts && npm run check:product-facts && npm run test:structured-data",
     "audit:titles": "node scripts/audit-seo-titles.mjs",

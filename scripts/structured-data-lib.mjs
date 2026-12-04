@@ -138,6 +138,45 @@ export async function validateBuild(root, facts) {
   }
 
   for (const locale of Object.values(facts.locales)) {
+    for (const tool of ['mouse-scroll-test', 'mouse-compatibility', 'pair-logitech-receiver']) {
+      const route = `/tools/${tool}`;
+      const relativePath = path.join('build', locale.path, `${route.slice(1)}.html`);
+      let html;
+      try {
+        html = await readFile(path.join(root, relativePath), 'utf8');
+      } catch {
+        errors.push(`${relativePath}: missing tool page`);
+        continue;
+      }
+      const schemas = parseJsonLd(html, relativePath);
+      const graphs = schemas.filter(schema => Array.isArray(schema?.['@graph']));
+      const graph = graphs.flatMap(schema => schema['@graph']);
+      const pages = graph.filter(node => node['@type'] === 'WebPage');
+      const page = pages[0];
+      const url = expectedPage(facts, locale, route);
+      if (pages.length !== 1 || page?.url !== url || page?.['@id'] !== `${url}#webpage`
+        || page?.inLanguage !== locale.language || !page?.description?.trim()) {
+        errors.push(`${relativePath}: missing or incorrect localized tool WebPage`);
+      }
+      for (const [type, id] of [
+        ['WebSite', `${facts.urls.home}#website`],
+        ['Organization', `${facts.urls.home}#organization`],
+        ['BreadcrumbList', `${url}#breadcrumb`],
+      ]) {
+        if (graph.filter(node => node['@type'] === type && node['@id'] === id).length !== 1) {
+          errors.push(`${relativePath}: missing or duplicate ${type}`);
+        }
+      }
+      const breadcrumb = graph.find(node => node['@type'] === 'BreadcrumbList');
+      if (page?.isPartOf?.['@id'] !== `${facts.urls.home}#website`
+        || page?.breadcrumb?.['@id'] !== breadcrumb?.['@id']
+        || breadcrumb?.itemListElement?.at(-1)?.item !== url) {
+        errors.push(`${relativePath}: disconnected tool page graph`);
+      }
+    }
+  }
+
+  for (const locale of Object.values(facts.locales)) {
     for (const [route, file] of [
       ['/', 'index.html'],
       ['/pricing', 'pricing.html'],

@@ -1,3 +1,4 @@
+import {serializeJsonLd} from '@site/src/utils/pageSchema.mjs';
 import React from 'react';
 import Head from '@docusaurus/Head';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -112,7 +113,7 @@ export default function StructuredData({
   return (
     <Head>
       <script id="linguax-core-entity-graph" type="application/ld+json">
-        {JSON.stringify({'@context': 'https://schema.org', '@graph': graph})}
+        {serializeJsonLd({'@context': 'https://schema.org', '@graph': graph})}
       </script>
     </Head>
   );

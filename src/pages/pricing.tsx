@@ -1,3 +1,4 @@
+import {serializeJsonLd} from '@site/src/utils/pageSchema.mjs';
 import React, { useEffect, useState } from 'react';
 import Translate, { translate } from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -143,7 +144,7 @@ export default function PricingPage(): React.JSX.Element {
           })}
         />
         <script type="application/ld+json">
-          {JSON.stringify(pricingFaqSchema)}
+          {serializeJsonLd(pricingFaqSchema)}
         </script>
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />

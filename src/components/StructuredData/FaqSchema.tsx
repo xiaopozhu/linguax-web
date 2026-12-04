@@ -1,3 +1,4 @@
+import {serializeJsonLd} from '@site/src/utils/pageSchema.mjs';
 import React from 'react';
 import Head from '@docusaurus/Head';
 
@@ -44,7 +45,7 @@ export default function FaqSchema({faqs}: FaqSchemaProps): React.ReactElement {
 
   return (
     <Head>
-      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      <script type="application/ld+json">{serializeJsonLd(schema)}</script>
     </Head>
   );
 }
