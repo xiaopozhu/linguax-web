@@ -2,19 +2,15 @@
 import React, {type ReactNode} from 'react';
 import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {usePluginData} from '@docusaurus/useGlobalData';
-import {useLocation} from '@docusaurus/router';
 import {PageMetadata, useThemeConfig} from '@docusaurus/theme-common';
 import {DEFAULT_SEARCH_TAG, keyboardFocusedClassName} from '@docusaurus/theme-common/internal';
 import SearchMetadata from '@theme/SearchMetadata';
-import {getPageSeoPolicy, type LocaleManifest} from '@site/src/utils/seoPolicy.mjs';
+import {usePageSeoPolicy} from '@site/src/utils/usePageSeoPolicy';
 
 export default function SiteMetadata(): ReactNode {
-  const {siteConfig, i18n} = useDocusaurusContext();
-  const {pathname} = useLocation();
-  const manifest = usePluginData('linguax-seo') as unknown as LocaleManifest;
+  const {i18n} = useDocusaurusContext();
   const {metadata, image} = useThemeConfig();
-  const policy = getPageSeoPolicy(manifest, pathname, siteConfig.url);
+  const policy = usePageSeoPolicy();
   const ogLocale = (language: string) => language.replace('-', '_');
 
   return (

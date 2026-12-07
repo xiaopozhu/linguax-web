@@ -40,6 +40,7 @@ for (const file of await walk(build)) {
     meta,
     alternates: links.filter((link) => link.hreflang),
     noindex: meta.some((item) => item.name === 'robots' && /noindex/.test(item.content)),
+    jsonLd: [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map(([, body]) => body),
   };
   pages.set(url, page);
 }
@@ -85,6 +86,9 @@ for (const [url, page] of pages) {
   }
   if (url !== page.canonical && page.noindex) {
     errors.push(`${page.relative}: fallback canonical must not conflict with noindex`);
+  }
+  if (url !== page.canonical && page.jsonLd.some((raw) => raw.includes(url))) {
+    errors.push(`${page.relative}: fallback page JSON-LD must not reference non-canonical URL ${url}`);
   }
 }
 

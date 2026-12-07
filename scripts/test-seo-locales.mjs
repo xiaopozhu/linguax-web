@@ -137,3 +137,104 @@ test('new Chinese translations keep independent canonicals and reciprocal altern
     }
   }
 });
+
+test('partially translated blogs keep translated posts indexable while consolidating mostly-English listing pages', async () => {
+  const {buildLocaleManifest} = await import('../plugins/seo/manifest.mjs');
+  const {getPageSeoPolicy} = await import('../src/utils/seoPolicy.mjs');
+  const root = await mkdtemp(path.join(os.tmpdir(), 'linguax-seo-blog-'));
+  try {
+    const files = {
+      'blog/post-1.md': '---\nslug: post-1\n---\nEnglish post one.\n',
+      'blog/post-2.md': '---\nslug: post-2\n---\nEnglish post two.\n',
+      'blog/post-3.md': '---\nslug: post-3\n---\nEnglish post three.\n',
+      'i18n/zh-Hans/docusaurus-plugin-content-blog/post-1.md': '---\nslug: post-1\n---\n中文文章一。\n',
+    };
+    for (const [file, content] of Object.entries(files)) {
+      await mkdir(path.dirname(path.join(root, file)), {recursive: true});
+      await writeFile(path.join(root, file), content);
+    }
+    const author = {key: 'deepzz0', page: {permalink: '/blog/authors/deepzz-0'}};
+    const allContent = {
+      'docusaurus-plugin-content-blog': {
+        default: {
+          blogPosts: [
+            {id: 'post-1', metadata: {source: '@site/blog/post-1.md', permalink: '/blog/post-1', authors: [author]}},
+            {id: 'post-2', metadata: {source: '@site/blog/post-2.md', permalink: '/blog/post-2', authors: [author]}},
+            {id: 'post-3', metadata: {source: '@site/blog/post-3.md', permalink: '/blog/post-3', authors: [author]}},
+          ],
+          blogListPaginated: [
+            {items: ['post-1', 'post-2'], metadata: {permalink: '/blog', postsPerPage: 2}},
+            {items: ['post-3'], metadata: {permalink: '/blog/page/2', postsPerPage: 2}},
+          ],
+          blogTags: {
+            '/blog/tags/beta': {
+              pages: [{items: ['post-1'], metadata: {permalink: '/blog/tags/beta'}}],
+            },
+            '/blog/tags/macos': {
+              pages: [
+                {items: ['post-1', 'post-2'], metadata: {permalink: '/blog/tags/macos'}},
+                {items: ['post-3'], metadata: {permalink: '/blog/tags/macos/page/2'}},
+              ],
+            },
+            '/blog/tags/developers': {
+              pages: [{items: ['post-3'], metadata: {permalink: '/blog/tags/developers'}}],
+            },
+          },
+          authorsMap: {deepzz0: author},
+        },
+      },
+    };
+
+    const manifest = await buildLocaleManifest({root, allContent, locales, currentLocale: 'en'});
+
+    // Translated post stays indexable with reciprocal alternates.
+    const translatedPost = getPageSeoPolicy(manifest, '/zh-Hans/blog/post-1', 'https://linguax.app');
+    assert.equal(translatedPost.indexable, true);
+    assert.equal(translatedPost.canonicalUrl, 'https://linguax.app/zh-Hans/blog/post-1');
+    assert.deepEqual(translatedPost.alternates.map((item) => item.language), ['en', 'zh-CN', 'x-default']);
+
+    // Tag page whose entries are majority translated (1/1) stays indexable.
+    const translatedTag = getPageSeoPolicy(manifest, '/zh-Hans/blog/tags/beta', 'https://linguax.app');
+    assert.equal(translatedTag.indexable, true);
+    assert.equal(translatedTag.canonicalUrl, 'https://linguax.app/zh-Hans/blog/tags/beta');
+
+    // Mostly-English or untranslated listing/taxonomy/author/archive pages consolidate to English.
+    for (const route of [
+      '/blog',
+      '/blog/page/2',
+      '/blog/archive',
+      '/blog/tags',
+      '/blog/tags/macos',
+      '/blog/tags/macos/page/2',
+      '/blog/tags/developers',
+      '/blog/authors',
+      '/blog/authors/deepzz-0',
+      '/blog/authors/deepzz-0/authors/2',
+    ]) {
+      const policy = getPageSeoPolicy(manifest, `/zh-Hans${route}`, 'https://linguax.app');
+      assert.equal(policy.indexable, false, route);
+      assert.equal(policy.canonicalUrl, `https://linguax.app${route}`, route);
+      assert.equal(policy.contentLanguage, 'en', route);
+    }
+
+    // Once a strict majority (2/3) of posts are translated, page 1 and collection
+    // overview routes become indexable while untranslated page 2 still consolidates.
+    await writeFile(
+      path.join(root, 'i18n/zh-Hans/docusaurus-plugin-content-blog/post-2.md'),
+      '---\nslug: post-2\n---\n中文文章二。\n',
+    );
+    const majorityManifest = await buildLocaleManifest({root, allContent, locales, currentLocale: 'en'});
+    for (const route of ['/blog', '/blog/archive', '/blog/tags', '/blog/tags/macos', '/blog/authors', '/blog/authors/deepzz-0']) {
+      const policy = getPageSeoPolicy(majorityManifest, `/zh-Hans${route}`, 'https://linguax.app');
+      assert.equal(policy.indexable, true, `majority ${route}`);
+      assert.equal(policy.canonicalUrl, `https://linguax.app/zh-Hans${route}`, `majority ${route}`);
+    }
+    for (const route of ['/blog/page/2', '/blog/tags/macos/page/2', '/blog/tags/developers', '/blog/authors/deepzz-0/authors/2']) {
+      const policy = getPageSeoPolicy(majorityManifest, `/zh-Hans${route}`, 'https://linguax.app');
+      assert.equal(policy.indexable, false, `untranslated slice ${route}`);
+      assert.equal(policy.canonicalUrl, `https://linguax.app${route}`, `untranslated slice ${route}`);
+    }
+  } finally {
+    await rm(root, {recursive: true, force: true});
+  }
+});
