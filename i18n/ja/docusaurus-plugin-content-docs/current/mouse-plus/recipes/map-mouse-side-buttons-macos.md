@@ -1,6 +1,7 @@
 ---
-title: "Mac でマウスサイドボタンを割り当てる"
-description: "macOS上の任意のUSB/Bluetoothマウスでサイドボタン・サムボタン・ホイールチルトを再割り当て。戻る/進む、Spaces、ショートカット、アプリ別設定に対応します。"
+title: "Mac マウスサイドボタン割り当て（Logi Options+不要）"
+sidebar_label: サイドボタンを割り当てる
+description: "Logi Options+不要でMacの任意のUSB/Bluetoothマウスのサイドボタン・サムボタン・チルトを再割り当て。戻る/進む、Spaces、ショートカット、アプリ別設定に対応。30日間無料お試し。"
 image: /img/linguax-mouse-settings.png
 keywords:
   - マウス サイドボタン 割り当て macOS

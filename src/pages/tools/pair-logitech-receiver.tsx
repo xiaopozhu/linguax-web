@@ -23,7 +23,7 @@ export default function PairReceiverPage() {
   const pageDescription = translate({
     id: 'pairTool.meta.description',
     message:
-      'Pair, list, and unpair devices on a Logitech Bolt, Unifying, or Lightspeed receiver — right in Chrome or Edge, no Logitech software required.',
+      'Free browser Logitech pairing tool & Logi Web Connect alternative — pair, list, or unpair Bolt, Unifying, and Lightspeed receivers in Chrome or Edge.',
     description: 'HTML <meta description> for the pair-receiver tool page',
   });
 

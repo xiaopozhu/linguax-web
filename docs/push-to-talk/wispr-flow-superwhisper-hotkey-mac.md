@@ -1,8 +1,8 @@
 ---
-title: Wispr Flow & superwhisper Mouse Hotkeys on Mac
+title: Wispr Flow & superwhisper Mouse Push-to-Talk
 sidebar_label: Wispr Flow & superwhisper
 image: /img/linguax-push-to-voice-fn-mapping.png
-description: "Trigger Wispr Flow, superwhisper, or MacWhisper from a mouse side button on macOS using LinguaX Modifier Hold (Fn or Left/Right modifiers) or Keyboard Shortcut."
+description: "Hold a mouse side button for push-to-talk in Wispr Flow, superwhisper, or MacWhisper on Mac — map Fn, Globe, or any hotkey without touching the keyboard."
 keywords:
   - push to talk hotkey mac
   - wispr flow hotkey mac

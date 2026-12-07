@@ -1,6 +1,7 @@
 ---
-title: "Map Mouse Side Buttons on Mac"
-description: "Remap side buttons, thumb button, and wheel tilt on any USB or Bluetooth mouse on macOS — Back/Forward, Spaces, shortcuts, and per-app overrides."
+title: "Map Mouse Side Buttons on Mac (No Logi Options+)"
+sidebar_label: Map mouse side buttons
+description: "Remap side buttons, thumb button, and wheel tilt on any USB or Bluetooth mouse on Mac — Back/Forward, Spaces, shortcuts, and per-app rules. No driver."
 image: /img/linguax-mouse-settings.png
 keywords:
   - map mouse side buttons macos

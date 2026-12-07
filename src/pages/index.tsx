@@ -30,7 +30,7 @@ export default function Home(): ReactNode {
   });
   const pageDescription = translate({
     id: 'landing.home.meta.description',
-    message: 'LinguaX gives third-party mice a pro macOS feel — smooth scrolling, gesture and side-button mapping, push-to-talk voice typing, and automatic input-source switching.',
+    message: 'Smooth scrolling, side-button mapping, push-to-talk, and auto input switching for any mouse on macOS — no Logi Options+. 30-day free trial, $9.9 lifetime.',
     description: 'Home page description'
   });
   const { betaReleaseInfo } = useDownload();

@@ -1,5 +1,5 @@
 ---
-title: "Logi Options+ Alternative for Mac"
+title: "Logi Options+ Alternative for Mac (No Account)"
 sidebar_label: Logi Options+ alternative
 description: "A lightweight native Mac alternative to Logi Options+ — ~10 MB, no account, with smooth scrolling, button mapping, and Logitech HID++ DPI control."
 image: /img/linguax-mouse.png

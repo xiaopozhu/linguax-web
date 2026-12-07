@@ -1,6 +1,6 @@
 ---
 id: logitech-g-pro-x-superlight-2
-title: "G Pro X Superlight 2 on Mac: Setup & Buttons"
+title: "G Pro X Superlight 2 on Mac Without G HUB"
 description: "Use G Pro X Superlight 2 on Mac without G HUB — get smooth scrolling, Pointer Speed, click-based side-button mapping, and per-app overrides in LinguaX."
 sidebar_label: G Pro X Superlight 2
 keywords:

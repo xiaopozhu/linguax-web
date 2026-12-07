@@ -1,6 +1,6 @@
 ---
 slug: how-to-fix-choppy-mouse-scrolling-mac
-title: "Fix Choppy Mouse Scrolling on Mac (2026)"
+title: "Fix Choppy Mouse Scrolling on Mac (2026 Guide)"
 authors: [deepzz0]
 tags: [macos, mouse, guide, productivity]
 keywords:
@@ -10,7 +10,7 @@ keywords:
   - mac mouse scroll line by line
   - smooth scrolling logitech mouse mac
   - mos vs linearmouse scrolling
-description: "A practical method to fix jittery mouse scrolling on macOS with smooth scrolling setup, tuning order, and conflict isolation."
+description: "Why third-party mouse scrolling feels choppy on Mac — diagnose jitter with a free scroll test, isolate tool conflicts, and set up smooth scrolling fast."
 ---
 
 If your mouse feels choppy on macOS, the problem is rarely your hardware and almost never a setting you forgot to flip in System Settings. It is how macOS treats a third-party scroll wheel in the first place.

@@ -821,7 +821,7 @@
     "description": "Home page title"
   },
   "landing.home.meta.description": {
-    "message": "LinguaX gives third-party mice a pro macOS feel — smooth scrolling, gesture and side-button mapping, and push-to-talk voice typing — plus automatic input-source switching. Free trial, $9.9 lifetime.",
+    "message": "Smooth scrolling, side-button mapping, push-to-talk, and auto input switching for any mouse on macOS — no Logi Options+. 30-day free trial, $9.9 lifetime.",
     "description": "Home page description"
   },
   "landing.home.cta.download.loading": {
@@ -2185,7 +2185,7 @@
     "description": "HTML <title> for the pair-receiver tool page"
   },
   "pairTool.meta.description": {
-    "message": "Pair, list, and unpair devices on a Logitech Bolt, Unifying, or Lightspeed receiver — right in Chrome or Edge, no Logitech software required.",
+    "message": "Free browser Logitech pairing tool & Logi Web Connect alternative — pair, list, or unpair Bolt, Unifying, and Lightspeed receivers in Chrome or Edge.",
     "description": "HTML <meta description> for the pair-receiver tool page"
   },
   "pairTool.faq.support.q": {
@@ -3119,7 +3119,7 @@
     "message": "Slots are named positions rather than raw button numbers, so the same mapping recipe works across mice in a family. Magic Mouse 2 is recognised but exposes no mappable buttons; macOS drives its touch surface natively."
   },
   "compatTool.meta.title": {
-    "message": "Mac Mouse Compatibility by Model",
+    "message": "Mac Mouse Compatibility: Logitech, Razer & More",
     "description": "HTML <title> for the mouse compatibility database page"
   },
   "compatTool.meta.description": {

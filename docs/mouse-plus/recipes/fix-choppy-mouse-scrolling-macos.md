@@ -1,5 +1,5 @@
 ---
-title: Fix Choppy Mouse Scrolling on Mac
+title: Smooth Mouse Scrolling Setup & Tuning on Mac
 sidebar_label: Fix choppy scrolling
 description: "Fix stepped, jittery third-party mouse scrolling on macOS with LinguaX — tune Min Step, Speed Gain, and Duration, plus per-app toggles and modifier pause."
 image: /img/linguax-smooth-scroll.jpg

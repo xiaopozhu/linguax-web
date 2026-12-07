@@ -23,7 +23,7 @@ export default function MouseCompatibilityPage() {
 
   const pageTitle = translate({
     id: 'compatTool.meta.title',
-    message: 'Mac Mouse Compatibility by Model',
+    message: 'Mac Mouse Compatibility: Logitech, Razer & More',
     description: 'HTML <title> for the mouse compatibility database page',
   });
   const pageDescription = translate(
