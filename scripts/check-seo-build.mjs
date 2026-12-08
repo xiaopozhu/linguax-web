@@ -93,12 +93,18 @@ for (const [url, page] of pages) {
 }
 
 const robots = await readFile(path.join(build, 'robots.txt'), 'utf8');
+const sitemapIndexUrl = new URL('sitemap-index.xml', facts.urls.home).href;
+if (!robots.includes(`Sitemap: ${sitemapIndexUrl}`)) errors.push(`robots.txt: missing ${sitemapIndexUrl}`);
+const sitemapIndex = await readFile(path.join(build, 'sitemap-index.xml'), 'utf8');
 let sitemapEntries = 0;
 const sitemapUrls = new Set();
 for (const locale of Object.values(facts.locales)) {
   const prefix = locale.path ? `${locale.path}/` : '';
   const sitemapUrl = new URL(`${prefix}sitemap.xml`, facts.urls.home).href;
   if (!robots.includes(`Sitemap: ${sitemapUrl}`)) errors.push(`robots.txt: missing ${sitemapUrl}`);
+  if (!sitemapIndex.includes(`<loc>${sitemapUrl}</loc>`)) {
+    errors.push(`sitemap-index.xml: missing ${sitemapUrl}`);
+  }
   const sitemap = await readFile(path.join(build, prefix, 'sitemap.xml'), 'utf8');
   for (const [, value] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const url = decode(value);

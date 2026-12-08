@@ -3554,146 +3554,146 @@
     "description": "Release archive Download .zip link"
   },
   "statusTool.widget.scanError": {
-    "message": "Could not read device status: {reason}",
+    "message": "Tidak dapat membaca status perangkat: {reason}",
     "description": "Error when reading HID++ 2.0 device status fails"
   },
   "statusTool.widget.connectError": {
-    "message": "Could not open the Logitech USB device. Close Logi Options+ or G HUB and try again.",
+    "message": "Tidak dapat membuka perangkat USB Logitech. Tutup Logi Options+ atau G HUB lalu coba lagi.",
     "description": "Error when opening WebHID device for status reading fails"
   },
   "statusTool.widget.writeError": {
-    "message": "Could not update setting: {reason}",
+    "message": "Tidak dapat memperbarui pengaturan: {reason}",
     "description": "Error when writing DPI or wheel mode fails"
   },
   "statusTool.widget.switchBtn": {
-    "message": "Switch USB receiver / mouse",
+    "message": "Ganti receiver USB / mouse",
     "description": "Switch Logitech USB device button"
   },
   "statusTool.widget.connectBtn": {
-    "message": "Connect Logitech receiver or USB mouse",
+    "message": "Hubungkan receiver Logitech atau mouse USB",
     "description": "Connect Logitech USB device button"
   },
   "statusTool.widget.refreshBtn": {
-    "message": "Refresh",
+    "message": "Segarkan",
     "description": "Refresh device readings button"
   },
   "statusTool.widget.idleHint": {
-    "message": "Works with Logi Bolt, Unifying, Lightspeed receivers, and wired USB Logitech mice. Move or click your wireless mouse first so it wakes from sleep.",
+    "message": "Berfungsi dengan receiver Logi Bolt, Unifying, Lightspeed, serta mouse USB kabel Logitech. Gerakkan atau klik mouse nirkabel Anda terlebih dahulu agar bangun dari mode tidur.",
     "description": "Hint before connecting a Logitech device"
   },
   "statusTool.widget.scanning": {
-    "message": "Reading battery, DPI, and SmartShift status…",
+    "message": "Membaca status baterai, DPI, dan SmartShift…",
     "description": "Scanning status text"
   },
   "statusTool.widget.noOnline": {
-    "message": "No awake HID++ 2.0 device responded. Move or click your mouse to wake it, then click Refresh.",
+    "message": "Tidak ada perangkat HID++ 2.0 aktif yang merespons. Gerakkan atau klik mouse Anda untuk membangunkannya, lalu klik Segarkan.",
     "description": "Shown when receiver has no awake HID++ 2.0 devices"
   },
   "statusTool.widget.directUsb": {
-    "message": "Wired USB"
+    "message": "USB Kabel"
   },
   "statusTool.widget.slotTag": {
-    "message": "Receiver slot {n}"
+    "message": "Slot receiver {n}"
   },
   "statusTool.widget.batteryLabel": {
-    "message": "Battery",
+    "message": "Baterai",
     "description": "Battery card label"
   },
   "statusTool.widget.charging": {
-    "message": "Charging",
+    "message": "Mengisi daya",
     "description": "Battery charging status"
   },
   "statusTool.widget.discharging": {
-    "message": "Wireless",
+    "message": "Nirkabel",
     "description": "Battery on wireless power"
   },
   "statusTool.widget.notSupported": {
-    "message": "Not reported",
+    "message": "Tidak dilaporkan",
     "description": "Feature not supported"
   },
   "statusTool.widget.dpiLabel": {
-    "message": "Hardware DPI",
+    "message": "DPI Perangkat Keras",
     "description": "Hardware DPI card label"
   },
   "statusTool.widget.applyDpi": {
-    "message": "Apply",
+    "message": "Terapkan",
     "description": "Apply DPI button"
   },
   "statusTool.widget.wheelLabel": {
-    "message": "Scroll Wheel Mode",
+    "message": "Mode Roda Gulir",
     "description": "SmartShift wheel mode card label"
   },
   "statusTool.widget.modeFreeSpin": {
-    "message": "Free-Spin",
+    "message": "Putar Bebas",
     "description": "Free-spin wheel mode"
   },
   "statusTool.widget.modeRatchet": {
-    "message": "Ratchet",
+    "message": "Bertakik",
     "description": "Ratchet wheel mode"
   },
   "statusTool.widget.persistNote": {
-    "message": "Browser DPI changes reset on some mice after sleep or reconnect. Install {app} (~10 MB native macOS) to keep hardware DPI, battery readout, SmartShift toggling, and side-button mapping synced automatically.",
+    "message": "Perubahan DPI di browser pada beberapa mouse akan kembali ke setelan awal setelah mode tidur atau sambung ulang. Pasang {app} (~10 MB natif macOS) untuk menjaga sinkronisasi otomatis DPI perangkat keras, indikator baterai, mode SmartShift, dan pemetaan tombol samping.",
     "description": "Note explaining why desktop app keeps DPI synced after sleep"
   },
   "statusTool.fallback.desc": {
-    "message": "Checking battery and hardware DPI in-browser requires WebHID (desktop Chrome or Edge). On macOS, LinguaX reads battery, adjusts DPI, and toggles SmartShift natively without Logi Options+.",
+    "message": "Memeriksa baterai dan DPI perangkat keras di browser memerlukan WebHID (Chrome atau Edge desktop). Di macOS, LinguaX membaca baterai, mengatur DPI, dan mengganti SmartShift secara natif tanpa Logi Options+.",
     "description": "Fallback notice for Safari/Firefox users"
   },
   "statusTool.fallback.download": {
-    "message": "Download LinguaX for macOS",
+    "message": "Unduh LinguaX untuk macOS",
     "description": "Fallback download button"
   },
   "kbdTool.conflict.ctrlSpace": {
-    "message": "⌃ Space is reserved by macOS for switching input sources (and often clashes with Spotlight or IDE autocomplete). Use LinguaX App Rules or direct Input Source shortcuts instead."
+    "message": "⌃ Space dicadangkan oleh macOS untuk mengganti sumber input (dan sering bentrok dengan Spotlight atau pelengkapan otomatis IDE). Gunakan Aturan Aplikasi LinguaX atau pintasan Sumber Input langsung sebagai gantinya."
   },
   "kbdTool.conflict.cmdSpace": {
-    "message": "⌘ Space opens Spotlight Search by default on macOS (often reassigned to Raycast/Alfred)."
+    "message": "⌘ Space secara bawaan membuka Pencarian Spotlight di macOS (sering dialihkan ke Raycast/Alfred)."
   },
   "kbdTool.conflict.missionControl": {
-    "message": "⌃ + Arrow keys are bound by macOS Mission Control and Spaces switching. You can also trigger them from mouse side buttons in LinguaX."
+    "message": "⌃ + tombol panah terikat ke Mission Control dan perpindahan Spaces macOS. Anda juga bisa memicunya dari tombol samping mouse di LinguaX."
   },
   "kbdTool.conflict.screenshot": {
-    "message": "⇧ ⌘ 3 / 4 / 5 are built-in macOS screenshot shortcuts."
+    "message": "⇧ ⌘ 3 / 4 / 5 adalah pintasan tangkapan layar bawaan macOS."
   },
   "kbdTool.conflict.rightOption": {
-    "message": "Right Option (⌥ R) is a popular Push-to-Talk hold key (Wispr Flow, superwhisper). LinguaX Modifier Hold lets you trigger Right Option or Fn from a mouse side button."
+    "message": "Option Kanan (⌥ R) adalah tombol tahan Push-to-Talk yang populer (Wispr Flow, superwhisper). Modifier Hold di LinguaX memungkinkan Anda memicu Option Kanan atau Fn dari tombol samping mouse."
   },
   "kbdTool.widget.pressAny": {
-    "message": "Press any key on your keyboard…"
+    "message": "Tekan tombol apa saja di keyboard Anda…"
   },
   "kbdTool.widget.reset": {
     "message": "Reset",
     "description": "Reset keyboard tester"
   },
   "kbdTool.widget.defaultNote": {
-    "message": "Note: macOS intercepts the hardware Fn (Globe) key before browsers see it, while Left/Right ⌘ ⌥ ⌃ ⇧ report distinctly above. Want hands-free Fn or Right Option hold on a mouse button? See the {ptt}.",
+    "message": "Catatan: macOS mencegat tombol fisik Fn (Globe) sebelum terlihat oleh browser, sedangkan ⌘ ⌥ ⌃ ⇧ Kiri/Kanan dilaporkan terpisah di atas. Ingin menahan Fn atau Option Kanan lewat tombol mouse? Lihat {ptt}.",
     "description": "Default explanation about macOS Fn key and modifier hold"
   },
   "kbdTool.widget.pttLink": {
-    "message": "Push-to-Talk voice typing guide",
+    "message": "panduan dikte suara Push-to-Talk",
     "description": "Push-to-Talk guide link"
   },
   "buttonTool.btn.left": {
-    "message": "Left (L)"
+    "message": "Kiri (L)"
   },
   "buttonTool.btn.right": {
-    "message": "Right (R)"
+    "message": "Kanan (R)"
   },
   "buttonTool.btn.middle": {
-    "message": "Middle (M)"
+    "message": "Tengah (M)"
   },
   "buttonTool.btn.side1": {
-    "message": "Side 1 / Back (S1)"
+    "message": "Samping 1 / Kembali (S1)"
   },
   "buttonTool.btn.side2": {
-    "message": "Side 2 / Forward (S2)"
+    "message": "Samping 2 / Maju (S2)"
   },
   "buttonTool.widget.padHint": {
-    "message": "Click left, right, middle, or side buttons — or scroll here",
+    "message": "Klik tombol kiri, kanan, tengah, atau samping — atau gulir di sini",
     "description": "Instruction inside the mouse button test pad"
   },
   "buttonTool.widget.threshold": {
-    "message": "Double-click bounce threshold:",
+    "message": "Ambang pantulan double-click:",
     "description": "Label for double-click bounce threshold selector"
   },
   "buttonTool.widget.reset": {
@@ -3701,15 +3701,15 @@
     "description": "Reset button test counters"
   },
   "buttonTool.widget.col.button": {
-    "message": "Button",
+    "message": "Tombol",
     "description": "Table column: button name"
   },
   "buttonTool.widget.col.clicks": {
-    "message": "Clicks",
+    "message": "Klik",
     "description": "Table column: click count"
   },
   "buttonTool.widget.col.minGap": {
-    "message": "Min gap",
+    "message": "Jeda min.",
     "description": "Table column: shortest click gap"
   },
   "buttonTool.widget.col.status": {
@@ -3717,7 +3717,7 @@
     "description": "Table column: health status"
   },
   "buttonTool.widget.status.chatter": {
-    "message": "{n} bounce",
+    "message": "{n} pantulan",
     "description": "Badge when switch double-click chatter is detected"
   },
   "buttonTool.widget.status.ok": {
@@ -3725,27 +3725,27 @@
     "description": "Badge when button works cleanly"
   },
   "buttonTool.widget.insight.chatter": {
-    "message": "Unintended clicks under {ms} ms usually mean a worn microswitch. Try clicking slowly 20 times to confirm.",
+    "message": "Klik tak disengaja di bawah {ms} ms biasanya menandakan microswitch yang aus. Coba klik perlahan 20 kali untuk memastikan.",
     "description": "Insight shown when unintended rapid double-clicks are detected"
   },
   "buttonTool.widget.insight.sideOk": {
-    "message": "Your side buttons register cleanly. macOS ignores them in Finder and most apps — map S1/S2 to Mission Control, Spaces, or Push-to-Talk with {link}.",
+    "message": "Tombol samping Anda terbaca dengan bersih. macOS mengabaikannya di Finder dan sebagian besar aplikasi — petakan S1/S2 ke Mission Control, Spaces, atau Push-to-Talk dengan {link}.",
     "description": "Insight shown once S1/S2 side buttons register"
   },
   "buttonTool.widget.insight.default": {
-    "message": "Tip: test your thumb side buttons (S1/S2) and horizontal scroll inside the pad — browser back/forward navigation is blocked while your cursor is inside.",
+    "message": "Tips: uji tombol samping ibu jari (S1/S2) dan gulir horizontal di dalam area uji — navigasi Kembali/Maju browser dinonaktifkan selama kursor berada di dalam.",
     "description": "Default guidance under button table"
   },
   "pollingTool.widget.live": {
-    "message": "Live Hz",
+    "message": "Hz Langsung",
     "description": "Live polling rate label"
   },
   "pollingTool.widget.avg": {
-    "message": "Average",
+    "message": "Rata-rata",
     "description": "Average polling rate label"
   },
   "pollingTool.widget.peak": {
-    "message": "Peak",
+    "message": "Puncak",
     "description": "Peak polling rate label"
   },
   "pollingTool.widget.interval": {
@@ -3753,15 +3753,15 @@
     "description": "Report interval in ms"
   },
   "pollingTool.widget.prompt": {
-    "message": "Move your mouse in steady circles here for 2–3 seconds",
+    "message": "Gerakkan mouse membentuk lingkaran stabil di sini selama 2–3 detik",
     "description": "Prompt inside polling rate pad"
   },
   "pollingTool.widget.saveA": {
-    "message": "Save as Run A (Bluetooth)",
+    "message": "Simpan sebagai Uji A (Bluetooth)",
     "description": "Save baseline A (e.g. Bluetooth)"
   },
   "pollingTool.widget.saveB": {
-    "message": "Save as Run B (USB / Receiver)",
+    "message": "Simpan sebagai Uji B (USB / Receiver)",
     "description": "Save comparison B (e.g. USB receiver)"
   },
   "pollingTool.widget.reset": {
@@ -3769,27 +3769,27 @@
     "description": "Reset polling rate tester"
   },
   "pollingTool.widget.runA": {
-    "message": "Run A (Bluetooth)",
+    "message": "Uji A (Bluetooth)",
     "description": "Run A label"
   },
   "pollingTool.widget.runB": {
-    "message": "Run B (USB / Receiver)",
+    "message": "Uji B (USB / Receiver)",
     "description": "Run B label"
   },
   "pollingTool.widget.verdict.low": {
-    "message": "Around {hz} Hz — typical for Bluetooth on macOS (often capped at 90–133 Hz, which looks choppy on 120 Hz ProMotion displays). Switching to a {pair} or wired USB usually raises this noticeably.",
+    "message": "Sekitar {hz} Hz — umum terjadi pada Bluetooth di macOS (sering dibatasi di 90–133 Hz, sehingga terlihat patah-patah di layar ProMotion 120 Hz). Beralih ke {pair} atau USB kabel biasanya meningkatkannya secara signifikan.",
     "description": "Verdict when polling rate is <= 145 Hz (typical Bluetooth on macOS)"
   },
   "pollingTool.widget.verdict.pairLink": {
-    "message": "Logitech USB receiver",
+    "message": "receiver USB Logitech",
     "description": "Link to Logitech receiver pairing tool"
   },
   "pollingTool.widget.verdict.high": {
-    "message": "Averaging {hz} Hz — your pointer reports smoothly. If wheel scrolling still jumps in steps or pointer speed feels off, tune Smooth Scroll and per-device Pointer Speed with {app}.",
+    "message": "Rata-rata {hz} Hz — penunjuk Anda melapor dengan mulus. Jika gulir roda masih melompat per langkah atau kecepatan penunjuk terasa kurang pas, atur Smooth Scroll dan Kecepatan Penunjuk per perangkat dengan {app}.",
     "description": "Verdict when polling rate is > 145 Hz"
   },
   "pollingTool.widget.verdict.idle": {
-    "message": "Uses coalesced pointer events to measure how often macOS receives mouse updates. Compare Bluetooth vs USB receiver by saving Run A and Run B.",
+    "message": "Menggunakan peristiwa penunjuk tergabung (coalesced) untuk mengukur seberapa sering macOS menerima pembaruan mouse. Bandingkan Bluetooth vs receiver USB dengan menyimpan Uji A dan Uji B.",
     "description": "Default explanation below polling rate pad"
   },
   "toolsHub.meta.title": {
@@ -3801,7 +3801,7 @@
     "description": "HTML <meta description> for the /tools hub page"
   },
   "toolsHub.badge.anyBrowser": {
-    "message": "Any browser"
+    "message": "Semua browser"
   },
   "toolsHub.badge.webHid": {
     "message": "Chrome / Edge · WebHID"
@@ -3814,55 +3814,55 @@
     "description": "Link label: Compatibility Database"
   },
   "toolsHub.card.compat.desc": {
-    "message": "Look up supported macOS mouse models, extra button slots, and HID++ capabilities."
+    "message": "Cari model mouse macOS yang didukung, slot tombol ekstra, dan kemampuan HID++."
   },
   "tools.nav.buttonTest": {
     "message": "Tes Tombol Mouse",
     "description": "Link label: Mouse Button Test"
   },
   "toolsHub.card.button.desc": {
-    "message": "Test left, right, middle, S1/S2 side buttons, horizontal scroll, and double-click switch chatter."
+    "message": "Uji tombol kiri, kanan, tengah, tombol samping S1/S2, gulir horizontal, dan pantulan double-click."
   },
   "tools.nav.scrollTest": {
     "message": "Tes Gulir",
     "description": "Link label: Scroll Test"
   },
   "toolsHub.card.scroll.desc": {
-    "message": "Compare trackpad inertia against mouse wheel steps side by side on one scale."
+    "message": "Bandingkan inersia trackpad dengan langkah roda mouse berdampingan pada satu skala."
   },
   "tools.nav.pollingTest": {
     "message": "Tes Polling Rate",
     "description": "Link label: Polling Rate Test"
   },
   "toolsHub.card.polling.desc": {
-    "message": "Measure real-time Hz and compare macOS Bluetooth against USB receiver smoothness."
+    "message": "Ukur Hz secara real-time dan bandingkan kelancaran Bluetooth macOS dengan receiver USB."
   },
   "toolsHub.group.webhid": {
-    "message": "Logitech USB Receiver Tools (WebHID)"
+    "message": "Alat Receiver USB Logitech (WebHID)"
   },
   "tools.nav.logitechPairing": {
     "message": "Pairing Logitech",
     "description": "Link label: Logitech Pairing"
   },
   "toolsHub.card.pair.desc": {
-    "message": "Pair, list, and unpair Bolt, Unifying, and Lightspeed receivers in Chrome or Edge without Options+."
+    "message": "Pasangkan, lihat daftar, dan lepas pasangan receiver Bolt, Unifying, serta Lightspeed di Chrome atau Edge tanpa Options+."
   },
   "tools.nav.logitechStatus": {
     "message": "Baterai & DPI Logitech",
     "description": "Link label: Logitech Battery & DPI"
   },
   "toolsHub.card.status.desc": {
-    "message": "Read live battery %, adjust hardware DPI, and toggle SmartShift wheel mode directly over WebHID."
+    "message": "Baca persentase baterai langsung, ubah DPI perangkat keras, dan ganti mode roda SmartShift langsung lewat WebHID."
   },
   "tools.nav.kbdTest": {
     "message": "Tes Keyboard Mac",
     "description": "Link label: Mac Keyboard Test"
   },
   "toolsHub.card.kbd.desc": {
-    "message": "Test Left/Right ⌘ ⌥ ⌃ ⇧ modifiers and detect common macOS shortcut conflicts."
+    "message": "Uji tombol modifier ⌘ ⌥ ⌃ ⇧ Kiri/Kanan dan deteksi konflik pintasan macOS yang umum."
   },
   "toolsHub.hero.chip": {
-    "message": "Free Web Tools · Zero Install · Runs Locally",
+    "message": "Alat Web Gratis · Tanpa Instalasi · Berjalan Lokal",
     "description": "Chip on /tools hub page"
   },
   "toolsHub.hero.title": {
@@ -3870,23 +3870,23 @@
     "description": "H1 on /tools hub page"
   },
   "toolsHub.hero.subhead": {
-    "message": "Diagnose hardware, check compatibility, and manage Logitech USB receivers locally in your browser — no account or installer required.",
+    "message": "Diagnosis perangkat keras, cek kompatibilitas, dan kelola receiver USB Logitech secara lokal di browser Anda — tanpa akun atau pemasang.",
     "description": "Subtitle on /tools hub page"
   },
   "toolsHub.card.open": {
-    "message": "Open tool →",
+    "message": "Buka alat →",
     "description": "CTA link text on tool hub cards"
   },
   "toolsHub.cta.headline": {
-    "message": "Ready for the native macOS experience?",
+    "message": "Siap untuk pengalaman macOS natif?",
     "description": "Bottom CTA headline on /tools hub"
   },
   "toolsHub.cta.sub": {
-    "message": "Smooth scrolling, side-button & gesture mapping, hardware DPI, auto input switching, and Push-to-Talk — LinguaX (~10 MB, 30-day free trial).",
+    "message": "Pengguliran mulus, pemetaan tombol samping & gestur, DPI perangkat keras, ganti input otomatis, dan Push-to-Talk — LinguaX (~10 MB, uji coba gratis 30 hari).",
     "description": "Bottom CTA subtitle on /tools hub"
   },
   "toolsHub.cta.download": {
-    "message": "Download LinguaX",
+    "message": "Unduh LinguaX",
     "description": "Download CTA button on /tools hub"
   },
   "tools.related.label": {
@@ -3924,25 +3924,25 @@
     "message": "Tidak. Semua perintah HID++ 2.0 berjalan lokal melalui WebHID antara Chrome/Edge dan receiver USB Anda."
   },
   "statusTool.steps.1.title": {
-    "message": "Wake your mouse & connect"
+    "message": "Bangunkan mouse & hubungkan"
   },
   "statusTool.steps.1.body": {
-    "message": "Move your wireless mouse so it is awake, then click Connect and select your Logitech USB receiver or wired mouse."
+    "message": "Gerakkan mouse nirkabel Anda agar aktif, lalu klik Hubungkan dan pilih receiver USB Logitech atau mouse kabel Anda."
   },
   "statusTool.steps.2.title": {
-    "message": "Read live battery & DPI"
+    "message": "Baca baterai & DPI langsung"
   },
   "statusTool.steps.2.body": {
-    "message": "The tool queries HID++ 2.0 battery percentage, current hardware DPI range, and SmartShift scroll wheel mode."
+    "message": "Alat ini membaca persentase baterai HID++ 2.0, rentang DPI perangkat keras saat ini, dan mode roda gulir SmartShift."
   },
   "statusTool.steps.3.title": {
-    "message": "Adjust DPI or switch wheel mode"
+    "message": "Atur DPI atau ganti mode roda"
   },
   "statusTool.steps.3.body": {
-    "message": "Drag the DPI slider and click Apply, or switch between Ratchet and Free-Spin instantly without Logi Options+."
+    "message": "Geser pengatur DPI dan klik Terapkan, atau beralih seketika antara mode Bertakik dan Putar Bebas tanpa Logi Options+."
   },
   "statusTool.hero.chip": {
-    "message": "Web tool · Chrome & Edge · WebHID HID++ 2.0",
+    "message": "Alat web · Chrome & Edge · WebHID HID++ 2.0",
     "description": "Hero chip for Logitech status tool"
   },
   "statusTool.hero.title": {
@@ -3950,27 +3950,27 @@
     "description": "Hero H1 for Logitech status tool"
   },
   "statusTool.hero.subhead": {
-    "message": "Read live battery %, tune hardware DPI, and toggle SmartShift scroll mode — no Logi Options+, G HUB, or account.",
+    "message": "Baca % baterai langsung, atur DPI perangkat keras, dan ganti mode gulir SmartShift — tanpa Logi Options+, G HUB, atau akun.",
     "description": "Hero subtitle for Logitech status tool"
   },
   "statusTool.hero.trust.usb": {
-    "message": "🔒 Runs locally over USB (WebHID)",
+    "message": "🔒 Berjalan lokal lewat USB (WebHID)",
     "description": "Trust line: WebHID local"
   },
   "statusTool.hero.trust.noBloat": {
-    "message": "🪶 No Logi Options+ or G HUB",
+    "message": "🪶 Tanpa Logi Options+ atau G HUB",
     "description": "Trust line: no Options+"
   },
   "statusTool.hero.trust.hidpp": {
-    "message": "⚙️ Direct HID++ 2.0 readout",
+    "message": "⚙️ Pembacaan langsung HID++ 2.0",
     "description": "Trust line: HID++ 2.0"
   },
   "statusTool.steps.label": {
-    "message": "How it works",
+    "message": "Cara kerja",
     "description": "Steps label"
   },
   "statusTool.steps.title": {
-    "message": "Inspect and tune hardware in three clicks",
+    "message": "Periksa dan atur perangkat keras dalam tiga klik",
     "description": "Steps heading"
   },
   "statusTool.faq.title": {
@@ -3978,19 +3978,19 @@
     "description": "FAQ heading"
   },
   "statusTool.cta.headline": {
-    "message": "Keep DPI, battery readout, and button mapping synced natively on macOS.",
+    "message": "Jaga sinkronisasi DPI, indikator baterai, dan pemetaan tombol secara natif di macOS.",
     "description": "Bottom CTA headline"
   },
   "statusTool.cta.sub": {
-    "message": "LinguaX replaces heavy vendor suites with a ~10 MB native macOS app — 30-day free trial, one-time $9.9.",
+    "message": "LinguaX menggantikan software bawaan yang berat dengan aplikasi macOS natif (~10 MB) — uji coba gratis 30 hari, sekali bayar $9,9.",
     "description": "Bottom CTA subtitle"
   },
   "statusTool.cta.download": {
-    "message": "Download LinguaX",
+    "message": "Unduh LinguaX",
     "description": "Bottom CTA download button"
   },
   "statusTool.cta.pair": {
-    "message": "Pair Logitech receiver",
+    "message": "Pasangkan receiver Logitech",
     "description": "Bottom CTA pair receiver link"
   },
   "kbdTool.meta.title": {
@@ -4020,25 +4020,25 @@
     "message": "macOS memakai Control + Space untuk ganti input source secara bawaan. Dengan aturan otomatis LinguaX, Terminal dan editor otomatis memakai bahasa Inggris sehingga Control + Space bebas dipakai."
   },
   "kbdTool.steps.1.title": {
-    "message": "Press keys on your Mac keyboard"
+    "message": "Tekan tombol pada keyboard Mac Anda"
   },
   "kbdTool.steps.1.body": {
-    "message": "Every key turns green once registered so you can spot dead switches or stuck modifiers immediately."
+    "message": "Setiap tombol langsung menyala setelah terbaca sehingga Anda dapat langsung menemukan switch mati atau tombol modifier yang macet."
   },
   "kbdTool.steps.2.title": {
-    "message": "Check Left vs Right modifiers"
+    "message": "Periksa modifier Kiri vs Kanan"
   },
   "kbdTool.steps.2.body": {
-    "message": "Verify MetaLeft/MetaRight (⌘) and AltLeft/AltRight (⌥) when setting up custom shortcuts or Push-to-Talk."
+    "message": "Verifikasi MetaLeft/MetaRight (⌘) dan AltLeft/AltRight (⌥) saat menyiapkan pintasan khusus atau Push-to-Talk."
   },
   "kbdTool.steps.3.title": {
-    "message": "Spot macOS shortcut clashes"
+    "message": "Temukan bentrokan pintasan macOS"
   },
   "kbdTool.steps.3.body": {
-    "message": "Try combinations like ⌃ Space or ⌃ Arrows to see which system shortcuts macOS reserves."
+    "message": "Coba kombinasi seperti ⌃ Space atau ⌃ Panah untuk melihat pintasan sistem apa saja yang dicadangkan macOS."
   },
   "kbdTool.hero.chip": {
-    "message": "Web tool · Mac layout · Shortcut conflict check",
+    "message": "Alat web · Tata letak Mac · Cek konflik pintasan",
     "description": "Hero chip for Mac keyboard tester"
   },
   "kbdTool.hero.title": {
@@ -4046,27 +4046,27 @@
     "description": "Hero H1 for Mac keyboard tester"
   },
   "kbdTool.hero.subhead": {
-    "message": "Verify every key, distinguish Left/Right ⌘ ⌥ ⌃ ⇧ modifiers, and detect macOS system shortcut conflicts locally in your browser.",
+    "message": "Verifikasi setiap tombol, bedakan modifier ⌘ ⌥ ⌃ ⇧ Kiri/Kanan, dan deteksi konflik pintasan sistem macOS secara lokal di browser Anda.",
     "description": "Hero subtitle for Mac keyboard tester"
   },
   "kbdTool.hero.trust.layout": {
-    "message": "⌨️ Mac modifier layout",
+    "message": "⌨️ Tata letak modifier Mac",
     "description": "Trust line: Mac layout"
   },
   "kbdTool.hero.trust.local": {
-    "message": "🔒 No keystrokes leave your browser",
+    "message": "🔒 Tidak ada ketikan yang keluar dari browser Anda",
     "description": "Trust line: local"
   },
   "kbdTool.hero.trust.free": {
-    "message": "🌐 Works in Safari, Chrome & Firefox",
+    "message": "🌐 Berjalan di Safari, Chrome & Firefox",
     "description": "Trust line: any browser"
   },
   "kbdTool.steps.label": {
-    "message": "How to use",
+    "message": "Cara menggunakan",
     "description": "Steps label"
   },
   "kbdTool.steps.title": {
-    "message": "Check keys and plan cleaner shortcuts",
+    "message": "Periksa tombol dan rancang pintasan yang lebih rapi",
     "description": "Steps heading"
   },
   "kbdTool.faq.title": {
@@ -4074,19 +4074,19 @@
     "description": "FAQ heading"
   },
   "kbdTool.cta.headline": {
-    "message": "Turn keys and mouse buttons into one cohesive macOS workflow.",
+    "message": "Satukan tombol keyboard dan mouse menjadi satu alur kerja macOS yang selaras.",
     "description": "Bottom CTA headline"
   },
   "kbdTool.cta.sub": {
-    "message": "Global shortcuts, direct input-source hotkeys, Apple Shortcuts automation, and Push-to-Talk — LinguaX, 30-day free trial.",
+    "message": "Pintasan global, hotkey sumber input langsung, otomasi Apple Shortcuts, dan Push-to-Talk — LinguaX, uji coba gratis 30 hari.",
     "description": "Bottom CTA subtitle"
   },
   "kbdTool.cta.download": {
-    "message": "Download LinguaX",
+    "message": "Unduh LinguaX",
     "description": "Bottom CTA download button"
   },
   "kbdTool.cta.guide": {
-    "message": "Keyboard & automation docs",
+    "message": "Dokumen keyboard & otomasi",
     "description": "Bottom CTA guide link"
   },
   "buttonTool.meta.title": {
@@ -4122,25 +4122,25 @@
     "message": "Ya. Menggunakan event mouse dan scroll standar tanpa WebHID atau instalasi, sepenuhnya lokal di perangkat Anda."
   },
   "buttonTool.steps.1.title": {
-    "message": "Click inside the test pad"
+    "message": "Klik di dalam area uji"
   },
   "buttonTool.steps.1.body": {
-    "message": "Press left, right, middle, and thumb side buttons (S1/S2). Browser Back/Forward navigation is paused inside the pad."
+    "message": "Tekan tombol kiri, kanan, tengah, dan tombol samping ibu jari (S1/S2). Navigasi Kembali/Maju browser dijeda di dalam area uji."
   },
   "buttonTool.steps.2.title": {
-    "message": "Check for double-click bounce"
+    "message": "Periksa pantulan double-click"
   },
   "buttonTool.steps.2.body": {
-    "message": "Click slowly 15–20 times. Any gap under 80 ms is flagged as microswitch chatter."
+    "message": "Klik perlahan 15–20 kali. Setiap jeda di bawah 80 ms ditandai sebagai chatter microswitch."
   },
   "buttonTool.steps.3.title": {
-    "message": "Map working buttons on macOS"
+    "message": "Petakan tombol yang berfungsi di macOS"
   },
   "buttonTool.steps.3.body": {
-    "message": "If your side buttons fire here, use LinguaX to bind them to Mission Control, Spaces, shortcuts, or Push-to-Talk."
+    "message": "Jika tombol samping Anda terdeteksi di sini, gunakan LinguaX untuk mengikatnya ke Mission Control, Spaces, pintasan, atau Push-to-Talk."
   },
   "buttonTool.hero.chip": {
-    "message": "Web tool · Any browser · Side buttons & bounce",
+    "message": "Alat web · Semua browser · Tombol samping & pantulan",
     "description": "Hero chip tag for mouse button tester"
   },
   "buttonTool.hero.title": {
@@ -4148,7 +4148,7 @@
     "description": "Hero H1 for mouse button test page"
   },
   "buttonTool.hero.subhead": {
-    "message": "Verify left, right, middle, side buttons (S1/S2), horizontal scroll, and switch bounce right in your browser.",
+    "message": "Verifikasi tombol kiri, kanan, tengah, tombol samping (S1/S2), gulir horizontal, dan pantulan switch langsung di browser Anda.",
     "description": "Hero subtitle for mouse button test page"
   },
   "buttonTool.hero.trust.browser": {
@@ -4156,19 +4156,19 @@
     "description": "Trust line: all browsers"
   },
   "buttonTool.hero.trust.local": {
-    "message": "🔒 Runs 100% locally in your browser",
+    "message": "🔒 Berjalan 100% lokal di browser Anda",
     "description": "Trust line: runs locally"
   },
   "buttonTool.hero.trust.free": {
-    "message": "⚡ No install required",
+    "message": "⚡ Tidak perlu instalasi",
     "description": "Trust line: no install"
   },
   "buttonTool.steps.label": {
-    "message": "How to diagnose",
+    "message": "Cara mendiagnosis",
     "description": "Steps label"
   },
   "buttonTool.steps.title": {
-    "message": "Separate hardware faults from macOS limitations",
+    "message": "Bedakan kerusakan perangkat keras dari batasan macOS",
     "description": "Steps heading"
   },
   "buttonTool.faq.title": {
@@ -4176,19 +4176,19 @@
     "description": "FAQ heading"
   },
   "buttonTool.cta.headline": {
-    "message": "Buttons work. Now make them useful on macOS.",
+    "message": "Tombol berfungsi. Sekarang buat berguna di macOS.",
     "description": "Bottom CTA headline"
   },
   "buttonTool.cta.sub": {
-    "message": "Map S1/S2, middle click, thumb buttons, and gestures globally or per app — LinguaX, ~10 MB native, 30-day free trial.",
+    "message": "Petakan S1/S2, klik tengah, tombol jempol, dan gestur secara global atau per aplikasi — LinguaX, ~10 MB natif, uji coba gratis 30 hari.",
     "description": "Bottom CTA subtitle"
   },
   "buttonTool.cta.download": {
-    "message": "Download LinguaX",
+    "message": "Unduh LinguaX",
     "description": "Bottom CTA download button"
   },
   "buttonTool.cta.guide": {
-    "message": "Button mapping guide",
+    "message": "Panduan pemetaan tombol",
     "description": "Bottom CTA guide link"
   },
   "pollingTool.meta.title": {
@@ -4218,25 +4218,25 @@
     "message": "Tidak. Hz adalah frekuensi laporan posisi per detik ke macOS, sedangkan DPI adalah sensitivitas sensor. DPI perangkat keras mouse Logitech yang didukung dapat diatur lewat alat WebHID atau LinguaX."
   },
   "pollingTool.steps.1.title": {
-    "message": "Move in steady circles"
+    "message": "Gerakkan melingkar dengan stabil"
   },
   "pollingTool.steps.1.body": {
-    "message": "Keep moving inside the test pad for 2–3 seconds so the sliding 1-second window stabilizes."
+    "message": "Terus gerakkan di dalam area uji selama 2–3 detik agar jendela geser 1 detik menjadi stabil."
   },
   "pollingTool.steps.2.title": {
-    "message": "Compare Bluetooth vs USB"
+    "message": "Bandingkan Bluetooth vs USB"
   },
   "pollingTool.steps.2.body": {
-    "message": "Save Bluetooth as Run A, switch your mouse to its USB receiver or cable, and save Run B to see the jump."
+    "message": "Simpan Bluetooth sebagai Uji A, alihkan mouse ke receiver USB atau kabel, lalu simpan Uji B untuk melihat lonjakannya."
   },
   "pollingTool.steps.3.title": {
-    "message": "Fix pointer & scroll feel"
+    "message": "Perbaiki rasa penunjuk & gulir"
   },
   "pollingTool.steps.3.body": {
-    "message": "Pair a USB receiver if Bluetooth lags, then dial in Smooth Scroll and per-device Pointer Speed in LinguaX."
+    "message": "Pasangkan receiver USB jika Bluetooth terasa lambat, lalu atur Smooth Scroll dan Kecepatan Penunjuk per perangkat di LinguaX."
   },
   "pollingTool.hero.chip": {
-    "message": "Web tool · Real-time Hz · Bluetooth vs USB",
+    "message": "Alat web · Hz Real-time · Bluetooth vs USB",
     "description": "Hero chip for polling rate test"
   },
   "pollingTool.hero.title": {
@@ -4244,27 +4244,27 @@
     "description": "Hero H1 for polling rate test"
   },
   "pollingTool.hero.subhead": {
-    "message": "See live report rate, peak Hz, and interval jitter — and compare Bluetooth against a USB receiver side by side.",
+    "message": "Lihat polling rate langsung, puncak Hz, dan jitter interval — serta bandingkan Bluetooth dengan receiver USB secara berdampingan.",
     "description": "Hero subtitle for polling rate test"
   },
   "pollingTool.hero.trust.coalesced": {
-    "message": "📈 Coalesced pointer sampling",
+    "message": "📈 Sampling penunjuk coalesced",
     "description": "Trust line: coalesced events"
   },
   "pollingTool.hero.trust.local": {
-    "message": "🔒 100% client-side",
+    "message": "🔒 100% di sisi klien",
     "description": "Trust line: local"
   },
   "pollingTool.hero.trust.compare": {
-    "message": "⚖️ Bluetooth vs USB comparison",
+    "message": "⚖️ Perbandingan Bluetooth vs USB",
     "description": "Trust line: A/B compare"
   },
   "pollingTool.steps.label": {
-    "message": "How to test",
+    "message": "Cara menguji",
     "description": "Steps label"
   },
   "pollingTool.steps.title": {
-    "message": "Check why your cursor feels sluggish on Mac",
+    "message": "Cek mengapa kursor terasa lambat di Mac",
     "description": "Steps heading"
   },
   "pollingTool.faq.title": {
@@ -4272,19 +4272,19 @@
     "description": "FAQ heading"
   },
   "pollingTool.cta.headline": {
-    "message": "Want smooth scrolling and per-device Pointer Speed on Mac?",
+    "message": "Ingin gulir mulus dan Kecepatan Penunjuk per perangkat di Mac?",
     "description": "Bottom CTA headline"
   },
   "pollingTool.cta.sub": {
-    "message": "Tune Smooth Scroll, hardware DPI, Pointer Speed, and side-button mapping without bulky drivers — LinguaX, 30-day free trial.",
+    "message": "Atur Smooth Scroll, DPI perangkat keras, Kecepatan Penunjuk, dan pemetaan tombol samping tanpa driver berat — LinguaX, uji coba gratis 30 hari.",
     "description": "Bottom CTA subtitle"
   },
   "pollingTool.cta.download": {
-    "message": "Download LinguaX",
+    "message": "Unduh LinguaX",
     "description": "Bottom CTA download button"
   },
   "pollingTool.cta.pair": {
-    "message": "Pair Logitech receiver",
+    "message": "Pasangkan receiver Logitech",
     "description": "Bottom CTA pair receiver link"
   },
   "buttonTool.widget.insight.remapped": {

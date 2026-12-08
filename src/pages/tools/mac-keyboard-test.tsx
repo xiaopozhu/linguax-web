@@ -72,7 +72,7 @@ export default function MacKeyboardTestPage() {
       title: translate({ id: 'kbdTool.steps.1.title', message: 'Press keys on your Mac keyboard' }),
       body: translate({
         id: 'kbdTool.steps.1.body',
-        message: 'Every key turns green once registered so you can spot dead switches or stuck modifiers immediately.',
+        message: 'Every key highlights once registered so you can spot dead switches or stuck modifiers immediately.',
       }),
     },
     {

@@ -4023,7 +4023,7 @@
     "message": "逐键测试 Mac 键盘"
   },
   "kbdTool.steps.1.body": {
-    "message": "按下过的按键会保持绿色标记，快速定位失灵键位或卡滞修饰键。"
+    "message": "按下后每个键都会立即点亮，快速定位失灵轴体或卡住的修饰键。"
   },
   "kbdTool.steps.2.title": {
     "message": "区分左右修饰键"

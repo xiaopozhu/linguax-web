@@ -19,6 +19,7 @@ User-agent: Google-Extended
 Allow: /
 
 # Crawl discovery
+Sitemap: https://linguax.app/sitemap-index.xml
 Sitemap: https://linguax.app/sitemap.xml
 Sitemap: https://linguax.app/zh-Hans/sitemap.xml
 Sitemap: https://linguax.app/zh-Hant/sitemap.xml
