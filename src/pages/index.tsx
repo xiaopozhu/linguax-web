@@ -166,7 +166,7 @@ export default function Home(): ReactNode {
             {betaAvailable ? (
               <a
                 className="lx-hero-beta-callout"
-                href={downloadUrl}
+                href={`${downloadUrl}?channel=beta`}
                 onClick={() => trackDownloadCtaClick({ source: 'home_hero_beta', placement: 'home_hero_beta' })}
               >
                 <Translate id="landing.home.hero.beta.kicker" description="LinguaX beta hero kicker">New LinguaX</Translate>

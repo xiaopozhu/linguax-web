@@ -71,19 +71,45 @@ const notifySubscribers = () => {
   subscribers.forEach(callback => callback());
 };
 
+const parseBuildNumber = (releaseInfo: ReleaseInfo | null | undefined): number | null => {
+  if (!releaseInfo) {
+    return null;
+  }
+
+  const raw = releaseInfo.buildNumber?.trim() || releaseInfo.version?.match(/\((\d+)\)\s*$/)?.[1];
+  if (!raw) {
+    return null;
+  }
+
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+};
+
 export const selectAppcastReleases = (
   candidates: AppcastReleaseCandidate[],
-): Pick<AppcastReleases, 'stableReleaseInfo' | 'betaReleaseInfo'> => ({
-  stableReleaseInfo: candidates.find(({channel}) => !channel?.trim())?.releaseInfo || null,
-  betaReleaseInfo: candidates.find(({channel}) => channel?.trim().toLowerCase() === 'beta')?.releaseInfo || null,
-});
+): Pick<AppcastReleases, 'stableReleaseInfo' | 'betaReleaseInfo'> => {
+  const stableReleaseInfo = candidates.find(({channel}) => !channel?.trim())?.releaseInfo || null;
+  const rawBetaReleaseInfo =
+    candidates.find(({channel}) => channel?.trim().toLowerCase() === 'beta')?.releaseInfo || null;
+
+  const stableBuild = parseBuildNumber(stableReleaseInfo);
+  const betaBuild = parseBuildNumber(rawBetaReleaseInfo);
+  const betaIsNewerThanStable =
+    rawBetaReleaseInfo !== null &&
+    (stableBuild === null || betaBuild === null || betaBuild > stableBuild);
+
+  return {
+    stableReleaseInfo,
+    betaReleaseInfo: betaIsNewerThanStable ? rawBetaReleaseInfo : null,
+  };
+};
 
 export const resolveDownloadChannel = ({
   requestedChannel,
   betaEnabled,
   betaDownloadUrl,
 }: DownloadChannelOptions): DownloadChannelChoice => {
-  const betaRequested = requestedChannel !== 'stable';
+  const betaRequested = requestedChannel?.trim().toLowerCase() === 'beta';
   const betaAvailable = betaEnabled && Boolean(betaDownloadUrl);
 
   return {

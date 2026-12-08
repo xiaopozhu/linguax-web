@@ -35,25 +35,37 @@ loadCompiledModule(
   dirname(sourcePath),
 );
 
-test('selects stable and beta releases from their Sparkle channels', () => {
+test('selects stable and hides beta once stable reaches or exceeds the beta build', () => {
   const {selectAppcastReleases} = loadedModule.exports;
-  const beta = {version: '2025.12 (5118)', downloadUrl: 'beta.zip'};
-  const stable = {version: '2025.12 (5017)', downloadUrl: 'stable.zip'};
-  const nightly = {version: '2025.12 (5200)', downloadUrl: 'nightly.zip'};
+  const beta = {version: '2025.12 (5118)', buildNumber: '5118', downloadUrl: 'beta.zip'};
+  const stable = {version: '2025.12 (5017)', buildNumber: '5017', downloadUrl: 'stable.zip'};
+  const nightly = {version: '2025.12 (5200)', buildNumber: '5200', downloadUrl: 'nightly.zip'};
 
-  const result = selectAppcastReleases([
+  const activeBeta = selectAppcastReleases([
     {channel: 'beta', releaseInfo: beta},
     {releaseInfo: stable},
     {channel: 'nightly', releaseInfo: nightly},
   ]);
 
-  assert.deepEqual(result, {
+  assert.deepEqual(activeBeta, {
     stableReleaseInfo: stable,
     betaReleaseInfo: beta,
   });
+
+  const graduatedStable = {version: '2025.12 (6100)', buildNumber: '6100', downloadUrl: 'stable-6100.zip'};
+  const olderBeta = {version: '2025.12 (6029)', buildNumber: '6029', downloadUrl: 'beta-6029.zip'};
+  const graduated = selectAppcastReleases([
+    {releaseInfo: graduatedStable},
+    {channel: 'beta', releaseInfo: olderBeta},
+  ]);
+
+  assert.deepEqual(graduated, {
+    stableReleaseInfo: graduatedStable,
+    betaReleaseInfo: null,
+  });
 });
 
-test('uses beta by default when it is enabled and available', () => {
+test('defaults to stable and uses beta only when explicitly requested and available', () => {
   const {resolveDownloadChannel} = loadedModule.exports;
 
   assert.deepEqual(resolveDownloadChannel({
@@ -88,7 +100,16 @@ test('uses beta by default when it is enabled and available', () => {
     betaEnabled: true,
     betaDownloadUrl: 'beta.zip',
   }), {
-    channel: 'beta',
+    channel: 'stable',
+    betaUnavailable: false,
+  });
+
+  assert.deepEqual(resolveDownloadChannel({
+    requestedChannel: null,
+    betaEnabled: true,
+    betaDownloadUrl: undefined,
+  }), {
+    channel: 'stable',
     betaUnavailable: false,
   });
 });

@@ -41,7 +41,6 @@ export default function DownloadPage(): React.JSX.Element {
   const betaEnabled = Boolean(siteConfig.customFields?.macOSBetaDownloadEnabled);
   const betaDownloadUrl = betaReleaseInfo?.downloadUrl;
   const betaVersion = betaReleaseInfo?.version;
-  const betaSelected = betaEnabled && Boolean(betaDownloadUrl);
 
   useEffect(() => {
     downloadSourceRef.current = resolveDownloadSource();
@@ -80,7 +79,7 @@ export default function DownloadPage(): React.JSX.Element {
     }
 
     const requestedChannel = new URLSearchParams(window.location.search).get('channel');
-    const betaChannelRequested = requestedChannel !== 'stable';
+    const betaChannelRequested = requestedChannel?.trim().toLowerCase() === 'beta';
     if (betaChannelRequested) {
       if (betaEnabled && (loading || (!releaseInfo && !error && !betaDownloadUrl))) {
         return;
@@ -192,7 +191,7 @@ export default function DownloadPage(): React.JSX.Element {
   }, [releaseInfo]);
 
   const stableDownloadButton = (
-    <button className={betaSelected ? 'lx-btn lx-btn-ghost' : 'lx-btn lx-btn-primary'} type="button" onClick={handleStableButtonClick} disabled={loading}>
+    <button className="lx-btn lx-btn-primary" type="button" onClick={handleStableButtonClick} disabled={loading}>
       {loading ? translate({
         id: 'landing.download.cta.loading',
         message: 'Preparing...',
@@ -205,7 +204,7 @@ export default function DownloadPage(): React.JSX.Element {
     </button>
   );
   const betaDownloadButton = betaEnabled && betaDownloadUrl ? (
-    <a className={betaSelected ? 'lx-btn lx-btn-primary lx-btn-beta' : 'lx-btn lx-btn-ghost lx-btn-beta'} href={betaDownloadUrl} download onClick={handleBetaButtonClick}>
+    <a className="lx-btn lx-btn-ghost lx-btn-beta" href={betaDownloadUrl} download onClick={handleBetaButtonClick}>
       <Translate id="landing.download.cta.betaButton" description="LinguaX beta CTA">
         Download Beta
       </Translate>
@@ -287,8 +286,8 @@ export default function DownloadPage(): React.JSX.Element {
             </a>
           </p>
           <div className="lx-actions">
-            {betaDownloadButton}
             {stableDownloadButton}
+            {betaDownloadButton}
             <a className="lx-btn lx-btn-ghost" href={pricingUrl}>
               <Translate id="landing.download.cta.buyLifetime" description="Buy lifetime button text">Buy Lifetime</Translate>
             </a>

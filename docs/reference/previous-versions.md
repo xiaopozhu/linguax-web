@@ -43,8 +43,8 @@ Because every LinguaX release is signed with the same Developer ID, macOS normal
 
 ## Stable vs Beta channel
 
-- **Stable** (such as `2025.12.5200`) — recommended if you want a quiet, unchanging daily driver.
-- **Beta** (the `6000` series) — ships the redesigned five-section sidebar, AIx text actions, wired Logitech G hardware DPI, and the latest macOS 27.3 fixes first. You can switch between channels at any time by replacing `/Applications/LinguaX.app`.
+- **Stable** (such as `2025.12.6100`) — recommended default channel for daily use; `/download` and Homebrew Cask always deliver the latest Stable build.
+- **Beta** — early-access previews when a newer beta build is ahead of Stable. When a beta cycle graduates to Stable, active beta links automatically return to Stable, while historical builds remain available in the table above. You can switch between channels at any time by replacing `/Applications/LinguaX.app`.
 
 If a regression in a new build forced you to downgrade, please send a quick bundle from **General → Support → Diagnostics Center** to **[hello@linguax.app](mailto:hello@linguax.app)** — I read every report personally, and accepted bug fixes earn a **1-year license**.
 
