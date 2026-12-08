@@ -24,6 +24,18 @@ export const SUB_ERROR = 0x8f;
 // 通知 sub-id — ref: HID++ 1.0 spec §notifications
 export const NOTIF_DEVICE_DISCONNECT = 0x40;
 export const NOTIF_DEVICE_CONNECT = 0x41;
+/** Unifying 配对锁状态通知：params[0]=lockState(1=open, 0=closed), params[1]=errorCode */
+export const NOTIF_PAIRING_LOCK_STATUS = 0x4a;
+
+export const PAIRING_LOCK_ERROR = {
+  NO_ERROR: 0,
+  TIMEOUT: 1,
+  UNSUPPORTED_DEVICE: 2,
+  TOO_MANY_DEVICES: 3,
+  RECEIVER_OTP_EXHAUSTED: 4,
+  DEVICE_OTP_EXHAUSTED: 5,
+  CONNECT_TIMEOUT: 6,
+};
 
 // 收发器寄存器 — ref: HID++ 1.0 spec（Unifying receiver 章节，公开版）
 /** 通知开关（bit: wireless notifications） */

@@ -10,6 +10,8 @@ import {
   SUB_GET_REGISTER,
   SUB_GET_LONG_REGISTER,
   NOTIF_DEVICE_CONNECT,
+  NOTIF_PAIRING_LOCK_STATUS,
+  PAIRING_LOCK_ERROR,
   REG_NOTIFICATIONS,
   REG_PAIRING_LOCK,
   REG_PAIRING_INFO,
@@ -21,7 +23,7 @@ import {
   parseUnifyingPairingInfo,
   parseUnifyingDeviceName,
 } from './codec.js';
-import { HidppTransport, HidppError } from './hidpp';
+import { HidppTransport, HidppError, HidppTimeout } from './hidpp';
 import type { PairedDevice, PairedDeviceKind, PairingHooks, ReceiverAdapter } from './receiver-adapter';
 
 function unifyingDeviceKind(deviceType: number): PairedDeviceKind | undefined {
@@ -89,6 +91,14 @@ export class UnifyingAdapter implements ReceiverAdapter {
     try {
       const notif = await this.transport.waitFor(
         (m) => {
+          // 0x4A 配对锁关闭且带错误码时立即结束等待，避免无意义空等 30s
+          if (
+            m.subId === NOTIF_PAIRING_LOCK_STATUS &&
+            m.params[0] !== 1 &&
+            (m.params[1] ?? 0) !== PAIRING_LOCK_ERROR.NO_ERROR
+          ) {
+            return true;
+          }
           if (m.subId !== NOTIF_DEVICE_CONNECT) return false;
           if (m.deviceIdx < 1 || m.deviceIdx > this.maxSlots) return false;
           if (!isConnectNotificationLinkEstablished(m.params)) return false;
@@ -101,6 +111,13 @@ export class UnifyingAdapter implements ReceiverAdapter {
         timeoutMs,
         signal,
       );
+      if (notif.subId === NOTIF_PAIRING_LOCK_STATUS) {
+        const errCode = notif.params[1] ?? 0;
+        if (errCode === PAIRING_LOCK_ERROR.TIMEOUT || errCode === PAIRING_LOCK_ERROR.CONNECT_TIMEOUT) {
+          throw new HidppTimeout('Unifying pairing lock timeout');
+        }
+        throw new HidppError(`Unifying pairing failed (code ${errCode})`, errCode);
+      }
       const slot = notif.deviceIdx; // 0x41 通知的 deviceIdx 即新设备槽位
       const wpid = wpidFromConnectNotification(notif.params);
       const name = await this.readDeviceName(slot).catch(() => '');

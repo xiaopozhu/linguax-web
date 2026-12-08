@@ -72,8 +72,8 @@ export interface ReceiverAdapter {
   unpair(index: number): Promise<void>;
 }
 
-// 收发器 productId → 家族。来源：公开 USB ID 数据库；真机测试记录见 assets/qa/pairing-compat.md。
-const UNIFYING_PIDS = new Set([0xc52b, 0xc532]);
+// 收发器 productId → 家族（涵盖 Unifying/Nano 0xC52B/0xC52F/0xC532/0xC534、Bolt 0xC548 及常见 Lightspeed）
+const UNIFYING_PIDS = new Set([0xc52b, 0xc52f, 0xc532, 0xc534]);
 const BOLT_PIDS = new Set([0xc548]);
 const LIGHTSPEED_PIDS = new Set([0xc539, 0xc53a, 0xc53f, 0xc545, 0xc547, 0xc54d]);
 const HIDPP_USAGE_PAGES = new Set([0xff00, 0xff43]);

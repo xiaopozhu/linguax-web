@@ -381,15 +381,17 @@ export class BoltAdapter implements ReceiverAdapter {
       return await this.raceAbort(this.withTimeout(done, 60_000, 'Bolt pair status timeout'), signal);
     } finally {
       off.forEach((f) => f());
-      // 若客户端超时或用户主动取消而硬件尚未终态，发 CANCEL 避免收发器卡在配对态
+      // 若客户端超时或用户主动取消而硬件尚未终态，发 CANCEL_PAIR（参数全零）避免收发器卡在配对态
       if (!finishedOnHardware) {
-        const cancelPayload = encode(
-          DEVICE_IDX_RECEIVER,
-          SUB_SET_LONG_REGISTER,
-          [REG_BLEPP_DEVICE_PAIRING, BLEPP_PAIRING_ACTION.CANCEL, 0, b0, b1, b2, b3, b4, b5, 0, 0, 0, 0, 0, 0, 0, 0],
-          true,
-        );
-        await this.transport.device.sendReport(REPORT_ID_LONG, cancelPayload).catch(() => {});
+        await this.transport
+          .registerRequest(
+            DEVICE_IDX_RECEIVER,
+            SUB_SET_LONG_REGISTER,
+            REG_BLEPP_DEVICE_PAIRING,
+            [BLEPP_PAIRING_ACTION.CANCEL],
+            { long: true },
+          )
+          .catch(() => {});
       }
     }
   }

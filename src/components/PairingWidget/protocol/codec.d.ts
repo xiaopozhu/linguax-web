@@ -10,6 +10,16 @@ export const SUB_GET_LONG_REGISTER: number;
 export const SUB_ERROR: number;
 export const NOTIF_DEVICE_DISCONNECT: number;
 export const NOTIF_DEVICE_CONNECT: number;
+export const NOTIF_PAIRING_LOCK_STATUS: number;
+export const PAIRING_LOCK_ERROR: {
+  NO_ERROR: number;
+  TIMEOUT: number;
+  UNSUPPORTED_DEVICE: number;
+  TOO_MANY_DEVICES: number;
+  RECEIVER_OTP_EXHAUSTED: number;
+  DEVICE_OTP_EXHAUSTED: number;
+  CONNECT_TIMEOUT: number;
+};
 export const REG_NOTIFICATIONS: number;
 export const REG_CONNECTION_STATE: number;
 export const REG_PAIRING_LOCK: number;
