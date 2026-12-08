@@ -58,7 +58,7 @@ export const NOTIF_BLEPP_PAIRING_STATUS = 0x54;
 
 /** Bolt discovery register：SET_REGISTER [timeout, action, 0] */
 export const REG_BLEPP_DEVICE_DISCOVERY = 0xc0;
-/** Bolt pairing register：SET_LONG_REGISTER [action, 0, BD[0..5], auth, timeout, 0*6] */
+/** Bolt pairing register：SET_LONG_REGISTER [action, 0, BD[0..5], auth, entropyBits, 0*6] */
 export const REG_BLEPP_DEVICE_PAIRING = 0xc1;
 
 /** discovery register 的 action 字节 */
@@ -290,6 +290,19 @@ export function parseUnifyingPairingInfo(params) {
   return {
     wpid: (((params[4] ?? 0) << 8) | (params[5] ?? 0)) >>> 0,
     deviceType: params[8] ?? 0,
+  };
+}
+
+/**
+ * 解析 Bolt 0xB5 sub-register 0x50+slot 配对信息：
+ * params[0]=0xB5, params[1]=0x50+slot, params[2]=infoFlags(低 4 位为 deviceType), params[3]=wpidLsb, params[4]=wpidMsb
+ * @param {Uint8Array} params
+ * @returns {{wpid:number, deviceType:number}}
+ */
+export function parseBoltPairingInfo(params) {
+  return {
+    wpid: (((params[4] ?? 0) << 8) | (params[3] ?? 0)) >>> 0,
+    deviceType: (params[2] ?? 0) & 0x0f,
   };
 }
 

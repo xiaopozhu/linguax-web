@@ -33,15 +33,23 @@ import {
   parseBleppPairingStatus,
   parseBleppPasskey,
   parseBleppPasskeyProgress,
+  parseBoltPairingInfo,
   passkeyDigitsToClickSequence,
 } from './codec.js';
 import { HidppTransport, HidppError, HidppTimeout, HidppAbort } from './hidpp';
 import type {
   DiscoveredDevice,
   PairedDevice,
+  PairedDeviceKind,
   PairingHooks,
   ReceiverAdapter,
 } from './receiver-adapter';
+
+function boltDeviceKind(deviceType: number): PairedDeviceKind | undefined {
+  if (deviceType === 0x01 || deviceType === 0x03) return 'keyboard';
+  if (deviceType === 0x02 || deviceType === 0x08 || deviceType === 0x09) return 'mouse';
+  return undefined;
+}
 
 /** Bolt 收发器最多 6 个 slot */
 const MAX_SLOTS = 6;
@@ -303,9 +311,10 @@ export class BoltAdapter implements ReceiverAdapter {
     );
 
     const auth = dev.authMethod;
-    const timeoutSec = auth === AUTH_METHOD.PASSKEY_EMULATION_2_BUTTON ? 10 : 20;
+    // passkey 熵位数（非超时秒数）：鼠标 2-button = 10 bit（10 击），键盘 passkey = 20 bit（6 位十进制数字）
+    const entropyBits = auth === AUTH_METHOD.PASSKEY_EMULATION_2_BUTTON ? 10 : 20;
     const [b0, b1, b2, b3, b4, b5] = dev.bluetoothAddress;
-    // SET_LONG 0xC1: action=PAIR, reserved=0, BD[0..5], auth, timeout, reserved*6
+    // SET_LONG 0xC1: action=PAIR, reserved=0, BD[0..5], auth, entropyBits, reserved*6
     // BLEPP 配对通过独立 0x54 通知渠道反馈最终成败，直接 sendReport + 等 0x54 或 0x8F 错误帧。
     const params = [
       REG_BLEPP_DEVICE_PAIRING,
@@ -318,7 +327,7 @@ export class BoltAdapter implements ReceiverAdapter {
       b4,
       b5,
       auth,
-      timeoutSec,
+      entropyBits,
       0,
       0,
       0,
@@ -388,19 +397,37 @@ export class BoltAdapter implements ReceiverAdapter {
   async listPaired(): Promise<PairedDevice[]> {
     await this.open();
     const out: PairedDevice[] = [];
-    // Bolt 用 name 读取本身当作"槽位占用"探测：空槽会返回 HID++ ERROR
-    // productId 需从 0x41 DEVICE_CONNECT 通知缓存读取，当前先展示 name/slot，wpid 留空
+    // Bolt 用 0x60+slot 读名探测槽位占用（空槽返回 HID++ ERROR），并尝试读 0x50+slot 补充 WPID 与设备类型
     for (let slot = 1; slot <= MAX_SLOTS; slot++) {
       try {
         const name = await this.readBoltDeviceName(slot);
         if (!name) continue; // 有 slot 但名字空，视为未占用
-        out.push({ index: slot, name, wpid: '' });
+        const info = await this.readBoltPairingInfo(slot).catch(() => null);
+        out.push({
+          index: slot,
+          name,
+          wpid: info && info.wpid ? info.wpid.toString(16).padStart(4, '0') : '',
+          deviceKind: info ? boltDeviceKind(info.deviceType) : undefined,
+        });
       } catch (e) {
         if (e instanceof HidppError) continue; // 空 slot：预期
         throw e;
       }
     }
     return out;
+  }
+
+  /** Bolt 槽位配对信息：0xB5 sub-addr 0x50+slot（slot 1 → 0x51），返回小端 WPID 与设备类型 */
+  private async readBoltPairingInfo(slot: number): Promise<{ wpid: number; deviceType: number }> {
+    const subAddr = 0x50 + slot;
+    const resp = await this.transport.registerRequest(
+      DEVICE_IDX_RECEIVER,
+      SUB_GET_LONG_REGISTER,
+      REG_PAIRING_INFO,
+      [subAddr],
+      { subRegister: subAddr },
+    );
+    return parseBoltPairingInfo(resp.params);
   }
 
   async unpair(index: number): Promise<void> {

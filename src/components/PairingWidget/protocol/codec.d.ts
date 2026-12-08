@@ -113,6 +113,7 @@ export function matchesRegisterResponse(
 export function wpidFromConnectNotification(params: Uint8Array): number;
 export function isConnectNotificationLinkEstablished(params: Uint8Array): boolean;
 export function parseUnifyingPairingInfo(params: Uint8Array): { wpid: number; deviceType: number };
+export function parseBoltPairingInfo(params: Uint8Array): { wpid: number; deviceType: number };
 export function parseUnifyingDeviceName(params: Uint8Array): string;
 
 export function parseBleppDiscoveryHeader(params: Uint8Array): BleppDiscoveryHeader;

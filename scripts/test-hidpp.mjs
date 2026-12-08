@@ -21,6 +21,7 @@ import {
   wpidFromConnectNotification,
   isConnectNotificationLinkEstablished,
   parseUnifyingPairingInfo,
+  parseBoltPairingInfo,
   parseUnifyingDeviceName,
   parseBleppDiscoveryHeader,
   parseBleppDiscoveryNameChunk,
@@ -106,6 +107,15 @@ function check(name, cond) {
   const info = parseUnifyingPairingInfo(resp.params);
   check('unifying pairing info wpid', info.wpid === 0x4082);
   check('unifying pairing info deviceType', info.deviceType === 0x02);
+
+  // Bolt 0xB5 0x50+slot 配对信息（params[0]=0xB5, [1]=0x51, [2]=flags/deviceType, [3]=lsb, [4]=msb）
+  const boltResp = decode(
+    REPORT_ID_LONG,
+    encode(0xff, SUB_GET_LONG_REGISTER, [REG_PAIRING_INFO, 0x51, 0x22, 0x34, 0xb0, 0x11, 0x22, 0x33, 0x44], true),
+  );
+  const boltInfo = parseBoltPairingInfo(boltResp.params);
+  check('bolt pairing info wpid (little-endian)', boltInfo.wpid === 0xb034);
+  check('bolt pairing info deviceType', boltInfo.deviceType === 0x02);
 }
 
 // 8. Unifying 0xB5 0x40+slot 设备名解析（params[0]=0xB5, [1]=0x40, [2]=len, [3..]=ASCII）
