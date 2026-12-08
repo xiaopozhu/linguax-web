@@ -12,6 +12,24 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6100
+
+_Summary: This stable release brings all 6000-series beta upgrades to everyone, plus per-app smooth-scroll controls and a unified keyboard action menu._
+
+### Improvements
+
+- **Smooth-scroll app exceptions:** Enable or exclude specific apps directly in Scroll settings, with quick add and hover-to-remove controls.
+- **Unified keyboard action menu:** Pick keyboard shortcut actions from the same organized cascading menu used for mouse settings, and change the action of an existing shortcut directly.
+- **Flexible mouse gestures & scrolling:** Hold a mouse button for trackpad-style scrolling, keep single and double clicks alongside Hold actions, map left/right modifier keys, and reorder mouse device tabs by dragging.
+- **Expanded Logitech mouse controls:** Added wired Logitech G DPI adjustment, Logitech M850 L support, horizontal wheel tilt and thumbwheel controls, and side-button scroll combinations.
+- **Smarter AIx workflow:** Added translation language preferences, a movable and resizable result window with improved formatting, pinned custom actions, clearer privacy controls, and OpenAI-compatible custom service options.
+- **Refreshed settings & macOS 27.3 readiness:** Cleaner workspace layout, Delete / Forward Delete key recording, streamlined Finder/Terminal/appearance actions, and updated permission guidance.
+
+### Fixes
+
+- **Shortcut & localization polish:** Prevented saving duplicate media-control shortcuts, fixed unassigned shortcut labels across all 9 languages, and aligned shortcut modifier-key handling after pasted text or recorded keys.
+- **Mouse & connection reliability:** Improved control recovery after sleep, reconnect, and diagnostics, and ensured LinguaX starts quietly in the background at login.
+
 ## 2025.12.6029
 
 _Summary: This beta adds held-button trackpad-style scrolling, lets Hold actions coexist with single and double clicks, and improves mouse setup and macOS permission guidance._
