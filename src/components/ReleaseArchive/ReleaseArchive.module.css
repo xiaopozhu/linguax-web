@@ -79,13 +79,16 @@
 }
 
 .tableWrap {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: 460px;
+  overscroll-behavior: contain;
 }
 
 .table {
   width: 100%;
   margin: 0;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   display: table;
 }
 
@@ -103,12 +106,15 @@
 }
 
 .table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--ifm-font-color-secondary);
-  background: transparent;
+  background: var(--ifm-background-surface-color);
 }
 
 .versionCell code {
