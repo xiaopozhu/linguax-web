@@ -138,7 +138,15 @@ export async function validateBuild(root, facts) {
   }
 
   for (const locale of Object.values(facts.locales)) {
-    for (const tool of ['mouse-scroll-test', 'mouse-compatibility', 'pair-logitech-receiver']) {
+    for (const tool of [
+      'mouse-scroll-test',
+      'mouse-compatibility',
+      'mouse-button-test',
+      'mouse-polling-rate-test',
+      'pair-logitech-receiver',
+      'logitech-mouse-status',
+      'mac-keyboard-test',
+    ]) {
       const route = `/tools/${tool}`;
       const relativePath = path.join('build', locale.path, `${route.slice(1)}.html`);
       let html;

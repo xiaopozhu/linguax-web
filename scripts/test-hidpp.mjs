@@ -31,6 +31,18 @@ import {
   parseBleppPasskeyProgress,
   passkeyDigitsToClickSequence,
 } from '../src/components/PairingWidget/protocol/codec.js';
+import {
+  HIDPP20_ERROR_SUB_ID,
+  makeCommandByte,
+  matchHidpp20Response,
+  decodeUnifiedBattery,
+  decodeBatteryLevel,
+  decodeBatteryVoltage,
+  decodeDpiList,
+  decodeSensorDpi,
+  encodeSetDpiParams,
+  decodeWheelStatus,
+} from '../src/components/LogitechStatusWidget/protocol/hidpp20-codec.js';
 
 let failed = 0;
 function check(name, cond) {
@@ -176,6 +188,43 @@ function check(name, cond) {
   check('click sequence >= 1024 keeps full bits', passkeyDigitsToClickSequence('1024') === 'RLLLLLLLLLL');
   check('click sequence sanitizes non-digits', passkeyDigitsToClickSequence('000433\0 ') === 'LRRLRRLLLR');
   check('click sequence empty fallback', passkeyDigitsToClickSequence('') === 'LLLLLLLLLL');
+}
+
+// 11. HID++ 2.0 电量 / DPI / SmartShift 编解码
+{
+  const cmd = makeCommandByte(0x01);
+  const okMsg = decode(REPORT_ID_LONG, encode(0x01, 0x06, [cmd, 85, 0x00, 0x01], true));
+  const errMsg = decode(REPORT_ID_LONG, encode(0x01, HIDPP20_ERROR_SUB_ID, [0x06, cmd, 0x02], true));
+  check('hidpp20 match ok', matchHidpp20Response(okMsg, 0x01, 0x06, 0x01).matched === true);
+  check('hidpp20 match error', matchHidpp20Response(errMsg, 0x01, 0x06, 0x01).errorCode === 0x02);
+
+  const uBat = decodeUnifiedBattery(okMsg.params);
+  check('hidpp20 unified battery', uBat?.percentage === 85 && uBat.isCharging === true);
+  const lBat = decodeBatteryLevel(decode(REPORT_ID_SHORT, encode(0x01, 0x05, [makeCommandByte(0), 60, 0, 0])).params);
+  check('hidpp20 level battery', lBat?.percentage === 60 && lBat.isCharging === false);
+  const vBat = decodeBatteryVoltage(decode(REPORT_ID_SHORT, encode(0x01, 0x05, [makeCommandByte(0), 0x0f, 0x95, 0x80])).params);
+  check('hidpp20 voltage battery', vBat != null && vBat.percentage >= 75 && vBat.isCharging === true);
+
+  // DPI range: [200, 0xE032(step=50), 8000]
+  const dpiListMsg = decode(
+    REPORT_ID_LONG,
+    encode(0x01, 0x08, [makeCommandByte(1), 0x00, 0x00, 0xc8, 0xe0, 0x32, 0x1f, 0x40, 0x00, 0x00], true),
+  );
+  const cap = decodeDpiList(dpiListMsg.params);
+  check('hidpp20 dpi range', cap?.min === 200 && cap.max === 8000 && cap.step === 50 && cap.discrete === null);
+
+  const curDpiMsg = decode(
+    REPORT_ID_LONG,
+    encode(0x01, 0x08, [makeCommandByte(2), 0x00, 0x06, 0x40, 0x03, 0xe8], true),
+  );
+  const curDpi = decodeSensorDpi(curDpiMsg.params);
+  check('hidpp20 current/default dpi', curDpi?.current === 1600 && curDpi.defaultDpi === 1000);
+  const setParams = encodeSetDpiParams(2400);
+  check('hidpp20 encode set dpi', setParams[0] === 0 && setParams[1] === 0x09 && setParams[2] === 0x60);
+
+  const wheelMsg = decode(REPORT_ID_SHORT, encode(0x01, 0x09, [makeCommandByte(0), 0x02, 0x10, 0x10]));
+  const wheel = decodeWheelStatus(wheelMsg.params);
+  check('hidpp20 wheel status', wheel?.mode === 2 && wheel.autoDisengage === 0x10 && wheel.third === 0x10);
 }
 
 if (failed > 0) {

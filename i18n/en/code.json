@@ -3563,5 +3563,759 @@
   "releaseArchive.downloadZip": {
     "message": "Download .zip",
     "description": "Release archive Download .zip link"
+  },
+  "statusTool.widget.scanError": {
+    "message": "Could not read device status: {reason}",
+    "description": "Error when reading HID++ 2.0 device status fails"
+  },
+  "statusTool.widget.connectError": {
+    "message": "Could not open the Logitech USB device. Close Logi Options+ or G HUB and try again.",
+    "description": "Error when opening WebHID device for status reading fails"
+  },
+  "statusTool.widget.writeError": {
+    "message": "Could not update setting: {reason}",
+    "description": "Error when writing DPI or wheel mode fails"
+  },
+  "statusTool.widget.switchBtn": {
+    "message": "Switch USB receiver / mouse",
+    "description": "Switch Logitech USB device button"
+  },
+  "statusTool.widget.connectBtn": {
+    "message": "Connect Logitech receiver or USB mouse",
+    "description": "Connect Logitech USB device button"
+  },
+  "statusTool.widget.refreshBtn": {
+    "message": "Refresh",
+    "description": "Refresh device readings button"
+  },
+  "statusTool.widget.idleHint": {
+    "message": "Works with Logi Bolt, Unifying, Lightspeed receivers, and wired USB Logitech mice. Move or click your wireless mouse first so it wakes from sleep.",
+    "description": "Hint before connecting a Logitech device"
+  },
+  "statusTool.widget.scanning": {
+    "message": "Reading battery, DPI, and SmartShift status…",
+    "description": "Scanning status text"
+  },
+  "statusTool.widget.noOnline": {
+    "message": "No awake HID++ 2.0 device responded. Move or click your mouse to wake it, then click Refresh.",
+    "description": "Shown when receiver has no awake HID++ 2.0 devices"
+  },
+  "statusTool.widget.directUsb": {
+    "message": "Wired USB"
+  },
+  "statusTool.widget.slotTag": {
+    "message": "Receiver slot {n}"
+  },
+  "statusTool.widget.batteryLabel": {
+    "message": "Battery",
+    "description": "Battery card label"
+  },
+  "statusTool.widget.charging": {
+    "message": "Charging",
+    "description": "Battery charging status"
+  },
+  "statusTool.widget.discharging": {
+    "message": "Wireless",
+    "description": "Battery on wireless power"
+  },
+  "statusTool.widget.notSupported": {
+    "message": "Not reported",
+    "description": "Feature not supported"
+  },
+  "statusTool.widget.dpiLabel": {
+    "message": "Hardware DPI",
+    "description": "Hardware DPI card label"
+  },
+  "statusTool.widget.applyDpi": {
+    "message": "Apply",
+    "description": "Apply DPI button"
+  },
+  "statusTool.widget.wheelLabel": {
+    "message": "Scroll Wheel Mode",
+    "description": "SmartShift wheel mode card label"
+  },
+  "statusTool.widget.modeFreeSpin": {
+    "message": "Free-Spin",
+    "description": "Free-spin wheel mode"
+  },
+  "statusTool.widget.modeRatchet": {
+    "message": "Ratchet",
+    "description": "Ratchet wheel mode"
+  },
+  "statusTool.widget.persistNote": {
+    "message": "Browser DPI changes reset on some mice after sleep or reconnect. Install {app} (~10 MB native macOS) to keep hardware DPI, battery readout, SmartShift toggling, and side-button mapping synced automatically.",
+    "description": "Note explaining why desktop app keeps DPI synced after sleep"
+  },
+  "statusTool.fallback.desc": {
+    "message": "Checking battery and hardware DPI in-browser requires WebHID (desktop Chrome or Edge). On macOS, LinguaX reads battery, adjusts DPI, and toggles SmartShift natively without Logi Options+.",
+    "description": "Fallback notice for Safari/Firefox users"
+  },
+  "statusTool.fallback.download": {
+    "message": "Download LinguaX for macOS",
+    "description": "Fallback download button"
+  },
+  "kbdTool.conflict.ctrlSpace": {
+    "message": "⌃ Space is reserved by macOS for switching input sources (and often clashes with Spotlight or IDE autocomplete). Use LinguaX App Rules or direct Input Source shortcuts instead."
+  },
+  "kbdTool.conflict.cmdSpace": {
+    "message": "⌘ Space opens Spotlight Search by default on macOS (often reassigned to Raycast/Alfred)."
+  },
+  "kbdTool.conflict.missionControl": {
+    "message": "⌃ + Arrow keys are bound by macOS Mission Control and Spaces switching. You can also trigger them from mouse side buttons in LinguaX."
+  },
+  "kbdTool.conflict.screenshot": {
+    "message": "⇧ ⌘ 3 / 4 / 5 are built-in macOS screenshot shortcuts."
+  },
+  "kbdTool.conflict.rightOption": {
+    "message": "Right Option (⌥ R) is a popular Push-to-Talk hold key (Wispr Flow, superwhisper). LinguaX Modifier Hold lets you trigger Right Option or Fn from a mouse side button."
+  },
+  "kbdTool.widget.pressAny": {
+    "message": "Press any key on your keyboard…"
+  },
+  "kbdTool.widget.reset": {
+    "message": "Reset",
+    "description": "Reset keyboard tester"
+  },
+  "kbdTool.widget.defaultNote": {
+    "message": "Note: macOS intercepts the hardware Fn (Globe) key before browsers see it, while Left/Right ⌘ ⌥ ⌃ ⇧ report distinctly above. Want hands-free Fn or Right Option hold on a mouse button? See the {ptt}.",
+    "description": "Default explanation about macOS Fn key and modifier hold"
+  },
+  "kbdTool.widget.pttLink": {
+    "message": "Push-to-Talk voice typing guide",
+    "description": "Push-to-Talk guide link"
+  },
+  "buttonTool.btn.left": {
+    "message": "Left (L)"
+  },
+  "buttonTool.btn.right": {
+    "message": "Right (R)"
+  },
+  "buttonTool.btn.middle": {
+    "message": "Middle (M)"
+  },
+  "buttonTool.btn.side1": {
+    "message": "Side 1 / Back (S1)"
+  },
+  "buttonTool.btn.side2": {
+    "message": "Side 2 / Forward (S2)"
+  },
+  "buttonTool.widget.padHint": {
+    "message": "Click left, right, middle, or side buttons — or scroll here",
+    "description": "Instruction inside the mouse button test pad"
+  },
+  "buttonTool.widget.threshold": {
+    "message": "Double-click bounce threshold:",
+    "description": "Label for double-click bounce threshold selector"
+  },
+  "buttonTool.widget.reset": {
+    "message": "Reset",
+    "description": "Reset button test counters"
+  },
+  "buttonTool.widget.col.button": {
+    "message": "Button",
+    "description": "Table column: button name"
+  },
+  "buttonTool.widget.col.clicks": {
+    "message": "Clicks",
+    "description": "Table column: click count"
+  },
+  "buttonTool.widget.col.minGap": {
+    "message": "Min gap",
+    "description": "Table column: shortest click gap"
+  },
+  "buttonTool.widget.col.status": {
+    "message": "Status",
+    "description": "Table column: health status"
+  },
+  "buttonTool.widget.status.chatter": {
+    "message": "{n} bounce",
+    "description": "Badge when switch double-click chatter is detected"
+  },
+  "buttonTool.widget.status.ok": {
+    "message": "OK",
+    "description": "Badge when button works cleanly"
+  },
+  "buttonTool.widget.insight.chatter": {
+    "message": "Unintended clicks under {ms} ms usually mean a worn microswitch. Try clicking slowly 20 times to confirm.",
+    "description": "Insight shown when unintended rapid double-clicks are detected"
+  },
+  "buttonTool.widget.insight.sideOk": {
+    "message": "Your side buttons register cleanly. macOS ignores them in Finder and most apps — map S1/S2 to Mission Control, Spaces, or Push-to-Talk with {link}.",
+    "description": "Insight shown once S1/S2 side buttons register"
+  },
+  "buttonTool.widget.insight.default": {
+    "message": "Tip: test your thumb side buttons (S1/S2) and horizontal scroll inside the pad — browser back/forward navigation is blocked while your cursor is inside.",
+    "description": "Default guidance under button table"
+  },
+  "pollingTool.widget.live": {
+    "message": "Live Hz",
+    "description": "Live polling rate label"
+  },
+  "pollingTool.widget.avg": {
+    "message": "Average",
+    "description": "Average polling rate label"
+  },
+  "pollingTool.widget.peak": {
+    "message": "Peak",
+    "description": "Peak polling rate label"
+  },
+  "pollingTool.widget.interval": {
+    "message": "Interval",
+    "description": "Report interval in ms"
+  },
+  "pollingTool.widget.prompt": {
+    "message": "Move your mouse in steady circles here for 2–3 seconds",
+    "description": "Prompt inside polling rate pad"
+  },
+  "pollingTool.widget.saveA": {
+    "message": "Save as Run A (Bluetooth)",
+    "description": "Save baseline A (e.g. Bluetooth)"
+  },
+  "pollingTool.widget.saveB": {
+    "message": "Save as Run B (USB / Receiver)",
+    "description": "Save comparison B (e.g. USB receiver)"
+  },
+  "pollingTool.widget.reset": {
+    "message": "Reset",
+    "description": "Reset polling rate tester"
+  },
+  "pollingTool.widget.runA": {
+    "message": "Run A (Bluetooth)",
+    "description": "Run A label"
+  },
+  "pollingTool.widget.runB": {
+    "message": "Run B (USB / Receiver)",
+    "description": "Run B label"
+  },
+  "pollingTool.widget.verdict.low": {
+    "message": "Around {hz} Hz — typical for Bluetooth on macOS (often capped at 90–133 Hz, which looks choppy on 120 Hz ProMotion displays). Switching to a {pair} or wired USB usually raises this noticeably.",
+    "description": "Verdict when polling rate is <= 145 Hz (typical Bluetooth on macOS)"
+  },
+  "pollingTool.widget.verdict.pairLink": {
+    "message": "Logitech USB receiver",
+    "description": "Link to Logitech receiver pairing tool"
+  },
+  "pollingTool.widget.verdict.high": {
+    "message": "Averaging {hz} Hz — your pointer reports smoothly. If wheel scrolling still jumps in steps or pointer speed feels off, tune Smooth Scroll and per-device Pointer Speed with {app}.",
+    "description": "Verdict when polling rate is > 145 Hz"
+  },
+  "pollingTool.widget.verdict.idle": {
+    "message": "Uses coalesced pointer events to measure how often macOS receives mouse updates. Compare Bluetooth vs USB receiver by saving Run A and Run B.",
+    "description": "Default explanation below polling rate pad"
+  },
+  "toolsHub.meta.title": {
+    "message": "Free Mac Mouse, Keyboard & WebHID Tools",
+    "description": "HTML <title> for the /tools hub page (keep <= 48 chars)"
+  },
+  "toolsHub.meta.description": {
+    "message": "Free browser tools for macOS: test mouse buttons, double-click bounce, scroll smoothness, polling rate, Mac keyboard shortcuts, and manage Logitech Bolt/Unifying receivers over WebHID.",
+    "description": "HTML <meta description> for the /tools hub page"
+  },
+  "toolsHub.badge.anyBrowser": {
+    "message": "Any browser"
+  },
+  "toolsHub.badge.webHid": {
+    "message": "Chrome / Edge · WebHID"
+  },
+  "toolsHub.group.mouse": {
+    "message": "Mouse & Keyboard Diagnostics"
+  },
+  "tools.nav.compatDb": {
+    "message": "Compatibility Database",
+    "description": "Link label: Compatibility Database"
+  },
+  "toolsHub.card.compat.desc": {
+    "message": "Look up supported macOS mouse models, extra button slots, and HID++ capabilities."
+  },
+  "tools.nav.buttonTest": {
+    "message": "Mouse Button Test",
+    "description": "Link label: Mouse Button Test"
+  },
+  "toolsHub.card.button.desc": {
+    "message": "Test left, right, middle, S1/S2 side buttons, horizontal scroll, and double-click switch chatter."
+  },
+  "tools.nav.scrollTest": {
+    "message": "Scroll Test",
+    "description": "Link label: Scroll Test"
+  },
+  "toolsHub.card.scroll.desc": {
+    "message": "Compare trackpad inertia against mouse wheel steps side by side on one scale."
+  },
+  "tools.nav.pollingTest": {
+    "message": "Polling Rate Test",
+    "description": "Link label: Polling Rate Test"
+  },
+  "toolsHub.card.polling.desc": {
+    "message": "Measure real-time Hz and compare macOS Bluetooth against USB receiver smoothness."
+  },
+  "toolsHub.group.webhid": {
+    "message": "Logitech USB Receiver Tools (WebHID)"
+  },
+  "tools.nav.logitechPairing": {
+    "message": "Logitech Pairing",
+    "description": "Link label: Logitech Pairing"
+  },
+  "toolsHub.card.pair.desc": {
+    "message": "Pair, list, and unpair Bolt, Unifying, and Lightspeed receivers in Chrome or Edge without Options+."
+  },
+  "tools.nav.logitechStatus": {
+    "message": "Logitech Battery & DPI",
+    "description": "Link label: Logitech Battery & DPI"
+  },
+  "toolsHub.card.status.desc": {
+    "message": "Read live battery %, adjust hardware DPI, and toggle SmartShift wheel mode directly over WebHID."
+  },
+  "tools.nav.kbdTest": {
+    "message": "Mac Keyboard Test",
+    "description": "Link label: Mac Keyboard Test"
+  },
+  "toolsHub.card.kbd.desc": {
+    "message": "Test Left/Right ⌘ ⌥ ⌃ ⇧ modifiers and detect common macOS shortcut conflicts."
+  },
+  "toolsHub.hero.chip": {
+    "message": "Free Web Tools · Zero Install · Runs Locally",
+    "description": "Chip on /tools hub page"
+  },
+  "toolsHub.hero.title": {
+    "message": "Browser tools for Mac mice, keyboards & receivers",
+    "description": "H1 on /tools hub page"
+  },
+  "toolsHub.hero.subhead": {
+    "message": "Diagnose hardware, check compatibility, and manage Logitech USB receivers locally in your browser — no account or installer required.",
+    "description": "Subtitle on /tools hub page"
+  },
+  "toolsHub.card.open": {
+    "message": "Open tool →",
+    "description": "CTA link text on tool hub cards"
+  },
+  "toolsHub.cta.headline": {
+    "message": "Ready for the native macOS experience?",
+    "description": "Bottom CTA headline on /tools hub"
+  },
+  "toolsHub.cta.sub": {
+    "message": "Smooth scrolling, side-button & gesture mapping, hardware DPI, auto input switching, and Push-to-Talk — LinguaX (~10 MB, 30-day free trial).",
+    "description": "Bottom CTA subtitle on /tools hub"
+  },
+  "toolsHub.cta.download": {
+    "message": "Download LinguaX",
+    "description": "Download CTA button on /tools hub"
+  },
+  "tools.related.label": {
+    "message": "Related tools:",
+    "description": "Prefix label for related tool links"
+  },
+  "tools.nav.allTools": {
+    "message": "All Tools",
+    "description": "Link label: All Tools"
+  },
+  "statusTool.meta.title": {
+    "message": "Logitech Battery & DPI Check Without Options+",
+    "description": "HTML <title> for Logitech WebHID battery & DPI tool (keep <= 48 chars)"
+  },
+  "statusTool.meta.description": {
+    "message": "Check Logitech mouse battery %, adjust hardware DPI, and toggle SmartShift wheel mode directly in Chrome or Edge over WebHID — no Logi Options+ or G HUB needed.",
+    "description": "HTML <meta description> for Logitech WebHID battery & DPI tool"
+  },
+  "statusTool.faq.models.q": {
+    "message": "Which Logitech mice work with this battery & DPI tool?"
+  },
+  "statusTool.faq.models.a": {
+    "message": "HID++ 2.0 Logitech mice connected over a Logi Bolt, Unifying, or Lightspeed USB receiver, as well as supported wired USB Logitech G mice (such as MX Master 3/3S/4, MX Anywhere 3/3S, Lift, M720, G502, G305). Bluetooth-only mice cannot be accessed via WebHID."
+  },
+  "statusTool.faq.persist.q": {
+    "message": "Does changing DPI here stay saved after my mouse sleeps?"
+  },
+  "statusTool.faq.persist.a": {
+    "message": "Some Logitech mice reset volatile DPI back to onboard defaults after sleep or receiver reconnect. LinguaX runs as a lightweight native macOS app (~10 MB) and automatically restores your saved DPI on wake."
+  },
+  "statusTool.faq.privacy.q": {
+    "message": "Does this tool install drivers or send hardware data to a server?"
+  },
+  "statusTool.faq.privacy.a": {
+    "message": "No. All HID++ 2.0 commands run locally between Chrome/Edge and your USB receiver over the browser WebHID API. Nothing is installed and no device data is uploaded."
+  },
+  "statusTool.steps.1.title": {
+    "message": "Wake your mouse & connect"
+  },
+  "statusTool.steps.1.body": {
+    "message": "Move your wireless mouse so it is awake, then click Connect and select your Logitech USB receiver or wired mouse."
+  },
+  "statusTool.steps.2.title": {
+    "message": "Read live battery & DPI"
+  },
+  "statusTool.steps.2.body": {
+    "message": "The tool queries HID++ 2.0 battery percentage, current hardware DPI range, and SmartShift scroll wheel mode."
+  },
+  "statusTool.steps.3.title": {
+    "message": "Adjust DPI or switch wheel mode"
+  },
+  "statusTool.steps.3.body": {
+    "message": "Drag the DPI slider and click Apply, or switch between Ratchet and Free-Spin instantly without Logi Options+."
+  },
+  "statusTool.hero.chip": {
+    "message": "Web tool · Chrome & Edge · WebHID HID++ 2.0",
+    "description": "Hero chip for Logitech status tool"
+  },
+  "statusTool.hero.title": {
+    "message": "Check Logitech battery, DPI & SmartShift in your browser",
+    "description": "Hero H1 for Logitech status tool"
+  },
+  "statusTool.hero.subhead": {
+    "message": "Read live battery %, tune hardware DPI, and toggle SmartShift scroll mode — no Logi Options+, G HUB, or account.",
+    "description": "Hero subtitle for Logitech status tool"
+  },
+  "statusTool.hero.trust.usb": {
+    "message": "🔒 Runs locally over USB (WebHID)",
+    "description": "Trust line: WebHID local"
+  },
+  "statusTool.hero.trust.noBloat": {
+    "message": "🪶 No Logi Options+ or G HUB",
+    "description": "Trust line: no Options+"
+  },
+  "statusTool.hero.trust.hidpp": {
+    "message": "⚙️ Direct HID++ 2.0 readout",
+    "description": "Trust line: HID++ 2.0"
+  },
+  "statusTool.steps.label": {
+    "message": "How it works",
+    "description": "Steps label"
+  },
+  "statusTool.steps.title": {
+    "message": "Inspect and tune hardware in three clicks",
+    "description": "Steps heading"
+  },
+  "statusTool.faq.title": {
+    "message": "Frequently asked questions",
+    "description": "FAQ heading"
+  },
+  "statusTool.cta.headline": {
+    "message": "Keep DPI, battery readout, and button mapping synced natively on macOS.",
+    "description": "Bottom CTA headline"
+  },
+  "statusTool.cta.sub": {
+    "message": "LinguaX replaces heavy vendor suites with a ~10 MB native macOS app — 30-day free trial, one-time $9.9.",
+    "description": "Bottom CTA subtitle"
+  },
+  "statusTool.cta.download": {
+    "message": "Download LinguaX",
+    "description": "Bottom CTA download button"
+  },
+  "statusTool.cta.pair": {
+    "message": "Pair Logitech receiver",
+    "description": "Bottom CTA pair receiver link"
+  },
+  "kbdTool.meta.title": {
+    "message": "Mac Keyboard & Shortcut Conflict Tester",
+    "description": "HTML <title> for Mac keyboard tester page (keep <= 48 chars)"
+  },
+  "kbdTool.meta.description": {
+    "message": "Test every Mac key including Left/Right Command, Option, Control, Shift, and function keys in your browser — and spot macOS shortcut conflicts instantly.",
+    "description": "HTML <meta description> for Mac keyboard tester page"
+  },
+  "kbdTool.faq.fnKey.q": {
+    "message": "Why does the Fn (Globe) key not light up in a browser keyboard test?"
+  },
+  "kbdTool.faq.fnKey.a": {
+    "message": "macOS handles the hardware Fn / Globe modifier at the OS level and does not forward standalone Fn keydown events into web browsers. Native macOS apps like LinguaX can inject Fn or Left/Right Option cleanly via Modifier Hold on a mouse button."
+  },
+  "kbdTool.faq.leftRight.q": {
+    "message": "Can macOS distinguish Left Option from Right Option?"
+  },
+  "kbdTool.faq.leftRight.a": {
+    "message": "Yes. As shown in the tester above, browsers report AltLeft vs AltRight and MetaLeft vs MetaRight separately. That lets you dedicate Right Option to Push-to-Talk or shortcuts without affecting Left Option."
+  },
+  "kbdTool.faq.ctrlSpace.q": {
+    "message": "Why does Control + Space conflict in VS Code or Terminal on Mac?"
+  },
+  "kbdTool.faq.ctrlSpace.a": {
+    "message": "macOS binds Control + Space to switching input sources by default, swallowing it before editors see it. With LinguaX Input Sources, apps like Terminal and VS Code switch to English automatically so you can free Control + Space."
+  },
+  "kbdTool.steps.1.title": {
+    "message": "Press keys on your Mac keyboard"
+  },
+  "kbdTool.steps.1.body": {
+    "message": "Every key turns green once registered so you can spot dead switches or stuck modifiers immediately."
+  },
+  "kbdTool.steps.2.title": {
+    "message": "Check Left vs Right modifiers"
+  },
+  "kbdTool.steps.2.body": {
+    "message": "Verify MetaLeft/MetaRight (⌘) and AltLeft/AltRight (⌥) when setting up custom shortcuts or Push-to-Talk."
+  },
+  "kbdTool.steps.3.title": {
+    "message": "Spot macOS shortcut clashes"
+  },
+  "kbdTool.steps.3.body": {
+    "message": "Try combinations like ⌃ Space or ⌃ Arrows to see which system shortcuts macOS reserves."
+  },
+  "kbdTool.hero.chip": {
+    "message": "Web tool · Mac layout · Shortcut conflict check",
+    "description": "Hero chip for Mac keyboard tester"
+  },
+  "kbdTool.hero.title": {
+    "message": "Test your Mac keyboard & shortcut combinations",
+    "description": "Hero H1 for Mac keyboard tester"
+  },
+  "kbdTool.hero.subhead": {
+    "message": "Verify every key, distinguish Left/Right ⌘ ⌥ ⌃ ⇧ modifiers, and detect macOS system shortcut conflicts locally in your browser.",
+    "description": "Hero subtitle for Mac keyboard tester"
+  },
+  "kbdTool.hero.trust.layout": {
+    "message": "⌨️ Mac modifier layout",
+    "description": "Trust line: Mac layout"
+  },
+  "kbdTool.hero.trust.local": {
+    "message": "🔒 No keystrokes leave your browser",
+    "description": "Trust line: local"
+  },
+  "kbdTool.hero.trust.free": {
+    "message": "🌐 Works in Safari, Chrome & Firefox",
+    "description": "Trust line: any browser"
+  },
+  "kbdTool.steps.label": {
+    "message": "How to use",
+    "description": "Steps label"
+  },
+  "kbdTool.steps.title": {
+    "message": "Check keys and plan cleaner shortcuts",
+    "description": "Steps heading"
+  },
+  "kbdTool.faq.title": {
+    "message": "Frequently asked questions",
+    "description": "FAQ heading"
+  },
+  "kbdTool.cta.headline": {
+    "message": "Turn keys and mouse buttons into one cohesive macOS workflow.",
+    "description": "Bottom CTA headline"
+  },
+  "kbdTool.cta.sub": {
+    "message": "Global shortcuts, direct input-source hotkeys, Apple Shortcuts automation, and Push-to-Talk — LinguaX, 30-day free trial.",
+    "description": "Bottom CTA subtitle"
+  },
+  "kbdTool.cta.download": {
+    "message": "Download LinguaX",
+    "description": "Bottom CTA download button"
+  },
+  "kbdTool.cta.guide": {
+    "message": "Keyboard & automation docs",
+    "description": "Bottom CTA guide link"
+  },
+  "buttonTool.meta.title": {
+    "message": "Mac Mouse Button & Double-Click Tester",
+    "description": "HTML <title> for the mouse button test tool page (keep <= 48 chars)"
+  },
+  "buttonTool.meta.description": {
+    "message": "Test mouse side buttons (S1/S2), middle click, horizontal scroll, and double-click switch chatter on macOS directly in your browser. Works in Safari, Chrome, and Firefox.",
+    "description": "HTML <meta description> for the mouse button test tool page"
+  },
+  "buttonTool.faq.sideNotWorking.q": {
+    "message": "Why do my mouse side buttons work here but not in Finder or macOS?"
+  },
+  "buttonTool.faq.sideNotWorking.a": {
+    "message": "Browsers listen for Back/Forward (button 3 and button 4), but macOS itself does not bind side buttons to system actions like Mission Control, Spaces, or Finder navigation. LinguaX intercepts side buttons natively on macOS and maps click, double-click, long press, or Modifier Hold per app."
+  },
+  "buttonTool.faq.doubleClick.q": {
+    "message": "How does the double-click chatter test work?"
+  },
+  "buttonTool.faq.doubleClick.a": {
+    "message": "A healthy human single click rarely repeats faster than 80 ms. When a worn microswitch bounces, two mousedown events arrive within 10–70 ms. Click slowly 20 times inside the pad: any bounce count above 0 indicates hardware switch chatter."
+  },
+  "buttonTool.faq.thumbButton.q": {
+    "message": "Why does the Logitech MX Master thumb gesture button not appear in the browser?"
+  },
+  "buttonTool.faq.thumbButton.a": {
+    "message": "Logitech MX Master thumb buttons and G-series extra keys (G7/G8/G9) send vendor HID++ reports rather than standard browser mouse button indices. Browsers only expose buttons 0–4; LinguaX reads those extra buttons natively on macOS without Logi Options+."
+  },
+  "buttonTool.faq.browser.q": {
+    "message": "Does this mouse button test work in Safari and Firefox?"
+  },
+  "buttonTool.faq.browser.a": {
+    "message": "Yes. It uses standard DOM mouse and wheel events, so no WebHID permission or install is required and nothing leaves your device."
+  },
+  "buttonTool.steps.1.title": {
+    "message": "Click inside the test pad"
+  },
+  "buttonTool.steps.1.body": {
+    "message": "Press left, right, middle, and thumb side buttons (S1/S2). Browser Back/Forward navigation is paused inside the pad."
+  },
+  "buttonTool.steps.2.title": {
+    "message": "Check for double-click bounce"
+  },
+  "buttonTool.steps.2.body": {
+    "message": "Click slowly 15–20 times. Any gap under 80 ms is flagged as microswitch chatter."
+  },
+  "buttonTool.steps.3.title": {
+    "message": "Map working buttons on macOS"
+  },
+  "buttonTool.steps.3.body": {
+    "message": "If your side buttons fire here, use LinguaX to bind them to Mission Control, Spaces, shortcuts, or Push-to-Talk."
+  },
+  "buttonTool.hero.chip": {
+    "message": "Web tool · Any browser · Side buttons & bounce",
+    "description": "Hero chip tag for mouse button tester"
+  },
+  "buttonTool.hero.title": {
+    "message": "Test your mouse buttons and double-click health",
+    "description": "Hero H1 for mouse button test page"
+  },
+  "buttonTool.hero.subhead": {
+    "message": "Verify left, right, middle, side buttons (S1/S2), horizontal scroll, and switch bounce right in your browser.",
+    "description": "Hero subtitle for mouse button test page"
+  },
+  "buttonTool.hero.trust.browser": {
+    "message": "🌐 Safari, Chrome & Firefox",
+    "description": "Trust line: all browsers"
+  },
+  "buttonTool.hero.trust.local": {
+    "message": "🔒 Runs 100% locally in your browser",
+    "description": "Trust line: runs locally"
+  },
+  "buttonTool.hero.trust.free": {
+    "message": "⚡ No install required",
+    "description": "Trust line: no install"
+  },
+  "buttonTool.steps.label": {
+    "message": "How to diagnose",
+    "description": "Steps label"
+  },
+  "buttonTool.steps.title": {
+    "message": "Separate hardware faults from macOS limitations",
+    "description": "Steps heading"
+  },
+  "buttonTool.faq.title": {
+    "message": "Frequently asked questions",
+    "description": "FAQ heading"
+  },
+  "buttonTool.cta.headline": {
+    "message": "Buttons work. Now make them useful on macOS.",
+    "description": "Bottom CTA headline"
+  },
+  "buttonTool.cta.sub": {
+    "message": "Map S1/S2, middle click, thumb buttons, and gestures globally or per app — LinguaX, ~10 MB native, 30-day free trial.",
+    "description": "Bottom CTA subtitle"
+  },
+  "buttonTool.cta.download": {
+    "message": "Download LinguaX",
+    "description": "Bottom CTA download button"
+  },
+  "buttonTool.cta.guide": {
+    "message": "Button mapping guide",
+    "description": "Bottom CTA guide link"
+  },
+  "pollingTool.meta.title": {
+    "message": "Mac Mouse Polling Rate Test (Hz Checker)",
+    "description": "HTML <title> for polling rate test page (keep <= 48 chars)"
+  },
+  "pollingTool.meta.description": {
+    "message": "Free mouse Hz test to measure polling rate (Hz) and report interval on macOS in real time. Diagnose Bluetooth mouse lag vs USB receiver smoothness in your browser.",
+    "description": "HTML <meta description> for polling rate test page"
+  },
+  "pollingTool.faq.bluetooth.q": {
+    "message": "Why does my Bluetooth mouse lag or stay stuck at 90–133 Hz on macOS?"
+  },
+  "pollingTool.faq.bluetooth.a": {
+    "message": "Bluetooth Low Energy connection intervals on macOS typically limit mouse polling to 90–133 Hz. On a 120 Hz ProMotion MacBook or high-refresh monitor, that causes visible cursor lag and stutter. Using a dedicated 2.4 GHz USB receiver (Logi Bolt, Unifying, Lightspeed) or wired USB raises stability and polling rate."
+  },
+  "pollingTool.faq.safari.q": {
+    "message": "Why does Safari report lower Hz than Chrome on the same mouse?"
+  },
+  "pollingTool.faq.safari.a": {
+    "message": "Browsers throttle pointermove events to the display refresh rate unless they expose coalesced raw events via getCoalescedEvents(). Chrome and Edge expose sub-frame pointer events more accurately, so use Chrome or Edge to measure 500–1000 Hz gaming mice."
+  },
+  "pollingTool.faq.dpi.q": {
+    "message": "Is polling rate (Hz) the same as DPI?"
+  },
+  "pollingTool.faq.dpi.a": {
+    "message": "No. Polling rate (Hz) is how many times per second the mouse reports position to macOS, while DPI is how sensitive the optical sensor is per inch of movement. You can adjust hardware DPI directly for supported Logitech mice in our WebHID status tool or permanently in LinguaX."
+  },
+  "pollingTool.steps.1.title": {
+    "message": "Move in steady circles"
+  },
+  "pollingTool.steps.1.body": {
+    "message": "Keep moving inside the test pad for 2–3 seconds so the sliding 1-second window stabilizes."
+  },
+  "pollingTool.steps.2.title": {
+    "message": "Compare Bluetooth vs USB"
+  },
+  "pollingTool.steps.2.body": {
+    "message": "Save Bluetooth as Run A, switch your mouse to its USB receiver or cable, and save Run B to see the jump."
+  },
+  "pollingTool.steps.3.title": {
+    "message": "Fix pointer & scroll feel"
+  },
+  "pollingTool.steps.3.body": {
+    "message": "Pair a USB receiver if Bluetooth lags, then dial in Smooth Scroll and per-device Pointer Speed in LinguaX."
+  },
+  "pollingTool.hero.chip": {
+    "message": "Web tool · Real-time Hz · Bluetooth vs USB",
+    "description": "Hero chip for polling rate test"
+  },
+  "pollingTool.hero.title": {
+    "message": "Measure your Mac mouse polling rate (Hz)",
+    "description": "Hero H1 for polling rate test"
+  },
+  "pollingTool.hero.subhead": {
+    "message": "See live report rate, peak Hz, and interval jitter — and compare Bluetooth against a USB receiver side by side.",
+    "description": "Hero subtitle for polling rate test"
+  },
+  "pollingTool.hero.trust.coalesced": {
+    "message": "📈 Coalesced pointer sampling",
+    "description": "Trust line: coalesced events"
+  },
+  "pollingTool.hero.trust.local": {
+    "message": "🔒 100% client-side",
+    "description": "Trust line: local"
+  },
+  "pollingTool.hero.trust.compare": {
+    "message": "⚖️ Bluetooth vs USB comparison",
+    "description": "Trust line: A/B compare"
+  },
+  "pollingTool.steps.label": {
+    "message": "How to test",
+    "description": "Steps label"
+  },
+  "pollingTool.steps.title": {
+    "message": "Check why your cursor feels sluggish on Mac",
+    "description": "Steps heading"
+  },
+  "pollingTool.faq.title": {
+    "message": "Frequently asked questions",
+    "description": "FAQ heading"
+  },
+  "pollingTool.cta.headline": {
+    "message": "Want smooth scrolling and per-device Pointer Speed on Mac?",
+    "description": "Bottom CTA headline"
+  },
+  "pollingTool.cta.sub": {
+    "message": "Tune Smooth Scroll, hardware DPI, Pointer Speed, and side-button mapping without bulky drivers — LinguaX, 30-day free trial.",
+    "description": "Bottom CTA subtitle"
+  },
+  "pollingTool.cta.download": {
+    "message": "Download LinguaX",
+    "description": "Bottom CTA download button"
+  },
+  "pollingTool.cta.pair": {
+    "message": "Pair Logitech receiver",
+    "description": "Bottom CTA pair receiver link"
+  },
+  "buttonTool.widget.insight.remapped": {
+    "message": "Side button detected via ⌘[ / ⌘] shortcut — a mouse utility (such as LinguaX or Logi Options+) is currently remapping your side buttons. Pause it if you want to test raw hardware events.",
+    "description": "Insight when side buttons arrive as macOS keyboard shortcuts ⌘[/⌘] from a mouse utility"
+  },
+  "buttonTool.widget.padReady": {
+    "message": "Ready — click any button",
+    "description": "Status pill when cursor is inside test card"
+  },
+  "buttonTool.widget.padIdle": {
+    "message": "Hover here to test",
+    "description": "Status pill before cursor enters test card"
+  },
+  "pollingTool.widget.padIdle": {
+    "message": "Hover here to test",
+    "description": "Status pill before cursor enters polling rate pad"
+  },
+  "pollingTool.widget.padLive": {
+    "message": "Sampling — move in circles",
+    "description": "Status pill when cursor is inside polling rate pad"
   }
 }

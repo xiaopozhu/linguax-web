@@ -82,5 +82,25 @@
   "item.label.Use AIx Text Actions": {
     "message": "AIx 텍스트 작업",
     "description": "Navbar item with label Use AIx Text Actions"
+  },
+  "item.label.Mouse Button Test": {
+    "message": "마우스 버튼 테스트",
+    "description": "Navbar item with label Mouse Button Test"
+  },
+  "item.label.Polling Rate Test": {
+    "message": "폴링레이트 테스트",
+    "description": "Navbar item with label Polling Rate Test"
+  },
+  "item.label.Logitech Battery & DPI": {
+    "message": "로지텍 배터리 및 DPI",
+    "description": "Navbar item with label Logitech Battery & DPI"
+  },
+  "item.label.Mac Keyboard Test": {
+    "message": "Mac 키보드 테스트",
+    "description": "Navbar item with label Mac Keyboard Test"
+  },
+  "item.label.All Tools": {
+    "message": "모든 도구",
+    "description": "Navbar item with label All Tools"
   }
 }

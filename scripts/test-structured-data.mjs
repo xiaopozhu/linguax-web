@@ -71,7 +71,15 @@ async function buildFixture(transform = (schema) => schema) {
   }
   for (const locale of Object.values(facts.locales)) {
     const home = new URL(locale.path ? `/${locale.path}/` : '/', facts.urls.home).href;
-    for (const tool of ['mouse-scroll-test', 'mouse-compatibility', 'pair-logitech-receiver']) {
+    for (const tool of [
+      'mouse-scroll-test',
+      'mouse-compatibility',
+      'mouse-button-test',
+      'mouse-polling-rate-test',
+      'pair-logitech-receiver',
+      'logitech-mouse-status',
+      'mac-keyboard-test',
+    ]) {
       const target = path.join(root, 'build', locale.path, 'tools', `${tool}.html`);
       await mkdir(path.dirname(target), {recursive: true});
       await writeFile(target, html(buildPageSchema({facts, url: new URL(`tools/${tool}`, home).href,

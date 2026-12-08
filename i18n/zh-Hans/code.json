@@ -3552,5 +3552,759 @@
   "releaseArchive.downloadZip": {
     "message": "下载 .zip",
     "description": "Release archive Download .zip link"
+  },
+  "statusTool.widget.scanError": {
+    "message": "无法读取设备状态：{reason}",
+    "description": "Error when reading HID++ 2.0 device status fails"
+  },
+  "statusTool.widget.connectError": {
+    "message": "无法打开罗技 USB 设备，请先关闭 Logi Options+、G HUB 或 LinguaX 后重试。",
+    "description": "Error when opening WebHID device for status reading fails"
+  },
+  "statusTool.widget.writeError": {
+    "message": "无法写入设置：{reason}",
+    "description": "Error when writing DPI or wheel mode fails"
+  },
+  "statusTool.widget.switchBtn": {
+    "message": "更换 USB 接收器 / 鼠标",
+    "description": "Switch Logitech USB device button"
+  },
+  "statusTool.widget.connectBtn": {
+    "message": "连接罗技接收器或有线鼠标",
+    "description": "Connect Logitech USB device button"
+  },
+  "statusTool.widget.refreshBtn": {
+    "message": "刷新",
+    "description": "Refresh device readings button"
+  },
+  "statusTool.widget.idleHint": {
+    "message": "支持 Logi Bolt、Unifying、Lightspeed 接收器及有线 USB 罗技鼠标。无线鼠标请先晃动或点击唤醒后再连接。",
+    "description": "Hint before connecting a Logitech device"
+  },
+  "statusTool.widget.scanning": {
+    "message": "正在读取电量、DPI 与 SmartShift 状态…",
+    "description": "Scanning status text"
+  },
+  "statusTool.widget.noOnline": {
+    "message": "未检测到唤醒状态的 HID++ 2.0 设备。请晃动或点击鼠标唤醒后点“刷新”。",
+    "description": "Shown when receiver has no awake HID++ 2.0 devices"
+  },
+  "statusTool.widget.directUsb": {
+    "message": "有线 USB"
+  },
+  "statusTool.widget.slotTag": {
+    "message": "接收器槽位 {n}"
+  },
+  "statusTool.widget.batteryLabel": {
+    "message": "电量",
+    "description": "Battery card label"
+  },
+  "statusTool.widget.charging": {
+    "message": "充电中",
+    "description": "Battery charging status"
+  },
+  "statusTool.widget.discharging": {
+    "message": "无线供电",
+    "description": "Battery on wireless power"
+  },
+  "statusTool.widget.notSupported": {
+    "message": "设备未上报",
+    "description": "Feature not supported"
+  },
+  "statusTool.widget.dpiLabel": {
+    "message": "硬件 DPI",
+    "description": "Hardware DPI card label"
+  },
+  "statusTool.widget.applyDpi": {
+    "message": "应用",
+    "description": "Apply DPI button"
+  },
+  "statusTool.widget.wheelLabel": {
+    "message": "滚轮模式",
+    "description": "SmartShift wheel mode card label"
+  },
+  "statusTool.widget.modeFreeSpin": {
+    "message": "无极滚动",
+    "description": "Free-spin wheel mode"
+  },
+  "statusTool.widget.modeRatchet": {
+    "message": "棘轮分段",
+    "description": "Ratchet wheel mode"
+  },
+  "statusTool.widget.persistNote": {
+    "message": "部分罗技鼠标在休眠或重连后会恢复默认 DPI。安装约 10 MB 原生 {app} 可在 macOS 上自动保持硬件 DPI、电量显示、SmartShift 切换与侧键映射。",
+    "description": "Note explaining why desktop app keeps DPI synced after sleep"
+  },
+  "statusTool.fallback.desc": {
+    "message": "浏览器内读取电量与硬件 DPI 需要桌面版 Chrome 或 Edge（WebHID）。在 macOS 上，LinguaX 无需 Logi Options+ 即可原生读取电量、调 DPI 并切换 SmartShift。",
+    "description": "Fallback notice for Safari/Firefox users"
+  },
+  "statusTool.fallback.download": {
+    "message": "下载 LinguaX（macOS）",
+    "description": "Fallback download button"
+  },
+  "kbdTool.conflict.ctrlSpace": {
+    "message": "⌃ Space 被 macOS 默认占用为切换输入法，常与 IDE 自动补全冲突。建议用 LinguaX 自动规则或独立输入法快捷键替代。"
+  },
+  "kbdTool.conflict.cmdSpace": {
+    "message": "⌘ Space 为 macOS 默认聚焦搜索（Spotlight）快捷键（常被改为 Raycast/Alfred）。"
+  },
+  "kbdTool.conflict.missionControl": {
+    "message": "⌃ + 方向键为 macOS 调度中心与桌面切换默认快捷键，也可在 LinguaX 中绑到鼠标侧键。"
+  },
+  "kbdTool.conflict.screenshot": {
+    "message": "⇧ ⌘ 3 / 4 / 5 为 macOS 系统内置截图快捷键。"
+  },
+  "kbdTool.conflict.rightOption": {
+    "message": "右 Option（⌥ R）是 Wispr Flow / superwhisper 等语音输入的热门按住说话键；LinguaX Modifier Hold 支持用鼠标侧键按住触发它。"
+  },
+  "kbdTool.widget.pressAny": {
+    "message": "请按下键盘上的任意按键…"
+  },
+  "kbdTool.widget.reset": {
+    "message": "重置",
+    "description": "Reset keyboard tester"
+  },
+  "kbdTool.widget.defaultNote": {
+    "message": "提示：硬件 Fn（地球）键会被 macOS 在系统层拦截，浏览器看不到；但左右 ⌘ ⌥ ⌃ ⇧ 可在上方独立识别。想用鼠标侧键按住触发 Fn 或右 Option 语音输入？查看 {ptt}。",
+    "description": "Default explanation about macOS Fn key and modifier hold"
+  },
+  "kbdTool.widget.pttLink": {
+    "message": "按住说话语音输入指南",
+    "description": "Push-to-Talk guide link"
+  },
+  "buttonTool.btn.left": {
+    "message": "左键 (L)"
+  },
+  "buttonTool.btn.right": {
+    "message": "右键 (R)"
+  },
+  "buttonTool.btn.middle": {
+    "message": "中键 (M)"
+  },
+  "buttonTool.btn.side1": {
+    "message": "侧键 1 / 后退 (S1)"
+  },
+  "buttonTool.btn.side2": {
+    "message": "侧键 2 / 前进 (S2)"
+  },
+  "buttonTool.widget.padHint": {
+    "message": "在此区域点击左右键、中键、侧键或滑动滚轮",
+    "description": "Instruction inside the mouse button test pad"
+  },
+  "buttonTool.widget.threshold": {
+    "message": "双击抖动判定阈值：",
+    "description": "Label for double-click bounce threshold selector"
+  },
+  "buttonTool.widget.reset": {
+    "message": "重置",
+    "description": "Reset button test counters"
+  },
+  "buttonTool.widget.col.button": {
+    "message": "按键",
+    "description": "Table column: button name"
+  },
+  "buttonTool.widget.col.clicks": {
+    "message": "点击次数",
+    "description": "Table column: click count"
+  },
+  "buttonTool.widget.col.minGap": {
+    "message": "最短间隔",
+    "description": "Table column: shortest click gap"
+  },
+  "buttonTool.widget.col.status": {
+    "message": "状态",
+    "description": "Table column: health status"
+  },
+  "buttonTool.widget.status.chatter": {
+    "message": "{n} 次抖动",
+    "description": "Badge when switch double-click chatter is detected"
+  },
+  "buttonTool.widget.status.ok": {
+    "message": "正常",
+    "description": "Badge when button works cleanly"
+  },
+  "buttonTool.widget.insight.chatter": {
+    "message": "检测到间隔低于 {ms} ms 的异常连击，通常意味着微动老化。请慢速单击 20 次复测确认。",
+    "description": "Insight shown when unintended rapid double-clicks are detected"
+  },
+  "buttonTool.widget.insight.sideOk": {
+    "message": "你的侧键硬件完全正常！macOS 在访达和多数应用中默认忽略侧键，可用 {link} 把 S1/S2 映射为调度中心、切换桌面或按住说话。",
+    "description": "Insight shown once S1/S2 side buttons register"
+  },
+  "buttonTool.widget.insight.default": {
+    "message": "提示：把鼠标移入测试区测试拇指侧键（S1/S2）与横向滚轮，区域内会自动拦截浏览器前进/后退跳转。",
+    "description": "Default guidance under button table"
+  },
+  "pollingTool.widget.live": {
+    "message": "实时 Hz",
+    "description": "Live polling rate label"
+  },
+  "pollingTool.widget.avg": {
+    "message": "平均",
+    "description": "Average polling rate label"
+  },
+  "pollingTool.widget.peak": {
+    "message": "峰值",
+    "description": "Peak polling rate label"
+  },
+  "pollingTool.widget.interval": {
+    "message": "间隔",
+    "description": "Report interval in ms"
+  },
+  "pollingTool.widget.prompt": {
+    "message": "在此区域匀速画圈移动鼠标 2–3 秒",
+    "description": "Prompt inside polling rate pad"
+  },
+  "pollingTool.widget.saveA": {
+    "message": "存为 A 组（蓝牙）",
+    "description": "Save baseline A (e.g. Bluetooth)"
+  },
+  "pollingTool.widget.saveB": {
+    "message": "存为 B 组（USB / 接收器）",
+    "description": "Save comparison B (e.g. USB receiver)"
+  },
+  "pollingTool.widget.reset": {
+    "message": "重置",
+    "description": "Reset polling rate tester"
+  },
+  "pollingTool.widget.runA": {
+    "message": "A 组（蓝牙）",
+    "description": "Run A label"
+  },
+  "pollingTool.widget.runB": {
+    "message": "B 组（USB / 接收器）",
+    "description": "Run B label"
+  },
+  "pollingTool.widget.verdict.low": {
+    "message": "当前均值约 {hz} Hz —— 这是 macOS 蓝牙鼠标的典型上限（90–133 Hz，在 120 Hz ProMotion 屏上容易显顿）。改用 {pair} 或有线 USB 通常会明显更顺滑。",
+    "description": "Verdict when polling rate is <= 145 Hz (typical Bluetooth on macOS)"
+  },
+  "pollingTool.widget.verdict.pairLink": {
+    "message": "罗技 USB 接收器",
+    "description": "Link to Logitech receiver pairing tool"
+  },
+  "pollingTool.widget.verdict.high": {
+    "message": "当前均值 {hz} Hz，指针回报流畅。如果滚轮依旧一格格跳动或指针速度不顺手，可用 {app} 调节平滑滚动与分设备指针速度。",
+    "description": "Verdict when polling rate is > 145 Hz"
+  },
+  "pollingTool.widget.verdict.idle": {
+    "message": "通过浏览器高频合并指针事件测量 macOS 接收鼠标上报的频率。可先测蓝牙存为 A 组，再切接收器存为 B 组对比。",
+    "description": "Default explanation below polling rate pad"
+  },
+  "toolsHub.meta.title": {
+    "message": "免费 Mac 鼠标、键盘与 WebHID 在线工具",
+    "description": "HTML <title> for the /tools hub page (keep <= 48 chars)"
+  },
+  "toolsHub.meta.description": {
+    "message": "免费 macOS 浏览器工具集：测鼠标侧键与双击微动、滚轮平滑度、轮询率 Hz、Mac 键盘冲突，以及免驱动配对和查看罗技电量与 DPI。",
+    "description": "HTML <meta description> for the /tools hub page"
+  },
+  "toolsHub.badge.anyBrowser": {
+    "message": "全浏览器可用"
+  },
+  "toolsHub.badge.webHid": {
+    "message": "Chrome / Edge · WebHID"
+  },
+  "toolsHub.group.mouse": {
+    "message": "鼠标与键盘在线诊断"
+  },
+  "tools.nav.compatDb": {
+    "message": "兼容性数据库",
+    "description": "Link label: Compatibility Database"
+  },
+  "toolsHub.card.compat.desc": {
+    "message": "查询 macOS 兼容鼠标型号、可扩展按键槽位及 HID++ 能力支持。"
+  },
+  "tools.nav.buttonTest": {
+    "message": "鼠标按键测试",
+    "description": "Link label: Mouse Button Test"
+  },
+  "toolsHub.card.button.desc": {
+    "message": "检测左右键、中键、S1/S2 侧键、横向滚轮与微动双击抖动故障。"
+  },
+  "tools.nav.scrollTest": {
+    "message": "滚动测试",
+    "description": "Link label: Scroll Test"
+  },
+  "toolsHub.card.scroll.desc": {
+    "message": "在同一尺度下并排对比触控板惯性与鼠标滚轮步进。"
+  },
+  "tools.nav.pollingTest": {
+    "message": "轮询率测试",
+    "description": "Link label: Polling Rate Test"
+  },
+  "toolsHub.card.polling.desc": {
+    "message": "实时测量鼠标回报率（Hz），对比 macOS 蓝牙与 USB 接收器顺滑度。"
+  },
+  "toolsHub.group.webhid": {
+    "message": "罗技 USB 接收器工具（WebHID）"
+  },
+  "tools.nav.logitechPairing": {
+    "message": "Logitech 配对",
+    "description": "Link label: Logitech Pairing"
+  },
+  "toolsHub.card.pair.desc": {
+    "message": "免装 Logi Options+，在浏览器内配对、查看和解绑 Bolt / Unifying / Lightspeed 接收器。"
+  },
+  "tools.nav.logitechStatus": {
+    "message": "罗技电量与 DPI",
+    "description": "Link label: Logitech Battery & DPI"
+  },
+  "toolsHub.card.status.desc": {
+    "message": "免装驱动直接读取罗技电量百分比、调节硬件 DPI 并切换 SmartShift 无极滚轮。"
+  },
+  "tools.nav.kbdTest": {
+    "message": "Mac 键盘测试",
+    "description": "Link label: Mac Keyboard Test"
+  },
+  "toolsHub.card.kbd.desc": {
+    "message": "检测左右 ⌘ ⌥ ⌃ ⇧ 修饰键与全部按键，并排查常见 macOS 快捷键冲突。"
+  },
+  "toolsHub.hero.chip": {
+    "message": "免费在线工具 · 零安装 · 本地运行",
+    "description": "Chip on /tools hub page"
+  },
+  "toolsHub.hero.title": {
+    "message": "面向 Mac 鼠标、键盘与接收器的浏览器工具集",
+    "description": "H1 on /tools hub page"
+  },
+  "toolsHub.hero.subhead": {
+    "message": "无需账号或安装包，直接在浏览器里诊断硬件、查询型号兼容性，并管理罗技 USB 接收器。",
+    "description": "Subtitle on /tools hub page"
+  },
+  "toolsHub.card.open": {
+    "message": "打开工具 →",
+    "description": "CTA link text on tool hub cards"
+  },
+  "toolsHub.cta.headline": {
+    "message": "准备好在 macOS 上获得完整原生体验了吗？",
+    "description": "Bottom CTA headline on /tools hub"
+  },
+  "toolsHub.cta.sub": {
+    "message": "平滑滚动、侧键与手势映射、硬件 DPI、输入法自动切换与按住说话 — LinguaX（约 10 MB，30 天免费试用）。",
+    "description": "Bottom CTA subtitle on /tools hub"
+  },
+  "toolsHub.cta.download": {
+    "message": "下载 LinguaX",
+    "description": "Download CTA button on /tools hub"
+  },
+  "tools.related.label": {
+    "message": "相关工具：",
+    "description": "Prefix label for related tool links"
+  },
+  "tools.nav.allTools": {
+    "message": "全部工具",
+    "description": "Link label: All Tools"
+  },
+  "statusTool.meta.title": {
+    "message": "免 Options+ 查看罗技鼠标电量与 DPI",
+    "description": "HTML <title> for Logitech WebHID battery & DPI tool (keep <= 48 chars)"
+  },
+  "statusTool.meta.description": {
+    "message": "在 Chrome / Edge 中通过 WebHID 直接查看罗技鼠标实时电量、调节硬件 DPI 并切换 SmartShift 无极滚轮，无需安装 Logi Options+。",
+    "description": "HTML <meta description> for Logitech WebHID battery & DPI tool"
+  },
+  "statusTool.faq.models.q": {
+    "message": "哪些罗技鼠标支持这个电量与 DPI 检测工具？"
+  },
+  "statusTool.faq.models.a": {
+    "message": "支持通过 Logi Bolt、Unifying 或 Lightspeed USB 接收器连接的 HID++ 2.0 罗技鼠标，以及支持的 USB 有线罗技 G 系列鼠标（如 MX Master 3/3S/4、MX Anywhere 3/3S、Lift、M720、G502、G305）。纯蓝牙连接的罗技鼠标因 macOS 限制无法通过浏览器 WebHID 读取，可使用原生应用 LinguaX 直接管理。"
+  },
+  "statusTool.faq.persist.q": {
+    "message": "在这里修改 DPI 后，鼠标休眠会重置吗？"
+  },
+  "statusTool.faq.persist.a": {
+    "message": "部分罗技鼠标在休眠或接收器重连后会恢复默认板载 DPI。LinguaX 作为轻量级原生 macOS 应用（约 10 MB），可在唤醒后自动恢复你保存的 DPI，且同时支持蓝牙与 USB 接收器。"
+  },
+  "statusTool.faq.privacy.q": {
+    "message": "这个工具需要安装驱动或上传硬件数据吗？"
+  },
+  "statusTool.faq.privacy.a": {
+    "message": "不需要。所有 HID++ 2.0 指令均通过浏览器 WebHID API 在本机 Chrome/Edge 与 USB 接收器之间本地通信，不安装任何软件也不上传任何数据。"
+  },
+  "statusTool.steps.1.title": {
+    "message": "唤醒鼠标并连接"
+  },
+  "statusTool.steps.1.body": {
+    "message": "先移动无线鼠标唤醒，再点击连接并在浏览器弹窗中选择罗技接收器或有线鼠标。"
+  },
+  "statusTool.steps.2.title": {
+    "message": "查看实时电量与 DPI"
+  },
+  "statusTool.steps.2.body": {
+    "message": "自动读取 HID++ 2.0 电量百分比、当前硬件 DPI 范围与 SmartShift 滚轮模式。"
+  },
+  "statusTool.steps.3.title": {
+    "message": "即时调节 DPI 或切换滚轮"
+  },
+  "statusTool.steps.3.body": {
+    "message": "拖动 DPI 滑块点应用，或一键切换棘轮与无极滚动模式。"
+  },
+  "statusTool.hero.chip": {
+    "message": "在线工具 · Chrome & Edge · WebHID HID++ 2.0",
+    "description": "Hero chip for Logitech status tool"
+  },
+  "statusTool.hero.title": {
+    "message": "免装驱动在浏览器查看罗技电量、DPI 与滚轮模式",
+    "description": "Hero H1 for Logitech status tool"
+  },
+  "statusTool.hero.subhead": {
+    "message": "实时读取电量百分比、调节硬件 DPI 并切换 SmartShift 棘轮/无极模式 — 无需 Logi Options+、G HUB 或账号。",
+    "description": "Hero subtitle for Logitech status tool"
+  },
+  "statusTool.hero.trust.usb": {
+    "message": "🔒 通过 USB 本地运行（WebHID）",
+    "description": "Trust line: WebHID local"
+  },
+  "statusTool.hero.trust.noBloat": {
+    "message": "🪶 免装 Logi Options+ 或 G HUB",
+    "description": "Trust line: no Options+"
+  },
+  "statusTool.hero.trust.hidpp": {
+    "message": "⚙️ 直连 HID++ 2.0 硬件读取",
+    "description": "Trust line: HID++ 2.0"
+  },
+  "statusTool.steps.label": {
+    "message": "使用流程",
+    "description": "Steps label"
+  },
+  "statusTool.steps.title": {
+    "message": "三步查看并调节罗技鼠标硬件状态",
+    "description": "Steps heading"
+  },
+  "statusTool.faq.title": {
+    "message": "常见问题",
+    "description": "FAQ heading"
+  },
+  "statusTool.cta.headline": {
+    "message": "在 macOS 上原生常驻同步 DPI、电量与按键映射。",
+    "description": "Bottom CTA headline"
+  },
+  "statusTool.cta.sub": {
+    "message": "用约 10 MB 原生应用替代臃肿官方套件 — LinguaX 支持 30 天免费试用，买断 $9.9。",
+    "description": "Bottom CTA subtitle"
+  },
+  "statusTool.cta.download": {
+    "message": "下载 LinguaX",
+    "description": "Bottom CTA download button"
+  },
+  "statusTool.cta.pair": {
+    "message": "配对罗技接收器",
+    "description": "Bottom CTA pair receiver link"
+  },
+  "kbdTool.meta.title": {
+    "message": "Mac 键盘按键与快捷键冲突在线检测",
+    "description": "HTML <title> for Mac keyboard tester page (keep <= 48 chars)"
+  },
+  "kbdTool.meta.description": {
+    "message": "在浏览器中测试 Mac 键盘全部按键，区分左右 Command / Option / Control / Shift，并实时提示常见 macOS 快捷键冲突。",
+    "description": "HTML <meta description> for Mac keyboard tester page"
+  },
+  "kbdTool.faq.fnKey.q": {
+    "message": "为什么浏览器键盘测试里按 Fn（地球仪）键不亮？"
+  },
+  "kbdTool.faq.fnKey.a": {
+    "message": "macOS 在系统底层直接处理硬件 Fn / 地球仪键，不会向网页浏览器派发单独的 Fn keydown 事件。像 LinguaX 这样的原生 macOS 应用可以通过鼠标按键的“按住修饰键（Modifier Hold）”稳定触发 Fn 或左/右 Option。"
+  },
+  "kbdTool.faq.leftRight.q": {
+    "message": "macOS 可以区分左 Option（⌥ L）和右 Option（⌥ R）吗？"
+  },
+  "kbdTool.faq.leftRight.a": {
+    "message": "可以。如上方测试器所示，浏览器会分别上报 AltLeft 与 AltRight、MetaLeft 与 MetaRight。因此你可以把右 Option 专门留给按住说话（Push-to-Talk）或快捷键，不影响左 Option 的正常使用。"
+  },
+  "kbdTool.faq.ctrlSpace.q": {
+    "message": "为什么 Control + Space 在 Mac 版 VS Code 或终端里经常冲突？"
+  },
+  "kbdTool.faq.ctrlSpace.a": {
+    "message": "macOS 默认将 Control + Space 绑定为切换输入法，会在编辑器收到之前直接截获。使用 LinguaX 输入法自动切换后，终端和 VS Code 打开即自动切回英文，你就可以放心释放 Control + Space 给代码补全使用。"
+  },
+  "kbdTool.steps.1.title": {
+    "message": "逐键测试 Mac 键盘"
+  },
+  "kbdTool.steps.1.body": {
+    "message": "按下过的按键会保持绿色标记，快速定位失灵键位或卡滞修饰键。"
+  },
+  "kbdTool.steps.2.title": {
+    "message": "区分左右修饰键"
+  },
+  "kbdTool.steps.2.body": {
+    "message": "独立核验左右 ⌘ 与左右 ⌥，方便规划单手快捷键或语音输入热键。"
+  },
+  "kbdTool.steps.3.title": {
+    "message": "识别系统快捷键冲突"
+  },
+  "kbdTool.steps.3.body": {
+    "message": "按下 ⌃ Space、⌃ 方向键等组合，立刻查看 macOS 占用情况与替代方案。"
+  },
+  "kbdTool.hero.chip": {
+    "message": "在线工具 · Mac 键位 · 快捷键冲突排查",
+    "description": "Hero chip for Mac keyboard tester"
+  },
+  "kbdTool.hero.title": {
+    "message": "在线检测 Mac 键盘按键与快捷键冲突",
+    "description": "Hero H1 for Mac keyboard tester"
+  },
+  "kbdTool.hero.subhead": {
+    "message": "可视化验证每个按键、区分左右 ⌘ ⌥ ⌃ ⇧ 修饰键，并即时识别 macOS 系统保留快捷键冲突。",
+    "description": "Hero subtitle for Mac keyboard tester"
+  },
+  "kbdTool.hero.trust.layout": {
+    "message": "⌨️ 原生 Mac 修饰键布局",
+    "description": "Trust line: Mac layout"
+  },
+  "kbdTool.hero.trust.local": {
+    "message": "🔒 按键记录不离开浏览器",
+    "description": "Trust line: local"
+  },
+  "kbdTool.hero.trust.free": {
+    "message": "🌐 支持 Safari / Chrome / Firefox",
+    "description": "Trust line: any browser"
+  },
+  "kbdTool.steps.label": {
+    "message": "使用说明",
+    "description": "Steps label"
+  },
+  "kbdTool.steps.title": {
+    "message": "排查键盘故障并规划无冲突快捷键",
+    "description": "Steps heading"
+  },
+  "kbdTool.faq.title": {
+    "message": "常见问题",
+    "description": "FAQ heading"
+  },
+  "kbdTool.cta.headline": {
+    "message": "把键盘快捷键与鼠标侧键打通为一套顺手的 macOS 工作流。",
+    "description": "Bottom CTA headline"
+  },
+  "kbdTool.cta.sub": {
+    "message": "全局快捷键、直达输入法热键、Apple 快捷指令自动化与按住说话 — LinguaX 30 天免费试用。",
+    "description": "Bottom CTA subtitle"
+  },
+  "kbdTool.cta.download": {
+    "message": "下载 LinguaX",
+    "description": "Bottom CTA download button"
+  },
+  "kbdTool.cta.guide": {
+    "message": "键盘与自动化文档",
+    "description": "Bottom CTA guide link"
+  },
+  "buttonTool.meta.title": {
+    "message": "Mac 鼠标按键与双击微动在线检测",
+    "description": "HTML <title> for the mouse button test tool page (keep <= 48 chars)"
+  },
+  "buttonTool.meta.description": {
+    "message": "在浏览器里直接测试鼠标侧键（S1/S2）、中键、横向滚轮与微动双击抖动，兼容 Safari、Chrome 和 Firefox。",
+    "description": "HTML <meta description> for the mouse button test tool page"
+  },
+  "buttonTool.faq.sideNotWorking.q": {
+    "message": "为什么鼠标侧键（S1/S2）在这里能测到，在访达（Finder）或 macOS 里却没反应？"
+  },
+  "buttonTool.faq.sideNotWorking.a": {
+    "message": "浏览器默认会把鼠标侧键（按键 3 和 4）识别为前进/后退，但 macOS 系统本身不会将侧键绑定到调度中心、切换桌面或访达导航。LinguaX 可在 macOS 原生拦截侧键，按应用分别映射单击、双击、长按或修饰键按住。"
+  },
+  "buttonTool.faq.doubleClick.q": {
+    "message": "鼠标双击抖动（微动连击）测试是如何判断的？"
+  },
+  "buttonTool.faq.doubleClick.a": {
+    "message": "正常人手动单击几乎不可能在 80 ms 内连续触发两次。微动弹片老化发生连击抖动时，一次物理点击会在 10–70 ms 内上报两次按下事件。在测试区慢速单击 20 次，只要抖动计数大于 0，通常说明微动存在硬件双击故障。"
+  },
+  "buttonTool.faq.thumbButton.q": {
+    "message": "为什么罗技 MX Master 拇指手势键在浏览器里测不到？"
+  },
+  "buttonTool.faq.thumbButton.a": {
+    "message": "罗技 MX Master 的拇指手势键以及 G 系列额外按键（G7/G8/G9）发送的是厂商私有 HID++ 报告，而不是标准浏览器鼠标按键编号。浏览器只能读取 0–4 号标准键；LinguaX 无需安装 Logi Options+ 即可在 macOS 原生读取并自定义这些扩展键。"
+  },
+  "buttonTool.faq.browser.q": {
+    "message": "这个鼠标按键测试支持 Safari 和 Firefox 吗？"
+  },
+  "buttonTool.faq.browser.a": {
+    "message": "支持。它完全基于标准浏览器鼠标与滚轮事件，无需 WebHID 权限、无需安装任何软件，所有测试均在本地完成。"
+  },
+  "buttonTool.steps.1.title": {
+    "message": "在测试区内点击按键"
+  },
+  "buttonTool.steps.1.body": {
+    "message": "依次测试左右键、中键与侧键（S1/S2），测试区内已拦截浏览器前进/后退行为。"
+  },
+  "buttonTool.steps.2.title": {
+    "message": "排查双击微动抖动"
+  },
+  "buttonTool.steps.2.body": {
+    "message": "慢速单击 15–20 次，低于 80 ms 的二次触发会被自动标红为微动连击。"
+  },
+  "buttonTool.steps.3.title": {
+    "message": "在 macOS 上映射侧键"
+  },
+  "buttonTool.steps.3.body": {
+    "message": "确认硬件正常后，用 LinguaX 将侧键绑定到调度中心、快捷键或按住说话。"
+  },
+  "buttonTool.hero.chip": {
+    "message": "在线工具 · 全浏览器 · 侧键与双击检测",
+    "description": "Hero chip tag for mouse button tester"
+  },
+  "buttonTool.hero.title": {
+    "message": "在线检测鼠标按键与双击微动健康度",
+    "description": "Hero H1 for mouse button test page"
+  },
+  "buttonTool.hero.subhead": {
+    "message": "一键验证左/右/中键、S1/S2 侧键、横向滚轮及微动连击抖动，全部在本地浏览器完成。",
+    "description": "Hero subtitle for mouse button test page"
+  },
+  "buttonTool.hero.trust.browser": {
+    "message": "🌐 支持 Safari / Chrome / Firefox",
+    "description": "Trust line: all browsers"
+  },
+  "buttonTool.hero.trust.local": {
+    "message": "🔒 100% 浏览器本地运行",
+    "description": "Trust line: runs locally"
+  },
+  "buttonTool.hero.trust.free": {
+    "message": "⚡ 无需安装任何软件",
+    "description": "Trust line: no install"
+  },
+  "buttonTool.steps.label": {
+    "message": "排查步骤",
+    "description": "Steps label"
+  },
+  "buttonTool.steps.title": {
+    "message": "快速区分硬件故障与 macOS 系统限制",
+    "description": "Steps heading"
+  },
+  "buttonTool.faq.title": {
+    "message": "常见问题",
+    "description": "FAQ heading"
+  },
+  "buttonTool.cta.headline": {
+    "message": "按键没坏，让它们在 macOS 上真正派上用场。",
+    "description": "Bottom CTA headline"
+  },
+  "buttonTool.cta.sub": {
+    "message": "全局或按 App 映射 S1/S2、中键、拇指键与手势 — LinguaX 原生约 10 MB，支持 30 天免费试用。",
+    "description": "Bottom CTA subtitle"
+  },
+  "buttonTool.cta.download": {
+    "message": "下载 LinguaX",
+    "description": "Bottom CTA download button"
+  },
+  "buttonTool.cta.guide": {
+    "message": "查看按键映射文档",
+    "description": "Bottom CTA guide link"
+  },
+  "pollingTool.meta.title": {
+    "message": "Mac 鼠标轮询率在线测试（Hz 检测）",
+    "description": "HTML <title> for polling rate test page (keep <= 48 chars)"
+  },
+  "pollingTool.meta.description": {
+    "message": "免费在线鼠标回报率/轮询率测试（Hz 检测），实时测出 macOS 蓝牙鼠标卡顿掉帧原因，支持 A/B 组并排对比蓝牙与 USB 接收器顺滑度。",
+    "description": "HTML <meta description> for polling rate test page"
+  },
+  "pollingTool.faq.bluetooth.q": {
+    "message": "为什么 Mac 蓝牙鼠标容易卡顿掉帧，回报率卡在 90–133 Hz？"
+  },
+  "pollingTool.faq.bluetooth.a": {
+    "message": "macOS 的低功耗蓝牙（BLE）连接间隔通常会把鼠标轮询率/回报率限制在 90–133 Hz。在 120 Hz ProMotion MacBook 或高刷显示器上，指针移动会出现肉眼可见的卡顿和掉帧。改用 2.4 GHz 专用 USB 接收器（Logi Bolt、Unifying、Lightspeed）或有线连接，通常能明显提升回报率与稳定性。"
+  },
+  "pollingTool.faq.safari.q": {
+    "message": "为什么同一只鼠标在 Safari 测出的 Hz 比 Chrome 低？"
+  },
+  "pollingTool.faq.safari.a": {
+    "message": "如果浏览器不通过 getCoalescedEvents() 暴露帧间合并的原始指针事件，pointermove 就会被节流到屏幕刷新率。Chrome 和 Edge 能更准确地上报子帧指针事件，因此测 500–1000 Hz 高回报率游戏鼠标建议使用 Chrome 或 Edge。"
+  },
+  "pollingTool.faq.dpi.q": {
+    "message": "鼠标回报率（轮询率 Hz）和 DPI 是一回事吗？"
+  },
+  "pollingTool.faq.dpi.a": {
+    "message": "不是。回报率/轮询率（Hz）指鼠标每秒向 macOS 上报位置的次数，而 DPI 指光学传感器每移动一英寸对应的灵敏度。支持的罗技鼠标可直接在我们的 WebHID 状态工具或 LinguaX 中调节硬件 DPI。"
+  },
+  "pollingTool.steps.1.title": {
+    "message": "匀速画圈移动"
+  },
+  "pollingTool.steps.1.body": {
+    "message": "在测试区内持续匀速画圈 2–3 秒，让 1 秒滑动窗口读数稳定。"
+  },
+  "pollingTool.steps.2.title": {
+    "message": "对比蓝牙与 USB"
+  },
+  "pollingTool.steps.2.body": {
+    "message": "蓝牙测试结果存为 A 组，切换接收器或数据线后存为 B 组直观对比。"
+  },
+  "pollingTool.steps.3.title": {
+    "message": "调顺滚轮与指针手感"
+  },
+  "pollingTool.steps.3.body": {
+    "message": "换用 USB 接收器提升稳定性，再用 LinguaX 配置平滑滚动和分设备指针速度。"
+  },
+  "pollingTool.hero.chip": {
+    "message": "在线工具 · 实时 Hz · 蓝牙 vs USB 对比",
+    "description": "Hero chip for polling rate test"
+  },
+  "pollingTool.hero.title": {
+    "message": "实时测量你的 Mac 鼠标轮询率（Hz）",
+    "description": "Hero H1 for polling rate test"
+  },
+  "pollingTool.hero.subhead": {
+    "message": "查看实时回报率、峰值 Hz 与间隔波形，并一键对比蓝牙与 USB 接收器的流畅度差异。",
+    "description": "Hero subtitle for polling rate test"
+  },
+  "pollingTool.hero.trust.coalesced": {
+    "message": "📈 高频合并事件采样",
+    "description": "Trust line: coalesced events"
+  },
+  "pollingTool.hero.trust.local": {
+    "message": "🔒 100% 本地运算",
+    "description": "Trust line: local"
+  },
+  "pollingTool.hero.trust.compare": {
+    "message": "⚖️ 支持蓝牙 vs USB 对比",
+    "description": "Trust line: A/B compare"
+  },
+  "pollingTool.steps.label": {
+    "message": "测试步骤",
+    "description": "Steps label"
+  },
+  "pollingTool.steps.title": {
+    "message": "找出 Mac 鼠标指针发飘或掉帧的原因",
+    "description": "Steps heading"
+  },
+  "pollingTool.faq.title": {
+    "message": "常见问题",
+    "description": "FAQ heading"
+  },
+  "pollingTool.cta.headline": {
+    "message": "想在 Mac 上获得平滑滚动与分设备指针速度？",
+    "description": "Bottom CTA headline"
+  },
+  "pollingTool.cta.sub": {
+    "message": "免装臃肿驱动，原生调节平滑滚动、硬件 DPI、指针速度与侧键映射 — LinguaX 30 天免费试用。",
+    "description": "Bottom CTA subtitle"
+  },
+  "pollingTool.cta.download": {
+    "message": "下载 LinguaX",
+    "description": "Bottom CTA download button"
+  },
+  "pollingTool.cta.pair": {
+    "message": "配对罗技接收器",
+    "description": "Bottom CTA pair receiver link"
+  },
+  "buttonTool.widget.insight.remapped": {
+    "message": "检测到侧键是通过 ⌘[ / ⌘] 快捷键触发的 —— 当前有鼠标工具（如 LinguaX 或 Logi Options+）正在重映射侧键；若想测原始硬件按键，可先暂停对应工具。",
+    "description": "Insight when side buttons arrive as macOS keyboard shortcuts ⌘[/⌘] from a mouse utility"
+  },
+  "buttonTool.widget.padReady": {
+    "message": "已就绪 — 点击任意按键",
+    "description": "Status pill when cursor is inside test card"
+  },
+  "buttonTool.widget.padIdle": {
+    "message": "移入此处开始测试",
+    "description": "Status pill before cursor enters test card"
+  },
+  "pollingTool.widget.padIdle": {
+    "message": "移入此处开始测试",
+    "description": "Status pill before cursor enters polling rate pad"
+  },
+  "pollingTool.widget.padLive": {
+    "message": "采样中 — 请匀速画圈移动",
+    "description": "Status pill when cursor is inside polling rate pad"
   }
 }

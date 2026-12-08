@@ -105,13 +105,46 @@
   cursor: ns-resize;
   overscroll-behavior: contain;
   touch-action: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
-.padLive .catcher,
+.catcher:hover,
+.padLive .catcher {
+  border-style: solid;
+  border-color: var(--lx-primary, var(--primary-500, #ff7f50));
+  background: var(--lx-card, var(--bg-primary));
+  box-shadow: 0 0 0 3px var(--lx-primary-soft, #fff1eb);
+}
+
+[data-theme='dark'] .catcher:hover,
+[data-theme='dark'] .padLive .catcher {
+  box-shadow: 0 0 0 3px rgba(255, 143, 102, 0.18);
+}
+
+.padTrackpad .catcher:hover,
+.padTrackpad.padLive .catcher {
+  border-color: var(--accent, #4ecdc4);
+  box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.16);
+}
+
+[data-theme='dark'] .padTrackpad .catcher:hover,
+[data-theme='dark'] .padTrackpad.padLive .catcher {
+  box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.22);
+}
+
 .padDone .catcher {
   border-style: solid;
   border-color: var(--lx-line, var(--border));
   background: transparent;
+}
+
+.padDone .catcher:hover {
+  border-color: var(--lx-primary, var(--primary-500, #ff7f50));
+  background: var(--lx-card, var(--bg-primary));
+}
+
+.padTrackpad.padDone .catcher:hover {
+  border-color: var(--accent, #4ecdc4);
 }
 
 .catcher canvas {
@@ -128,8 +161,23 @@
   color: var(--lx-muted, var(--text-muted));
   text-align: center;
   pointer-events: none;
-  padding: 0 var(--space-4);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
   position: relative;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.catcher:hover .cue {
+  color: var(--lx-primary-strong, var(--primary-600, #e86f40));
+  background: var(--lx-primary-soft, #fff1eb);
+  border-color: var(--lx-primary, var(--primary-500, #ff7f50));
+}
+
+.padTrackpad .catcher:hover .cue {
+  color: var(--accent, #2eb8af);
+  background: rgba(78, 205, 196, 0.12);
+  border-color: var(--accent, #4ecdc4);
 }
 
 /* ---------- 指标 ---------- */

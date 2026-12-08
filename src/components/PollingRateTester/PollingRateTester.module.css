@@ -1,0 +1,211 @@
+.card {
+  border: 1px solid var(--lx-line, var(--border));
+  border-radius: 16px;
+  background: var(--lx-card, var(--bg-primary));
+  box-shadow: 0 20px 40px -20px rgba(15, 30, 25, 0.16), 0 6px 18px -8px rgba(15, 30, 25, 0.08);
+  padding: 20px;
+}
+
+[data-theme='dark'] .card {
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6), 0 8px 18px -8px rgba(0, 0, 0, 0.35);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.metricBox {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--lx-line, var(--border));
+  background: var(--lx-bg-soft, var(--bg-secondary));
+}
+
+.metricLabel {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lx-muted, var(--text-muted));
+}
+
+.metricValue {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--lx-title, var(--text-primary));
+}
+
+.metricPrimary {
+  color: var(--lx-primary-strong, #e86f40);
+}
+
+.pad {
+  position: relative;
+  height: 176px;
+  border-radius: 14px;
+  border: 1px dashed var(--lx-line, var(--border));
+  background: var(--lx-bg-soft, var(--bg-secondary));
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.padHover {
+  border-style: solid;
+  border-color: var(--lx-primary, #ff7f50);
+  background: var(--lx-card, var(--bg-primary));
+  box-shadow: 0 0 0 3px var(--lx-primary-soft, #fff1eb);
+}
+
+[data-theme='dark'] .padHover {
+  box-shadow: 0 0 0 3px rgba(255, 143, 102, 0.18);
+}
+
+.padStatus {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--lx-card, var(--bg-primary));
+  border: 1px solid var(--lx-line, var(--border));
+  color: var(--lx-muted, var(--text-muted));
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.padStatusLive {
+  border-color: var(--lx-primary, #ff7f50);
+  background: var(--lx-primary-soft, #fff1eb);
+  color: var(--lx-primary-strong, #e86f40);
+}
+
+.padDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lx-muted, #94a3b8);
+}
+
+.padStatusLive .padDot {
+  background: var(--lx-primary, #ff7f50);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.padPrompt {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--lx-muted, var(--text-muted));
+  pointer-events: none;
+}
+
+.toolbar {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.btnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--lx-line, var(--border));
+  background: transparent;
+  color: var(--lx-title, var(--text-primary));
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--lx-primary, #ff7f50);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.snapshots {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .snapshots {
+    grid-template-columns: 1fr;
+  }
+}
+
+.snapCard {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lx-line, var(--border));
+  background: var(--lx-bg-soft, var(--bg-secondary));
+  font-size: 12.5px;
+  color: var(--lx-text, var(--text-secondary));
+}
+
+.snapTitle {
+  font-weight: 700;
+  color: var(--lx-title, var(--text-primary));
+  margin-bottom: 4px;
+}
+
+.verdict {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lx-line, var(--border));
+  background: var(--lx-bg-soft, var(--bg-secondary));
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--lx-text, var(--text-secondary));
+}
+
+.verdict a {
+  color: var(--lx-primary-strong, #e86f40);
+  font-weight: 600;
+}

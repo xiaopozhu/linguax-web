@@ -82,5 +82,25 @@
   "item.label.Use AIx Text Actions": {
     "message": "使用 AIx 文字動作",
     "description": "Navbar item with label Use AIx Text Actions"
+  },
+  "item.label.Mouse Button Test": {
+    "message": "滑鼠按鍵測試",
+    "description": "Navbar item with label Mouse Button Test"
+  },
+  "item.label.Polling Rate Test": {
+    "message": "輪詢率測試",
+    "description": "Navbar item with label Polling Rate Test"
+  },
+  "item.label.Logitech Battery & DPI": {
+    "message": "羅技電量與 DPI",
+    "description": "Navbar item with label Logitech Battery & DPI"
+  },
+  "item.label.Mac Keyboard Test": {
+    "message": "Mac 鍵盤測試",
+    "description": "Navbar item with label Mac Keyboard Test"
+  },
+  "item.label.All Tools": {
+    "message": "全部工具",
+    "description": "Navbar item with label All Tools"
   }
 }

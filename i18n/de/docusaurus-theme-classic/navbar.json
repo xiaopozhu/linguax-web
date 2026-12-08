@@ -82,5 +82,25 @@
   "item.label.Use AIx Text Actions": {
     "message": "AIx-Textaktionen",
     "description": "Navbar item with label Use AIx Text Actions"
+  },
+  "item.label.Mouse Button Test": {
+    "message": "Maustasten-Test",
+    "description": "Navbar item with label Mouse Button Test"
+  },
+  "item.label.Polling Rate Test": {
+    "message": "Polling-Rate-Test",
+    "description": "Navbar item with label Polling Rate Test"
+  },
+  "item.label.Logitech Battery & DPI": {
+    "message": "Logitech Akku & DPI",
+    "description": "Navbar item with label Logitech Battery & DPI"
+  },
+  "item.label.Mac Keyboard Test": {
+    "message": "Mac Tastatur-Test",
+    "description": "Navbar item with label Mac Keyboard Test"
+  },
+  "item.label.All Tools": {
+    "message": "Alle Tools",
+    "description": "Navbar item with label All Tools"
   }
 }
