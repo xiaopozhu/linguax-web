@@ -2324,6 +2324,10 @@
     "message": "Lihat perangkat terpasang",
     "description": "Secondary button when list is closed"
   },
+  "pairWidget.btn.switchReceiver": {
+    "message": "Ganti receiver",
+    "description": "Button to select a different USB receiver"
+  },
   "pairWidget.unsupported": {
     "message": "Perangkat itu bukan receiver yang didukung (Bolt / Unifying / Lightspeed). Pilih receiver USB kecilnya, bukan mouse-nya sendiri.",
     "description": "Shown when the picked HID device isn't a supported Logitech receiver"

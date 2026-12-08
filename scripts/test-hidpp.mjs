@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// HID++ codec 单元测试（B1）：encode/decode round-trip + 响应匹配语义
+// HID++ & BLEPP codec 单元测试：encode/decode round-trip、响应匹配、Unifying/Bolt 报文解析
 import {
   REPORT_ID_SHORT,
   REPORT_ID_LONG,
@@ -8,11 +8,27 @@ import {
   SUB_GET_LONG_REGISTER,
   SUB_ERROR,
   REG_PAIRING_LOCK,
+  REG_PAIRING_INFO,
   PAIRING_OPEN_LOCK,
+  NOTIF_BLEPP_DISCOVERY,
+  NOTIF_BLEPP_PASSKEY,
+  NOTIF_BLEPP_PASSKEY_KEY,
+  NOTIF_BLEPP_DISCOVERY_STATUS,
+  NOTIF_BLEPP_PAIRING_STATUS,
   encode,
   decode,
   matchesRegisterResponse,
   wpidFromConnectNotification,
+  isConnectNotificationLinkEstablished,
+  parseUnifyingPairingInfo,
+  parseUnifyingDeviceName,
+  parseBleppDiscoveryHeader,
+  parseBleppDiscoveryNameChunk,
+  parseBleppDiscoveryStatus,
+  parseBleppPairingStatus,
+  parseBleppPasskey,
+  parseBleppPasskeyProgress,
+  passkeyDigitsToClickSequence,
 } from '../src/components/PairingWidget/protocol/codec.js';
 
 let failed = 0;
@@ -48,27 +64,108 @@ function check(name, cond) {
 
 // 4. round-trip：encode → decode 字段一致
 {
-  const buf = encode(0x02, 0x41, [0x04, 0x10, 0x2a, 0x00]);
+  const buf = encode(0x02, 0x41, [0x04, 0x10, 0x2a, 0x40]);
   const msg = decode(REPORT_ID_SHORT, buf);
   check('round-trip deviceIdx/subId', msg.deviceIdx === 0x02 && msg.subId === 0x41);
-  check('round-trip params', msg.params[0] === 0x04 && msg.params[1] === 0x10 && msg.params[2] === 0x2a);
+  check('round-trip params', msg.params[0] === 0x04 && msg.params[1] === 0x10 && msg.params[2] === 0x2a && msg.params[3] === 0x40);
 }
 
-// 5. 响应匹配：正常响应 + 错误响应都命中，异类不命中
+// 5. 响应匹配：正常响应 + subRegister 过滤 + 错误响应都命中，异类不命中
 {
   const ok = decode(REPORT_ID_SHORT, encode(0xff, SUB_SET_REGISTER, [0xb2, 0, 0, 0]));
   const err = decode(REPORT_ID_SHORT, encode(0xff, SUB_ERROR, [SUB_SET_REGISTER, 0xb2, 0x03, 0]));
   const other = decode(REPORT_ID_SHORT, encode(0xff, SUB_SET_REGISTER, [0x00, 0, 0, 0]));
+  const page1 = decode(REPORT_ID_LONG, encode(0xff, SUB_GET_LONG_REGISTER, [REG_PAIRING_INFO, 0x20], true));
+  const page2 = decode(REPORT_ID_LONG, encode(0xff, SUB_GET_LONG_REGISTER, [REG_PAIRING_INFO, 0x21], true));
+  const errB5 = decode(REPORT_ID_SHORT, encode(0xff, SUB_ERROR, [SUB_GET_LONG_REGISTER, REG_PAIRING_INFO, 0x08, 0]));
   check('match normal response', matchesRegisterResponse(ok, 0xff, SUB_SET_REGISTER, 0xb2));
   check('match error response', matchesRegisterResponse(err, 0xff, SUB_SET_REGISTER, 0xb2));
   check('reject other register', !matchesRegisterResponse(other, 0xff, SUB_SET_REGISTER, 0xb2));
   check('reject other deviceIdx', !matchesRegisterResponse(ok, 0x01, SUB_SET_REGISTER, 0xb2));
+  check('match subRegister', matchesRegisterResponse(page1, 0xff, SUB_GET_LONG_REGISTER, REG_PAIRING_INFO, 0x20));
+  check('reject other subRegister', !matchesRegisterResponse(page2, 0xff, SUB_GET_LONG_REGISTER, REG_PAIRING_INFO, 0x20));
+  check('match error even with subRegister', matchesRegisterResponse(errB5, 0xff, SUB_GET_LONG_REGISTER, REG_PAIRING_INFO, 0x20));
 }
 
-// 6. 0x41 通知 WPID 解析（big-endian 位于 params[1..2]）
+// 6. 0x41 通知 WPID 解析（little-endian 位于 params[2..3]）及链路建立判断
 {
-  const notif = decode(REPORT_ID_LONG, encode(0x03, 0x41, [0x04, 0x40, 0x25], true));
-  check('wpid parse', wpidFromConnectNotification(notif.params) === 0x4025);
+  // 真机帧示例：PRO X Wireless (WPID 0x4093), protocol=0x0F, flags=0x32 (bit6=0 建立)
+  const connected = decode(REPORT_ID_SHORT, encode(0x01, 0x41, [0x0f, 0x32, 0x93, 0x40]));
+  const disconnected = decode(REPORT_ID_SHORT, encode(0x01, 0x41, [0x04, 0x42, 0x82, 0x40]));
+  check('0x41 wpid parse (little-endian params[2..3])', wpidFromConnectNotification(connected.params) === 0x4093);
+  check('0x41 link established flag', isConnectNotificationLinkEstablished(connected.params) === true);
+  check('0x41 link disconnected flag (0x40 bit)', isConnectNotificationLinkEstablished(disconnected.params) === false);
+}
+
+// 7. Unifying 0xB5 0x20+slot 配对信息解析（params[0]=0xB5, [1]=0x20, [2]=destId, [3]=interval, [4]=msb, [5]=lsb）
+{
+  const resp = decode(
+    REPORT_ID_LONG,
+    encode(0xff, SUB_GET_LONG_REGISTER, [REG_PAIRING_INFO, 0x20, 0x01, 0x08, 0x40, 0x82, 0x00, 0x00, 0x02], true),
+  );
+  const info = parseUnifyingPairingInfo(resp.params);
+  check('unifying pairing info wpid', info.wpid === 0x4082);
+  check('unifying pairing info deviceType', info.deviceType === 0x02);
+}
+
+// 8. Unifying 0xB5 0x40+slot 设备名解析（params[0]=0xB5, [1]=0x40, [2]=len, [3..]=ASCII）
+{
+  const nameBytes = Array.from(new TextEncoder().encode('MX Master 3'));
+  const resp = decode(
+    REPORT_ID_LONG,
+    encode(0xff, SUB_GET_LONG_REGISTER, [REG_PAIRING_INFO, 0x40, nameBytes.length, ...nameBytes], true),
+  );
+  check('unifying device name parse', parseUnifyingDeviceName(resp.params) === 'MX Master 3');
+}
+
+// 9. BLEPP (Bolt) 通知解析
+{
+  // 0x4F header (part 0)
+  const hdrMsg = decode(
+    REPORT_ID_LONG,
+    encode(
+      0xff,
+      NOTIF_BLEPP_DISCOVERY,
+      [0x00, 0x07, 0x00, 0x01, 0x02, 0x34, 0xb0, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x00, 0x05, 0x02],
+      true,
+    ),
+  );
+  const h = parseBleppDiscoveryHeader(hdrMsg.params);
+  check('blepp discovery header', h.notifCounter === 7 && h.part === 0 && h.productId === 0xb034 && h.authMethod === 2);
+
+  // 0x4F name chunks (part 1 + part 2)
+  const part1 = parseBleppDiscoveryNameChunk(
+    decode(REPORT_ID_LONG, encode(0xff, NOTIF_BLEPP_DISCOVERY, [0x00, 0x07, 0x01, 12, ...Array.from(new TextEncoder().encode('MX Master 3S'))], true)).params,
+  );
+  check('blepp discovery name part1', part1.notifCounter === 7 && part1.part === 1 && part1.nameLength === 12);
+
+  // 0x53 discovery status
+  const ds = parseBleppDiscoveryStatus(decode(REPORT_ID_SHORT, encode(0xff, NOTIF_BLEPP_DISCOVERY_STATUS, [2, 1, 0, 0])).params);
+  check('blepp discovery status', ds.status === 2 && ds.errorCode === 1);
+
+  // 0x54 pairing status
+  const ps = parseBleppPairingStatus(
+    decode(REPORT_ID_LONG, encode(0xff, NOTIF_BLEPP_PAIRING_STATUS, [2, 0, 1, 2, 3, 4, 5, 6, 3], true)).params,
+  );
+  check('blepp pairing status', ps.status === 2 && ps.errorCode === 0 && ps.slot === 3 && ps.bluetoothAddress[5] === 6);
+
+  // 0x4D passkey + 0x4E progress
+  const pk = parseBleppPasskey(
+    decode(REPORT_ID_LONG, encode(0xff, NOTIF_BLEPP_PASSKEY, [6, ...Array.from('000433', (c) => c.charCodeAt(0))], true)).params,
+  );
+  check('blepp passkey digits', pk.digits === '000433');
+  const prog = parseBleppPasskeyProgress(
+    decode(REPORT_ID_LONG, encode(0xff, NOTIF_BLEPP_PASSKEY_KEY, [1, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff], true)).params,
+  );
+  check('blepp passkey progress', prog.keyCode === 1 && prog.bluetoothAddress[0] === 0xaa);
+}
+
+// 10. Bolt 鼠标 2-button passkey 点击序列转换（含边界和脏字符兜底）
+{
+  check('click sequence < 1024 padded to 10', passkeyDigitsToClickSequence('000433') === 'LRRLRRLLLR');
+  check('click sequence >= 1024 keeps full bits', passkeyDigitsToClickSequence('1024') === 'RLLLLLLLLLL');
+  check('click sequence sanitizes non-digits', passkeyDigitsToClickSequence('000433\0 ') === 'LRRLRRLLLR');
+  check('click sequence empty fallback', passkeyDigitsToClickSequence('') === 'LLLLLLLLLL');
 }
 
 if (failed > 0) {

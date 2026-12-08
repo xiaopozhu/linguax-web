@@ -2324,6 +2324,10 @@
     "message": "Показать сопряжённые устройства",
     "description": "Secondary button when list is closed"
   },
+  "pairWidget.btn.switchReceiver": {
+    "message": "Сменить приёмник",
+    "description": "Button to select a different USB receiver"
+  },
   "pairWidget.unsupported": {
     "message": "Выбранное устройство — не поддерживаемый приёмник (Bolt / Unifying / Lightspeed). Выберите маленький USB-приёмник, а не саму мышь.",
     "description": "Shown when the picked HID device isn't a supported Logitech receiver"

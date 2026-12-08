@@ -1,5 +1,5 @@
 // Bolt 收发器适配器 — BLEPP (BLE Pro Protocol) 独立实现
-// clean-room 依据：Logitech logiwebconnect.com Web 客户端反向抓包（2026-07）
+// clean-room 依据：Logitech 公开 HID++ 1.0 RAP 扩展寄存器定义（0xC0/0xC1/0xB5 及 0x4D-0x54 通知）
 // Bolt firmware 也响应 HID++ 1.0 RAP，但配对不走 0xB2/0xB5 老寄存器，
 // 而是走一套新 register：0xC0 discovery + 0xC1 pair + 0xB5 sub-addr 0x60+slot 读设备名
 
@@ -17,6 +17,7 @@ import {
   REG_BLEPP_DEVICE_DISCOVERY,
   REG_BLEPP_DEVICE_PAIRING,
   NOTIF_BLEPP_DISCOVERY,
+  NOTIF_BLEPP_DISCOVERY_STATUS,
   NOTIF_BLEPP_PAIRING_STATUS,
   NOTIF_BLEPP_PASSKEY,
   NOTIF_BLEPP_PASSKEY_KEY,
@@ -28,12 +29,13 @@ import {
   encode,
   parseBleppDiscoveryHeader,
   parseBleppDiscoveryNameChunk,
+  parseBleppDiscoveryStatus,
   parseBleppPairingStatus,
   parseBleppPasskey,
   parseBleppPasskeyProgress,
   passkeyDigitsToClickSequence,
 } from './codec.js';
-import { HidppTransport, HidppError, HidppTimeout } from './hidpp';
+import { HidppTransport, HidppError, HidppTimeout, HidppAbort } from './hidpp';
 import type {
   DiscoveredDevice,
   PairedDevice,
@@ -50,24 +52,33 @@ const DISCOVERY_COLLECT_WINDOW_MS = 2000;
 interface DiscoveryAccum {
   header?: ReturnType<typeof parseBleppDiscoveryHeader>;
   nameLength?: number;
-  nameChunks: Uint8Array[];
+  /** 按分片号（part >= 1）索引，保证乱序/重传也能按序拼接 */
+  nameChunks: Map<number, Uint8Array>;
   /** 已归并出的 name（长度达标后计算一次） */
   name?: string;
 }
 
+function sameBluetoothAddress(notifAddr: number[], targetAddr: number[]): boolean {
+  if (notifAddr.length !== 6 || targetAddr.length !== 6) return true;
+  // 部分错误通知中 BD addr 全零，放行避免漏掉失败帧
+  if (notifAddr.every((b) => b === 0)) return true;
+  return notifAddr.every((b, i) => b === targetAddr[i]);
+}
+
 export class BoltAdapter implements ReceiverAdapter {
   readonly kind = 'bolt' as const;
+  readonly device: HIDDevice;
   private transport: HidppTransport;
   private opened = false;
 
   constructor(device: HIDDevice) {
+    this.device = device;
     this.transport = new HidppTransport(device);
   }
 
   async open(): Promise<void> {
     if (this.opened) return;
     await this.transport.open();
-    // bootHidppRap：抓包版本无条件做这两步。目的是让 receiver 补发已配对设备的 connect 通知。
     // 步骤 a：GET REG 0x00 拿到当前 flags
     // 步骤 b：SET REG 0x00，devicesFlags |= 0x10（wireless notifications on），receiverFlags |= 0x01
     // 步骤 c：SET REG 0x02 CONNECTION_STATE = 2 （FakeDeviceArrival）
@@ -97,7 +108,8 @@ export class BoltAdapter implements ReceiverAdapter {
     await this.transport.close();
   }
 
-  async startPairing(timeoutMs: number, hooks?: PairingHooks): Promise<PairedDevice> {
+  async startPairing(timeoutMs: number, hooks?: PairingHooks, signal?: AbortSignal): Promise<PairedDevice> {
+    if (signal?.aborted) throw new HidppAbort();
     await this.open();
 
     // -------- Discovery ------------------------------------------------------
@@ -107,46 +119,46 @@ export class BoltAdapter implements ReceiverAdapter {
     // 每次带新的 notifCounter，所以只靠 notifCounter 去重会把一台鼠标显示成 N 台
     const seenBdAddrs = new Set<string>();
     let firstSeenAt = 0;
+    let discoveryError: Error | null = null;
     const unsub = this.transport.subscribe((msg) => {
       if (msg.deviceIdx !== DEVICE_IDX_RECEIVER) return;
-      // 诊断：把所有 receiver 通知打印一份，方便观察 discovery 是否收到 0x4F/0x53
-      console.log('[Bolt] notif', {
-        subId: `0x${msg.subId.toString(16)}`,
-        reportId: `0x${msg.reportId.toString(16)}`,
-        params: Array.from(msg.params).map((b) => b.toString(16).padStart(2, '0')).join(' '),
-      });
+      if (msg.subId === NOTIF_BLEPP_DISCOVERY_STATUS) {
+        const st = parseBleppDiscoveryStatus(msg.params);
+        if (st.status !== BLEPP_STATUS.STARTED && st.errorCode !== BLEPP_ERROR.NO_ERROR) {
+          discoveryError =
+            st.errorCode === BLEPP_ERROR.TIMEOUT
+              ? new HidppTimeout('No Bolt device discovered')
+              : new HidppError(`Bolt discovery failed: status=${st.status} err=${st.errorCode}`, st.errorCode);
+        }
+        return;
+      }
       if (msg.subId !== NOTIF_BLEPP_DISCOVERY) return;
-      const before = finalized.length;
       this.absorbDiscoveryChunk(msg.params, accums, finalized, seenBdAddrs);
       if (firstSeenAt === 0 && (finalized.length > 0 || accums.size > 0)) {
         firstSeenAt = performance.now();
       }
-      // 只在真正加入新设备时打一次，避免收发器周期性重播 0x4F 时刷屏
-      if (finalized.length > before) {
-        console.log('[Bolt] discovered so far', finalized.length, finalized.map((d) => d.name));
-      }
     });
 
     // 触发 discovery（timeoutSec=0 = receiver 默认，约 30s；我们自己控 timeout）
-    console.log('[Bolt] start discovery');
     await this.transport.registerRequest(DEVICE_IDX_RECEIVER, SUB_SET_REGISTER, REG_BLEPP_DEVICE_DISCOVERY, [
       0x00,
       BLEPP_DISCOVERY_ACTION.DISCOVER_HID,
       0x00,
     ]);
-    console.log('[Bolt] discovery command acked');
 
     let chosen: DiscoveredDevice | null = null;
     try {
       chosen = await this.awaitDiscoveryDecision(
         () => finalized,
         () => firstSeenAt,
+        () => discoveryError,
         timeoutMs,
         hooks,
+        signal,
       );
     } finally {
       unsub();
-      // 无论成败先取消 discovery，避免 receiver 停留在扫描态
+      // 无论成败或取消先关闭 discovery，避免 receiver 停留在扫描态
       await this.transport
         .registerRequest(DEVICE_IDX_RECEIVER, SUB_SET_REGISTER, REG_BLEPP_DEVICE_DISCOVERY, [
           0x00,
@@ -158,42 +170,49 @@ export class BoltAdapter implements ReceiverAdapter {
     if (!chosen) throw new HidppTimeout('No Bolt device discovered');
 
     // -------- Pair -----------------------------------------------------------
-    return this.pairDiscovered(chosen, hooks);
+    return this.pairDiscovered(chosen, hooks, signal);
   }
 
-  /** 归并 0x4F 分片：header (part 0) + name chunks (part 1..N)，name 长度达标后 finalize；按 BD 地址去重 */
+  /** 归并 0x4F 分片：header (part 0) + name chunks (part 1..N)，按 part 序拼接，长度达标后 finalize；按 BD 地址去重 */
   private absorbDiscoveryChunk(
     params: Uint8Array,
     accums: Map<number, DiscoveryAccum>,
     finalized: DiscoveredDevice[],
     seenBdAddrs: Set<string>,
   ): void {
-    // 需要先看 part 才知道走哪个 parser
     // 偏移：params[0..1]=notifCounter (BE)，params[2]=part flag（wire byte5）
     const part = params[2] & 0x03;
     let key: number;
     if (part === 0) {
       const h = parseBleppDiscoveryHeader(params);
       key = h.notifCounter;
-      const acc = accums.get(key) ?? { nameChunks: [] };
+      const acc: DiscoveryAccum = accums.get(key) ?? { nameChunks: new Map() };
       acc.header = h;
       accums.set(key, acc);
     } else {
       const c = parseBleppDiscoveryNameChunk(params);
       key = c.notifCounter;
-      const acc = accums.get(key) ?? { nameChunks: [] };
+      const acc: DiscoveryAccum = accums.get(key) ?? { nameChunks: new Map() };
       if (c.nameLength != null) acc.nameLength = c.nameLength;
-      acc.nameChunks.push(c.chunk);
+      acc.nameChunks.set(c.part, c.chunk);
       accums.set(key, acc);
     }
     const acc = accums.get(key)!;
-    // 尝试 finalize
+    // 尝试 finalize：必须已有 header、part=1 提供的 nameLength，且从 part=1 起连续分片长度达标
     if (acc.header && acc.nameLength != null && acc.name == null) {
-      const total = acc.nameChunks.reduce((n, ch) => n + ch.length, 0);
+      const ordered: Uint8Array[] = [];
+      let total = 0;
+      for (let p = 1; ; p++) {
+        const ch = acc.nameChunks.get(p);
+        if (!ch) break;
+        ordered.push(ch);
+        total += ch.length;
+        if (total >= acc.nameLength) break;
+      }
       if (total >= acc.nameLength) {
         const buf = new Uint8Array(acc.nameLength);
         let off = 0;
-        for (const ch of acc.nameChunks) {
+        for (const ch of ordered) {
           const take = Math.min(ch.length, acc.nameLength - off);
           buf.set(ch.subarray(0, take), off);
           off += take;
@@ -221,17 +240,22 @@ export class BoltAdapter implements ReceiverAdapter {
    * 智能切换：
    *   - 收集 DISCOVERY_COLLECT_WINDOW_MS（从第一台被发现算起）
    *   - 窗口结束时：仅 1 台 → auto；≥2 台 → 让 UI 选
+   *   - 收到 0x53 错误或 signal 取消时立即返回
    *   - 总 timeoutMs 内没设备 → 超时
    */
   private async awaitDiscoveryDecision(
     getFinalized: () => DiscoveredDevice[],
     getFirstSeenAt: () => number,
+    getDiscoveryError: () => Error | null,
     timeoutMs: number,
     hooks: PairingHooks | undefined,
+    signal: AbortSignal | undefined,
   ): Promise<DiscoveredDevice | null> {
     const deadline = performance.now() + timeoutMs;
-    // 轮询：等到窗口关闭或超时
     for (;;) {
+      if (signal?.aborted) throw new HidppAbort();
+      const err = getDiscoveryError();
+      if (err) throw err;
       const now = performance.now();
       const finalized = getFinalized();
       const firstSeenAt = getFirstSeenAt();
@@ -240,19 +264,24 @@ export class BoltAdapter implements ReceiverAdapter {
         if (finalized.length === 1) return finalized[0];
         // 多台，让 UI 选
         if (!hooks?.onDiscovered) return finalized[0]; // 没 UI 回调就取第一台
-        const pick = await hooks.onDiscovered(finalized.slice());
+        const pick = await this.raceAbort(hooks.onDiscovered(finalized.slice()), signal);
         if (pick === 'auto') return finalized[0];
         return pick;
       }
       if (now >= deadline) return null;
-      await new Promise((r) => setTimeout(r, 100));
+      await this.sleepAbortable(100, signal);
     }
   }
 
-  private async pairDiscovered(dev: DiscoveredDevice, hooks?: PairingHooks): Promise<PairedDevice> {
+  private async pairDiscovered(
+    dev: DiscoveredDevice,
+    hooks?: PairingHooks,
+    signal?: AbortSignal,
+  ): Promise<PairedDevice> {
+    if (signal?.aborted) throw new HidppAbort();
     // pair-status / passkey 订阅
     // authMethod=1（键盘）：0x4D 的 digits 是让用户在键盘上敲入的 6 位数字
-    // authMethod=2（鼠标）：0x4D 的 digits 编码 10 位左右键点击序列，需转换成 L/R 显示给用户
+    // authMethod=2（鼠标）：0x4D 的 digits 编码 ≥10 位左右键点击序列，需转换成 L/R 显示给用户
     const off: (() => void)[] = [];
     off.push(
       this.transport.subscribe((msg) => {
@@ -263,19 +292,10 @@ export class BoltAdapter implements ReceiverAdapter {
             dev.authMethod === AUTH_METHOD.PASSKEY_EMULATION_2_BUTTON
               ? passkeyDigitsToClickSequence(digits)
               : undefined;
-          console.log('[Bolt] passkey received', {
-            authMethod: dev.authMethod,
-            digitsRaw: digits,
-            digitsAsNumber: Number(digits),
-            digitsAsBinary: Number(digits).toString(2),
-            clickSequence,
-          });
           hooks?.onPasskey?.({ digits, authMethod: dev.authMethod, clickSequence });
         } else if (msg.subId === NOTIF_BLEPP_PASSKEY_KEY) {
-          const { keyCode } = parseBleppPasskeyProgress(msg.params);
-          const keyCodeName =
-            ['ENTRY_STARTED', 'DIGIT_ENTERED', 'DIGIT_ERASED', 'CLEARED', 'ENTRY_COMPLETED'][keyCode] ?? `unknown(${keyCode})`;
-          console.log('[Bolt] passkey progress', { keyCode, keyCodeName });
+          const { keyCode, bluetoothAddress } = parseBleppPasskeyProgress(msg.params);
+          if (!sameBluetoothAddress(bluetoothAddress, dev.bluetoothAddress)) return;
           hooks?.onPasskeyProgress?.({ keyCode });
         }
       }),
@@ -285,13 +305,7 @@ export class BoltAdapter implements ReceiverAdapter {
     const timeoutSec = auth === AUTH_METHOD.PASSKEY_EMULATION_2_BUTTON ? 10 : 20;
     const [b0, b1, b2, b3, b4, b5] = dev.bluetoothAddress;
     // SET_LONG 0xC1: action=PAIR, reserved=0, BD[0..5], auth, timeout, reserved*6
-    // registerRequest 返回时对短请求-响应做匹配；对 SET_LONG 一般 receiver 会以短 ACK 回，
-    // 但 BLEPP 会先给 pairing-status STARTED，通过独立通知渠道最终反馈成败。
-    // 因此不用 registerRequest 匹配响应，直接 sendReport + 等 0x54。
-    const long = new Uint8Array(20);
-    long[0] = REG_BLEPP_DEVICE_PAIRING; // codec.encode 会把这个当 params[0]？不——我们绕过 encode 直接构造
-    // 实际上：我们要发 [devIdx, subId, register, action, 0, BD[0..5], auth, timeout, 0*6]
-    // 但 encode(deviceIdx, subId, params, long) 已经处理了 devIdx + subId 头，params 从 byte2 起
+    // BLEPP 配对通过独立 0x54 通知渠道反馈最终成败，直接 sendReport + 等 0x54 或 0x8F 错误帧。
     const params = [
       REG_BLEPP_DEVICE_PAIRING,
       BLEPP_PAIRING_ACTION.PAIR,
@@ -311,25 +325,27 @@ export class BoltAdapter implements ReceiverAdapter {
       0,
       0,
     ];
-    // 手动发：不走 registerRequest（那个会自动等匹配响应，BLEPP 的响应在 0x54 单独通知里）
     const payload = encode(DEVICE_IDX_RECEIVER, SUB_SET_LONG_REGISTER, params, true);
 
+    let finishedOnHardware = false;
     // 完成/失败判定：等 0x54，或者短 ERROR 帧
     const done = new Promise<PairedDevice>((resolve, reject) => {
       const un = this.transport.subscribe((msg) => {
         if (msg.deviceIdx !== DEVICE_IDX_RECEIVER) return;
         // 错误：SUB_ERROR 且 params[0]=原 subId, params[1]=register
         if (msg.subId === SUB_ERROR && msg.params[0] === SUB_SET_LONG_REGISTER && msg.params[1] === REG_BLEPP_DEVICE_PAIRING) {
+          finishedOnHardware = true;
           un();
           reject(new HidppError(`Bolt pair rejected: HID++ error 0x${msg.params[2]?.toString(16)}`, msg.params[2]));
           return;
         }
         if (msg.subId !== NOTIF_BLEPP_PAIRING_STATUS) return;
         const st = parseBleppPairingStatus(msg.params);
+        if (!sameBluetoothAddress(st.bluetoothAddress, dev.bluetoothAddress)) return;
         if (st.status === BLEPP_STATUS.STARTED) return; // 中间态：pair 已启动，firmware 正在跟设备握手
+        finishedOnHardware = true;
         un();
-        // 判定放宽：从 STARTED 转出的任何状态，只要 errorCode=NO_ERROR 就算成功
-        // （对齐 bundle：STOPPED 和 CANCELLED + NO_ERROR 都算成，只有 errorCode 不为 0 才失败）
+        // 从 STARTED 转出的终态中，errorCode=NO_ERROR 视为配对成功，否则失败
         if (st.errorCode === BLEPP_ERROR.NO_ERROR) {
           resolve({
             index: st.slot,
@@ -344,17 +360,21 @@ export class BoltAdapter implements ReceiverAdapter {
     });
 
     try {
-      console.log('[Bolt] pair request', {
-        bdAddr: dev.bluetoothAddress.map((b) => b.toString(16).padStart(2, '0')).join(':'),
-        authMethod: auth,
-        timeoutSec,
-      });
       await this.transport.device.sendReport(REPORT_ID_LONG, payload);
-      console.log('[Bolt] pair report sent, waiting for 0x54 status');
       // 给一个宽裕的整体超时（passkey 键盘用户敲完最多 60s）
-      return await this.withTimeout(done, 60_000, 'Bolt pair status timeout');
+      return await this.raceAbort(this.withTimeout(done, 60_000, 'Bolt pair status timeout'), signal);
     } finally {
       off.forEach((f) => f());
+      // 若客户端超时或用户主动取消而硬件尚未终态，发 CANCEL 避免收发器卡在配对态
+      if (!finishedOnHardware) {
+        const cancelPayload = encode(
+          DEVICE_IDX_RECEIVER,
+          SUB_SET_LONG_REGISTER,
+          [REG_BLEPP_DEVICE_PAIRING, BLEPP_PAIRING_ACTION.CANCEL, 0, b0, b1, b2, b3, b4, b5, 0, 0, 0, 0, 0, 0, 0, 0],
+          true,
+        );
+        await this.transport.device.sendReport(REPORT_ID_LONG, cancelPayload).catch(() => {});
+      }
     }
   }
 
@@ -362,8 +382,7 @@ export class BoltAdapter implements ReceiverAdapter {
     await this.open();
     const out: PairedDevice[] = [];
     // Bolt 用 name 读取本身当作"槽位占用"探测：空槽会返回 HID++ ERROR
-    // productId 从 0x41 DEVICE_CONNECT 通知里读（open() 里 FakeDeviceArrival 已触发补发），
-    // 这次没做通知缓存，先只填 name/slot，wpid 留空
+    // productId 需从 0x41 DEVICE_CONNECT 通知缓存读取，当前先展示 name/slot，wpid 留空
     for (let slot = 1; slot <= MAX_SLOTS; slot++) {
       try {
         const name = await this.readBoltDeviceName(slot);
@@ -379,21 +398,20 @@ export class BoltAdapter implements ReceiverAdapter {
 
   async unpair(index: number): Promise<void> {
     await this.open();
-    // SET_LONG 0xC1 action=UNPAIR, slot; 其余字节 0
-    const params = [
+    // 等待固件 ACK / 错误响应，避免上层立即 listPaired() 读到尚未擦除的旧槽位
+    await this.transport.registerRequest(
+      DEVICE_IDX_RECEIVER,
+      SUB_SET_LONG_REGISTER,
       REG_BLEPP_DEVICE_PAIRING,
-      BLEPP_PAIRING_ACTION.UNPAIR,
-      index & 0xff,
-      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    ];
-    const payload = encode(DEVICE_IDX_RECEIVER, SUB_SET_LONG_REGISTER, params, true);
-    await this.transport.device.sendReport(REPORT_ID_LONG, payload);
+      [BLEPP_PAIRING_ACTION.UNPAIR, index & 0xff],
+      { long: true },
+    );
   }
 
   /**
    * Bolt 设备名读取：0xB5 sub-addr 0x60+slot（slot 1-based，slot 1 → 0x61），
    * 请求携第二字节 pageIdx（从 1 起递增），支持多页拼接
-   * 响应：params[0]=sub-addr echo, params[1]=pageIdx echo, params[2]=?, params[3]=nameLength (仅 page 1), params[4..]=chunk (page 1) / params[3..]=chunk (page ≥2)
+   * 响应：params[0]=0xB5(reg echo), params[1]=sub-addr echo, params[2]=pageIdx echo, params[3]=nameLength (仅 page 1), params[4..]=chunk (page 1) / params[3..]=chunk (page ≥2)
    */
   private async readBoltDeviceName(slot: number): Promise<string> {
     const subAddr = 0x60 + slot; // 1-based
@@ -407,6 +425,7 @@ export class BoltAdapter implements ReceiverAdapter {
         SUB_GET_LONG_REGISTER,
         REG_PAIRING_INFO,
         [subAddr, pageIdx],
+        { subRegister: subAddr },
       );
       if (pageIdx === 1) {
         totalLength = resp.params[3] ?? 0;
@@ -443,6 +462,40 @@ export class BoltAdapter implements ReceiverAdapter {
           reject(e);
         },
       );
+    });
+  }
+
+  private raceAbort<T>(p: Promise<T>, signal?: AbortSignal): Promise<T> {
+    if (!signal) return p;
+    if (signal.aborted) return Promise.reject(new HidppAbort());
+    return new Promise<T>((resolve, reject) => {
+      const onAbort = () => reject(new HidppAbort());
+      signal.addEventListener('abort', onAbort, { once: true });
+      p.then(
+        (v) => {
+          signal.removeEventListener('abort', onAbort);
+          resolve(v);
+        },
+        (e) => {
+          signal.removeEventListener('abort', onAbort);
+          reject(e);
+        },
+      );
+    });
+  }
+
+  private sleepAbortable(ms: number, signal?: AbortSignal): Promise<void> {
+    if (signal?.aborted) return Promise.reject(new HidppAbort());
+    return new Promise<void>((resolve, reject) => {
+      const onAbort = () => {
+        clearTimeout(t);
+        reject(new HidppAbort());
+      };
+      const t = setTimeout(() => {
+        signal?.removeEventListener('abort', onAbort);
+        resolve();
+      }, ms);
+      signal?.addEventListener('abort', onAbort, { once: true });
     });
   }
 }

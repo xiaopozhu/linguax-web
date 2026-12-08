@@ -9,7 +9,7 @@ import styles from './PairingWidget.module.css';
  * 非 Chromium / Kill Switch 关闭时的降级 UI
  * 引导用户下载 LinguaX 桌面版（首次启动 native pairing）或跳转独立工具页了解更多
  */
-export default function SafariFallback() {
+export default function SafariFallback({ hideLearnMore }: { hideLearnMore?: boolean }) {
   const downloadUrl = useBaseUrl('/download');
 
   return (
@@ -42,11 +42,13 @@ export default function SafariFallback() {
             Download LinguaX for macOS
           </Translate>
         </Link>
-        <Link to="/tools/pair-logitech-receiver" className={styles.secondaryBtn}>
-          <Translate id="pairWidget.fallback.learnMore" description="Fallback learn-more link">
-            Learn more about pairing
-          </Translate>
-        </Link>
+        {!hideLearnMore && (
+          <Link to="/tools/pair-logitech-receiver" className={styles.secondaryBtn}>
+            <Translate id="pairWidget.fallback.learnMore" description="Fallback learn-more link">
+              Learn more about pairing
+            </Translate>
+          </Link>
+        )}
       </div>
 
       <p className={styles.disclaimer}>

@@ -2324,6 +2324,10 @@
     "message": "Voir les appareils appairés",
     "description": "Secondary button when list is closed"
   },
+  "pairWidget.btn.switchReceiver": {
+    "message": "Changer de récepteur",
+    "description": "Button to select a different USB receiver"
+  },
   "pairWidget.unsupported": {
     "message": "Cet appareil n’est pas un récepteur pris en charge (Bolt / Unifying / Lightspeed). Choisissez le petit récepteur USB, pas la souris elle-même.",
     "description": "Shown when the picked HID device isn't a supported Logitech receiver"

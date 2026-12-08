@@ -7,6 +7,7 @@
 import {
   DEVICE_IDX_RECEIVER,
   SUB_SET_REGISTER,
+  SUB_GET_REGISTER,
   SUB_GET_LONG_REGISTER,
   NOTIF_DEVICE_CONNECT,
   REG_NOTIFICATIONS,
@@ -16,28 +17,43 @@ import {
   PAIRING_CLOSE_LOCK,
   PAIRING_UNPAIR,
   wpidFromConnectNotification,
+  isConnectNotificationLinkEstablished,
+  parseUnifyingPairingInfo,
+  parseUnifyingDeviceName,
 } from './codec.js';
 import { HidppTransport, HidppError } from './hidpp';
 import type { PairedDevice, PairingHooks, ReceiverAdapter } from './receiver-adapter';
 
-/** Unifying 系列固定 6 个配对槽位 */
-const MAX_SLOTS = 6;
-
 export class UnifyingAdapter implements ReceiverAdapter {
   readonly kind: ReceiverAdapter['kind'] = 'unifying';
+  readonly device: HIDDevice;
+  /** Unifying 系列固定 6 个配对槽位；子类（如 Lightspeed）可覆写 */
+  protected readonly maxSlots: number = 6;
   protected transport: HidppTransport;
   private opened = false;
 
   constructor(device: HIDDevice) {
+    this.device = device;
     this.transport = new HidppTransport(device);
   }
 
   async open(): Promise<void> {
     if (this.opened) return;
     await this.transport.open();
-    // 打开 wireless notifications，否则收不到 0x41 设备接入通知
-    // 参数字节位按公开资料实现 — 真机验证项，见 assets/qa/pairing-compat.md
-    await this.transport.registerRequest(DEVICE_IDX_RECEIVER, SUB_SET_REGISTER, REG_NOTIFICATIONS, [0x00, 0x01, 0x00]);
+    // 读-改-写 REG 0x00：开启 wireless notifications（byte1 bit0 = 0x01），避免覆写其他已有标志位
+    try {
+      const cur = await this.transport.registerRequest(
+        DEVICE_IDX_RECEIVER,
+        SUB_GET_REGISTER,
+        REG_NOTIFICATIONS,
+      );
+      const d0 = cur.params[1] ?? 0;
+      const d1 = (cur.params[2] ?? 0) | 0x01;
+      const d2 = cur.params[3] ?? 0;
+      await this.transport.registerRequest(DEVICE_IDX_RECEIVER, SUB_SET_REGISTER, REG_NOTIFICATIONS, [d0, d1, d2]);
+    } catch {
+      await this.transport.registerRequest(DEVICE_IDX_RECEIVER, SUB_SET_REGISTER, REG_NOTIFICATIONS, [0x00, 0x01, 0x00]);
+    }
     this.opened = true;
   }
 
@@ -46,10 +62,16 @@ export class UnifyingAdapter implements ReceiverAdapter {
     await this.transport.close();
   }
 
-  async startPairing(timeoutMs: number, _hooks?: PairingHooks): Promise<PairedDevice> {
+  async startPairing(timeoutMs: number, _hooks?: PairingHooks, signal?: AbortSignal): Promise<PairedDevice> {
     // Unifying/Lightspeed 走一步开锁流程，不需要 UI hooks
     void _hooks;
     await this.open();
+    // 开锁前快照已有槽位的 WPID，避免多槽接收器上已有设备唤醒误触发配对完成
+    const existingBySlot = new Map<number, string>();
+    if (this.maxSlots > 1) {
+      const existing = await this.listPaired().catch(() => []);
+      for (const dev of existing) existingBySlot.set(dev.index, dev.wpid);
+    }
     // 开锁：action=open, slot=0（自动分配）, timeout 秒
     const timeoutSec = Math.min(0xff, Math.ceil(timeoutMs / 1000));
     await this.transport.registerRequest(DEVICE_IDX_RECEIVER, SUB_SET_REGISTER, REG_PAIRING_LOCK, [
@@ -58,13 +80,26 @@ export class UnifyingAdapter implements ReceiverAdapter {
       timeoutSec,
     ]);
     try {
-      const notif = await this.transport.waitFor((m) => m.subId === NOTIF_DEVICE_CONNECT, timeoutMs);
+      const notif = await this.transport.waitFor(
+        (m) => {
+          if (m.subId !== NOTIF_DEVICE_CONNECT) return false;
+          if (m.deviceIdx < 1 || m.deviceIdx > this.maxSlots) return false;
+          if (!isConnectNotificationLinkEstablished(m.params)) return false;
+          if (this.maxSlots > 1) {
+            const wpidHex = wpidFromConnectNotification(m.params).toString(16).padStart(4, '0');
+            if (existingBySlot.get(m.deviceIdx) === wpidHex) return false;
+          }
+          return true;
+        },
+        timeoutMs,
+        signal,
+      );
       const slot = notif.deviceIdx; // 0x41 通知的 deviceIdx 即新设备槽位
       const wpid = wpidFromConnectNotification(notif.params);
       const name = await this.readDeviceName(slot).catch(() => '');
       return { index: slot, name, wpid: wpid.toString(16).padStart(4, '0') };
     } finally {
-      // 无论成败都关锁，避免收发器停留在配对模式
+      // 无论成败或取消都关锁，避免收发器停留在配对模式
       await this.transport
         .registerRequest(DEVICE_IDX_RECEIVER, SUB_SET_REGISTER, REG_PAIRING_LOCK, [PAIRING_CLOSE_LOCK, 0x00, 0x00])
         .catch(() => {});
@@ -74,17 +109,18 @@ export class UnifyingAdapter implements ReceiverAdapter {
   async listPaired(): Promise<PairedDevice[]> {
     await this.open();
     const out: PairedDevice[] = [];
-    for (let slot = 1; slot <= MAX_SLOTS; slot++) {
+    for (let slot = 1; slot <= this.maxSlots; slot++) {
       try {
-        // GET_LONG 0xB5, p0 = 0x20 + (slot-1)：pairing info；WPID 位于响应 params[3..4]
+        // GET_LONG 0xB5, p0 = 0x20 + (slot-1)：pairing info；WPID 位于响应 params[4..5]
+        const subAddr = 0x20 + (slot - 1);
         const info = await this.transport.registerRequest(
           DEVICE_IDX_RECEIVER,
           SUB_GET_LONG_REGISTER,
           REG_PAIRING_INFO,
-          [0x20 + (slot - 1)],
-          { long: false },
+          [subAddr],
+          { long: false, subRegister: subAddr },
         );
-        const wpid = ((info.params[3] << 8) | info.params[4]) >>> 0;
+        const { wpid } = parseUnifyingPairingInfo(info.params);
         if (wpid === 0) continue;
         const name = await this.readDeviceName(slot).catch(() => '');
         out.push({ index: slot, name, wpid: wpid.toString(16).padStart(4, '0') });
@@ -106,18 +142,16 @@ export class UnifyingAdapter implements ReceiverAdapter {
     ]);
   }
 
-  /** GET_LONG 0xB5, p0 = 0x40 + (slot-1)：设备名。params[1] 为长度，params[2..] 为 ASCII */
+  /** GET_LONG 0xB5, p0 = 0x40 + (slot-1)：设备名。params[2] 为长度，params[3..] 为 UTF-8/ASCII */
   protected async readDeviceName(slot: number): Promise<string> {
+    const subAddr = 0x40 + (slot - 1);
     const resp = await this.transport.registerRequest(
       DEVICE_IDX_RECEIVER,
       SUB_GET_LONG_REGISTER,
       REG_PAIRING_INFO,
-      [0x40 + (slot - 1)],
-      { long: false },
+      [subAddr],
+      { long: false, subRegister: subAddr },
     );
-    const len = Math.min(resp.params[1] ?? 0, resp.params.length - 2);
-    let s = '';
-    for (let i = 0; i < len; i++) s += String.fromCharCode(resp.params[2 + i]);
-    return s.trim();
+    return parseUnifyingDeviceName(resp.params);
   }
 }

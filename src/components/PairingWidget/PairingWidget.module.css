@@ -40,9 +40,11 @@
   padding: 0.55rem 1.1rem;
   background: var(--lx-primary);
   color: #fff;
+  border: none;
   border-radius: 6px;
   font-weight: 500;
   font-size: 0.95rem;
+  cursor: pointer;
   text-decoration: none;
   transition: background 0.15s ease;
 }
@@ -63,6 +65,7 @@
   border-radius: 6px;
   font-weight: 500;
   font-size: 0.95rem;
+  cursor: pointer;
   text-decoration: none;
   transition: border-color 0.15s ease;
 }

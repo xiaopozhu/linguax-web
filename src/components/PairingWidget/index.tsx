@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import Translate from '@docusaurus/Translate';
 import BrowserGate from './BrowserGate';
-import PairFlow from './ui/PairFlow';
 import styles from './PairingWidget.module.css';
+
+const PairFlow = lazy(() => import('./ui/PairFlow'));
 
 export interface PairingWidgetProps {
   /** 型号页可传入接收器提示（bolt/unifying/lightspeed），初始 UI 提示用，不限制操作 */
@@ -13,12 +14,12 @@ export interface PairingWidgetProps {
 
 /**
  * Web 配对 Widget（Track B / B9 真实现）
- * Chromium：BrowserGate → PairFlow（pair / list / unpair）
+ * Chromium：BrowserGate → 懒加载 PairFlow（pair / list / unpair）
  * 其他浏览器或 Kill Switch 关闭：SafariFallback 降级 CTA（自带容器，勿嵌套）
  */
 export default function PairingWidget({ receiverHint, hideHeader }: PairingWidgetProps) {
   return (
-    <BrowserGate>
+    <BrowserGate hideLearnMore={hideHeader}>
       <aside className={styles.fallback} aria-label="Logitech receiver pairing">
         {!hideHeader && (
           <div className={styles.fallbackHeader}>
@@ -34,7 +35,9 @@ export default function PairingWidget({ receiverHint, hideHeader }: PairingWidge
             </p>
           </div>
         )}
-        <PairFlow receiverHint={receiverHint} />
+        <Suspense fallback={null}>
+          <PairFlow receiverHint={receiverHint} />
+        </Suspense>
         <p className={styles.disclaimer}>
           <Translate id="pairWidget.disclaimer" description="Logitech trademarks disclaimer">
             Not affiliated with or endorsed by Logitech. “Logitech”, “MX Master”, “Bolt”, “Unifying”, “Lightspeed” are

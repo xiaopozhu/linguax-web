@@ -28,6 +28,13 @@ export class HidppTimeout extends Error {
   }
 }
 
+export class HidppAbort extends Error {
+  constructor(message = 'HID++ operation cancelled') {
+    super(message);
+    this.name = 'HidppAbort';
+  }
+}
+
 type NotificationListener = (msg: HidppMessage) => void;
 
 /** 单收发器的 HID++ 会话：打开设备、请求-响应、通知分发 */
@@ -36,8 +43,19 @@ export class HidppTransport {
   private onReport = (ev: HIDInputReportEvent) => {
     if (ev.reportId !== REPORT_ID_SHORT && ev.reportId !== REPORT_ID_LONG) return;
     const bytes = new Uint8Array(ev.data.buffer, ev.data.byteOffset, ev.data.byteLength);
-    const msg = decode(ev.reportId, bytes);
-    for (const l of this.listeners) l(msg);
+    let msg: HidppMessage;
+    try {
+      msg = decode(ev.reportId, bytes);
+    } catch {
+      return;
+    }
+    for (const l of this.listeners) {
+      try {
+        l(msg);
+      } catch (e) {
+        console.error('[HidppTransport] listener error', e);
+      }
+    }
   };
 
   constructor(public readonly device: HIDDevice) {}
@@ -64,9 +82,9 @@ export class HidppTransport {
     subId: number,
     register: number,
     params: number[] = [],
-    opts: { long?: boolean; timeoutMs?: number } = {},
+    opts: { long?: boolean; timeoutMs?: number; subRegister?: number } = {},
   ): Promise<HidppMessage> {
-    const { long = false, timeoutMs = 3000 } = opts;
+    const { long = false, timeoutMs = 3000, subRegister } = opts;
     const payload = encode(deviceIdx, subId, [register, ...params], long);
     const reportId = long ? REPORT_ID_LONG : REPORT_ID_SHORT;
 
@@ -76,7 +94,7 @@ export class HidppTransport {
         reject(new HidppTimeout());
       }, timeoutMs);
       const off = this.subscribe((msg) => {
-        if (!matchesRegisterResponse(msg, deviceIdx, subId, register)) return;
+        if (!matchesRegisterResponse(msg, deviceIdx, subId, register, subRegister)) return;
         clearTimeout(timer);
         off();
         if (msg.subId === SUB_ERROR) {
@@ -99,19 +117,29 @@ export class HidppTransport {
     });
   }
 
-  /** 等待满足谓词的通知；timeoutMs 内未出现抛 HidppTimeout */
-  waitFor(predicate: (msg: HidppMessage) => boolean, timeoutMs: number): Promise<HidppMessage> {
+  /** 等待满足谓词的通知；timeoutMs 内未出现抛 HidppTimeout，signal 取消抛 HidppAbort */
+  waitFor(predicate: (msg: HidppMessage) => boolean, timeoutMs: number, signal?: AbortSignal): Promise<HidppMessage> {
+    if (signal?.aborted) return Promise.reject(new HidppAbort());
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
+      const cleanup = () => {
+        clearTimeout(timer);
         off();
+        signal?.removeEventListener('abort', onAbort);
+      };
+      const onAbort = () => {
+        cleanup();
+        reject(new HidppAbort());
+      };
+      const timer = setTimeout(() => {
+        cleanup();
         reject(new HidppTimeout());
       }, timeoutMs);
       const off = this.subscribe((msg) => {
         if (!predicate(msg)) return;
-        clearTimeout(timer);
-        off();
+        cleanup();
         resolve(msg);
       });
+      signal?.addEventListener('abort', onAbort, { once: true });
     });
   }
 }

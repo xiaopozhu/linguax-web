@@ -2324,6 +2324,10 @@
     "message": "페어링된 기기 보기",
     "description": "Secondary button when list is closed"
   },
+  "pairWidget.btn.switchReceiver": {
+    "message": "수신기 변경",
+    "description": "Button to select a different USB receiver"
+  },
   "pairWidget.unsupported": {
     "message": "선택한 기기는 지원되는 리시버(Bolt / Unifying / Lightspeed)가 아닙니다. 마우스 본체가 아니라 작은 USB 리시버 쪽을 선택하세요.",
     "description": "Shown when the picked HID device isn't a supported Logitech receiver"

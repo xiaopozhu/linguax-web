@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Translate, { translate } from '@docusaurus/Translate';
@@ -12,14 +12,27 @@ export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
   const [devices, setDevices] = useState<PairedDevice[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const reqIdRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const refresh = useCallback(async () => {
+    const id = ++reqIdRef.current;
     setBusy(true);
     setError(null);
     try {
       await adapter.open();
-      setDevices(await adapter.listPaired());
+      const next = await adapter.listPaired();
+      if (!mountedRef.current || reqIdRef.current !== id) return;
+      setDevices(next);
     } catch (e) {
+      if (!mountedRef.current || reqIdRef.current !== id) return;
       console.error('[PairingWidget] listPaired failed', { kind: adapter.kind, error: e });
       setError(
         translate(
@@ -32,7 +45,7 @@ export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
         ),
       );
     } finally {
-      setBusy(false);
+      if (mountedRef.current && reqIdRef.current === id) setBusy(false);
     }
   }, [adapter]);
 
@@ -56,8 +69,10 @@ export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
       setBusy(true);
       try {
         await adapter.unpair(d.index);
+        if (!mountedRef.current) return;
         await refresh();
       } catch (e) {
+        if (!mountedRef.current) return;
         console.error('[PairingWidget] unpair failed', { kind: adapter.kind, slot: d.index, error: e });
         setError(
           translate(
@@ -75,7 +90,18 @@ export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
     [adapter, refresh],
   );
 
-  if (error) return <p className={styles.error}>{error}</p>;
+  if (error) {
+    return (
+      <p className={styles.error} role="alert">
+        {error}{' '}
+        <button type="button" className={styles.linkBtn} disabled={busy} onClick={() => void refresh()}>
+          <Translate id="pairWidget.btn.tryAgain" description="Button to reset and try again">
+            Try again
+          </Translate>
+        </button>
+      </p>
+    );
+  }
   if (devices === null) {
     return (
       <p className={styles.hint}>

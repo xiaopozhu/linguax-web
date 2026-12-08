@@ -25,7 +25,7 @@ export interface DiscoveredDevice {
   name: string;
   /** 1 = keyboard passkey；2 = mouse 2-button emulation（对应 codec.AUTH_METHOD） */
   authMethod: number;
-  /** 设备类型（0x4F header byte7；具体枚举未在官方 bundle 里给出） */
+  /** 设备类型（0x4F header byte7） */
   deviceType: number;
 }
 
@@ -50,6 +50,7 @@ export interface PairingHooks {
 
 export interface ReceiverAdapter {
   readonly kind: 'unifying' | 'bolt' | 'lightspeed';
+  readonly device: HIDDevice;
   /** 打开会话（幂等） */
   open(): Promise<void>;
   close(): Promise<void>;
@@ -58,22 +59,31 @@ export interface ReceiverAdapter {
    * Unifying/Lightspeed：忽略 hooks，走 open-lock 等 0x41 通知；
    * Bolt：走 BLEPP discovery → 智能选择 → SET_LONG 0xC1 → 等 0x54。
    */
-  startPairing(timeoutMs: number, hooks?: PairingHooks): Promise<PairedDevice>;
+  startPairing(timeoutMs: number, hooks?: PairingHooks, signal?: AbortSignal): Promise<PairedDevice>;
   /** 枚举已配对槽位 */
   listPaired(): Promise<PairedDevice[]>;
   /** 解配指定槽位 */
   unpair(index: number): Promise<void>;
 }
 
-// 收发器 productId → 家族。来源：公开 USB ID 数据库；B12 真机测试时按需补充。
+// 收发器 productId → 家族。来源：公开 USB ID 数据库；真机测试记录见 assets/qa/pairing-compat.md。
 const UNIFYING_PIDS = new Set([0xc52b, 0xc532]);
 const BOLT_PIDS = new Set([0xc548]);
-const LIGHTSPEED_PIDS = new Set([0xc539, 0xc53a, 0xc53f, 0xc547]);
+const LIGHTSPEED_PIDS = new Set([0xc539, 0xc53a, 0xc53f, 0xc545, 0xc547, 0xc54d]);
+const HIDPP_USAGE_PAGES = new Set([0xff00, 0xff43]);
 
 export type ReceiverKind = ReceiverAdapter['kind'];
 
+/** 校验设备是否包含 HID++ vendor usage page（0xFF00 / 0xFF43）；collections 不可用时放行 */
+export function hasHidppCollection(device: HIDDevice): boolean {
+  const collections = device.collections;
+  if (!Array.isArray(collections) || collections.length === 0) return true;
+  return collections.some((c) => HIDPP_USAGE_PAGES.has(c.usagePage));
+}
+
 export function detectReceiverKind(device: HIDDevice): ReceiverKind | null {
   if (device.vendorId !== LOGITECH_VENDOR_ID) return null;
+  if (!hasHidppCollection(device)) return null;
   if (BOLT_PIDS.has(device.productId)) return 'bolt';
   if (UNIFYING_PIDS.has(device.productId)) return 'unifying';
   if (LIGHTSPEED_PIDS.has(device.productId)) return 'lightspeed';

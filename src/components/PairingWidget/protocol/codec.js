@@ -41,7 +41,7 @@ export const PAIRING_UNPAIR = 0x03;
 
 // -----------------------------------------------------------------------------
 // BLEPP (BLE Pro Protocol) — Bolt 收发器配对
-// clean-room 依据：Logitech logiwebconnect.com 公开 Web 客户端反向抓包（2026-07）
+// clean-room 依据：Logitech 公开 HID++ 1.0 RAP 扩展寄存器定义（0xC0/0xC1/0xB5 及 0x4D-0x54 通知）
 // 与 Unifying 路径共用 HID++ 1.0 报文，仅新增下列 subId/register/enum
 // -----------------------------------------------------------------------------
 
@@ -92,8 +92,8 @@ export const BLEPP_ERROR = {
 
 /** BLEPP 认证方式（pair 时携带，来自 discovery header byte18） */
 export const AUTH_METHOD = {
-  PASSKEY: 1, // 键盘：用户在键盘上敲 6 位数字
-  PASSKEY_EMULATION_2_BUTTON: 2, // 鼠标：无需用户交互（左右键"点击"由 firmware 内部处理）
+  PASSKEY: 1, // 键盘：用户在键盘上敲 6 位数字 + Enter
+  PASSKEY_EMULATION_2_BUTTON: 2, // 鼠标：用户按左右键点击序列（L/R）并在最后同时按左右键确认
 };
 
 /** passkey 输入进度的 keyCode */
@@ -202,7 +202,8 @@ export function parseBleppPasskeyProgress(params) {
  * @returns {string} bit 数长的 "L"/"R" 序列（≥ 10）
  */
 export function passkeyDigitsToClickSequence(digits) {
-  const bi = BigInt(digits || '0');
+  const sanitized = String(digits ?? '').replace(/\D/g, '') || '0';
+  const bi = BigInt(sanitized);
   let bin = bi.toString(2);
   if (bin.length < 10) bin = bin.padStart(10, '0');
   let s = '';
@@ -250,16 +251,60 @@ export function decode(reportId, data) {
  * @param {number} deviceIdx
  * @param {number} subId  发出的 sub-id
  * @param {number} register
+ * @param {number} [subRegister] 可选子寄存器地址（如 0xB5 的 params[1]），用于防止多页/多槽串包
  */
-export function matchesRegisterResponse(msg, deviceIdx, subId, register) {
+export function matchesRegisterResponse(msg, deviceIdx, subId, register, subRegister) {
   if (msg.deviceIdx !== deviceIdx) return false;
-  if (msg.subId === subId && msg.params[0] === register) return true;
+  if (msg.subId === subId && msg.params[0] === register) {
+    if (subRegister !== undefined && msg.params[1] !== subRegister) return false;
+    return true;
+  }
   // 错误报文：params = [原 subId, register, errCode]
   if (msg.subId === SUB_ERROR && msg.params[0] === subId && msg.params[1] === register) return true;
   return false;
 }
 
-/** 从 0x41 connect 通知里取 WPID（wireless PID，big-endian 两字节位于 params[1..2]） */
+/**
+ * 从 0x41 connect 通知里取 WPID（HID++ 1.0：params[0]=protocol, params[1]=flags, params[2]=WPID LSB, params[3]=WPID MSB）
+ * @param {Uint8Array} params
+ */
 export function wpidFromConnectNotification(params) {
-  return ((params[1] << 8) | params[2]) >>> 0;
+  return (((params[3] ?? 0) << 8) | (params[2] ?? 0)) >>> 0;
+}
+
+/**
+ * 判断 0x41 通知是否表示无线链路建立（bit 6 = 0 为建立，bit 6 = 1 为断连/失联）
+ * @param {Uint8Array} params
+ */
+export function isConnectNotificationLinkEstablished(params) {
+  return (params[0] ?? 0) !== 0 && ((params[1] ?? 0) & 0x40) === 0;
+}
+
+/**
+ * 解析 Unifying 0xB5 sub-register 0x20+(slot-1) 配对信息：
+ * params[0]=0xB5, params[1]=0x20+slot, params[2]=destId, params[3]=reportInterval, params[4]=pidMsb, params[5]=pidLsb, params[8]=deviceType
+ * @param {Uint8Array} params
+ * @returns {{wpid:number, deviceType:number}}
+ */
+export function parseUnifyingPairingInfo(params) {
+  return {
+    wpid: (((params[4] ?? 0) << 8) | (params[5] ?? 0)) >>> 0,
+    deviceType: params[8] ?? 0,
+  };
+}
+
+/**
+ * 解析 Unifying 0xB5 sub-register 0x40+(slot-1) 设备名：
+ * params[0]=0xB5, params[1]=0x40+slot, params[2]=length, params[3..]=UTF-8/ASCII 名称
+ * @param {Uint8Array} params
+ * @returns {string}
+ */
+export function parseUnifyingDeviceName(params) {
+  const maxLen = Math.max(0, params.length - 3);
+  const len = Math.min(params[2] ?? 0, maxLen);
+  if (len === 0) return '';
+  return new TextDecoder('utf-8', { fatal: false })
+    .decode(params.subarray(3, 3 + len))
+    .replace(/\0+$/, '')
+    .trim();
 }

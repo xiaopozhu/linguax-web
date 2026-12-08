@@ -2324,6 +2324,10 @@
     "message": "查看已配對裝置",
     "description": "Secondary button when list is closed"
   },
+  "pairWidget.btn.switchReceiver": {
+    "message": "更換接收器",
+    "description": "Button to select a different USB receiver"
+  },
   "pairWidget.unsupported": {
     "message": "你選的並不是支援的接收器（Bolt / Unifying / Lightspeed）。請選那個小小的 USB 接收器，不是滑鼠本體。",
     "description": "Shown when the picked HID device isn't a supported Logitech receiver"

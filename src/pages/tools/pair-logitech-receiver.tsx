@@ -249,9 +249,9 @@ export default function PairReceiverPage() {
               </span>
             </div>
             <div className="lx-actions">
-              <a
+              <Link
                 className="lx-btn lx-btn-primary"
-                href={downloadUrl}
+                to={downloadUrl}
                 onClick={() =>
                   trackDownloadCtaClick({
                     source: 'pair_page_bottom',
@@ -262,7 +262,7 @@ export default function PairReceiverPage() {
                 <Translate id="pairTool.cta.download" description="After-pairing CTA download button">
                   Download LinguaX
                 </Translate>
-              </a>
+              </Link>
               <Link className="lx-btn lx-btn-ghost" to={compatUrl}>
                 <Translate id="pairTool.cta.compat" description="After-pairing CTA compat guides link">
                   Per-model guides

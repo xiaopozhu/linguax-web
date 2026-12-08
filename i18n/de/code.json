@@ -2324,6 +2324,10 @@
     "message": "Gekoppelte Geräte ansehen",
     "description": "Secondary button when list is closed"
   },
+  "pairWidget.btn.switchReceiver": {
+    "message": "Empfänger wechseln",
+    "description": "Button to select a different USB receiver"
+  },
   "pairWidget.unsupported": {
     "message": "Dieses Gerät ist kein unterstützter Empfänger (Bolt / Unifying / Lightspeed). Wähle den kleinen USB-Empfänger, nicht die Maus selbst.",
     "description": "Shown when the picked HID device isn't a supported Logitech receiver"

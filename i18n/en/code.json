@@ -2324,6 +2324,10 @@
     "message": "See paired devices",
     "description": "Secondary button when list is closed"
   },
+  "pairWidget.btn.switchReceiver": {
+    "message": "Switch receiver",
+    "description": "Button to select a different USB receiver"
+  },
   "pairWidget.unsupported": {
     "message": "That device isn’t a supported receiver (Bolt / Unifying / Lightspeed). Pick the small USB receiver, not the mouse itself.",
     "description": "Shown when the picked HID device isn't a supported Logitech receiver"

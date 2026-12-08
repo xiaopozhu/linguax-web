@@ -35,13 +35,11 @@
   max-width: 720px;
 }
 
-.widgetSpotlight :global(.PairingWidget_fallback__),
 .widgetSpotlight > * {
   box-shadow: 0 20px 40px -20px rgba(15, 30, 25, 0.18), 0 6px 18px -8px rgba(15, 30, 25, 0.08);
   border-radius: 18px;
 }
 
-[data-theme='dark'] .widgetSpotlight :global(.PairingWidget_fallback__),
 [data-theme='dark'] .widgetSpotlight > * {
   box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.6), 0 8px 18px -8px rgba(0, 0, 0, 0.35);
 }

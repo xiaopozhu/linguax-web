@@ -11,12 +11,18 @@ import {
   type PairingHooks,
   type ReceiverAdapter,
 } from '../protocol/receiver-adapter';
-import { HidppTimeout } from '../protocol/hidpp';
+import { HidppAbort, HidppTimeout } from '../protocol/hidpp';
 import { AUTH_METHOD, PASSKEY_KEYCODE } from '../protocol/codec.js';
 import PairedList from './PairedList';
 import styles from '../PairingWidget.module.css';
 
 const PAIRING_TIMEOUT_MS = 30_000;
+
+const RECEIVER_HINT_LABELS: Record<'bolt' | 'unifying' | 'lightspeed', string> = {
+  bolt: 'Logi Bolt',
+  unifying: 'Unifying',
+  lightspeed: 'Lightspeed',
+};
 
 /** Bolt discovery 到多台时用来 resolve UI 选择的容器 */
 interface DevicePicker {
@@ -31,6 +37,7 @@ type Phase =
   | { s: 'connecting' }
   | { s: 'pairing'; secondsLeft: number }
   | { s: 'picking'; picker: DevicePicker }
+  | { s: 'confirming' }
   | { s: 'passkey'; digits: string; authMethod: number; clickSequence?: string; entered: number; finalizing?: boolean }
   | { s: 'success'; device: PairedDevice }
   | { s: 'error'; message: string };
@@ -50,16 +57,34 @@ export default function PairFlow({ receiverHint }: Props) {
   const [adapter, setAdapter] = useState<ReceiverAdapter | null>(null);
   const [showList, setShowList] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => () => {
     if (timerRef.current) clearInterval(timerRef.current);
+    abortRef.current?.abort();
     adapter?.close().catch(() => {});
+  }, [adapter]);
+
+  // 监听接收器拔出：及时清理失效 adapter，避免后续操作陷入不可恢复的报错循环
+  useEffect(() => {
+    if (!adapter || typeof navigator === 'undefined' || !navigator.hid?.addEventListener) return;
+    const onDisconnect = (ev: HIDConnectionEvent) => {
+      if (ev.device !== adapter.device) return;
+      abortRef.current?.abort();
+      setShowList(false);
+      setAdapter(null);
+      setPhase({ s: 'idle' });
+    };
+    navigator.hid.addEventListener('disconnect', onDisconnect);
+    return () => {
+      navigator.hid.removeEventListener('disconnect', onDisconnect);
+    };
   }, [adapter]);
 
   // 冷启动/刷新后：Chrome 记住的 HID 授权还在，直接拿来复用一个 adapter，
   // 这样"See paired devices"不用先重新走 pair 流程
   useEffect(() => {
-    if (adapter) return;
+    if (adapter || typeof navigator === 'undefined' || !navigator.hid?.getDevices) return;
     let cancelled = false;
     navigator.hid
       .getDevices()
@@ -95,6 +120,31 @@ export default function PairFlow({ receiverHint }: Props) {
     return null;
   }, []);
 
+  const onSwitchReceiver = useCallback(async () => {
+    setPhase({ s: 'connecting' });
+    try {
+      const connected = await connectReceiver();
+      if (!connected) {
+        setPhase((current) => (current.s === 'connecting' ? { s: 'idle' } : current));
+        return;
+      }
+      await connected.open();
+      if (adapter && adapter !== connected) {
+        await adapter.close().catch(() => {});
+      }
+      setAdapter(connected);
+      setPhase({ s: 'idle' });
+    } catch {
+      setPhase({
+        s: 'error',
+        message: translate({
+          id: 'pairWidget.error.connect',
+          message: 'Could not connect to the receiver. Check the USB connection, close other receiver tools, and try again.',
+        }),
+      });
+    }
+  }, [adapter, connectReceiver]);
+
   // Viewing the receiver must never initiate a new pairing session.
   const onShowPaired = useCallback(async () => {
     if (adapter) {
@@ -120,6 +170,10 @@ export default function PairFlow({ receiverHint }: Props) {
     }
   }, [adapter, connectReceiver]);
 
+  const onCancelPairing = useCallback(() => {
+    abortRef.current?.abort();
+  }, []);
+
   const buildHooks = useCallback((): PairingHooks => {
     return {
       onDiscovered: (devs) =>
@@ -128,7 +182,10 @@ export default function PairFlow({ receiverHint }: Props) {
             s: 'picking',
             picker: {
               devices: devs,
-              resolve,
+              resolve: (dev) => {
+                setPhase({ s: 'confirming' });
+                resolve(dev);
+              },
               cancel: () => reject(new Error(PICKER_CANCEL_MARK)),
             },
           });
@@ -150,8 +207,11 @@ export default function PairFlow({ receiverHint }: Props) {
   }, []);
 
   const onPair = useCallback(async () => {
+    if (abortRef.current) return;
     setShowList(false);
     setPhase({ s: 'connecting' });
+    const controller = new AbortController();
+    abortRef.current = controller;
     let running: ReceiverAdapter | null = adapter;
     try {
       const a = running ?? (await connectReceiver());
@@ -160,8 +220,8 @@ export default function PairFlow({ receiverHint }: Props) {
         return;
       }
       running = a;
-      setAdapter(a);
       await a.open();
+      setAdapter(a);
 
       let secondsLeft = PAIRING_TIMEOUT_MS / 1000;
       setPhase({ s: 'pairing', secondsLeft });
@@ -186,11 +246,11 @@ export default function PairFlow({ receiverHint }: Props) {
         });
       }, 1000);
 
-      const device = await a.startPairing(PAIRING_TIMEOUT_MS, buildHooks());
+      const device = await a.startPairing(PAIRING_TIMEOUT_MS, buildHooks(), controller.signal);
       setPhase({ s: 'success', device });
       setShowList(true);
     } catch (e) {
-      if (e instanceof Error && e.message === PICKER_CANCEL_MARK) {
+      if (e instanceof HidppAbort || (e instanceof Error && e.message === PICKER_CANCEL_MARK)) {
         setPhase({ s: 'idle' });
         return;
       }
@@ -216,6 +276,7 @@ export default function PairFlow({ receiverHint }: Props) {
               ),
       });
     } finally {
+      if (abortRef.current === controller) abortRef.current = null;
       if (timerRef.current) {
         clearInterval(timerRef.current);
         timerRef.current = null;
@@ -230,7 +291,7 @@ export default function PairFlow({ receiverHint }: Props) {
           <Translate
             id="pairWidget.hint.receiverHint"
             description="Hint shown on model pages telling which receiver ships with this device"
-            values={{ hint: <strong>{receiverHint}</strong> }}
+            values={{ hint: <strong>{RECEIVER_HINT_LABELS[receiverHint]}</strong> }}
           >
             {'This model usually ships with a {hint} receiver — plug it in, then click below.'}
           </Translate>
@@ -255,6 +316,13 @@ export default function PairFlow({ receiverHint }: Props) {
               </Translate>
             )}
           </button>
+          {adapter && (
+            <button type="button" className={styles.linkBtn} onClick={onSwitchReceiver}>
+              <Translate id="pairWidget.btn.switchReceiver" description="Button to select a different USB receiver">
+                Switch receiver
+              </Translate>
+            </button>
+          )}
         </div>
       )}
 
@@ -264,7 +332,7 @@ export default function PairFlow({ receiverHint }: Props) {
         </p>
       )}
 
-      {phase.s === 'unsupported'  && (
+      {phase.s === 'unsupported' && (
         <p className={styles.error} role="alert">
           <Translate
             id="pairWidget.unsupported"
@@ -307,8 +375,28 @@ export default function PairFlow({ receiverHint }: Props) {
               values={{ n: phase.secondsLeft }}
             >
               {'Listening for {n}s'}
+            </Translate>{' '}
+            <button type="button" className={styles.linkBtn} onClick={onCancelPairing}>
+              <Translate id="pairWidget.btn.cancel" description="Cancel button in the picker">
+                Cancel
+              </Translate>
+            </button>
+          </p>
+        </div>
+      )}
+
+      {phase.s === 'confirming' && (
+        <div className={styles.pairingBox} role="status" aria-live="polite">
+          <p className={styles.pairingTitle}>
+            <Translate id="pairWidget.passkey.confirming" description="Shown briefly before pair success">
+              Confirming pairing…
             </Translate>
           </p>
+          <button type="button" className={styles.linkBtn} onClick={onCancelPairing}>
+            <Translate id="pairWidget.btn.cancel" description="Cancel button in the picker">
+              Cancel
+            </Translate>
+          </button>
         </div>
       )}
 
@@ -380,7 +468,12 @@ export default function PairFlow({ receiverHint }: Props) {
                 values={{ entered: phase.entered, total: phase.digits.length }}
               >
                 {'{entered} / {total} digits entered'}
-              </Translate>
+              </Translate>{' '}
+              <button type="button" className={styles.linkBtn} onClick={onCancelPairing}>
+                <Translate id="pairWidget.btn.cancel" description="Cancel button in the picker">
+                  Cancel
+                </Translate>
+              </button>
             </p>
           )}
         </div>
@@ -453,7 +546,12 @@ export default function PairFlow({ receiverHint }: Props) {
                   >
                     {'Final step: press {both} buttons together to confirm'}
                   </Translate>
-                )}
+                )}{' '}
+                <button type="button" className={styles.linkBtn} onClick={onCancelPairing}>
+                  <Translate id="pairWidget.btn.cancel" description="Cancel button in the picker">
+                    Cancel
+                  </Translate>
+                </button>
               </p>
             </>
           )}

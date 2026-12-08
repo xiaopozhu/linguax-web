@@ -103,8 +103,17 @@ export interface BleppPasskeyProgress {
 
 export function encode(deviceIdx: number, subId: number, params: number[], long?: boolean): Uint8Array;
 export function decode(reportId: number, data: Uint8Array): HidppMessage;
-export function matchesRegisterResponse(msg: HidppMessage, deviceIdx: number, subId: number, register: number): boolean;
+export function matchesRegisterResponse(
+  msg: HidppMessage,
+  deviceIdx: number,
+  subId: number,
+  register: number,
+  subRegister?: number,
+): boolean;
 export function wpidFromConnectNotification(params: Uint8Array): number;
+export function isConnectNotificationLinkEstablished(params: Uint8Array): boolean;
+export function parseUnifyingPairingInfo(params: Uint8Array): { wpid: number; deviceType: number };
+export function parseUnifyingDeviceName(params: Uint8Array): string;
 
 export function parseBleppDiscoveryHeader(params: Uint8Array): BleppDiscoveryHeader;
 export function parseBleppDiscoveryNameChunk(params: Uint8Array): BleppDiscoveryNameChunk;

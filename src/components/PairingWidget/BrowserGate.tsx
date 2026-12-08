@@ -8,16 +8,24 @@ import SafariFallback from './SafariFallback';
  * - PAIRING_TOOL_ENABLED=false（customFields.pairingToolEnabled）时无条件降级
  * - 非 Chromium（无 navigator.hid）降级
  */
-export default function BrowserGate({ children }: { children: ReactNode }) {
+export default function BrowserGate({
+  children,
+  hideLearnMore,
+}: {
+  children: ReactNode;
+  hideLearnMore?: boolean;
+}) {
   const { siteConfig } = useDocusaurusContext();
   const enabled = siteConfig.customFields?.pairingToolEnabled !== false;
   const [capable, setCapable] = useState(false);
 
   useEffect(() => {
     if (!enabled) return;
-    if (typeof navigator !== 'undefined' && 'hid' in navigator) setCapable(true);
+    if (typeof navigator !== 'undefined' && navigator.hid && typeof navigator.hid.requestDevice === 'function') {
+      setCapable(true);
+    }
   }, [enabled]);
 
-  if (!enabled || !capable) return <SafariFallback />;
+  if (!enabled || !capable) return <SafariFallback hideLearnMore={hideLearnMore} />;
   return <>{children}</>;
 }
