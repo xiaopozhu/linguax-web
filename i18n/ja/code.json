@@ -2304,6 +2304,10 @@
     "message": "デバイスが見つかりませんでした。マウスの電源を入れ直す（または connect ボタンを押す）と再試行できます。",
     "description": "Pair error: timeout waiting for device"
   },
+  "pairWidget.error.slotsFull": {
+    "message": "このレシーバーの {max} スロットはすべて使用中です。下のリストから不要なデバイスのペアリングを解除してから再試行してください。",
+    "description": "Error message when all receiver pairing slots are occupied"
+  },
   "pairWidget.error.generic": {
     "message": "ペアリング失敗 [{kind}]：{reason}",
     "description": "Pair error: generic failure with adapter kind and reason"
@@ -2327,6 +2331,14 @@
   "pairWidget.btn.switchReceiver": {
     "message": "レシーバーを切り替え",
     "description": "Button to select a different USB receiver"
+  },
+  "pairWidget.status.connected": {
+    "message": "接続中：{receiver}",
+    "description": "Status badge showing which Logitech receiver family is currently connected"
+  },
+  "pairWidget.status.slots": {
+    "message": "{used} / {max} スロット使用中",
+    "description": "Shows how many receiver pairing slots are currently occupied"
   },
   "pairWidget.unsupported": {
     "message": "選んだデバイスは対応しているレシーバー（Bolt / Unifying / Lightspeed）ではありません。マウス本体ではなく、小さな USB レシーバーの方を選んでください。",

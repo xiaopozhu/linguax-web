@@ -2304,6 +2304,10 @@
     "message": "Tidak ada perangkat yang muncul. Matikan lalu nyalakan mouse (atau tekan tombol connect-nya), kemudian coba lagi.",
     "description": "Pair error: timeout waiting for device"
   },
+  "pairWidget.error.slotsFull": {
+    "message": "Semua {max} slot di receiver ini sudah penuh. Lepas pasangan satu perangkat di bawah untuk mengosongkan slot, lalu coba lagi.",
+    "description": "Error message when all receiver pairing slots are occupied"
+  },
   "pairWidget.error.generic": {
     "message": "Pemasangan gagal [{kind}]: {reason}",
     "description": "Pair error: generic failure with adapter kind and reason"
@@ -2327,6 +2331,14 @@
   "pairWidget.btn.switchReceiver": {
     "message": "Ganti receiver",
     "description": "Button to select a different USB receiver"
+  },
+  "pairWidget.status.connected": {
+    "message": "Terhubung: {receiver}",
+    "description": "Status badge showing which Logitech receiver family is currently connected"
+  },
+  "pairWidget.status.slots": {
+    "message": "{used} / {max} slot terpakai",
+    "description": "Shows how many receiver pairing slots are currently occupied"
   },
   "pairWidget.unsupported": {
     "message": "Perangkat itu bukan receiver yang didukung (Bolt / Unifying / Lightspeed). Pilih receiver USB kecilnya, bukan mouse-nya sendiri.",

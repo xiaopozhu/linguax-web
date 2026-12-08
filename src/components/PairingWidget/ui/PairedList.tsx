@@ -6,8 +6,14 @@ import { trackDownloadCtaClick } from '@site/src/utils/analytics';
 import type { PairedDevice, ReceiverAdapter } from '../protocol/receiver-adapter';
 import styles from '../PairingWidget.module.css';
 
+interface PairedListProps {
+  adapter: ReceiverAdapter;
+  refreshKey?: number;
+  onCountChange?: (count: number) => void;
+}
+
 /** 已配对设备列表 + 逐行 Unpair（B8；UnpairAction 合并于此，见 plan 偏差记录） */
-export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
+export default function PairedList({ adapter, refreshKey = 0, onCountChange }: PairedListProps) {
   const downloadUrl = useBaseUrl('/download');
   const [devices, setDevices] = useState<PairedDevice[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -31,6 +37,7 @@ export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
       const next = await adapter.listPaired();
       if (!mountedRef.current || reqIdRef.current !== id) return;
       setDevices(next);
+      onCountChange?.(next.length);
     } catch (e) {
       if (!mountedRef.current || reqIdRef.current !== id) return;
       console.error('[PairingWidget] listPaired failed', { kind: adapter.kind, error: e });
@@ -47,11 +54,11 @@ export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
     } finally {
       if (mountedRef.current && reqIdRef.current === id) setBusy(false);
     }
-  }, [adapter]);
+  }, [adapter, onCountChange]);
 
   useEffect(() => {
     void refresh();
-  }, [refresh]);
+  }, [refresh, refreshKey]);
 
   const onUnpair = useCallback(
     async (d: PairedDevice) => {
@@ -150,6 +157,13 @@ export default function PairedList({ adapter }: { adapter: ReceiverAdapter }) {
                       unknown device
                     </Translate>
                   </em>
+                )}
+                {d.deviceKind && (
+                  <span className={styles.kindBadge}>
+                    {d.deviceKind === 'keyboard'
+                      ? translate({ id: 'pairWidget.picker.kind.keyboard', message: 'keyboard' })
+                      : translate({ id: 'pairWidget.picker.kind.mouse', message: 'mouse' })}
+                  </span>
                 )}
                 {d.wpid && <span className={styles.hint}> ({d.wpid})</span>}
               </td>

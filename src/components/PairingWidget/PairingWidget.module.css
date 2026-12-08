@@ -85,6 +85,48 @@
 
 /* ---- Track B: 真实配对 UI ---- */
 
+.receiverStatus {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--lx-line);
+  font-size: 0.82rem;
+  color: var(--lx-muted);
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lx-primary, #16a34a);
+  flex-shrink: 0;
+}
+
+.slotsFull {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+[data-theme='dark'] .slotsFull,
+[data-theme='dark'] .error {
+  color: #f87171;
+}
+
+.kindBadge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--lx-line);
+  font-size: 0.75rem;
+  color: var(--lx-muted);
+  vertical-align: middle;
+}
+
 .hint {
   margin: 0.35rem 0;
   font-size: 0.85rem;

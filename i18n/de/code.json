@@ -2304,6 +2304,10 @@
     "message": "Es ist kein Gerät aufgetaucht. Schalte die Maus aus und wieder ein (oder drücke ihre Connect-Taste) und versuche es erneut.",
     "description": "Pair error: timeout waiting for device"
   },
+  "pairWidget.error.slotsFull": {
+    "message": "Alle {max} Plätze dieses Empfängers sind belegt. Entkoppeln Sie unten ein Gerät, um einen Platz freizugeben, und versuchen Sie es erneut.",
+    "description": "Error message when all receiver pairing slots are occupied"
+  },
   "pairWidget.error.generic": {
     "message": "Kopplung fehlgeschlagen [{kind}]: {reason}",
     "description": "Pair error: generic failure with adapter kind and reason"
@@ -2327,6 +2331,14 @@
   "pairWidget.btn.switchReceiver": {
     "message": "Empfänger wechseln",
     "description": "Button to select a different USB receiver"
+  },
+  "pairWidget.status.connected": {
+    "message": "Verbunden: {receiver}",
+    "description": "Status badge showing which Logitech receiver family is currently connected"
+  },
+  "pairWidget.status.slots": {
+    "message": "{used} / {max} Plätze belegt",
+    "description": "Shows how many receiver pairing slots are currently occupied"
   },
   "pairWidget.unsupported": {
     "message": "Dieses Gerät ist kein unterstützter Empfänger (Bolt / Unifying / Lightspeed). Wähle den kleinen USB-Empfänger, nicht die Maus selbst.",

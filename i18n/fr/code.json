@@ -2304,6 +2304,10 @@
     "message": "Aucun appareil n’est apparu. Éteignez la souris puis rallumez-la (ou appuyez sur son bouton connect), puis réessayez.",
     "description": "Pair error: timeout waiting for device"
   },
+  "pairWidget.error.slotsFull": {
+    "message": "Les {max} emplacements de ce récepteur sont tous occupés. Dissociez un appareil ci-dessous pour libérer un emplacement, puis réessayez.",
+    "description": "Error message when all receiver pairing slots are occupied"
+  },
   "pairWidget.error.generic": {
     "message": "Échec de l’appairage [{kind}] : {reason}",
     "description": "Pair error: generic failure with adapter kind and reason"
@@ -2327,6 +2331,14 @@
   "pairWidget.btn.switchReceiver": {
     "message": "Changer de récepteur",
     "description": "Button to select a different USB receiver"
+  },
+  "pairWidget.status.connected": {
+    "message": "Connecté : {receiver}",
+    "description": "Status badge showing which Logitech receiver family is currently connected"
+  },
+  "pairWidget.status.slots": {
+    "message": "{used} / {max} emplacements utilisés",
+    "description": "Shows how many receiver pairing slots are currently occupied"
   },
   "pairWidget.unsupported": {
     "message": "Cet appareil n’est pas un récepteur pris en charge (Bolt / Unifying / Lightspeed). Choisissez le petit récepteur USB, pas la souris elle-même.",

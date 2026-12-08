@@ -2304,6 +2304,10 @@
     "message": "Устройство так и не появилось. Выключите мышь и снова включите (или нажмите кнопку connect) и повторите попытку.",
     "description": "Pair error: timeout waiting for device"
   },
+  "pairWidget.error.slotsFull": {
+    "message": "Все {max} слотов на этом приёмнике заняты. Отвяжите одно из устройств ниже, чтобы освободить слот, и повторите попытку.",
+    "description": "Error message when all receiver pairing slots are occupied"
+  },
   "pairWidget.error.generic": {
     "message": "Сопряжение не удалось [{kind}]: {reason}",
     "description": "Pair error: generic failure with adapter kind and reason"
@@ -2327,6 +2331,14 @@
   "pairWidget.btn.switchReceiver": {
     "message": "Сменить приёмник",
     "description": "Button to select a different USB receiver"
+  },
+  "pairWidget.status.connected": {
+    "message": "Подключено: {receiver}",
+    "description": "Status badge showing which Logitech receiver family is currently connected"
+  },
+  "pairWidget.status.slots": {
+    "message": "Занято слотов: {used} / {max}",
+    "description": "Shows how many receiver pairing slots are currently occupied"
   },
   "pairWidget.unsupported": {
     "message": "Выбранное устройство — не поддерживаемый приёмник (Bolt / Unifying / Lightspeed). Выберите маленький USB-приёмник, а не саму мышь.",

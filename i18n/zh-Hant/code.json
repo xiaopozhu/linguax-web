@@ -2304,6 +2304,10 @@
     "message": "沒有裝置出現。把滑鼠關掉再打開（或按下它的 connect 鍵），然後重試。",
     "description": "Pair error: timeout waiting for device"
   },
+  "pairWidget.error.slotsFull": {
+    "message": "此接收器的 {max} 個插槽已滿。請先在下方取消配對一台裝置以釋放插槽，然後重試。",
+    "description": "Error message when all receiver pairing slots are occupied"
+  },
   "pairWidget.error.generic": {
     "message": "配對失敗 [{kind}]：{reason}",
     "description": "Pair error: generic failure with adapter kind and reason"
@@ -2327,6 +2331,14 @@
   "pairWidget.btn.switchReceiver": {
     "message": "更換接收器",
     "description": "Button to select a different USB receiver"
+  },
+  "pairWidget.status.connected": {
+    "message": "已連線：{receiver}",
+    "description": "Status badge showing which Logitech receiver family is currently connected"
+  },
+  "pairWidget.status.slots": {
+    "message": "已使用 {used} / {max} 個插槽",
+    "description": "Shows how many receiver pairing slots are currently occupied"
   },
   "pairWidget.unsupported": {
     "message": "你選的並不是支援的接收器（Bolt / Unifying / Lightspeed）。請選那個小小的 USB 接收器，不是滑鼠本體。",

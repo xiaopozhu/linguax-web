@@ -22,13 +22,20 @@ import {
   parseUnifyingDeviceName,
 } from './codec.js';
 import { HidppTransport, HidppError } from './hidpp';
-import type { PairedDevice, PairingHooks, ReceiverAdapter } from './receiver-adapter';
+import type { PairedDevice, PairedDeviceKind, PairingHooks, ReceiverAdapter } from './receiver-adapter';
+
+function unifyingDeviceKind(deviceType: number): PairedDeviceKind | undefined {
+  // HID++ 1.0 device type: 1=keyboard, 2=mouse, 3=numpad, 8=trackball, 9=touchpad
+  if (deviceType === 0x01 || deviceType === 0x03) return 'keyboard';
+  if (deviceType === 0x02 || deviceType === 0x08 || deviceType === 0x09) return 'mouse';
+  return undefined;
+}
 
 export class UnifyingAdapter implements ReceiverAdapter {
   readonly kind: ReceiverAdapter['kind'] = 'unifying';
   readonly device: HIDDevice;
   /** Unifying 系列固定 6 个配对槽位；子类（如 Lightspeed）可覆写 */
-  protected readonly maxSlots: number = 6;
+  readonly maxSlots: number = 6;
   protected transport: HidppTransport;
   private opened = false;
 
@@ -120,10 +127,15 @@ export class UnifyingAdapter implements ReceiverAdapter {
           [subAddr],
           { long: false, subRegister: subAddr },
         );
-        const { wpid } = parseUnifyingPairingInfo(info.params);
+        const { wpid, deviceType } = parseUnifyingPairingInfo(info.params);
         if (wpid === 0) continue;
         const name = await this.readDeviceName(slot).catch(() => '');
-        out.push({ index: slot, name, wpid: wpid.toString(16).padStart(4, '0') });
+        out.push({
+          index: slot,
+          name,
+          wpid: wpid.toString(16).padStart(4, '0'),
+          deviceKind: unifyingDeviceKind(deviceType),
+        });
       } catch (e) {
         // 空槽位收发器返回错误 —— 属预期，跳过
         if (e instanceof HidppError) continue;

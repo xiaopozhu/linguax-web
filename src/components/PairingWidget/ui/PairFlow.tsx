@@ -40,7 +40,7 @@ type Phase =
   | { s: 'confirming' }
   | { s: 'passkey'; digits: string; authMethod: number; clickSequence?: string; entered: number; finalizing?: boolean }
   | { s: 'success'; device: PairedDevice }
-  | { s: 'error'; message: string };
+  | { s: 'error'; message: string; reason?: 'slots_full' };
 
 /** 用户在 picker 里 Cancel 时抛这个，PairFlow catch 里识别到就静默回 idle 而不是弹错误 */
 const PICKER_CANCEL_MARK = '__pairing_widget_user_cancel__';
@@ -55,15 +55,23 @@ export default function PairFlow({ receiverHint }: Props) {
   const downloadUrl = useBaseUrl('/download');
   const [phase, setPhase] = useState<Phase>({ s: 'idle' });
   const [adapter, setAdapter] = useState<ReceiverAdapter | null>(null);
+  const [pairedCount, setPairedCount] = useState<number | null>(null);
+  const [listVersion, setListVersion] = useState(0);
   const [showList, setShowList] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const adapterRef = useRef<ReceiverAdapter | null>(null);
+  adapterRef.current = adapter;
 
-  useEffect(() => () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    abortRef.current?.abort();
-    adapter?.close().catch(() => {});
-  }, [adapter]);
+  // 仅在组件真正卸载时清理定时器、中止配对并关闭设备；避免 adapter 切换（如首次 null -> a）误触发 abort
+  useEffect(
+    () => () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+      abortRef.current?.abort();
+      adapterRef.current?.close().catch(() => {});
+    },
+    [],
+  );
 
   // 监听接收器拔出：及时清理失效 adapter，避免后续操作陷入不可恢复的报错循环
   useEffect(() => {
@@ -72,6 +80,7 @@ export default function PairFlow({ receiverHint }: Props) {
       if (ev.device !== adapter.device) return;
       abortRef.current?.abort();
       setShowList(false);
+      setPairedCount(null);
       setAdapter(null);
       setPhase({ s: 'idle' });
     };
@@ -94,6 +103,7 @@ export default function PairFlow({ receiverHint }: Props) {
           const a = createAdapter(d);
           if (a) {
             setAdapter(a);
+            setPairedCount(null);
             return;
           }
         }
@@ -128,11 +138,20 @@ export default function PairFlow({ receiverHint }: Props) {
         setPhase((current) => (current.s === 'connecting' ? { s: 'idle' } : current));
         return;
       }
+      // 选到同一物理接收器时复用现有 adapter，避免先 open 再 close 同一 HIDDevice
+      if (adapter && connected.device === adapter.device) {
+        await adapter.open();
+        setListVersion((v) => v + 1);
+        setPhase({ s: 'idle' });
+        return;
+      }
       await connected.open();
-      if (adapter && adapter !== connected) {
+      if (adapter) {
         await adapter.close().catch(() => {});
       }
       setAdapter(connected);
+      setPairedCount(null);
+      setListVersion((v) => v + 1);
       setPhase({ s: 'idle' });
     } catch {
       setPhase({
@@ -160,6 +179,7 @@ export default function PairFlow({ receiverHint }: Props) {
       }
       await connected.open();
       setAdapter(connected);
+      setPairedCount(null);
       setShowList(true);
       setPhase({ s: 'idle' });
     } catch {
@@ -173,6 +193,17 @@ export default function PairFlow({ receiverHint }: Props) {
   const onCancelPairing = useCallback(() => {
     abortRef.current?.abort();
   }, []);
+
+  const handlePairedCountChange = useCallback(
+    (count: number) => {
+      setPairedCount(count);
+      // 槽位满报错态下，用户解绑空出槽位后自动回到可配对状态
+      if (adapter && count < adapter.maxSlots) {
+        setPhase((cur) => (cur.s === 'error' && cur.reason === 'slots_full' ? { s: 'idle' } : cur));
+      }
+    },
+    [adapter],
+  );
 
   const buildHooks = useCallback((): PairingHooks => {
     return {
@@ -223,6 +254,33 @@ export default function PairFlow({ receiverHint }: Props) {
       await a.open();
       setAdapter(a);
 
+      // Bolt / Unifying 配对前预检槽位：全满时直接展开已配对列表并提示先解绑，
+      // 避免进入必败的 30s 扫描等待；Lightspeed 允许同槽重配不做阻断。
+      if (a.kind !== 'lightspeed' && typeof a.listPaired === 'function') {
+        const paired = await a.listPaired().catch(() => null);
+        if (paired) {
+          setPairedCount(paired.length);
+          if (paired.length >= a.maxSlots) {
+            setShowList(true);
+            setListVersion((v) => v + 1);
+            setPhase({
+              s: 'error',
+              reason: 'slots_full',
+              message: translate(
+                {
+                  id: 'pairWidget.error.slotsFull',
+                  message:
+                    'All {max} slots on this receiver are full. Unpair a device below to free a slot, then try again.',
+                  description: 'Error message when all receiver pairing slots are occupied',
+                },
+                { max: a.maxSlots },
+              ),
+            });
+            return;
+          }
+        }
+      }
+
       let secondsLeft = PAIRING_TIMEOUT_MS / 1000;
       setPhase({ s: 'pairing', secondsLeft });
       timerRef.current = setInterval(() => {
@@ -249,6 +307,7 @@ export default function PairFlow({ receiverHint }: Props) {
       const device = await a.startPairing(PAIRING_TIMEOUT_MS, buildHooks(), controller.signal);
       setPhase({ s: 'success', device });
       setShowList(true);
+      setListVersion((v) => v + 1);
     } catch (e) {
       if (e instanceof HidppAbort || (e instanceof Error && e.message === PICKER_CANCEL_MARK)) {
         setPhase({ s: 'idle' });
@@ -286,7 +345,36 @@ export default function PairFlow({ receiverHint }: Props) {
 
   return (
     <div>
-      {receiverHint && phase.s === 'idle' && (
+      {adapter && (
+        <div className={styles.receiverStatus} role="status">
+          <span className={styles.statusDot} aria-hidden="true" />
+          <span>
+            <Translate
+              id="pairWidget.status.connected"
+              description="Status badge showing which Logitech receiver family is currently connected"
+              values={{ receiver: <strong>{RECEIVER_HINT_LABELS[adapter.kind]}</strong> }}
+            >
+              {'Connected: {receiver}'}
+            </Translate>
+          </span>
+          {pairedCount !== null && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className={pairedCount >= adapter.maxSlots ? styles.slotsFull : undefined}>
+                <Translate
+                  id="pairWidget.status.slots"
+                  description="Shows how many receiver pairing slots are currently occupied"
+                  values={{ used: pairedCount, max: adapter.maxSlots }}
+                >
+                  {'{used} / {max} slots used'}
+                </Translate>
+              </span>
+            </>
+          )}
+        </div>
+      )}
+
+      {receiverHint && !adapter && phase.s === 'idle' && (
         <p className={styles.hint}>
           <Translate
             id="pairWidget.hint.receiverHint"
@@ -622,7 +710,13 @@ export default function PairFlow({ receiverHint }: Props) {
         </p>
       )}
 
-      {showList && adapter && <PairedList adapter={adapter} />}
+      {showList && adapter && (
+        <PairedList
+          adapter={adapter}
+          refreshKey={listVersion}
+          onCountChange={handlePairedCountChange}
+        />
+      )}
 
     </div>
   );

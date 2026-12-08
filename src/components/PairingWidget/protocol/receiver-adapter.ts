@@ -6,6 +6,8 @@ import { BoltAdapter } from './receiver-bolt';
 
 export const LOGITECH_VENDOR_ID = 0x046d;
 
+export type PairedDeviceKind = 'mouse' | 'keyboard';
+
 export interface PairedDevice {
   /** 收发器槽位（1 起） */
   index: number;
@@ -13,6 +15,8 @@ export interface PairedDevice {
   name: string;
   /** wireless PID / Bolt productId，hex 展示用 */
   wpid: string;
+  /** 可选设备类型（Unifying 0xB5 或 Bolt 配对结果提供） */
+  deviceKind?: PairedDeviceKind;
 }
 
 /** Bolt discovery 阶段暴露给 UI 的候选设备（未 pair） */
@@ -51,6 +55,8 @@ export interface PairingHooks {
 export interface ReceiverAdapter {
   readonly kind: 'unifying' | 'bolt' | 'lightspeed';
   readonly device: HIDDevice;
+  /** 收发器最大配对槽位数（Bolt/Unifying=6, Lightspeed=2） */
+  readonly maxSlots: number;
   /** 打开会话（幂等） */
   open(): Promise<void>;
   close(): Promise<void>;

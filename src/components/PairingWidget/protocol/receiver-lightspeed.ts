@@ -10,5 +10,5 @@ import type { ReceiverAdapter } from './receiver-adapter';
 export class LightspeedAdapter extends UnifyingAdapter {
   readonly kind: ReceiverAdapter['kind'] = 'lightspeed';
   /** Lightspeed 接收器最多支持 1~2 台设备（鼠标 + 键盘双联） */
-  protected readonly maxSlots: number = 2;
+  readonly maxSlots: number = 2;
 }

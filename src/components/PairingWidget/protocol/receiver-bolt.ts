@@ -68,6 +68,7 @@ function sameBluetoothAddress(notifAddr: number[], targetAddr: number[]): boolea
 export class BoltAdapter implements ReceiverAdapter {
   readonly kind = 'bolt' as const;
   readonly device: HIDDevice;
+  readonly maxSlots = MAX_SLOTS;
   private transport: HidppTransport;
   private opened = false;
 
@@ -351,6 +352,12 @@ export class BoltAdapter implements ReceiverAdapter {
             index: st.slot,
             name: dev.name,
             wpid: dev.productId.toString(16).padStart(4, '0'),
+            deviceKind:
+              dev.authMethod === AUTH_METHOD.PASSKEY
+                ? 'keyboard'
+                : dev.authMethod === AUTH_METHOD.PASSKEY_EMULATION_2_BUTTON
+                  ? 'mouse'
+                  : undefined,
           });
         } else {
           reject(new HidppError(`Bolt pair failed: status=${st.status} err=${st.errorCode}`, st.errorCode));
