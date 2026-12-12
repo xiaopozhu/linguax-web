@@ -87,6 +87,8 @@ const config: Config = {
     pairingToolEnabled: process.env.PAIRING_TOOL_ENABLED !== 'false',
     // 有公开测试版本时默认开启；可通过 MACOS_BETA_DOWNLOAD_ENABLED=false 紧急关闭。
     macOSBetaDownloadEnabled: process.env.MACOS_BETA_DOWNLOAD_ENABLED !== 'false',
+    // Windows Microsoft Store 正式链接（Store ID: 9N2CNN3HBH56），可通过环境变量覆盖或置空。
+    windowsMicrosoftStoreUrl: process.env.WINDOWS_MICROSOFT_STORE_URL ?? 'https://apps.microsoft.com/detail/9N2CNN3HBH56',
   },
 
   // Even if you don't use internationalization, you can use this field to set

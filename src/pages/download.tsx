@@ -15,6 +15,7 @@ const BREW_INSTALL_COMMAND = 'brew install --cask linguax';
 export default function DownloadPage(): React.JSX.Element {
   const {siteConfig} = useDocusaurusContext();
   const pricingUrl = useBaseUrl('/pricing');
+  const betaPageUrl = useBaseUrl('/beta');
   const changelogUrl = useBaseUrl('/docs/reference/changelog');
   const previousVersionsUrl = useBaseUrl('/docs/reference/previous-versions');
   const smoothScrollGuideUrl = useBaseUrl('/docs/mouse-plus/recipes/fix-choppy-mouse-scrolling-macos');
@@ -284,6 +285,16 @@ export default function DownloadPage(): React.JSX.Element {
             <a href={previousVersionsUrl}>
               <Translate id="landing.download.hero.previousVersions" description="Download previous versions link">Previous versions</Translate>
             </a>
+            {betaEnabled ? (
+              <>
+                {' · '}
+                <a href={betaPageUrl}>
+                  <Translate id="landing.download.hero.betaPreview" description="Link from download page to Beta overview page">
+                    Beta &amp; Windows preview
+                  </Translate>
+                </a>
+              </>
+            ) : null}
           </p>
           <div className="lx-actions">
             {stableDownloadButton}

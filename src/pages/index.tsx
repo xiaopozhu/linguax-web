@@ -15,6 +15,7 @@ export default function Home(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
   const pricingUrl = useBaseUrl('/pricing');
   const downloadUrl = useBaseUrl('/download');
+  const betaPageUrl = useBaseUrl('/beta');
   const betaPreviewImageUrl = useBaseUrl('/img/linguax-mouse.png');
   const betaPreviewDarkImageUrl = useBaseUrl('/img/linguax-mouse-dark.png');
   const pushToTalkGuideUrl = useBaseUrl('/docs/push-to-talk/push-to-talk-voice-typing-mac');
@@ -34,9 +35,8 @@ export default function Home(): ReactNode {
     description: 'Home page description'
   });
   const { betaReleaseInfo } = useDownload();
-  const betaAvailable = Boolean(
-    siteConfig.customFields?.macOSBetaDownloadEnabled && betaReleaseInfo?.downloadUrl,
-  );
+  const betaEnabled = Boolean(siteConfig.customFields?.macOSBetaDownloadEnabled);
+  const hasLiveBeta = Boolean(betaEnabled && betaReleaseInfo?.downloadUrl);
   const testimonials = [
     {
       name: 'Ethan L.',
@@ -138,6 +138,19 @@ export default function Home(): ReactNode {
               >
                 <Translate id="landing.home.cta.download" description="Home download cta">Download for macOS</Translate>
               </a>
+              {betaEnabled ? (
+                <a
+                  className="lx-btn lx-btn-ghost lx-btn-beta"
+                  href={betaPageUrl}
+                  data-beta-live={hasLiveBeta ? 'true' : 'false'}
+                  onClick={() => trackDownloadCtaClick({ source: 'home_hero_beta', placement: 'home_hero_beta' })}
+                >
+                  <Translate id="landing.home.cta.beta" description="Home beta preview button next to primary download">
+                    Try Flow &amp; Win
+                  </Translate>
+                  <span className="lx-beta-chip-badge">Beta</span>
+                </a>
+              ) : null}
             </div>
             <div className="lx-note">
               <div className="lx-home-trial-note">
@@ -163,17 +176,6 @@ export default function Home(): ReactNode {
                 dark: betaPreviewDarkImageUrl,
               }}
             />
-            {betaAvailable ? (
-              <a
-                className="lx-hero-beta-callout"
-                href={`${downloadUrl}?channel=beta`}
-                onClick={() => trackDownloadCtaClick({ source: 'home_hero_beta', placement: 'home_hero_beta' })}
-              >
-                <Translate id="landing.home.hero.beta.kicker" description="LinguaX beta hero kicker">New LinguaX</Translate>
-                <span className="lx-beta-chip-badge">Beta</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            ) : null}
           </div>
           <div className="lx-hero-details">
             <div className="lx-feature-pills">

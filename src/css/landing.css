@@ -299,6 +299,23 @@
 .lx-btn-beta {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
+  border-color: rgba(255, 127, 80, 0.42);
+}
+
+.lx-btn-beta:hover {
+  border-color: rgba(255, 127, 80, 0.72);
+  color: var(--lx-primary-strong);
+  transform: translateY(-1px);
+}
+
+[data-theme='dark'] .lx-btn-beta {
+  border-color: rgba(255, 143, 102, 0.42);
+}
+
+[data-theme='dark'] .lx-btn-beta:hover {
+  border-color: rgba(255, 143, 102, 0.75);
+  color: var(--lx-primary);
 }
 
 .lx-download-brew-hint {

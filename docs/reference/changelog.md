@@ -12,6 +12,22 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6200
+
+_Summary: This beta introduces LinguaX Flow for sharing one mouse, keyboard, and clipboard across Mac and Windows, adds native Razer Basilisk V3 Pro controls, and lets you switch paired mouse hosts with a single button or gesture._
+
+### Improvements
+
+- **LinguaX Flow (Mac & Windows):** Move your cursor across any screen edge to control up to 4 paired Mac and Windows computers over your encrypted local network, with one-click 6-digit pairing, drag-and-drop screen arrangement, automatic Command/Ctrl mapping, and instant clipboard and file sharing.
+- **Razer Basilisk V3 Pro support:** View battery and charging status, adjust DPI in real time (100–30,000), and remap extra USB and 2.4G wireless buttons including the thumb paddle, DPI keys, and scroll-mode button without installing Razer Synapse.
+- **One-click mouse host switching:** Assign wireless host switching on compatible multi-device mice directly to a mouse button or gesture.
+- **Safer remote control & live status:** Shows a clear toolbar status pill while controlled remotely, returns control immediately when you type or move locally, and always keeps the emergency return shortcut available.
+
+### Fixes
+
+- **Bluetooth mouse wake & DPI recovery:** Improved Bluetooth device detection and DPI restoration after waking your Mac or reconnecting a mouse.
+- **AIx quota feedback:** Clearer error messages when an AIx service account has insufficient balance or quota.
+
 ## 2025.12.6100
 
 _Summary: This stable release brings all 6000-series beta upgrades to everyone, plus per-app smooth-scroll controls and a unified keyboard action menu._

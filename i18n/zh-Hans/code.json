@@ -4306,5 +4306,371 @@
   "pollingTool.widget.padLive": {
     "message": "采样中 — 请匀速画圈移动",
     "description": "Status pill when cursor is inside polling rate pad"
+  },
+  "landing.home.cta.beta": {
+    "message": "体验 Flow & Win"
+  },
+  "landing.download.hero.betaPreview": {
+    "message": "Beta 与 Windows 预览"
+  },
+  "beta.meta.title": {
+    "message": "LinguaX Beta – 跨屏 Flow、雷蛇与 Windows"
+  },
+  "beta.meta.description": {
+    "message": "抢先体验 LinguaX 6200 macOS Beta 与 Windows 原生版：跨设备 Flow 键鼠与剪贴板协同、雷蛇 Basilisk V3 Pro 原生控制、鼠标一键切换多主机。"
+  },
+  "beta.meta.keywords": {
+    "message": "LinguaX Beta, LinguaX 6200, LinguaX Flow, Mac Windows 共享键鼠, LinguaX Windows 版, 雷蛇 Basilisk V3 Pro macOS, 鼠标切换主机 Mac"
+  },
+  "beta.hero.eyebrow": {
+    "message": "macOS 6200 系列 + Windows 原生搭档"
+  },
+  "beta.hero.title.line1": {
+    "message": "一套键鼠，无缝贯通 Mac 与 Windows。"
+  },
+  "beta.hero.title.line2": {
+    "message": "抢先体验 LinguaX Beta。"
+  },
+  "beta.hero.subtitle": {
+    "message": "提前体验即将发布的大版本特性：跨设备 Flow 跨屏协同与文件剪贴板同步、全新 Windows 原生客户端、雷蛇 Basilisk V3 Pro 硬件支持，以及鼠标快捷切换多主机。"
+  },
+  "beta.download.mac.title": {
+    "message": "LinguaX for macOS（Beta）"
+  },
+  "beta.download.mac.req": {
+    "message": "macOS 13+ · Apple Silicon & Intel · 官方签名公证"
+  },
+  "beta.download.mac.statusLive": {
+    "message": "Beta 公测中"
+  },
+  "beta.download.mac.statusGraduated": {
+    "message": "已同步至正式版"
+  },
+  "beta.download.mac.loading": {
+    "message": "正在从 Sparkle 更新源检查最新 Beta 版本…"
+  },
+  "beta.download.mac.metaActive": {
+    "message": "最新公测版本（{details}）。自动接收后续 Beta 更新，正式版发布后平滑升级回归 Stable。"
+  },
+  "beta.download.mac.metaIdle": {
+    "message": "当前暂无高于正式版（{stableVersion}）的 macOS Beta 构建。6200 Beta 发布到更新源后，此按钮将自动切换为 Beta 直链下载。"
+  },
+  "beta.download.mac.ctaBeta": {
+    "message": "下载 macOS Beta"
+  },
+  "beta.download.mac.ctaStable": {
+    "message": "下载最新正式版"
+  },
+  "beta.download.mac.changelog": {
+    "message": "更新日志"
+  },
+  "beta.download.win.title": {
+    "message": "LinguaX for Windows"
+  },
+  "beta.download.win.req": {
+    "message": "Windows 10 (22H2+) / Windows 11 · Microsoft Store (MSIX)"
+  },
+  "beta.download.win.statusLive": {
+    "message": "Microsoft Store"
+  },
+  "beta.download.win.statusSoon": {
+    "message": "即将上架"
+  },
+  "beta.download.win.metaLive": {
+    "message": "通过 Microsoft Store 一键安装并自动更新。搭配 macOS 6200 Beta 体验 Mac ↔ Windows Flow 跨屏与 120Hz 流畅滚动。"
+  },
+  "beta.download.win.metaSoon": {
+    "message": "原生 Windows 10/11 客户端，支持 120Hz 流畅滚动、原生外设控制与 Mac ↔ Windows Flow。正在上架 Microsoft Store，审核通过后即可直接下载。"
+  },
+  "beta.download.win.ctaLive": {
+    "message": "前往 Microsoft Store 获取 ↗"
+  },
+  "beta.download.win.ctaSoon": {
+    "message": "Microsoft Store · 即将发布"
+  },
+  "beta.hero.linkStable": {
+    "message": "需要日常稳定版？前往 /download"
+  },
+  "beta.hero.linkArchive": {
+    "message": "历史版本与无损回退指南"
+  },
+  "beta.demo.flow.linkStatus": {
+    "message": "TLS 1.3 · UDP 低延迟直连 · 7.2ms"
+  },
+  "beta.demo.flow.escapeHint": {
+    "message": "⌃⌥⇧Esc 紧急收回控制"
+  },
+  "beta.demo.flow.active": {
+    "message": "当前焦点"
+  },
+  "beta.demo.flow.copied": {
+    "message": "design-spec.pdf"
+  },
+  "beta.demo.flow.remote": {
+    "message": "远程控制中"
+  },
+  "beta.demo.flow.pasted": {
+    "message": "局域网流式传输"
+  },
+  "beta.flow.eyebrow": {
+    "message": "6200 旗舰新特性"
+  },
+  "beta.flow.title": {
+    "message": "LinguaX Flow：Mac ↔ Windows 无缝跨屏协同"
+  },
+  "beta.flow.desc": {
+    "message": "鼠标移过屏幕边缘，即可用同一套键鼠自由控制最多 4 台 Mac 与 Windows 电脑，并支持局域网即时同步剪贴板与文件。"
+  },
+  "beta.flow.cardTitle": {
+    "message": "边缘穿越、局域网加密直连、零云端中转"
+  },
+  "beta.flow.cardDesc": {
+    "message": "围绕本机自由拖拽排布上下左右四向屏幕，6 位数字核对一键配对，跨系统直接复制粘贴文本、图片与文件。"
+  },
+  "beta.flow.bullet1": {
+    "message": "4 设备空间画布（上/下/左/右自由拖拽排布），实时显示链路 RTT 延迟"
+  },
+  "beta.flow.bullet2": {
+    "message": "局域网自动发现 + 零输入 6 位数字配对，TLS 1.3 与 AES-256-GCM UDP 加速"
+  },
+  "beta.flow.bullet3": {
+    "message": "文本与图片实时同步，文件按粘贴按需流式传输，不额外占用带宽"
+  },
+  "beta.flow.bullet4": {
+    "message": "Mac 与 Windows 自动互换 Command ↔ Ctrl，远端键鼠随时本地接管，并支持 ⌃⌥⇧Esc 紧急逃生"
+  },
+  "beta.flow.macShotAlt": {
+    "message": "macOS 6200 Beta 实机截图：Flow 正在以 8.4ms 延迟连接 Windows 电脑"
+  },
+  "beta.flow.macShotCaption": {
+    "message": "macOS 6200 实机界面截图 —— Mac ↔ Windows 实时 Flow 连接"
+  },
+  "beta.win.tabMouse": {
+    "message": "鼠标增强与手势"
+  },
+  "beta.win.tabFlow": {
+    "message": "Flow 跨屏协同"
+  },
+  "beta.win.mouseShotAlt": {
+    "message": "LinguaX for Windows 界面截图：MX Master 3S 按键映射、DPI 与 120Hz 流畅滚动"
+  },
+  "beta.win.flowShotAlt": {
+    "message": "LinguaX for Windows Flow 界面截图：通过 TLS 1.3 加密局域网直连 macOS"
+  },
+  "beta.win.mouseShotCaption": {
+    "message": "LinguaX for Windows —— 与 macOS 1:1 对齐的桌面设计"
+  },
+  "beta.win.flowShotCaption": {
+    "message": "LinguaX for Windows —— 与 macOS 直接配对的 Flow 跨屏"
+  },
+  "beta.win.eyebrow": {
+    "message": "全新平台"
+  },
+  "beta.win.title": {
+    "message": "LinguaX for Windows（10 / 11）"
+  },
+  "beta.win.desc": {
+    "message": "采用 C++20 与 WinUI 原生打造，兼顾 Windows 10 (22H2+) 与 Windows 11 的低延迟输入体验，保留与 Mac 完全一致的清爽界面与操作习惯。"
+  },
+  "beta.win.bullet1": {
+    "message": "原生 120Hz 流畅滚动，全屏视频与游戏自动暂停并直通原始鼠标输入"
+  },
+  "beta.win.bullet2": {
+    "message": "按应用独立生效的按键重映射、四向拖拽手势、手势测试器与屏幕 HUD 反馈"
+  },
+  "beta.win.bullet3": {
+    "message": "兼容无线与有线鼠标的电量、DPI 与专属按键控制（含 MX Master 4 与 G 系列）"
+  },
+  "beta.win.bullet4": {
+    "message": "通过 Microsoft Store（MSIX）分发，与现有 LinguaX 授权体系互通"
+  },
+  "beta.hardware.eyebrow": {
+    "message": "外设硬件升级"
+  },
+  "beta.hardware.title": {
+    "message": "雷蛇原生控制 & 鼠标多主机切换"
+  },
+  "beta.razer.title": {
+    "message": "Razer 雷蛇鼠标支持（Basilisk V3 Pro）"
+  },
+  "beta.razer.desc": {
+    "message": "无需安装 Razer Synapse，即可在 macOS 上直接控制兼容的雷蛇鼠标。首批支持 Razer Basilisk V3 Pro 的有线 USB、2.4G 无线接收器与蓝牙模式。"
+  },
+  "beta.razer.bullet1": {
+    "message": "实时读取电量与充电状态，并支持 100–30,000（步进 50）实时 DPI 调节"
+  },
+  "beta.razer.bullet2": {
+    "message": "USB / 2.4G 模式下可直接捕获并重映射专属按键，包括拇指拨片/狙击键、DPI 键与滚轮模式键"
+  },
+  "beta.compare.eyebrow": {
+    "message": "版本对比"
+  },
+  "beta.compare.title": {
+    "message": "6100 正式版 vs 6200 Beta + Windows"
+  },
+  "beta.compare.colFeature": {
+    "message": "功能模块"
+  },
+  "beta.compare.col6100": {
+    "message": "6100（当前正式版）"
+  },
+  "beta.compare.col6200": {
+    "message": "6200 Beta + Windows"
+  },
+  "beta.compare.rowFlow": {
+    "message": "Flow 跨屏协同"
+  },
+  "beta.compare.rowFlow6100": {
+    "message": "仅单台 Mac 使用"
+  },
+  "beta.compare.rowFlow6200": {
+    "message": "Mac ↔ Mac 及 Mac ↔ Windows（最多 4 屏），边缘切屏、局域网加密剪贴板与文件流式传输"
+  },
+  "beta.compare.rowWin": {
+    "message": "Windows 客户端"
+  },
+  "beta.compare.rowWin6100": {
+    "message": "仅支持 macOS"
+  },
+  "beta.compare.rowWin6200": {
+    "message": "原生 Windows 10 (22H2+) / 11 客户端（Microsoft Store），含 120Hz 流畅滚动、Mouse+、外设控制与 Flow"
+  },
+  "beta.compare.rowRazer": {
+    "message": "雷蛇硬件控制"
+  },
+  "beta.compare.rowRazer6100": {
+    "message": "仅通用鼠标控制"
+  },
+  "beta.compare.rowRazer6200": {
+    "message": "Basilisk V3 Pro 电量、实时 DPI（100–30,000）及 USB/2.4G 专属按键映射，无需 Synapse"
+  },
+  "beta.compare.rowCore": {
+    "message": "鼠标增强、快捷键、输入法与 AIx"
+  },
+  "beta.compare.rowCore6100": {
+    "message": "完整 macOS 功能套件"
+  },
+  "beta.compare.rowCore6200": {
+    "message": "完整保留 6100 全部功能，现有规则与授权直接兼容"
+  },
+  "beta.guide.eyebrow": {
+    "message": "Beta 使用机制"
+  },
+  "beta.guide.title": {
+    "message": "放心尝鲜，随时 1 分钟回退"
+  },
+  "beta.guide.step1Title": {
+    "message": "备份并覆盖安装"
+  },
+  "beta.guide.step1Desc": {
+    "message": "先在「鼠标 → 导出」保存一份配置备份，退出 LinguaX 后将 Beta 版拖入 /Applications 替换即可，授权与权限通常自动保留。"
+  },
+  "beta.guide.step2Title": {
+    "message": "毕业后自动回正式版"
+  },
+  "beta.guide.step2Desc": {
+    "message": "公测期间通过 Sparkle 自动接收最新 Beta 更新；当更高版本号的正式版发布后，将自动无缝升级回 Stable 通道。"
+  },
+  "beta.guide.step3Title": {
+    "message": "随时无损回退"
+  },
+  "beta.guide.step3Desc": {
+    "message": "如遇到影响日常使用的问题，可随时在「历史版本」下载已签名的正式版覆盖安装，配置不会丢失。"
+  },
+  "beta.guide.step3Link": {
+    "message": "查看回退步骤 →"
+  },
+  "beta.feedback.title": {
+    "message": "遇到 Bug？提交有效反馈送 1 年授权。"
+  },
+  "beta.feedback.desc": {
+    "message": "打开「通用 → 支持与诊断 → 诊断中心」导出诊断包并发送至 hello@linguax.app。每封邮件我都会亲自查看，被采纳修复的 Bug 报告将获赠 1 年 LinguaX 授权。"
+  },
+  "beta.feedback.cta": {
+    "message": "发送 Beta 反馈"
+  },
+  "beta.faq.title": {
+    "message": "Beta 常见问题"
+  },
+  "beta.faq.q1": {
+    "message": "已购买的 LinguaX 授权能用于 Beta 版和 Windows 版吗？"
+  },
+  "beta.faq.a1": {
+    "message": "可以。现有授权与 30 天全功能试用均适用于 macOS Beta 和 Windows 版，终身授权支持在 Mac 与 Windows 间共用最多 3 台设备。"
+  },
+  "beta.faq.q2": {
+    "message": "如何加入或退出 macOS Beta 通道？"
+  },
+  "beta.faq.a2": {
+    "message": "下载 Beta 安装包并覆盖 /Applications/LinguaX.app 即自动加入 Beta 更新通道；等本轮 Beta 毕业发布更高版本正式版时会自动升回 Stable，也可随时在「历史版本」手动回退。"
+  },
+  "beta.faq.q3": {
+    "message": "切换 Beta 会清空鼠标规则或需要重设 macOS 权限吗？"
+  },
+  "beta.faq.a3": {
+    "message": "不会。规则保存在独立目录，且所有版本使用同一开发者签名，辅助功能与输入监控权限通常会自动保留。为保险起见，仍建议升级大版本前先执行一次「鼠标 → 导出」。"
+  },
+  "beta.faq.q4": {
+    "message": "Flow 跨屏的数据会经过云端服务器吗？"
+  },
+  "beta.faq.a4": {
+    "message": "不会。LinguaX Flow 完全在你的本地局域网内点对点直连，通过 6 位数字核对配对并使用 TLS 1.3 + AES-256-GCM 加密，光标、按键、剪贴板和文件均不经过任何云端服务器。"
+  },
+  "beta.hostswitch.visualTitle": {
+    "message": "多主机切换"
+  },
+  "beta.hostswitch.title": {
+    "message": "鼠标一键切换主机 & 更稳的蓝牙唤醒"
+  },
+  "beta.hostswitch.desc": {
+    "message": "直接用鼠标按键或手势切换兼容多设备鼠标的已配对主机，再也不用把鼠标翻过来按底部切换键；底层蓝牙引擎同步升级为事件驱动。"
+  },
+  "beta.hostswitch.bullet1": {
+    "message": "可将鼠标通道切换直接绑定到任意单击、长按或方向拖拽手势（支持兼容多主机鼠标）"
+  },
+  "beta.hostswitch.bullet2": {
+    "message": "事件驱动的 CoreBluetooth 能力探测，大幅提升 Mac 休眠唤醒后的 DPI 与滚轮恢复速度"
+  },
+  "beta.compare.rowHostSwitch": {
+    "message": "多主机切换与蓝牙"
+  },
+  "beta.compare.rowHostSwitch6100": {
+    "message": "支持 DPI/滚轮/手势，无切主机动作"
+  },
+  "beta.compare.rowHostSwitch6200": {
+    "message": "支持手势/按键一键切换无线主机，新增事件驱动 BLE 探测与唤醒 DPI 恢复"
+  },
+  "beta.demo.flow.slotTop": {
+    "message": "↑ 上方"
+  },
+  "beta.demo.flow.slotLocal": {
+    "message": "macOS（本机）"
+  },
+  "beta.demo.flow.slotBottom": {
+    "message": "↓ 下方"
+  },
+  "beta.razer.chipClutch": {
+    "message": "拇指狙击键"
+  },
+  "beta.razer.chipDpi": {
+    "message": "DPI 加减键"
+  },
+  "beta.razer.chipScroll": {
+    "message": "滚轮模式键"
+  },
+  "beta.razer.chipNoSynapse": {
+    "message": "无需 Synapse"
+  },
+  "beta.hostswitch.visualBadge": {
+    "message": "事件驱动蓝牙"
+  },
+  "beta.hostswitch.slotActive": {
+    "message": "当前连接"
+  },
+  "beta.hostswitch.slotAction": {
+    "message": "一键切换"
+  },
+  "beta.hostswitch.slotReady": {
+    "message": "待命"
   }
 }

@@ -9,18 +9,24 @@ const pricingSource = await readFile(new URL('src/pages/pricing.tsx', root), 'ut
 const landingStyles = await readFile(new URL('src/css/landing.css', root), 'utf8');
 const siteConfig = await readFile(new URL('docusaurus.config.ts', root), 'utf8');
 
-test('homepage routes primary download to stable and optional beta badge to channel=beta', () => {
+const betaSource = await readFile(new URL('src/pages/beta.tsx', root), 'utf8');
+
+test('homepage routes primary download to stable and secondary beta CTA to /beta overview', () => {
   assert.match(homeSource, /const \{[^}]*\bbetaReleaseInfo\b[^}]*\} = useDownload\(\)/);
   assert.match(homeSource, /siteConfig\.customFields\?\.macOSBetaDownloadEnabled/);
   assert.match(homeSource, /const downloadUrl = useBaseUrl\('\/download'\)/);
-  assert.match(homeSource, /href=\{`\$\{downloadUrl\}\?channel=beta`\}/);
-  assert.doesNotMatch(homeSource, /betaDownloadPageUrl/);
-  assert.match(homeSource, /className="lx-hero-beta-callout"/);
-  assert.match(homeSource, /landing\.home\.hero\.beta\.kicker[\s\S]*?>New LinguaX<\/Translate>[\s\S]*?<span className="lx-beta-chip-badge">Beta<\/span>/);
+  assert.match(homeSource, /const betaPageUrl = useBaseUrl\('\/beta'\)/);
+  assert.match(homeSource, /href=\{betaPageUrl\}/);
+  assert.match(homeSource, /className="lx-btn lx-btn-ghost lx-btn-beta"/);
+  assert.match(homeSource, /landing\.home\.cta\.beta[\s\S]*?<span className="lx-beta-chip-badge">Beta<\/span>/);
   assert.match(homeSource, /href=\{downloadUrl\}/);
   assert.match(homeSource, /href=\{pricingUrl\}/);
   assert.doesNotMatch(homeSource, /PUBLIC_BETA_DOWNLOAD_URL|LinguaX 6000/);
   assert.match(siteConfig, /MACOS_BETA_DOWNLOAD_ENABLED !== 'false'/);
+  assert.match(siteConfig, /WINDOWS_MICROSOFT_STORE_URL/);
+  assert.match(betaSource, /useDownload\(\)/);
+  assert.match(betaSource, /windowsMicrosoftStoreUrl/);
+  assert.match(betaSource, /beta-flow-macos\.webp/);
 });
 
 test('homepage product preview remains visible and themed across breakpoints', async () => {

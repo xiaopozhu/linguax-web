@@ -4306,5 +4306,371 @@
   "pollingTool.widget.padLive": {
     "message": "Messung läuft — Kreise ziehen",
     "description": "Status pill when cursor is inside polling rate pad"
+  },
+  "landing.home.cta.beta": {
+    "message": "Flow & Win testen"
+  },
+  "landing.download.hero.betaPreview": {
+    "message": "Beta- & Windows-Vorschau"
+  },
+  "beta.meta.title": {
+    "message": "LinguaX Beta – Flow, Razer & Windows"
+  },
+  "beta.meta.description": {
+    "message": "Vorschau auf LinguaX 6200 Beta für macOS und LinguaX für Windows: Flow-Maus- & Zwischenablage-Sharing, Razer Basilisk V3 Pro und schneller Host-Wechsel."
+  },
+  "beta.meta.keywords": {
+    "message": "LinguaX Beta, LinguaX 6200, LinguaX Flow, Mac Windows Maus teilen, LinguaX Windows, Razer Basilisk V3 Pro macOS, Maus Host wechseln Mac"
+  },
+  "beta.hero.eyebrow": {
+    "message": "macOS 6200 Serie + Windows-Companion"
+  },
+  "beta.hero.title.line1": {
+    "message": "Eine Maus für Mac & Windows."
+  },
+  "beta.hero.title.line2": {
+    "message": "Entdecke LinguaX Beta."
+  },
+  "beta.hero.subtitle": {
+    "message": "Teste kommende LinguaX-Funktionen vorab: geräteübergreifendes Flow für Maus & Zwischenablage, unsere native Windows-App, Razer Basilisk V3 Pro Unterstützung und Multi-Host-Wechsel per Klick."
+  },
+  "beta.download.mac.title": {
+    "message": "LinguaX für macOS (Beta)"
+  },
+  "beta.download.mac.req": {
+    "message": "macOS 13+ · Apple Silicon & Intel · Signiert & notarisiert"
+  },
+  "beta.download.mac.statusLive": {
+    "message": "Beta aktiv"
+  },
+  "beta.download.mac.statusGraduated": {
+    "message": "Mit Stable synchron"
+  },
+  "beta.download.mac.loading": {
+    "message": "Prüfe neuesten signierten Beta-Build im Sparkle-Feed…"
+  },
+  "beta.download.mac.metaActive": {
+    "message": "Aktuelle Vorabversion ({details}). Erhält automatisch Beta-Updates und wechselt bei Release nahtlos zu Stable."
+  },
+  "beta.download.mac.metaIdle": {
+    "message": "Derzeit liegt keine neuere macOS-Beta vor Stable ({stableVersion}). Sobald 6200 Beta veröffentlicht wird, erscheint hier automatisch der Direkt-Download."
+  },
+  "beta.download.mac.ctaBeta": {
+    "message": "macOS Beta laden"
+  },
+  "beta.download.mac.ctaStable": {
+    "message": "Aktuelles Stable laden"
+  },
+  "beta.download.mac.changelog": {
+    "message": "Changelog"
+  },
+  "beta.download.win.title": {
+    "message": "LinguaX für Windows"
+  },
+  "beta.download.win.req": {
+    "message": "Windows 10 (22H2+) / Windows 11 · Microsoft Store (MSIX)"
+  },
+  "beta.download.win.statusLive": {
+    "message": "Microsoft Store"
+  },
+  "beta.download.win.statusSoon": {
+    "message": "Bald verfügbar"
+  },
+  "beta.download.win.metaLive": {
+    "message": "Direkt über den Microsoft Store mit automatischen Updates installieren. Kombiniere es mit macOS 6200 Beta für Mac ↔ Windows Flow und 120Hz Smooth Scrolling."
+  },
+  "beta.download.win.metaSoon": {
+    "message": "Native Windows-10/11-App mit 120Hz Smooth Scrolling, nativer Maussteuerung und Mac ↔ Windows Flow. Bald im Microsoft Store verfügbar."
+  },
+  "beta.download.win.ctaLive": {
+    "message": "Im Microsoft Store laden ↗"
+  },
+  "beta.download.win.ctaSoon": {
+    "message": "Microsoft Store · Bald verfügbar"
+  },
+  "beta.hero.linkStable": {
+    "message": "Lieber Stable? Zu /download wechseln"
+  },
+  "beta.hero.linkArchive": {
+    "message": "Frühere Versionen & Rollback-Anleitung"
+  },
+  "beta.demo.flow.linkStatus": {
+    "message": "TLS 1.3 · UDP Fast-Path · 7,2 ms"
+  },
+  "beta.demo.flow.escapeHint": {
+    "message": "⌃⌥⇧Esc Notfall-Rückkehr"
+  },
+  "beta.demo.flow.active": {
+    "message": "Aktiv"
+  },
+  "beta.demo.flow.copied": {
+    "message": "design-spec.pdf"
+  },
+  "beta.demo.flow.remote": {
+    "message": "Ferngesteuert"
+  },
+  "beta.demo.flow.pasted": {
+    "message": "Per LAN gestreamt"
+  },
+  "beta.flow.eyebrow": {
+    "message": "Highlight in 6200"
+  },
+  "beta.flow.title": {
+    "message": "LinguaX Flow: Nahtlose Mac ↔ Windows Steuerung"
+  },
+  "beta.flow.desc": {
+    "message": "Bewege den Mauszeiger einfach über den Bildschirmrand, um bis zu 4 Mac- und Windows-Rechner mit einer Tastatur und Maus zu steuern – inklusive Zwischenablage und Dateien im LAN."
+  },
+  "beta.flow.cardTitle": {
+    "message": "Randübergang, verschlüsseltes LAN, keine Cloud"
+  },
+  "beta.flow.cardDesc": {
+    "message": "Ordne Bildschirme frei um deinen Mac an, kopple per 6-stelligem Code mit einem Klick und kopiere Text, Bilder oder Dateien direkt zwischen den Systemen."
+  },
+  "beta.flow.bullet1": {
+    "message": "4-Geräte-Canvas per Drag & Drop (Oben / Unten / Links / Rechts) mit Live-Latenzanzeige"
+  },
+  "beta.flow.bullet2": {
+    "message": "6-stelliges LAN-Pairing ohne Tippen, gesichert durch TLS 1.3 + AES-256-GCM UDP Fast-Path"
+  },
+  "beta.flow.bullet3": {
+    "message": "Echtzeit-Synchronisierung für Text & Bilder sowie On-Demand-Dateistreaming beim Einfügen"
+  },
+  "beta.flow.bullet4": {
+    "message": "Automatisches Command ↔ Strg Mapping zwischen Mac und Windows plus sofortige lokale Übernahme & ⌃⌥⇧Esc Not-Aus"
+  },
+  "beta.flow.macShotAlt": {
+    "message": "LinguaX 6200 Beta unter macOS mit aktiver Flow-Verbindung zu einem Windows-PC bei 8,4 ms"
+  },
+  "beta.flow.macShotCaption": {
+    "message": "Echter macOS-6200-Screenshot — Live Mac ↔ Windows Flow-Verbindung"
+  },
+  "beta.win.tabMouse": {
+    "message": "Mouse+ & Gesten"
+  },
+  "beta.win.tabFlow": {
+    "message": "Flow Cross-Screen"
+  },
+  "beta.win.mouseShotAlt": {
+    "message": "LinguaX für Windows mit MX Master 3S Tastenbelegung, DPI und 120Hz Smooth Scrolling"
+  },
+  "beta.win.flowShotAlt": {
+    "message": "LinguaX für Windows Flow-Ansicht gekoppelt mit macOS über verschlüsseltes TLS 1.3 LAN"
+  },
+  "beta.win.mouseShotCaption": {
+    "message": "LinguaX für Windows — 1:1 Desktop-Design wie unter macOS"
+  },
+  "beta.win.flowShotCaption": {
+    "message": "LinguaX für Windows — Direkt per Flow mit macOS verbunden"
+  },
+  "beta.win.eyebrow": {
+    "message": "Neue Plattform"
+  },
+  "beta.win.title": {
+    "message": "LinguaX für Windows (10 / 11)"
+  },
+  "beta.win.desc": {
+    "message": "Nativ in C++20 und WinUI entwickelt für extrem geringe Latenz unter Windows 10 (22H2+) und Windows 11 – mit genau demselben klaren Layout wie auf dem Mac."
+  },
+  "beta.win.bullet1": {
+    "message": "Natives 120Hz Smooth Scrolling mit automatischem Passthrough in Vollbildvideos und Spielen"
+  },
+  "beta.win.bullet2": {
+    "message": "App-spezifische Tastenbelegung, 4-Wege-Ziehgesten, Gestentester und Action-HUD"
+  },
+  "beta.win.bullet3": {
+    "message": "Akku-, DPI- und Zusatztasten-Steuerung für kompatible kabellose & kabelgebundene Mäuse (inkl. MX Master 4 & G-Serie)"
+  },
+  "beta.win.bullet4": {
+    "message": "Vertrieb über den Microsoft Store (MSIX) im gemeinsamen LinguaX-Lizenzmodell"
+  },
+  "beta.hardware.eyebrow": {
+    "message": "Hardware-Upgrades"
+  },
+  "beta.hardware.title": {
+    "message": "Native Razer-Steuerung & Multi-Host-Wechsel"
+  },
+  "beta.razer.title": {
+    "message": "Razer-Maus-Unterstützung (Basilisk V3 Pro)"
+  },
+  "beta.razer.desc": {
+    "message": "Steuere unterstützte Razer-Hardware direkt unter macOS ohne Razer Synapse – beginnend mit der Razer Basilisk V3 Pro über USB, 2,4-GHz-Empfänger und Bluetooth LE."
+  },
+  "beta.razer.bullet1": {
+    "message": "Live-Akku- & Ladeanzeige sowie Echtzeit-DPI-Steuerung (100–30.000, Schritte zu 50)"
+  },
+  "beta.razer.bullet2": {
+    "message": "Zusatztasten per USB/2,4 GHz frei belegen, inklusive Daumenwippe, DPI-Tasten und Scroll-Modus"
+  },
+  "beta.compare.eyebrow": {
+    "message": "Was ist neu"
+  },
+  "beta.compare.title": {
+    "message": "6100 Stable vs. 6200 Beta + Windows"
+  },
+  "beta.compare.colFeature": {
+    "message": "Funktion"
+  },
+  "beta.compare.col6100": {
+    "message": "6100 (Stable)"
+  },
+  "beta.compare.col6200": {
+    "message": "6200 Beta + Windows"
+  },
+  "beta.compare.rowFlow": {
+    "message": "Geräteübergreifendes Flow"
+  },
+  "beta.compare.rowFlow6100": {
+    "message": "Nur einzelner Mac"
+  },
+  "beta.compare.rowFlow6200": {
+    "message": "Mac ↔ Mac & Mac ↔ Windows (bis zu 4 Bildschirme), Randwechsel, verschlüsselte LAN-Zwischenablage & Dateien"
+  },
+  "beta.compare.rowWin": {
+    "message": "Windows-Client"
+  },
+  "beta.compare.rowWin6100": {
+    "message": "Nur macOS"
+  },
+  "beta.compare.rowWin6200": {
+    "message": "Native Windows-10-(22H2+)/11-App im Microsoft Store mit 120Hz Smooth Scroll, Mouse+ und Flow"
+  },
+  "beta.compare.rowRazer": {
+    "message": "Razer-Hardware"
+  },
+  "beta.compare.rowRazer6100": {
+    "message": "Nur generische Maussteuerung"
+  },
+  "beta.compare.rowRazer6200": {
+    "message": "Basilisk V3 Pro Akku, Live-DPI (100–30.000) und USB/2,4-GHz-Sondertasten ohne Synapse"
+  },
+  "beta.compare.rowCore": {
+    "message": "Mouse+, Shortcuts, Eingabequellen & AIx"
+  },
+  "beta.compare.rowCore6100": {
+    "message": "Voller macOS-Funktionsumfang"
+  },
+  "beta.compare.rowCore6200": {
+    "message": "Alles aus 6100 enthalten, vollständig kompatibel mit bestehenden Regeln & Lizenzen"
+  },
+  "beta.guide.eyebrow": {
+    "message": "So funktioniert die Beta"
+  },
+  "beta.guide.title": {
+    "message": "Sicher testen, in 1 Minute zurückrollen"
+  },
+  "beta.guide.step1Title": {
+    "message": "Sichern & App ersetzen"
+  },
+  "beta.guide.step1Desc": {
+    "message": "Kurz über Mouse → Export sichern, LinguaX beenden und die Beta-App in /Applications kopieren. Lizenz und Rechte bleiben erhalten."
+  },
+  "beta.guide.step2Title": {
+    "message": "Automatisch zurück zu Stable"
+  },
+  "beta.guide.step2Desc": {
+    "message": "Sparkle liefert neue Beta-Builds automatisch. Sobald das finale Stable erscheint, wechselst du automatisch zurück auf Stable."
+  },
+  "beta.guide.step3Title": {
+    "message": "Jederzeit in 1 Minute zurück"
+  },
+  "beta.guide.step3Desc": {
+    "message": "Problem entdeckt? Lade einfach eine signierte Stable-Version aus den früheren Versionen herunter – ohne Einstellungsverlust."
+  },
+  "beta.guide.step3Link": {
+    "message": "Rollback-Anleitung →"
+  },
+  "beta.feedback.title": {
+    "message": "Bug gefunden? 1-Jahres-Lizenz erhalten."
+  },
+  "beta.feedback.desc": {
+    "message": "Exportiere unter General → Support → Diagnostics Center ein Diagnosepaket und sende es an hello@linguax.app. Jeder angenommene Bugfix erhält eine 1-Jahres-Lizenz."
+  },
+  "beta.feedback.cta": {
+    "message": "Beta-Feedback senden"
+  },
+  "beta.faq.title": {
+    "message": "Beta-FAQ"
+  },
+  "beta.faq.q1": {
+    "message": "Gilt meine bestehende LinguaX-Lizenz für Beta und Windows?"
+  },
+  "beta.faq.a1": {
+    "message": "Ja. Bestehende Lizenzen und die 30-tägige Testphase gelten für macOS Beta und LinguaX für Windows. Die Lifetime-Lizenz deckt bis zu 3 Geräte auf Mac und Windows ab."
+  },
+  "beta.faq.q2": {
+    "message": "Wie trete ich dem macOS-Beta-Kanal bei oder verlasse ihn?"
+  },
+  "beta.faq.a2": {
+    "message": "Ersetze einfach /Applications/LinguaX.app durch den Beta-Build. Sparkle hält dich auf Beta aktuell und wechselt beim nächsten höheren Stable-Release automatisch zurück."
+  },
+  "beta.faq.q3": {
+    "message": "Gehen meine Regeln oder macOS-Berechtigungen verloren?"
+  },
+  "beta.faq.a3": {
+    "message": "Nein. Deine Regeln liegen außerhalb des App-Bundles und alle Builds tragen dieselbe Developer-ID-Signatur. Ein kurzes Mouse → Export Backup vorher empfehlen wir trotzdem."
+  },
+  "beta.faq.q4": {
+    "message": "Werden Flow-Daten über die Cloud gesendet?"
+  },
+  "beta.faq.a4": {
+    "message": "Nein. LinguaX Flow läuft ausschließlich direkt im lokalen Netzwerk (LAN) mit 6-stelligem Bestätigungscode und TLS 1.3 + AES-256-GCM Verschlüsselung."
+  },
+  "beta.hostswitch.visualTitle": {
+    "message": "Multi-Host-Wechsel"
+  },
+  "beta.hostswitch.title": {
+    "message": "Host-Wechsel per Klick & schnelleres BLE-Aufwachen"
+  },
+  "beta.hostswitch.desc": {
+    "message": "Wechsle gekoppelte Hosts kompatibler Multi-Device-Mäuse direkt per Taste oder Geste – ohne die Maus umzudrehen – kombiniert mit einer event-basierten Bluetooth-Engine."
+  },
+  "beta.hostswitch.bullet1": {
+    "message": "Host-Kanalwechsel direkt auf Klick, Halten oder Richtungszug bei unterstützten Multi-Host-Mäusen legen"
+  },
+  "beta.hostswitch.bullet2": {
+    "message": "Event-basierte CoreBluetooth-Erkennung für schnellere DPI- und Scrollrad-Wiederherstellung nach dem Ruhezustand"
+  },
+  "beta.compare.rowHostSwitch": {
+    "message": "Multi-Host-Wechsel & BLE"
+  },
+  "beta.compare.rowHostSwitch6100": {
+    "message": "DPI, Scrollrad & Gesten; kein Host-Wechsel"
+  },
+  "beta.compare.rowHostSwitch6200": {
+    "message": "Kabelloser Host-Wechsel per Taste/Geste + event-basiertes BLE & schnellere Aufwach-Wiederherstellung"
+  },
+  "beta.demo.flow.slotTop": {
+    "message": "↑ Oben"
+  },
+  "beta.demo.flow.slotLocal": {
+    "message": "macOS (Dieser Mac)"
+  },
+  "beta.demo.flow.slotBottom": {
+    "message": "↓ Unten"
+  },
+  "beta.razer.chipClutch": {
+    "message": "Daumentaste"
+  },
+  "beta.razer.chipDpi": {
+    "message": "DPI Hoch / Runter"
+  },
+  "beta.razer.chipScroll": {
+    "message": "Scroll-Modus"
+  },
+  "beta.razer.chipNoSynapse": {
+    "message": "Ohne Synapse"
+  },
+  "beta.hostswitch.visualBadge": {
+    "message": "Event-basiertes BLE"
+  },
+  "beta.hostswitch.slotActive": {
+    "message": "Aktiv"
+  },
+  "beta.hostswitch.slotAction": {
+    "message": "1-Klick-Aktion"
+  },
+  "beta.hostswitch.slotReady": {
+    "message": "Bereit"
   }
 }

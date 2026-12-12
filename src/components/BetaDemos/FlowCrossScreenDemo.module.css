@@ -1,0 +1,405 @@
+.stage {
+  position: relative;
+  border: 1px solid var(--lx-line);
+  border-radius: 16px;
+  padding: 18px;
+  background: linear-gradient(180deg, var(--lx-card) 0%, var(--lx-bg-soft) 100%);
+  box-shadow: var(--lx-shadow);
+  overflow: hidden;
+}
+
+.stageHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--lx-muted);
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2a8a54;
+  box-shadow: 0 0 0 4px rgba(42, 138, 84, 0.16);
+}
+
+[data-theme='dark'] .liveDot {
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.16);
+}
+
+.stageBadge {
+  font-weight: 700;
+  color: var(--lx-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stageHint {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--lx-line);
+  background: var(--lx-card);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.screens {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+}
+
+.monitor {
+  border: 1px solid var(--lx-line);
+  border-radius: 12px;
+  background: var(--lx-card);
+  overflow: hidden;
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.macMonitor {
+  animation: macFocusRing 7s ease-in-out infinite;
+}
+
+.winMonitor {
+  animation: winFocusRing 7s ease-in-out infinite;
+}
+
+.monitorBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--lx-line);
+  background: var(--lx-bg-soft);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--lx-muted);
+}
+
+.trafficDots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.trafficDots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d0d7d2;
+}
+
+.trafficDots i:nth-child(1) { background: #ff5f57; }
+.trafficDots i:nth-child(2) { background: #febc2e; }
+.trafficDots i:nth-child(3) { background: #28c840; }
+
+.winControls {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 5px;
+}
+
+.winControls i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--lx-line);
+}
+
+.osLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.focusTag {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.focusMac {
+  background: var(--lx-primary-soft);
+  color: var(--lx-primary);
+  animation: macTagPulse 7s ease-in-out infinite;
+}
+
+.focusWin {
+  background: rgba(42, 138, 84, 0.14);
+  color: #2a8a54;
+  animation: winTagPulse 7s ease-in-out infinite;
+}
+
+[data-theme='dark'] .focusWin {
+  background: rgba(74, 222, 128, 0.16);
+  color: #4ade80;
+}
+
+.monitorBody {
+  padding: 16px 14px 18px;
+  min-height: 116px;
+  display: flex;
+  align-items: center;
+}
+
+.mockDoc {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mockLineWide,
+.mockLineMid,
+.mockLineShort {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--lx-bg-soft);
+}
+
+.mockLineWide { width: 82%; }
+.mockLineMid { width: 58%; }
+.mockLineShort { width: 46%; }
+
+.mockCopyChip,
+.mockPasteChip {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mockCopyChip {
+  border: 1px solid rgba(255, 127, 80, 0.35);
+  background: var(--lx-primary-soft);
+  color: var(--lx-text);
+  animation: copyChipPop 7s ease-in-out infinite;
+}
+
+.mockCopyChip span,
+.mockPasteChip span {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--lx-card);
+  border: 1px solid var(--lx-line);
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.mockPasteChip {
+  border: 1px solid rgba(42, 138, 84, 0.32);
+  background: rgba(42, 138, 84, 0.1);
+  color: var(--lx-text);
+  animation: pasteChipPop 7s ease-in-out infinite;
+}
+
+[data-theme='dark'] .mockPasteChip {
+  border-color: rgba(74, 222, 128, 0.32);
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.edgeSeam {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seamLine {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--lx-primary) 0 5px,
+    transparent 5px 10px
+  );
+  opacity: 0.55;
+}
+
+.seamPill {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lx-card);
+  border: 1px solid rgba(255, 127, 80, 0.5);
+  color: var(--lx-primary);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.animatedCursor {
+  position: absolute;
+  top: 56%;
+  left: 22%;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(15, 26, 21, 0.24));
+  animation: cursorGlide 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.topologyStrip {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slotMuted,
+.slotLocal,
+.slotPeer {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.slotMuted {
+  border: 1px dashed var(--lx-line);
+  color: var(--lx-muted);
+}
+
+.slotLocal {
+  border: 1px solid rgba(255, 127, 80, 0.55);
+  background: var(--lx-primary-soft);
+  color: var(--lx-primary);
+}
+
+.slotPeer {
+  border: 1px solid rgba(42, 138, 84, 0.45);
+  background: rgba(42, 138, 84, 0.1);
+  color: #2a8a54;
+}
+
+[data-theme='dark'] .slotPeer {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+}
+
+@keyframes cursorGlide {
+  0%, 14% {
+    transform: translate(0, 0) scale(1);
+  }
+  20% {
+    transform: translate(12px, 6px) scale(0.92);
+  }
+  26% {
+    transform: translate(12px, 6px) scale(1);
+  }
+  48%, 68% {
+    transform: translate(235px, -8px) scale(1);
+  }
+  74% {
+    transform: translate(242px, 4px) scale(0.92);
+  }
+  80% {
+    transform: translate(242px, 4px) scale(1);
+  }
+  96%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes macFocusRing {
+  0%, 34%, 92%, 100% {
+    border-color: rgba(255, 127, 80, 0.6);
+  }
+  42%, 84% {
+    border-color: var(--lx-line);
+  }
+}
+
+@keyframes winFocusRing {
+  0%, 34%, 92%, 100% {
+    border-color: var(--lx-line);
+  }
+  42%, 84% {
+    border-color: rgba(42, 138, 84, 0.6);
+  }
+}
+
+@keyframes macTagPulse {
+  0%, 34%, 92%, 100% { opacity: 1; }
+  42%, 84% { opacity: 0.35; }
+}
+
+@keyframes winTagPulse {
+  0%, 34%, 92%, 100% { opacity: 0.35; }
+  42%, 84% { opacity: 1; }
+}
+
+@keyframes copyChipPop {
+  0%, 16% { opacity: 0.65; transform: translateY(2px); }
+  24%, 44% { opacity: 1; transform: translateY(0); }
+  55%, 100% { opacity: 0.7; transform: translateY(0); }
+}
+
+@keyframes pasteChipPop {
+  0%, 60% { opacity: 0.35; transform: translateY(4px); }
+  72%, 90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0.35; transform: translateY(4px); }
+}
+
+@media (max-width: 720px) {
+  .screens {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .edgeSeam {
+    height: 22px;
+  }
+
+  .seamLine {
+    top: 50%;
+    bottom: auto;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    height: 2px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--lx-primary) 0 5px,
+      transparent 5px 10px
+    );
+  }
+
+  .animatedCursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animatedCursor,
+  .macMonitor,
+  .winMonitor,
+  .focusMac,
+  .focusWin,
+  .mockCopyChip,
+  .mockPasteChip {
+    animation: none;
+  }
+}

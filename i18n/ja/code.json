@@ -4306,5 +4306,371 @@
   "pollingTool.widget.padLive": {
     "message": "計測中 — 円を描くように動かしてください",
     "description": "Status pill when cursor is inside polling rate pad"
+  },
+  "landing.home.cta.beta": {
+    "message": "Flow & Win を試す"
+  },
+  "landing.download.hero.betaPreview": {
+    "message": "Beta・Windows プレビュー"
+  },
+  "beta.meta.title": {
+    "message": "LinguaX Beta – Flow・Razer・Windows"
+  },
+  "beta.meta.description": {
+    "message": "LinguaX 6200 macOS Beta と Windows 版を先行体験：クロスデバイス Flow マウス・クリップボード共有、Razer Basilisk V3 Pro 対応、ワンクリックホスト切替。"
+  },
+  "beta.meta.keywords": {
+    "message": "LinguaX Beta, LinguaX 6200, LinguaX Flow, Mac Windows マウス共有, LinguaX Windows, Razer Basilisk V3 Pro macOS, マウス ホスト切替 Mac"
+  },
+  "beta.hero.eyebrow": {
+    "message": "macOS 6200 シリーズ + Windows コンパニオン"
+  },
+  "beta.hero.title.line1": {
+    "message": "1つのマウスで Mac と Windows を自在に。"
+  },
+  "beta.hero.title.line2": {
+    "message": "LinguaX Beta を先行体験。"
+  },
+  "beta.hero.subtitle": {
+    "message": "次期メジャー機能をいち早く体験：クロスデバイス Flow カーソル＆クリップボード共有、ネイティブ Windows アプリ、Razer Basilisk V3 Pro 対応、ワンクリックのホスト切替。"
+  },
+  "beta.download.mac.title": {
+    "message": "LinguaX for macOS（Beta）"
+  },
+  "beta.download.mac.req": {
+    "message": "macOS 13+ · Apple Silicon & Intel · 署名・公証済み"
+  },
+  "beta.download.mac.statusLive": {
+    "message": "Beta 公開中"
+  },
+  "beta.download.mac.statusGraduated": {
+    "message": "安定版と同期済み"
+  },
+  "beta.download.mac.loading": {
+    "message": "Sparkle フィードから最新 Beta を確認中…"
+  },
+  "beta.download.mac.metaActive": {
+    "message": "最新の先行ビルド（{details}）。Beta 更新を自動受信し、安定版リリース時に自動で Stable へ移行します。"
+  },
+  "beta.download.mac.metaIdle": {
+    "message": "現在、安定版（{stableVersion}）より新しい macOS Beta は公開されていません。6200 Beta が公開されると、ここから直接ダウンロードできるようになります。"
+  },
+  "beta.download.mac.ctaBeta": {
+    "message": "macOS Beta をダウンロード"
+  },
+  "beta.download.mac.ctaStable": {
+    "message": "最新の安定版をダウンロード"
+  },
+  "beta.download.mac.changelog": {
+    "message": "変更履歴"
+  },
+  "beta.download.win.title": {
+    "message": "LinguaX for Windows"
+  },
+  "beta.download.win.req": {
+    "message": "Windows 10 (22H2+) / Windows 11 · Microsoft Store (MSIX)"
+  },
+  "beta.download.win.statusLive": {
+    "message": "Microsoft Store"
+  },
+  "beta.download.win.statusSoon": {
+    "message": "近日公開"
+  },
+  "beta.download.win.metaLive": {
+    "message": "Microsoft Store から直接インストールし自動更新。macOS 6200 Beta と組み合わせて Mac ↔ Windows Flow と 120Hz スムーズスクロールを体験。"
+  },
+  "beta.download.win.metaSoon": {
+    "message": "120Hz スムーズスクロール、周辺機器ネイティブ制御、Mac ↔ Windows Flow を備えた Windows 10/11 ネイティブ版。Microsoft Store 審査完了後に公開されます。"
+  },
+  "beta.download.win.ctaLive": {
+    "message": "Microsoft Store で入手 ↗"
+  },
+  "beta.download.win.ctaSoon": {
+    "message": "Microsoft Store · 近日公開"
+  },
+  "beta.hero.linkStable": {
+    "message": "安定版をご希望ですか？ /download へ"
+  },
+  "beta.hero.linkArchive": {
+    "message": "以前のバージョンとロールバック手順"
+  },
+  "beta.demo.flow.linkStatus": {
+    "message": "TLS 1.3 · UDP 高速パス · 7.2ms"
+  },
+  "beta.demo.flow.escapeHint": {
+    "message": "⌃⌥⇧Esc 緊急復帰"
+  },
+  "beta.demo.flow.active": {
+    "message": "操作中"
+  },
+  "beta.demo.flow.copied": {
+    "message": "design-spec.pdf"
+  },
+  "beta.demo.flow.remote": {
+    "message": "リモート制御中"
+  },
+  "beta.demo.flow.pasted": {
+    "message": "LAN ストリーム転送"
+  },
+  "beta.flow.eyebrow": {
+    "message": "6200 の目玉機能"
+  },
+  "beta.flow.title": {
+    "message": "LinguaX Flow：Mac ↔ Windows をシームレス連携"
+  },
+  "beta.flow.desc": {
+    "message": "画面端へカーソルを動かすだけで、最大 4 台の Mac / Windows を 1 組のキーボードとマウスで操作。LAN 経由のクリップボード・ファイル共有にも対応。"
+  },
+  "beta.flow.cardTitle": {
+    "message": "画面端移動、暗号化 LAN 高速接続、クラウド経由なし"
+  },
+  "beta.flow.cardDesc": {
+    "message": "Mac を中心に上下左右へ自由に画面を配置。6 桁の確認コードでワンクリックペアリングし、OS をまたいでテキスト・画像・ファイルをコピー＆ペースト。"
+  },
+  "beta.flow.bullet1": {
+    "message": "最大 4 台のドラッグ＆ドロップ配置キャンバス（上下左右）とリアルタイム RTT 遅延表示"
+  },
+  "beta.flow.bullet2": {
+    "message": "入力不要の 6 桁 LAN ペアリング、TLS 1.3 + AES-256-GCM UDP 高速通信で保護"
+  },
+  "beta.flow.bullet3": {
+    "message": "テキスト・画像のリアルタイム同期に加え、貼り付け時のオンデマンド LAN ファイル転送に対応"
+  },
+  "beta.flow.bullet4": {
+    "message": "Mac ↔ Windows 間で Command ↔ Ctrl を自動切替、ローカル入力で即復帰＆⌃⌥⇧Esc 緊急解除"
+  },
+  "beta.flow.macShotAlt": {
+    "message": "macOS 6200 Beta の Flow 画面：Windows PC と 8.4ms 遅延で接続中"
+  },
+  "beta.flow.macShotCaption": {
+    "message": "macOS 6200 実機スクリーンショット — Mac ↔ Windows Flow 接続中"
+  },
+  "beta.win.tabMouse": {
+    "message": "マウス拡張＆ジェスチャー"
+  },
+  "beta.win.tabFlow": {
+    "message": "Flow クロススクリーン"
+  },
+  "beta.win.mouseShotAlt": {
+    "message": "LinguaX for Windows：MX Master 3S ボタン割当・DPI・120Hz スムーズスクロール"
+  },
+  "beta.win.flowShotAlt": {
+    "message": "LinguaX for Windows の Flow 画面：TLS 1.3 暗号化 LAN で macOS とペアリング"
+  },
+  "beta.win.mouseShotCaption": {
+    "message": "LinguaX for Windows — macOS と 1:1 の洗練された UI"
+  },
+  "beta.win.flowShotCaption": {
+    "message": "LinguaX for Windows — macOS と直接ペアリングした Flow"
+  },
+  "beta.win.eyebrow": {
+    "message": "新プラットフォーム"
+  },
+  "beta.win.title": {
+    "message": "LinguaX for Windows（10 / 11）"
+  },
+  "beta.win.desc": {
+    "message": "C++20 と WinUI でネイティブ開発。Windows 10 (22H2+) / 11 向けに低遅延入力を実現しつつ、Mac と同じ直感的な画面構成を維持しました。"
+  },
+  "beta.win.bullet1": {
+    "message": "ネイティブ 120Hz スムーズスクロール（全画面動画・ゲームでは自動一時停止しパススルー）"
+  },
+  "beta.win.bullet2": {
+    "message": "アプリ別のボタン割当、4 方向ドラッグジェスチャー、ジェスチャーテスター、画面 HUD 通知"
+  },
+  "beta.win.bullet3": {
+    "message": "対応ワイヤレス／有線マウスのバッテリー・DPI・拡張ボタン制御（MX Master 4・G シリーズ含む）"
+  },
+  "beta.win.bullet4": {
+    "message": "Microsoft Store（MSIX）で配布され、既存の LinguaX ライセンスと共通利用可能"
+  },
+  "beta.hardware.eyebrow": {
+    "message": "ハードウェア強化"
+  },
+  "beta.hardware.title": {
+    "message": "Razer ネイティブ制御＆マルチホスト切替"
+  },
+  "beta.razer.title": {
+    "message": "Razer マウス対応（Basilisk V3 Pro）"
+  },
+  "beta.razer.desc": {
+    "message": "Razer Synapse を入れずに macOS 上で対応 Razer マウスを直接制御。まずは Razer Basilisk V3 Pro の有線 USB・2.4G ワイヤレスレシーバー・Bluetooth LE に対応します。"
+  },
+  "beta.razer.bullet1": {
+    "message": "リアルタイムのバッテリー／充電表示と DPI 調整（100–30,000、50 刻み）"
+  },
+  "beta.razer.bullet2": {
+    "message": "USB / 2.4G 接続で親指パドル、DPI キー、スクロールモード切替などの拡張ボタンを割り当て可能"
+  },
+  "beta.compare.eyebrow": {
+    "message": "主な変更点"
+  },
+  "beta.compare.title": {
+    "message": "6100 安定版 vs 6200 Beta + Windows"
+  },
+  "beta.compare.colFeature": {
+    "message": "機能"
+  },
+  "beta.compare.col6100": {
+    "message": "6100（安定版）"
+  },
+  "beta.compare.col6200": {
+    "message": "6200 Beta + Windows"
+  },
+  "beta.compare.rowFlow": {
+    "message": "Flow クロスデバイス連携"
+  },
+  "beta.compare.rowFlow6100": {
+    "message": "Mac 単体のみ"
+  },
+  "beta.compare.rowFlow6200": {
+    "message": "Mac ↔ Mac・Mac ↔ Windows（最大 4 画面）、画面端切替、暗号化 LAN クリップボード＆ファイル転送"
+  },
+  "beta.compare.rowWin": {
+    "message": "Windows クライアント"
+  },
+  "beta.compare.rowWin6100": {
+    "message": "macOS のみ"
+  },
+  "beta.compare.rowWin6200": {
+    "message": "Microsoft Store 配信の Windows 10 (22H2+) / 11 ネイティブ版（120Hz スクロール・Mouse+・Flow）"
+  },
+  "beta.compare.rowRazer": {
+    "message": "Razer ハードウェア制御"
+  },
+  "beta.compare.rowRazer6100": {
+    "message": "汎用マウス制御のみ"
+  },
+  "beta.compare.rowRazer6200": {
+    "message": "Basilisk V3 Pro のバッテリー・DPI（100–30,000）・USB/2.4G 拡張ボタン割当（Synapse 不要）"
+  },
+  "beta.compare.rowCore": {
+    "message": "Mouse+・ショートカット・入力ソース・AIx"
+  },
+  "beta.compare.rowCore6100": {
+    "message": "macOS フル機能を搭載"
+  },
+  "beta.compare.rowCore6200": {
+    "message": "6100 の全機能を引き継ぎ、既存ルールとライセンスにそのまま対応"
+  },
+  "beta.guide.eyebrow": {
+    "message": "Beta の仕組み"
+  },
+  "beta.guide.title": {
+    "message": "安心して試せて、1 分で元に戻せます"
+  },
+  "beta.guide.step1Title": {
+    "message": "バックアップして上書き"
+  },
+  "beta.guide.step1Desc": {
+    "message": "「マウス → エクスポート」で設定を保存し、LinguaX を終了後 /Applications のアプリを Beta 版へ置き換えるだけ。ライセンスと権限は維持されます。"
+  },
+  "beta.guide.step2Title": {
+    "message": "安定版へ自動移行"
+  },
+  "beta.guide.step2Desc": {
+    "message": "Beta 利用中は Sparkle で最新のテスト版を受信。正式な安定版が公開されると自動的に Stable チャンネルへ復帰します。"
+  },
+  "beta.guide.step3Title": {
+    "message": "いつでも 1 分でロールバック"
+  },
+  "beta.guide.step3Desc": {
+    "message": "不具合があれば「以前のバージョン」から署名済み安定版をダウンロードして戻すだけ。設定は消えません。"
+  },
+  "beta.guide.step3Link": {
+    "message": "ロールバック手順 →"
+  },
+  "beta.feedback.title": {
+    "message": "バグを見つけたら 1 年ライセンスを進呈。"
+  },
+  "beta.feedback.desc": {
+    "message": "「一般 → サポート → 診断センター」から診断バンドルを書き出し、hello@linguax.app へお送りください。すべての報告を確認し、修正に採用された方には 1 年間の LinguaX ライセンスを贈呈します。"
+  },
+  "beta.feedback.cta": {
+    "message": "Beta フィードバックを送る"
+  },
+  "beta.faq.title": {
+    "message": "Beta よくある質問"
+  },
+  "beta.faq.q1": {
+    "message": "既存の LinguaX ライセンスは Beta や Windows 版でも使えますか？"
+  },
+  "beta.faq.a1": {
+    "message": "はい。既存のライセンスおよび 30 日間無料トライアルは macOS Beta と Windows 版の両方で利用できます。買い切りライセンスは Mac と Windows 合わせて最大 3 台まで対応します。"
+  },
+  "beta.faq.q2": {
+    "message": "macOS Beta チャンネルへの参加・離脱方法は？"
+  },
+  "beta.faq.a2": {
+    "message": "Beta 版をダウンロードして /Applications/LinguaX.app を置き換えると自動で Beta 更新を受信します。サイクル完了後に上位の安定版が出ると自動で Stable に戻り、いつでも以前のバージョンから手動ダウングレードも可能です。"
+  },
+  "beta.faq.q3": {
+    "message": "Beta に切り替えると設定や macOS 権限はリセットされますか？"
+  },
+  "beta.faq.a3": {
+    "message": "いいえ。設定はアプリ本体の外に保存され、同じ Developer ID で署名されているためアクセシビリティや入力監視の権限も通常そのまま維持されます。念のため事前エクスポートをおすすめします。"
+  },
+  "beta.faq.q4": {
+    "message": "Flow のデータはクラウドに送信されますか？"
+  },
+  "beta.faq.a4": {
+    "message": "いいえ。LinguaX Flow は 6 桁の確認コードと TLS 1.3 + AES-256-GCM 暗号化によるローカルネットワーク（LAN）直接通信のみで動作し、カーソル・キー入力・クリップボード・ファイルは外部サーバーを経由しません。"
+  },
+  "beta.hostswitch.visualTitle": {
+    "message": "マルチホスト切替"
+  },
+  "beta.hostswitch.title": {
+    "message": "ワンクリックホスト切替＆高速 BLE 復帰"
+  },
+  "beta.hostswitch.desc": {
+    "message": "マウスを裏返すことなく、ボタンやジェスチャーから対応マルチホストマウスの接続先を直接切替。Bluetooth エンジンもイベント駆動へ刷新しました。"
+  },
+  "beta.hostswitch.bullet1": {
+    "message": "対応マルチホストマウスの接続先切替を任意のクリック・長押し・方向ドラッグに割り当て"
+  },
+  "beta.hostswitch.bullet2": {
+    "message": "イベント駆動の CoreBluetooth 検知により、Mac スリープ復帰後の DPI・ホイール復旧を高速化"
+  },
+  "beta.compare.rowHostSwitch": {
+    "message": "マルチホスト切替＆BLE"
+  },
+  "beta.compare.rowHostSwitch6100": {
+    "message": "DPI・ホイール・ジェスチャー対応（ホスト切替なし）"
+  },
+  "beta.compare.rowHostSwitch6200": {
+    "message": "ボタン／ジェスチャーでのワイヤレスホスト切替＋イベント駆動 BLE 検知＆復帰 DPI 回復"
+  },
+  "beta.demo.flow.slotTop": {
+    "message": "↑ 上"
+  },
+  "beta.demo.flow.slotLocal": {
+    "message": "macOS（この Mac）"
+  },
+  "beta.demo.flow.slotBottom": {
+    "message": "↓ 下"
+  },
+  "beta.razer.chipClutch": {
+    "message": "親指クラッチ"
+  },
+  "beta.razer.chipDpi": {
+    "message": "DPI 上下キー"
+  },
+  "beta.razer.chipScroll": {
+    "message": "スクロール切替"
+  },
+  "beta.razer.chipNoSynapse": {
+    "message": "Synapse 不要"
+  },
+  "beta.hostswitch.visualBadge": {
+    "message": "イベント駆動 BLE"
+  },
+  "beta.hostswitch.slotActive": {
+    "message": "接続中"
+  },
+  "beta.hostswitch.slotAction": {
+    "message": "ワンクリック切替"
+  },
+  "beta.hostswitch.slotReady": {
+    "message": "待機中"
   }
 }

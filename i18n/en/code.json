@@ -4317,5 +4317,371 @@
   "pollingTool.widget.padLive": {
     "message": "Sampling — move in circles",
     "description": "Status pill when cursor is inside polling rate pad"
+  },
+  "landing.home.cta.beta": {
+    "message": "Try Flow & Win"
+  },
+  "landing.download.hero.betaPreview": {
+    "message": "Beta & Windows preview"
+  },
+  "beta.meta.title": {
+    "message": "LinguaX Beta – Flow, Razer & Windows"
+  },
+  "beta.meta.description": {
+    "message": "Preview LinguaX 6200 Beta for macOS and LinguaX for Windows: cross-device Flow mouse and clipboard sharing, Razer Basilisk V3 Pro controls, and one-click mouse host switching."
+  },
+  "beta.meta.keywords": {
+    "message": "LinguaX Beta, LinguaX 6200, LinguaX Flow, Mac Windows shared mouse keyboard, LinguaX for Windows, Razer Basilisk V3 Pro macOS, switch mouse host Mac"
+  },
+  "beta.hero.eyebrow": {
+    "message": "macOS 6200 Series + Windows Companion"
+  },
+  "beta.hero.title.line1": {
+    "message": "One mouse across Mac & Windows."
+  },
+  "beta.hero.title.line2": {
+    "message": "Preview LinguaX Beta."
+  },
+  "beta.hero.subtitle": {
+    "message": "Try upcoming LinguaX features early: cross-device Flow cursor & clipboard sharing, our new native Windows app, Razer Basilisk V3 Pro hardware support, and one-click mouse host switching."
+  },
+  "beta.download.mac.title": {
+    "message": "LinguaX for macOS (Beta)"
+  },
+  "beta.download.mac.req": {
+    "message": "macOS 13+ · Apple Silicon & Intel · Signed & Notarized"
+  },
+  "beta.download.mac.statusLive": {
+    "message": "Live Beta"
+  },
+  "beta.download.mac.statusGraduated": {
+    "message": "Synced to Stable"
+  },
+  "beta.download.mac.loading": {
+    "message": "Checking the latest signed Beta release from Sparkle feed…"
+  },
+  "beta.download.mac.metaActive": {
+    "message": "Latest pre-release ({details}). Automatically receives Beta updates and graduates cleanly to Stable."
+  },
+  "beta.download.mac.metaIdle": {
+    "message": "No newer macOS Beta is currently ahead of Stable ({stableVersion}). Once 6200 Beta is published to the feed, the direct download activates here automatically."
+  },
+  "beta.download.mac.ctaBeta": {
+    "message": "Download macOS Beta"
+  },
+  "beta.download.mac.ctaStable": {
+    "message": "Download Latest Stable"
+  },
+  "beta.download.mac.changelog": {
+    "message": "Changelog"
+  },
+  "beta.download.win.title": {
+    "message": "LinguaX for Windows"
+  },
+  "beta.download.win.req": {
+    "message": "Windows 10 (22H2+) / Windows 11 · Microsoft Store (MSIX)"
+  },
+  "beta.download.win.statusLive": {
+    "message": "Microsoft Store"
+  },
+  "beta.download.win.statusSoon": {
+    "message": "Coming Soon"
+  },
+  "beta.download.win.metaLive": {
+    "message": "Install directly from Microsoft Store with automatic updates. Pair with macOS 6200 Beta for Mac ↔ Windows Flow and 120Hz smooth scrolling."
+  },
+  "beta.download.win.metaSoon": {
+    "message": "Native Windows 10/11 client with 120Hz smooth scrolling, native peripheral controls, and Mac ↔ Windows Flow. Publishing on Microsoft Store soon — this button will go live once Store review completes."
+  },
+  "beta.download.win.ctaLive": {
+    "message": "Get on Microsoft Store ↗"
+  },
+  "beta.download.win.ctaSoon": {
+    "message": "Microsoft Store · Publishing Soon"
+  },
+  "beta.hero.linkStable": {
+    "message": "Prefer Stable release? Go to /download"
+  },
+  "beta.hero.linkArchive": {
+    "message": "Previous versions & rollback guide"
+  },
+  "beta.demo.flow.linkStatus": {
+    "message": "TLS 1.3 · UDP Fast-Path · 7.2ms"
+  },
+  "beta.demo.flow.escapeHint": {
+    "message": "⌃⌥⇧Esc Emergency Return"
+  },
+  "beta.demo.flow.active": {
+    "message": "Active"
+  },
+  "beta.demo.flow.copied": {
+    "message": "design-spec.pdf"
+  },
+  "beta.demo.flow.remote": {
+    "message": "Controlled"
+  },
+  "beta.demo.flow.pasted": {
+    "message": "Streamed via LAN"
+  },
+  "beta.flow.eyebrow": {
+    "message": "Flagship in 6200"
+  },
+  "beta.flow.title": {
+    "message": "LinguaX Flow: Seamless Mac ↔ Windows Control"
+  },
+  "beta.flow.desc": {
+    "message": "Move your cursor past the edge of one screen to control up to 4 Mac and Windows computers with one keyboard and mouse — plus instant clipboard and file sharing over LAN."
+  },
+  "beta.flow.cardTitle": {
+    "message": "Edge crossing, encrypted LAN speed, zero cloud relay"
+  },
+  "beta.flow.cardDesc": {
+    "message": "Arrange your screens in any direction around your Mac, pair in one click with a 6-digit confirmation code, and copy-paste text, images, or files right across operating systems."
+  },
+  "beta.flow.bullet1": {
+    "message": "4-device spatial drag-and-drop canvas (Top / Bottom / Left / Right) with live RTT latency readout"
+  },
+  "beta.flow.bullet2": {
+    "message": "Zero-typing 6-digit pairing over LAN, secured by TLS 1.3 + AES-256-GCM UDP fast-path"
+  },
+  "beta.flow.bullet3": {
+    "message": "Real-time text & image clipboard sync, plus on-demand LAN file streaming on paste"
+  },
+  "beta.flow.bullet4": {
+    "message": "Smart Command ↔ Ctrl mapping between Mac and Windows, with instant local takeover and ⌃⌥⇧Esc emergency return"
+  },
+  "beta.flow.macShotAlt": {
+    "message": "LinguaX 6200 Beta on macOS showing Flow connected to a Windows PC at 8.4ms latency"
+  },
+  "beta.flow.macShotCaption": {
+    "message": "Real macOS 6200 screenshot — live Mac ↔ Windows Flow connection"
+  },
+  "beta.win.tabMouse": {
+    "message": "Mouse+ & Gestures"
+  },
+  "beta.win.tabFlow": {
+    "message": "Flow Cross-Screen"
+  },
+  "beta.win.mouseShotAlt": {
+    "message": "LinguaX for Windows showing MX Master 3S button mapping, DPI, and 120Hz smooth scrolling"
+  },
+  "beta.win.flowShotAlt": {
+    "message": "LinguaX for Windows Flow view paired with macOS over encrypted TLS 1.3 LAN link"
+  },
+  "beta.win.mouseShotCaption": {
+    "message": "LinguaX for Windows — 1:1 desktop design with macOS"
+  },
+  "beta.win.flowShotCaption": {
+    "message": "LinguaX for Windows — Flow paired directly with macOS"
+  },
+  "beta.win.eyebrow": {
+    "message": "New Platform"
+  },
+  "beta.win.title": {
+    "message": "LinguaX for Windows (10 / 11)"
+  },
+  "beta.win.desc": {
+    "message": "Built natively in C++20 and WinUI for low-latency input on Windows 10 (22H2+) and Windows 11, keeping the exact same clean layout and muscle memory you use on Mac."
+  },
+  "beta.win.bullet1": {
+    "message": "120Hz native smooth scrolling with automatic passthrough in fullscreen videos and games"
+  },
+  "beta.win.bullet2": {
+    "message": "Per-app mouse button remapping, 4-way directional drags, gesture tester, and on-screen action HUD"
+  },
+  "beta.win.bullet3": {
+    "message": "Battery, DPI, and extra-button controls for compatible wireless and wired mice (including MX Master 4 & G-series)"
+  },
+  "beta.win.bullet4": {
+    "message": "Distributes via Microsoft Store (MSIX) and shares your LinguaX license ecosystem"
+  },
+  "beta.hardware.eyebrow": {
+    "message": "Hardware Upgrades"
+  },
+  "beta.hardware.title": {
+    "message": "Native Razer Controls & Multi-Host Switching"
+  },
+  "beta.razer.title": {
+    "message": "Razer Mouse Support (Basilisk V3 Pro)"
+  },
+  "beta.razer.desc": {
+    "message": "Control supported Razer hardware directly on macOS without installing Razer Synapse. Starting with Razer Basilisk V3 Pro over wired USB, 2.4G wireless receiver, and Bluetooth LE."
+  },
+  "beta.razer.bullet1": {
+    "message": "Live battery & charging telemetry plus real-time DPI control (100–30,000, step 50)"
+  },
+  "beta.razer.bullet2": {
+    "message": "Capture and remap extra USB/2.4G buttons including the multi-function thumb paddle, DPI keys, and scroll-mode toggle"
+  },
+  "beta.compare.eyebrow": {
+    "message": "What Changed"
+  },
+  "beta.compare.title": {
+    "message": "6100 Stable vs 6200 Beta + Windows"
+  },
+  "beta.compare.colFeature": {
+    "message": "Capability"
+  },
+  "beta.compare.col6100": {
+    "message": "6100 (Stable)"
+  },
+  "beta.compare.col6200": {
+    "message": "6200 Beta + Windows"
+  },
+  "beta.compare.rowFlow": {
+    "message": "Cross-Device Flow"
+  },
+  "beta.compare.rowFlow6100": {
+    "message": "Single Mac only"
+  },
+  "beta.compare.rowFlow6200": {
+    "message": "Mac ↔ Mac & Mac ↔ Windows (up to 4 screens), edge switching, clipboard & file streaming over encrypted LAN"
+  },
+  "beta.compare.rowWin": {
+    "message": "Windows Client"
+  },
+  "beta.compare.rowWin6100": {
+    "message": "macOS only"
+  },
+  "beta.compare.rowWin6200": {
+    "message": "Native Windows 10 (22H2+) / 11 app via Microsoft Store with 120Hz smooth scroll, Mouse+, device telemetry, and Flow"
+  },
+  "beta.compare.rowRazer": {
+    "message": "Razer Hardware"
+  },
+  "beta.compare.rowRazer6100": {
+    "message": "Generic mouse controls only"
+  },
+  "beta.compare.rowRazer6200": {
+    "message": "Basilisk V3 Pro battery, live DPI (100–30,000), and USB/2.4G special button remapping without Synapse"
+  },
+  "beta.compare.rowCore": {
+    "message": "Mouse+, Shortcuts, Input & AIx"
+  },
+  "beta.compare.rowCore6100": {
+    "message": "Full macOS suite included"
+  },
+  "beta.compare.rowCore6200": {
+    "message": "Everything in 6100 included and compatible with your existing rules & license"
+  },
+  "beta.guide.eyebrow": {
+    "message": "How Beta Works"
+  },
+  "beta.guide.title": {
+    "message": "Safe to Try, Effortless to Roll Back"
+  },
+  "beta.guide.step1Title": {
+    "message": "Back up & replace app"
+  },
+  "beta.guide.step1Desc": {
+    "message": "Save a quick Mouse → Export backup, quit LinguaX, and drag the Beta LinguaX.app into /Applications. Your license and permissions stay intact."
+  },
+  "beta.guide.step2Title": {
+    "message": "Auto-graduate to Stable"
+  },
+  "beta.guide.step2Desc": {
+    "message": "While on Beta, Sparkle keeps you up to date with new preview builds. Once the final Stable release ships, you automatically upgrade back to Stable."
+  },
+  "beta.guide.step3Title": {
+    "message": "1-minute rollback anytime"
+  },
+  "beta.guide.step3Desc": {
+    "message": "Hit a rough edge? Download any signed Stable build from Previous Versions and replace the app without losing settings."
+  },
+  "beta.guide.step3Link": {
+    "message": "Rollback guide →"
+  },
+  "beta.feedback.title": {
+    "message": "Spotted a bug? Earn a 1-year license."
+  },
+  "beta.feedback.desc": {
+    "message": "Open General → Support → Diagnostics Center to export a diagnostic bundle and email it to hello@linguax.app. I read every report personally, and accepted bug fixes earn a 1-year LinguaX license."
+  },
+  "beta.feedback.cta": {
+    "message": "Send Beta Feedback"
+  },
+  "beta.faq.title": {
+    "message": "Beta FAQ"
+  },
+  "beta.faq.q1": {
+    "message": "Does my existing LinguaX license work with Beta and Windows?"
+  },
+  "beta.faq.a1": {
+    "message": "Yes. Existing LinguaX licenses and the 30-day free trial work on both macOS Beta builds and LinguaX for Windows. Your Lifetime license covers up to 3 devices across Mac and Windows."
+  },
+  "beta.faq.q2": {
+    "message": "How do I join or leave the macOS Beta channel?"
+  },
+  "beta.faq.a2": {
+    "message": "Download the Beta build and replace LinguaX.app in /Applications — you will receive beta updates automatically via Sparkle. When the beta cycle graduates to a higher Stable build, LinguaX upgrades you back to Stable automatically. You can also roll back anytime from Previous Versions."
+  },
+  "beta.faq.q3": {
+    "message": "Will switching to Beta reset my mouse rules or macOS permissions?"
+  },
+  "beta.faq.a3": {
+    "message": "No. Your rules live outside the app bundle, and every release is signed with the same Developer ID so macOS usually keeps Accessibility and Input Monitoring grants intact. We still recommend saving a quick Mouse → Export backup before trying a major beta."
+  },
+  "beta.faq.q4": {
+    "message": "Is Flow traffic sent to the cloud?"
+  },
+  "beta.faq.a4": {
+    "message": "No. LinguaX Flow runs directly over your local network (LAN) with 6-digit numeric pairing confirmation and TLS 1.3 + AES-256-GCM encryption. Cursor movement, keystrokes, clipboard, and files stay strictly between your paired machines."
+  },
+  "beta.hostswitch.visualTitle": {
+    "message": "Multi-Host Switching"
+  },
+  "beta.hostswitch.title": {
+    "message": "One-Click Host Switching & Faster BLE Wake"
+  },
+  "beta.hostswitch.desc": {
+    "message": "Switch paired wireless hosts on compatible multi-device mice straight from a button or gesture — no more flipping your mouse upside down — paired with an event-driven Bluetooth engine."
+  },
+  "beta.hostswitch.bullet1": {
+    "message": "Bind host-channel switching directly to any button click, hold, or directional drag on supported multi-host mice"
+  },
+  "beta.hostswitch.bullet2": {
+    "message": "Event-driven CoreBluetooth capability probing for faster, more reliable DPI & wheel recovery after Mac wake"
+  },
+  "beta.compare.rowHostSwitch": {
+    "message": "Multi-Host Switching & BLE"
+  },
+  "beta.compare.rowHostSwitch6100": {
+    "message": "DPI, wheel & gesture support; no host-switch action"
+  },
+  "beta.compare.rowHostSwitch6200": {
+    "message": "Bind wireless host switching to any button/gesture + event-driven BLE probing & wake DPI recovery"
+  },
+  "beta.demo.flow.slotTop": {
+    "message": "↑ Top"
+  },
+  "beta.demo.flow.slotLocal": {
+    "message": "macOS (This Mac)"
+  },
+  "beta.demo.flow.slotBottom": {
+    "message": "↓ Bottom"
+  },
+  "beta.razer.chipClutch": {
+    "message": "Thumb Clutch"
+  },
+  "beta.razer.chipDpi": {
+    "message": "DPI Up / Down"
+  },
+  "beta.razer.chipScroll": {
+    "message": "Scroll Mode"
+  },
+  "beta.razer.chipNoSynapse": {
+    "message": "No Synapse Needed"
+  },
+  "beta.hostswitch.visualBadge": {
+    "message": "Event-Driven BLE"
+  },
+  "beta.hostswitch.slotActive": {
+    "message": "Active"
+  },
+  "beta.hostswitch.slotAction": {
+    "message": "1-Click Action"
+  },
+  "beta.hostswitch.slotReady": {
+    "message": "Ready"
   }
 }

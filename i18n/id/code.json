@@ -4306,5 +4306,371 @@
   "pollingTool.widget.padLive": {
     "message": "Mengukur — gerakkan melingkar",
     "description": "Status pill when cursor is inside polling rate pad"
+  },
+  "landing.home.cta.beta": {
+    "message": "Coba Flow & Win"
+  },
+  "landing.download.hero.betaPreview": {
+    "message": "Pratinjau Beta & Windows"
+  },
+  "beta.meta.title": {
+    "message": "LinguaX Beta – Flow, Razer & Windows"
+  },
+  "beta.meta.description": {
+    "message": "Pratinjau LinguaX 6200 Beta untuk macOS dan LinguaX untuk Windows: berbagi mouse & papan klip Flow lintas perangkat, kontrol Razer Basilisk V3 Pro, dan pindah host sekali klik."
+  },
+  "beta.meta.keywords": {
+    "message": "LinguaX Beta, LinguaX 6200, LinguaX Flow, berbagi mouse Mac Windows, LinguaX Windows, Razer Basilisk V3 Pro macOS, ganti host mouse Mac"
+  },
+  "beta.hero.eyebrow": {
+    "message": "macOS Seri 6200 + Pendamping Windows"
+  },
+  "beta.hero.title.line1": {
+    "message": "Satu mouse untuk Mac & Windows."
+  },
+  "beta.hero.title.line2": {
+    "message": "Coba LinguaX Beta."
+  },
+  "beta.hero.subtitle": {
+    "message": "Coba fitur terbaru LinguaX lebih awal: berbagi kursor & papan klip Flow lintas perangkat, aplikasi Windows natif baru kami, dukungan Razer Basilisk V3 Pro, dan pindah host mouse sekali klik."
+  },
+  "beta.download.mac.title": {
+    "message": "LinguaX untuk macOS (Beta)"
+  },
+  "beta.download.mac.req": {
+    "message": "macOS 13+ · Apple Silicon & Intel · Ditandatangani & Dinotarisasi"
+  },
+  "beta.download.mac.statusLive": {
+    "message": "Beta Aktif"
+  },
+  "beta.download.mac.statusGraduated": {
+    "message": "Selaras dengan Stable"
+  },
+  "beta.download.mac.loading": {
+    "message": "Memeriksa rilis Beta bertanda tangan terbaru dari Sparkle…"
+  },
+  "beta.download.mac.metaActive": {
+    "message": "Prarilis terbaru ({details}). Otomatis menerima pembaruan Beta dan kembali ke Stable saat rilis final hadir."
+  },
+  "beta.download.mac.metaIdle": {
+    "message": "Belum ada Beta macOS yang lebih baru dari Stable ({stableVersion}). Setelah 6200 Beta dirilis, unduhan langsung akan aktif otomatis di sini."
+  },
+  "beta.download.mac.ctaBeta": {
+    "message": "Unduh macOS Beta"
+  },
+  "beta.download.mac.ctaStable": {
+    "message": "Unduh Stable Terbaru"
+  },
+  "beta.download.mac.changelog": {
+    "message": "Catatan Rilis"
+  },
+  "beta.download.win.title": {
+    "message": "LinguaX untuk Windows"
+  },
+  "beta.download.win.req": {
+    "message": "Windows 10 (22H2+) / Windows 11 · Microsoft Store (MSIX)"
+  },
+  "beta.download.win.statusLive": {
+    "message": "Microsoft Store"
+  },
+  "beta.download.win.statusSoon": {
+    "message": "Segera Hadir"
+  },
+  "beta.download.win.metaLive": {
+    "message": "Pasang langsung dari Microsoft Store dengan pembaruan otomatis. Padukan dengan macOS 6200 Beta untuk Flow Mac ↔ Windows dan gulir halus 120Hz."
+  },
+  "beta.download.win.metaSoon": {
+    "message": "Aplikasi natif Windows 10/11 dengan gulir halus 120Hz, kontrol periferal natif, dan Flow Mac ↔ Windows. Segera hadir di Microsoft Store."
+  },
+  "beta.download.win.ctaLive": {
+    "message": "Dapatkan di Microsoft Store ↗"
+  },
+  "beta.download.win.ctaSoon": {
+    "message": "Microsoft Store · Segera Rilis"
+  },
+  "beta.hero.linkStable": {
+    "message": "Ingin versi Stable? Ke /download"
+  },
+  "beta.hero.linkArchive": {
+    "message": "Versi sebelumnya & panduan kembali"
+  },
+  "beta.demo.flow.linkStatus": {
+    "message": "TLS 1.3 · Jalur Cepat UDP · 7,2ms"
+  },
+  "beta.demo.flow.escapeHint": {
+    "message": "⌃⌥⇧Esc Kembali Darurat"
+  },
+  "beta.demo.flow.active": {
+    "message": "Aktif"
+  },
+  "beta.demo.flow.copied": {
+    "message": "design-spec.pdf"
+  },
+  "beta.demo.flow.remote": {
+    "message": "Dikendalikan"
+  },
+  "beta.demo.flow.pasted": {
+    "message": "Dialirkan via LAN"
+  },
+  "beta.flow.eyebrow": {
+    "message": "Unggulan di 6200"
+  },
+  "beta.flow.title": {
+    "message": "LinguaX Flow: Kontrol Mulus Mac ↔ Windows"
+  },
+  "beta.flow.desc": {
+    "message": "Geser kursor melewati tepi layar untuk mengendalikan hingga 4 komputer Mac dan Windows dengan satu keyboard & mouse — lengkap dengan papan klip dan file instan lewat LAN."
+  },
+  "beta.flow.cardTitle": {
+    "message": "Lintas tepi layar, LAN terenkripsi, tanpa cloud"
+  },
+  "beta.flow.cardDesc": {
+    "message": "Atur posisi layar di sekitar Mac Anda, pasangkan sekali klik dengan kode 6 digit, lalu salin-tempel teks, gambar, dan file lintas sistem operasi."
+  },
+  "beta.flow.bullet1": {
+    "message": "Kanvas seret-lepas 4 perangkat (Atas / Bawah / Kiri / Kanan) dengan latensi RTT langsung"
+  },
+  "beta.flow.bullet2": {
+    "message": "Pemasangan LAN 6 digit tanpa mengetik, diamankan TLS 1.3 + jalur cepat UDP AES-256-GCM"
+  },
+  "beta.flow.bullet3": {
+    "message": "Sinkronisasi teks & gambar real-time plus streaming file LAN sesuai permintaan saat ditempel"
+  },
+  "beta.flow.bullet4": {
+    "message": "Pemetaan otomatis Command ↔ Ctrl antara Mac dan Windows, ambil alih lokal instan & ⌃⌥⇧Esc darurat"
+  },
+  "beta.flow.macShotAlt": {
+    "message": "Tangkapan layar macOS 6200 Beta menampilkan Flow terhubung ke PC Windows pada 8,4ms"
+  },
+  "beta.flow.macShotCaption": {
+    "message": "Tangkapan layar asli macOS 6200 — koneksi Flow Mac ↔ Windows aktif"
+  },
+  "beta.win.tabMouse": {
+    "message": "Mouse+ & Gestur"
+  },
+  "beta.win.tabFlow": {
+    "message": "Flow Lintas Layar"
+  },
+  "beta.win.mouseShotAlt": {
+    "message": "LinguaX untuk Windows menampilkan pemetaan tombol MX Master 3S, DPI, dan gulir halus 120Hz"
+  },
+  "beta.win.flowShotAlt": {
+    "message": "Tampilan Flow LinguaX untuk Windows terhubung ke macOS melalui LAN terenkripsi TLS 1.3"
+  },
+  "beta.win.mouseShotCaption": {
+    "message": "LinguaX untuk Windows — desain desktop 1:1 dengan macOS"
+  },
+  "beta.win.flowShotCaption": {
+    "message": "LinguaX untuk Windows — Flow terhubung langsung dengan macOS"
+  },
+  "beta.win.eyebrow": {
+    "message": "Platform Baru"
+  },
+  "beta.win.title": {
+    "message": "LinguaX untuk Windows (10 / 11)"
+  },
+  "beta.win.desc": {
+    "message": "Dibangun natif dengan C++20 dan WinUI untuk input latensi rendah di Windows 10 (22H2+) dan Windows 11, mempertahankan tata letak bersih yang sama seperti di Mac."
+  },
+  "beta.win.bullet1": {
+    "message": "Gulir halus natif 120Hz dengan jeda otomatis pada video layar penuh dan game"
+  },
+  "beta.win.bullet2": {
+    "message": "Pemetaan tombol per aplikasi, gestur seret 4 arah, penguji gestur, dan HUD aksi di layar"
+  },
+  "beta.win.bullet3": {
+    "message": "Kontrol baterai, DPI, dan tombol ekstra untuk mouse nirkabel & kabel yang kompatibel (termasuk MX Master 4 & seri G)"
+  },
+  "beta.win.bullet4": {
+    "message": "Tersedia lewat Microsoft Store (MSIX) dan mendukung ekosistem lisensi LinguaX Anda"
+  },
+  "beta.hardware.eyebrow": {
+    "message": "Peningkatan Perangkat Keras"
+  },
+  "beta.hardware.title": {
+    "message": "Kontrol Razer Natif & Pindah Multi-Host"
+  },
+  "beta.razer.title": {
+    "message": "Dukungan Mouse Razer (Basilisk V3 Pro)"
+  },
+  "beta.razer.desc": {
+    "message": "Kendalikan mouse Razer yang didukung langsung di macOS tanpa Razer Synapse. Dimulai dari Razer Basilisk V3 Pro via USB, penerima nirkabel 2,4G, dan Bluetooth LE."
+  },
+  "beta.razer.bullet1": {
+    "message": "Status baterai & pengisian langsung serta pengaturan DPI real-time (100–30.000, langkah 50)"
+  },
+  "beta.razer.bullet2": {
+    "message": "Tangkap dan petakan ulang tombol tambahan USB/2,4G termasuk tuas ibu jari, tombol DPI, dan mode gulir"
+  },
+  "beta.compare.eyebrow": {
+    "message": "Perbedaan Utama"
+  },
+  "beta.compare.title": {
+    "message": "6100 Stable vs 6200 Beta + Windows"
+  },
+  "beta.compare.colFeature": {
+    "message": "Fitur"
+  },
+  "beta.compare.col6100": {
+    "message": "6100 (Stable)"
+  },
+  "beta.compare.col6200": {
+    "message": "6200 Beta + Windows"
+  },
+  "beta.compare.rowFlow": {
+    "message": "Flow Lintas Perangkat"
+  },
+  "beta.compare.rowFlow6100": {
+    "message": "Hanya satu Mac"
+  },
+  "beta.compare.rowFlow6200": {
+    "message": "Mac ↔ Mac & Mac ↔ Windows (hingga 4 layar), pindah tepi layar, papan klip & file via LAN terenkripsi"
+  },
+  "beta.compare.rowWin": {
+    "message": "Klien Windows"
+  },
+  "beta.compare.rowWin6100": {
+    "message": "Khusus macOS"
+  },
+  "beta.compare.rowWin6200": {
+    "message": "Aplikasi natif Windows 10 (22H2+) / 11 di Microsoft Store dengan gulir 120Hz, Mouse+, dan Flow"
+  },
+  "beta.compare.rowRazer": {
+    "message": "Perangkat Keras Razer"
+  },
+  "beta.compare.rowRazer6100": {
+    "message": "Hanya kontrol mouse umum"
+  },
+  "beta.compare.rowRazer6200": {
+    "message": "Baterai Basilisk V3 Pro, DPI langsung (100–30.000), dan tombol khusus USB/2,4G tanpa Synapse"
+  },
+  "beta.compare.rowCore": {
+    "message": "Mouse+, Pintasan, Input & AIx"
+  },
+  "beta.compare.rowCore6100": {
+    "message": "Paket macOS lengkap disertakan"
+  },
+  "beta.compare.rowCore6200": {
+    "message": "Semua fitur 6100 tetap ada dan kompatibel dengan aturan & lisensi Anda"
+  },
+  "beta.guide.eyebrow": {
+    "message": "Cara Kerja Beta"
+  },
+  "beta.guide.title": {
+    "message": "Aman Dicoba, Kembali dalam 1 Menit"
+  },
+  "beta.guide.step1Title": {
+    "message": "Cadangkan & ganti aplikasi"
+  },
+  "beta.guide.step1Desc": {
+    "message": "Simpan cadangan lewat Mouse → Export, tutup LinguaX, lalu ganti LinguaX.app di /Applications. Lisensi dan izin tetap aman."
+  },
+  "beta.guide.step2Title": {
+    "message": "Otomatis kembali ke Stable"
+  },
+  "beta.guide.step2Desc": {
+    "message": "Sparkle mengirim pembaruan Beta terbaru, dan otomatis meningkatkan Anda kembali ke Stable saat versi final dirilis."
+  },
+  "beta.guide.step3Title": {
+    "message": "Kembali kapan saja dalam 1 menit"
+  },
+  "beta.guide.step3Desc": {
+    "message": "Menemukan kendala? Unduh versi Stable bertanda tangan dari Versi Sebelumnya tanpa kehilangan pengaturan."
+  },
+  "beta.guide.step3Link": {
+    "message": "Panduan kembali →"
+  },
+  "beta.feedback.title": {
+    "message": "Menemukan bug? Dapatkan lisensi 1 tahun."
+  },
+  "beta.feedback.desc": {
+    "message": "Buka General → Support → Diagnostics Center untuk mengekspor paket diagnostik dan kirim ke hello@linguax.app. Perbaikan bug yang diterima mendapat lisensi LinguaX 1 tahun."
+  },
+  "beta.feedback.cta": {
+    "message": "Kirim Masukan Beta"
+  },
+  "beta.faq.title": {
+    "message": "FAQ Beta"
+  },
+  "beta.faq.q1": {
+    "message": "Apakah lisensi LinguaX saya berlaku untuk Beta dan Windows?"
+  },
+  "beta.faq.a1": {
+    "message": "Ya. Lisensi yang ada dan uji coba gratis 30 hari berlaku di macOS Beta maupun LinguaX untuk Windows. Lisensi Lifetime mencakup hingga 3 perangkat Mac dan Windows."
+  },
+  "beta.faq.q2": {
+    "message": "Bagaimana cara bergabung atau keluar dari saluran macOS Beta?"
+  },
+  "beta.faq.a2": {
+    "message": "Ganti /Applications/LinguaX.app dengan versi Beta agar otomatis menerima pembaruan Sparkle Beta. Saat Stable yang lebih baru dirilis, aplikasi otomatis kembali ke Stable."
+  },
+  "beta.faq.q3": {
+    "message": "Apakah beralih ke Beta menghapus aturan mouse atau izin macOS?"
+  },
+  "beta.faq.a3": {
+    "message": "Tidak. Pengaturan disimpan di luar bundel aplikasi dengan tanda tangan Developer ID yang sama. Tetap disarankan mencadangkan lewat Mouse → Export terlebih dahulu."
+  },
+  "beta.faq.q4": {
+    "message": "Apakah data Flow dikirim ke cloud?"
+  },
+  "beta.faq.a4": {
+    "message": "Tidak. LinguaX Flow berjalan langsung di jaringan lokal (LAN) dengan konfirmasi kode 6 digit serta enkripsi TLS 1.3 + AES-256-GCM."
+  },
+  "beta.hostswitch.visualTitle": {
+    "message": "Pindah Multi-Host"
+  },
+  "beta.hostswitch.title": {
+    "message": "Pindah Host Sekali Klik & Bangun BLE Lebih Cepat"
+  },
+  "beta.hostswitch.desc": {
+    "message": "Berpindah antar host nirkabel pada mouse multi-perangkat yang kompatibel langsung dari tombol atau gestur — tanpa membalik mouse — didukung mesin Bluetooth berbasis event."
+  },
+  "beta.hostswitch.bullet1": {
+    "message": "Tetapkan perpindahan saluran host ke klik, tahan, atau seret arah pada mouse multi-host yang didukung"
+  },
+  "beta.hostswitch.bullet2": {
+    "message": "Deteksi CoreBluetooth berbasis event untuk pemulihan DPI & roda gulir yang lebih cepat setelah Mac bangun"
+  },
+  "beta.compare.rowHostSwitch": {
+    "message": "Multi-Host & BLE"
+  },
+  "beta.compare.rowHostSwitch6100": {
+    "message": "DPI, roda & gestur; tanpa aksi pindah host"
+  },
+  "beta.compare.rowHostSwitch6200": {
+    "message": "Pindah host nirkabel lewat tombol/gestur + deteksi BLE berbasis event & pemulihan DPI bangun"
+  },
+  "beta.demo.flow.slotTop": {
+    "message": "↑ Atas"
+  },
+  "beta.demo.flow.slotLocal": {
+    "message": "macOS (Mac Ini)"
+  },
+  "beta.demo.flow.slotBottom": {
+    "message": "↓ Bawah"
+  },
+  "beta.razer.chipClutch": {
+    "message": "Tombol Ibu Jari"
+  },
+  "beta.razer.chipDpi": {
+    "message": "DPI Naik / Turun"
+  },
+  "beta.razer.chipScroll": {
+    "message": "Mode Gulir"
+  },
+  "beta.razer.chipNoSynapse": {
+    "message": "Tanpa Synapse"
+  },
+  "beta.hostswitch.visualBadge": {
+    "message": "BLE Berbasis Event"
+  },
+  "beta.hostswitch.slotActive": {
+    "message": "Aktif"
+  },
+  "beta.hostswitch.slotAction": {
+    "message": "Aksi 1 Klik"
+  },
+  "beta.hostswitch.slotReady": {
+    "message": "Siap"
   }
 }
