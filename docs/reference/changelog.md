@@ -12,6 +12,21 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6102
+
+_Summary: This stable maintenance update adds one-click wireless host switching on compatible Logitech mice, adds DPI button customization for Logitech G304/G305, and improves Bluetooth mouse recovery and macOS 27.3 permission checks._
+
+### Improvements
+
+- **One-click mouse host switching:** Assign wireless host switching on compatible multi-device Logitech mice directly to a mouse button or gesture.
+- **Logitech G304/G305 DPI button support:** Customize the top DPI button on Logitech G304/G305 mice and display the unified model name in device settings.
+
+### Fixes
+
+- **Bluetooth mouse wake & DPI recovery:** Improved Bluetooth mouse detection after waking your Mac or reconnecting, and restored saved DPI settings automatically.
+- **macOS 27.3 permission checks & guidance:** Unified control permission detection and setup prompts for a smoother onboarding experience on macOS 27.3.
+- **AIx quota feedback:** Clearer error messages when an AIx service account has insufficient balance or quota.
+
 ## 2025.12.6200
 
 _Summary: This beta introduces LinguaX Flow for sharing one mouse, keyboard, and clipboard across Mac and Windows, adds native Razer Basilisk V3 Pro controls, and lets you switch paired mouse hosts with a single button or gesture._
