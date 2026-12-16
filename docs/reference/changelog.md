@@ -12,6 +12,19 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6201
+
+_Summary: This beta update adds customizable DPI button support for Logitech G304/G305 mice, unifies macOS 27.3 permission checks and prompts, and streamlines app relaunch behavior during updates._
+
+### Improvements
+
+- **Logitech G304/G305 DPI button support:** Customize the top DPI button on Logitech G304/G305 mice and display the unified model name in device settings.
+
+### Fixes
+
+- **macOS 27.3 permission checks & guidance:** Unified control permission detection and setup prompts for a smoother onboarding experience on macOS 27.3.
+- **Update relaunch reliability:** Streamlined app startup handling so updating and relaunching LinguaX completes cleanly.
+
 ## 2025.12.6102
 
 _Summary: This stable maintenance update adds one-click wireless host switching on compatible Logitech mice, adds DPI button customization for Logitech G304/G305, and improves Bluetooth mouse recovery and macOS 27.3 permission checks._
