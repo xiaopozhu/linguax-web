@@ -20,6 +20,12 @@ The change is already showing up in real-world reports. The screenshot below com
 
 <!-- truncate -->
 
+:::note Updated December 16, 2026 — macOS 27.3 release (26C62)
+
+macOS 27.3 shipped on December 14, 2026. The setup guidance below remains the same: add LinguaX in **System & App Protection Override** and choose **Override System Protections**, not **Choose Apps**. In the release build, Apple fixed the earlier beta issues affecting **Safari / WebKit** interactions and **CoreGraphics Live Activity** display, and added a per-app Live Activity toggle under **ⓘ** next to LinguaX if you want a quieter menu bar indicator. For the latest instructions, see [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3).
+
+:::
+
 :::note Updated November 30, 2026
 
 Based on reports from other Mac input utilities on macOS 27.3 beta 2, we changed our recommendation for LinguaX. Add LinguaX in **System & App Protection Override** and choose **Override System Protections**, not **Choose Apps**. A grant limited to chosen apps does not cover the system-wide mouse and keyboard events LinguaX handles. The steps are in [What this means for LinguaX](#what-this-means-for-linguax).

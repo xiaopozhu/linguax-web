@@ -61,9 +61,9 @@ If you already added LinguaX with **Choose Apps**, click **ⓘ** next to LinguaX
 **Why full override is required:** Mouse gestures, button mappings, smooth scrolling, and global shortcuts intercept system-wide events regardless of which app is in front. A grant limited to **Choose Apps** stops macOS from delivering those system-wide events even though LinguaX appears in the list.
 
 Additional macOS 27.3 notes:
-- A blue indicator in the menu bar while LinguaX uses System & App Protection Override is expected macOS behavior.
+- A menu bar indicator or Live Activity while LinguaX uses System & App Protection Override is expected macOS behavior. To make it less prominent, click **ⓘ** next to LinguaX in **System & App Protection Override** and turn off Live Activity (a quieter menu bar icon remains while active).
 - **Input Monitoring** remains a separate permission in Privacy & Security.
-- Apple's beta release notes document a known issue where apps using System & App Protection Override can have trouble interacting with **Safari and other WebKit apps**. If Web Rules misbehave only in Safari on macOS 27.3, test Chrome/Edge/Arc and watch for macOS updates.
+- Apple fixed the earlier macOS 27.3 beta issue affecting **Safari and other WebKit apps** in the macOS 27.3 release (26C62). If Web Rules fail only in Safari on an early 27.3 beta, update to the macOS 27.3 release.
 - For full background, read our [macOS 27.3 permissions blog post](/blog/macos-27-3-permissions-linguax).
 
 ## Symptom-to-permission decision tree

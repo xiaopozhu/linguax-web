@@ -61,9 +61,9 @@ macOS 27.3 将原先的 **Device Control and Data Access** 拆分为 **System & 
 **为什么必须授予整机覆盖权限：** 鼠标手势、按键映射、平滑滚动与全局快捷键需要在任意前台应用中拦截系统级输入事件。若仅授权给「选择 App」，macOS 不会向 LinguaX 分发这些系统级事件，即便 LinguaX 出现在列表中，相关功能也无法生效。
 
 macOS 27.3 其他注意事项：
-- LinguaX 使用「系统与应用保护覆盖」时，菜单栏可能出现蓝色指示灯，属于 macOS 正常提示。
+- LinguaX 使用「系统与应用保护覆盖」时，菜单栏可能出现指示图标或实时活动（Live Activity），属于 macOS 正常提示。如希望减少打扰，可在「系统与应用保护覆盖」中点击 LinguaX 旁的 **ⓘ** 关闭实时活动开关（关闭后仅保留较克制的菜单栏图标）。
 - **Input Monitoring（输入监控）** 仍是「隐私与安全性」中的独立权限。
-- Apple 的测试版发行说明记录了一个已知问题：使用「系统与应用保护覆盖」的 App 与 **Safari 及其他 WebKit 应用**交互时可能受限。如果在 macOS 27.3 上仅 Safari 的 Web Rules 异常，可先用 Chrome / Edge / Arc 验证，并留意后续 macOS 更新。
+- Apple 已在 macOS 27.3 正式版（26C62）中修复了早期测试版与 **Safari 及其他 WebKit 应用**交互受限的问题。如你仍停留在早期 27.3 测试版且仅 Safari 的 Web Rules 异常，请升级至 macOS 27.3 正式版。
 - 完整背景请阅读博客文章：[macOS 27.3 权限变化与 LinguaX 设置指南](/blog/macos-27-3-permissions-linguax)。
 
 ## 按症状定位所需权限

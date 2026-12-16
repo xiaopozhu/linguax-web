@@ -41,7 +41,7 @@ keywords:
 解決手順：
 1. **General → Permissions** で **Accessibility: Granted** になっているか確認します。
 2. より具体的な完全一致ドメインルールが親ドメインルールを上書きしていないか確認します。
-3. macOS 27.3 ベータで **Safari のみ** ルールが効かない場合は、[macOS の権限設定](/docs/troubleshooting/permissions-on-macos#macos-27-3)に記載された Apple WebKit の既知情報を確認してください。
+3. 初期の macOS 27.3 ベータ版で **Safari のみ** ルールが効かない場合は、macOS 27.3 正式版へアップデートしてください（Apple は正式版で WebKit 連携の不具合を修正しています。詳細は[macOS の権限設定](/docs/troubleshooting/permissions-on-macos#macos-27-3)を参照）。
 
 ## 3. キーボードショートカット・AppleScript・Apple ショートカットが動かない
 

@@ -41,7 +41,7 @@ keywords:
 解決方式：
 1. 在 **General → Permissions** 確認 **Accessibility** 顯示為 **Granted**。
 2. 檢查是否有更精確的主機規則覆寫了父網域規則。
-3. 在 macOS 27.3 測試版上，如果規則**僅在 Safari** 失效，請查看[macOS 權限](/docs/troubleshooting/permissions-on-macos#macos-27-3)中已知的 Apple WebKit 說明。
+3. 若仍在使用早期 macOS 27.3 測試版且規則**僅在 Safari** 失效，請更新至 macOS 27.3 正式版（Apple 已在正式版修復該 WebKit 互動問題，詳見[macOS 權限](/docs/troubleshooting/permissions-on-macos#macos-27-3)）。
 
 ## 3. 鍵盤快捷鍵、AppleScript 或 Apple 捷徑失效
 

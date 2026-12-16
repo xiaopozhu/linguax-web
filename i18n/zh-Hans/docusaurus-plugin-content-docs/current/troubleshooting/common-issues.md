@@ -41,7 +41,7 @@ keywords:
 修复步骤：
 1. 在 **General → Permissions** 中确认 **Accessibility** 显示 **Granted**。
 2. 检查是否存在更具体的精确主机名规则覆盖了父域名规则。
-3. 在 macOS 27.3 测试版上，如果规则**仅在 Safari 中失效**，请查看 [macOS 权限设置](/docs/troubleshooting/permissions-on-macos#macos-27-3)中关于 Apple WebKit 已知问题的说明。
+3. 如果仍在使用早期 macOS 27.3 测试版且规则**仅在 Safari 中失效**，请升级至 macOS 27.3 正式版（Apple 已在正式版中修复该 WebKit 交互问题，详见 [macOS 权限设置](/docs/troubleshooting/permissions-on-macos#macos-27-3)）。
 
 ## 3. 键盘快捷键、AppleScript 或 Apple 快捷指令失败
 

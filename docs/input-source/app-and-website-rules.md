@@ -74,7 +74,7 @@ Sometimes a single app or tab genuinely mixes two languages (for example, writin
 
 - **Web Rules not firing at all:** Confirm **Accessibility** is granted in **General → Permissions** (on macOS 27.3+, verify LinguaX has **Override System Protections** under **System & App Protection Override** — see [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3)).
 - **Using Firefox:** Firefox cannot expose active tab URLs for domain switching; Web Rules only work in Safari, Chrome, Edge, Brave, Opera, and Arc.
-- **Misbehaving only in Safari on macOS 27.3 beta:** Check the known WebKit note in [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3).
+- **Misbehaving only in Safari on an early macOS 27.3 beta:** Update to the macOS 27.3 release, where Apple fixed the WebKit interaction issue — see [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3).
 - **Wrong layout on a subdomain:** Check whether a more specific exact-host rule is overriding a parent-domain rule, or whether there is a typo in the domain string (omit `https://` and paths).
 - **Automatic Switching paused:** Check that **Source Settings → Automatic Switching** is enabled and the top-right **Pause** pill is not active.
 

@@ -41,7 +41,7 @@ Quick checks:
 Fix:
 1. Verify **General → Permissions** shows **Accessibility: Granted**.
 2. Check whether a more specific exact-host rule is overriding a parent-domain rule.
-3. On macOS 27.3 beta, if rules fail **only in Safari**, check the known Apple WebKit note in [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3).
+3. If you are still on an early macOS 27.3 beta and rules fail **only in Safari**, update to the macOS 27.3 release (Apple fixed the WebKit interaction issue in macOS 27.3 — see [Permissions on macOS](/docs/troubleshooting/permissions-on-macos#macos-27-3)).
 
 ## 3. Keyboard shortcut, AppleScript, or Apple Shortcut fails
 

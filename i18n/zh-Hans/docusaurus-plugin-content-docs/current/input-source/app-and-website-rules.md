@@ -70,7 +70,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 - **Web Rules 完全不触发**：检查 **General → Permissions** 中 **Accessibility** 是否为 **Granted**（macOS 27.3+ 需在 **System & App Protection Override** 中选 **Override System Protections**，见 [macOS 权限指南](/docs/troubleshooting/permissions-on-macos#macos-27-3)）。
 - **正在使用 Firefox**：Firefox 不支持网站域名规则，请使用 Safari、Chrome、Edge、Brave、Opera 或 Arc。
-- **macOS 27.3 测试版仅 Safari 异常**：见 [macOS 权限指南](/docs/troubleshooting/permissions-on-macos#macos-27-3) 中的 WebKit 已知问题说明。
+- **早期 macOS 27.3 测试版仅 Safari 异常**：请升级至 macOS 27.3 正式版（Apple 已修复该 WebKit 交互问题，见 [macOS 权限指南](/docs/troubleshooting/permissions-on-macos#macos-27-3)）。
 - **子域名切错布局**：检查是否存在更精确的子域名规则覆盖了父域名，或域名拼写中误填了 `https://`。
 - **总开关或暂停状态**：确认 **Source Settings → Automatic Switching** 已开启，且右上角 **Pause** 未处于暂停状态。
 

@@ -61,9 +61,9 @@ macOS 27.3 將原本的 **Device Control and Data Access** 拆分為 **System & 
 **為什麼必須授予完整覆寫：**滑鼠手勢、按鍵映射、平滑捲動與全域快捷鍵必須在任何前景 App 下攔截系統層級事件。僅限 **Choose Apps** 的授權會讓 macOS 阻止這些系統層級事件送達，即使 LinguaX 出現在清單中依然無法運作。
 
 其他 macOS 27.3 注意事項：
-- LinguaX 使用 System & App Protection Override 時，選單列出現藍色指示器屬於 macOS 正常行為。
+- LinguaX 使用 System & App Protection Override 時，選單列出現指示器或即時動態（Live Activity）屬於 macOS 正常行為。若希望減少干擾，可在 **System & App Protection Override** 中點按 LinguaX 旁的 **ⓘ** 關閉即時動態開關（關閉後仍會保留較低調的選單列圖示）。
 - **Input Monitoring** 仍是「隱私權與安全性」中的獨立權限。
-- Apple 測試版發行說明記載了一項已知問題：使用 System & App Protection Override 的 App 在與 **Safari 及其他 WebKit App** 互動時可能出現異常。如果在 macOS 27.3 上只有 Safari 的 Web Rules 異常，建議改用 Chrome／Edge／Arc 測試，並留意後續 macOS 更新。
+- Apple 已在 macOS 27.3 正式版（26C62）中修復了早期測試版與 **Safari 及其他 WebKit App** 互動異常的問題。若仍停留在早期 27.3 測試版且只有 Safari 的 Web Rules 異常，請更新至 macOS 27.3 正式版。
 - 完整背景說明請參閱我們的 [macOS 27.3 權限部落格文章](/blog/macos-27-3-permissions-linguax)。
 
 ## 依症狀對照權限決策樹

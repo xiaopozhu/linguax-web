@@ -61,9 +61,9 @@ macOS 27.3 へアップグレードする前に付与済みの権限はそのま
 **フル上書き（Override System Protections）が必要な理由：** マウスジェスチャー、ボタン割り当て、スムーズスクロール、グローバルショートカットは、最前面アプリに関係なくシステム全体のイベントをフックします。**Choose Apps** に制限された権限では、リストに LinguaX が並んでいても macOS がシステム全体のイベントを配信しなくなります。
 
 macOS 27.3 に関するその他の注意点：
-- LinguaX が System & App Protection Override を使用している間、メニューバーに青いインジケーターが表示されるのは macOS の正常な仕様です。
+- LinguaX が System & App Protection Override を使用している間、メニューバーのインジケーターやライブアクティビティが表示されるのは macOS の正常な仕様です。目立ちにくくしたい場合は、**System & App Protection Override** で LinguaX の横にある **ⓘ** をクリックしてライブアクティビティをオフにしてください（有効時は控えめなメニューバーアイコンが残ります）。
 - **Input Monitoring** は引き続きプライバシーとセキュリティ内の独立した権限として存在します。
-- Apple のベータ版リリースノートには、System & App Protection Override を使うアプリが **Safari や他の WebKit アプリ** と正常に連携しにくい既知の不具合が記載されています。macOS 27.3 で Safari のみ Web Rules が動作しない場合は、Chrome / Edge / Arc で動作を試しつつ macOS のアップデートをお待ちください。
+- Apple は、初期の macOS 27.3 ベータ版にあった **Safari や他の WebKit アプリ** との連携に関する不具合を macOS 27.3 正式版（26C62）で修正しました。初期ベータで Safari のみ Web Rules が動作しない場合は、macOS 27.3 正式版へアップデートしてください。
 - 背景の詳細は[macOS 27.3 の権限に関するブログ記事](/blog/macos-27-3-permissions-linguax)をご覧ください。
 
 ## 症状から必要な権限を特定するフロー
