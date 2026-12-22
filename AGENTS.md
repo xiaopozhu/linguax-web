@@ -22,8 +22,11 @@ Use Node.js `>=18`.
 - `npm run serve`: preview the built site locally.
 - `npm run typecheck`: run TypeScript checks (`tsc`).
 - `npm run wrangler:dev`: run Worker locally.
-- `npm run wrangler:deploy`: deploy Worker.
-- `npm run wrangler:publish`: build site, then deploy Worker.
+- `npm run wrangler:deploy` / `npm run wrangler:publish`: manual Worker deploy (fallback only).
+
+## Deployment
+- **Production auto-deploys on `git push` to `origin/master`** (Cloudflare Git integration).
+- To publish website changes, verify `npm run typecheck && npm run build`, then commit and push to `origin/master` — do **not** run manual `wrangler deploy` unless explicitly asked.
 
 ## Coding Style & Naming Conventions
 - Use TypeScript for React UI (`.tsx`) and CSS Modules/SCSS for styles (`*.module.css`, `*.module.scss`).

@@ -4672,5 +4672,21 @@
   },
   "beta.hostswitch.slotReady": {
     "message": "待命"
+  },
+  "popx.extensions.meta.title": {
+    "message": "PopX 擴充功能目錄",
+    "description": "HTML <title> for /extensions page (keep <= 45 chars)"
+  },
+  "popx.extensions.meta.description": {
+    "message": "下載現成的 .linguaxext 擴充套件，按兩下即可安裝到 LinguaX PopX，或線上製作自訂動作。",
+    "description": "HTML <meta description> for /extensions page"
+  },
+  "popx.create.meta.title": {
+    "message": "製作 PopX 擴充功能 (.linguaxext)",
+    "description": "HTML <title> for /extensions/create page (keep <= 45 chars)"
+  },
+  "popx.create.meta.description": {
+    "message": "視覺化製作、自訂、測試並匯出 LinguaX PopX 擴充套件（.linguaxext），按兩下即可安裝。",
+    "description": "HTML <meta description> for /extensions/create page"
   }
 }

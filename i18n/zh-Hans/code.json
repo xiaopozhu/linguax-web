@@ -4672,5 +4672,21 @@
   },
   "beta.hostswitch.slotReady": {
     "message": "待命"
+  },
+  "popx.extensions.meta.title": {
+    "message": "PopX 扩展目录",
+    "description": "HTML <title> for /extensions page (keep <= 45 chars)"
+  },
+  "popx.extensions.meta.description": {
+    "message": "下载现成的 .linguaxext 扩展包，双击即可安装到 LinguaX PopX，或在线制作自定义划词动作。",
+    "description": "HTML <meta description> for /extensions page"
+  },
+  "popx.create.meta.title": {
+    "message": "制作 PopX 扩展 (.linguaxext)",
+    "description": "HTML <title> for /extensions/create page (keep <= 45 chars)"
+  },
+  "popx.create.meta.description": {
+    "message": "可视化制作、二改、测试并导出 LinguaX PopX 扩展包（.linguaxext），双击即可直接安装。",
+    "description": "HTML <meta description> for /extensions/create page"
   }
 }
