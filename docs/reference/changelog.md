@@ -12,6 +12,22 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6103
+
+_Summary: This stable update expands mouse Hold actions to support regular keys and combinations, introduces crisp vector mouse diagrams, adds Logitech G903 support, and streamlines mouse identification._
+
+### Improvements
+
+- **Flexible Hold Key actions:** Hold a mouse button to keep pressing any regular key (such as arrow keys with repeat), a single modifier key, or a full key combination, while keeping existing modifier-hold mappings compatible.
+- **Vector mouse illustrations:** Replaced static mouse images with crisp vector diagrams that match your mouse's layout and adapt cleanly to light and dark appearance.
+- **Logitech G903 & G903 HERO LIGHTSPEED support:** Added device recognition, button mapping, and custom layout diagrams for Logitech G903 and G903 HERO LIGHTSPEED mice.
+- **Faster mouse identification:** Placed button-press detection at the top of the mouse identification sheet, with manual model selection available below.
+
+### Fixes
+
+- **Arrow-key shortcut recording:** Fixed an issue where recording arrow keys could unexpectedly include the Fn modifier.
+- **Update relaunch reliability:** Streamlined app startup handling so updating and relaunching LinguaX completes cleanly.
+
 ## 2025.12.6201
 
 _Summary: This beta update adds customizable DPI button support for Logitech G304/G305 mice, unifies macOS 27.3 permission checks and prompts, and streamlines app relaunch behavior during updates._
