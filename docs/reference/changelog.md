@@ -12,6 +12,23 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6202
+
+_Summary: This beta introduces the PopX selection extension platform with .linguaxext package installation, merges Shortcuts and Input Sources into one workspace, adds multi-peer FlowX screen switching, and brings flexible Hold Key mouse actions, vector mouse diagrams, and Logitech G903 support._
+
+### Improvements
+
+- **PopX selection extension platform:** Evolved AIx into PopX with built-in editing and formatting tools, one-click .linguaxext package installation (URL templates, JavaScript, shell scripts, Siri Shortcuts, and AIx prompts), customizable toolbar size presets, and a scaled overflow menu.
+- **Unified Shortcuts & Input workspace:** Combined keyboard shortcuts and per-app/per-website input source rules into a single Shortcuts & Input module with a refreshed General overview.
+- **FlowX screen switching & full localization:** Renamed Flow to FlowX, added a Switch FlowX Screen action bindable to any keyboard shortcut or mouse gesture with multi-peer cycling, and completed localization across all 9 languages.
+- **Flexible Hold Key actions & mouse upgrades:** Hold a mouse button to keep pressing any regular key, single modifier, or key combination; replaced static mouse images with crisp vector diagrams; added Logitech G903 / G903 HERO LIGHTSPEED support; and prioritized button-press detection in mouse identification.
+
+### Fixes
+
+- **First press after launch or wake:** Fixed an issue where the first press on a mouse button configured with a Hold action could be ignored after relaunching LinguaX or waking from sleep.
+- **Arrow-key shortcut recording:** Fixed an issue where recording arrow keys could unexpectedly include the Fn modifier.
+- **PopX execution & sync reliability:** Fixed clipboard replacement timing in editable fields, hardened script execution, and ensured PopX and AIx preferences refresh immediately after iCloud sync.
+
 ## 2025.12.6103
 
 _Summary: This stable update expands mouse Hold actions to support regular keys and combinations, introduces crisp vector mouse diagrams, adds Logitech G903 support, and streamlines mouse identification._
