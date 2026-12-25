@@ -12,6 +12,25 @@ keywords:
 
 This page tracks notable LinguaX app release notes, including input switching, mouse enhancement, smooth scrolling, and gesture updates.
 
+## 2025.12.6203
+
+_Summary: This beta adds wireless mouse low-battery alerts, polishes the PopX workspace and default selection bar behavior, makes automatic translation more predictable, reduces background memory and scrolling overhead, and fixes pause/resume responsiveness during meetings and screen annotation._
+
+### Improvements
+
+- **Mouse low-battery alerts:** Added a subtle low-battery indicator on the menu bar icon and a floating reminder when a supported wireless mouse runs low, alongside more reliable 2.4G wireless battery reporting.
+- **PopX workspace & default refinements:** Streamlined built-in extensions by removing low-frequency tools; polished the selection bar preview, quick actions list, and inspector layout; set the selection bar to off by default (with text labels and 5 default quick actions once enabled); and clarified AIx Service prompts.
+- **Predictable automatic translation:** Improved automatic translation language detection so target languages stay consistent, and displayed the active language pair directly in settings.
+- **Trial guidance & localized pricing:** Refined trial status reminders and added localized pricing links.
+- **Lower memory & scrolling overhead:** Reduced background memory retention for FlowX clipboard syncing and closed settings windows, and trimmed unnecessary work during smooth scrolling.
+
+### Fixes
+
+- **Pause & resume reliability:** Fixed an issue where pausing LinguaX could leave mouse input interfering with meetings or screen annotation, and where mouse gestures could stop working after resuming.
+- **PopX selection in modern desktop apps:** Fixed an issue where selecting text in Electron and web-based desktop apps could fail to trigger the PopX selection bar.
+- **Wireless mouse & keyboard detection:** Fixed issues where keyboards or keyboard-only Logitech receivers could be misidentified as mice, and where combo Bluetooth/USB mice could be filtered out.
+- **Settings spacing consistency:** Unified section header and empty-state spacing across settings pages.
+
 ## 2025.12.6202
 
 _Summary: This beta introduces the PopX selection extension platform with .linguaxext package installation, merges Shortcuts and Input Sources into one workspace, adds multi-peer FlowX screen switching, and brings flexible Hold Key mouse actions, vector mouse diagrams, and Logitech G903 support._
