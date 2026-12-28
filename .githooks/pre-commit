@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+watched_files=(
+  "docs/reference/changelog.md"
+  "data/public-product-facts.json"
+  "PRODUCT_FACTS.md"
+  "static/product-facts.json"
+  "static/llms.txt"
+)
+
+if ! git diff --cached --name-only -- "${watched_files[@]}" | grep -q .; then
+  exit 0
+fi
+
+if ! node scripts/check-product-facts.mjs; then
+  cat >&2 <<'EOF'
+
+[pre-commit] Product facts check failed.
+When updating docs/reference/changelog.md or data/public-product-facts.json:
+  1. Update product.currentRelease.version and date in data/public-product-facts.json
+  2. Run: npm run generate:product-artifacts && npm run check:product-facts
+  3. Stage data/public-product-facts.json, static/product-facts.json, and static/llms.txt
+EOF
+  exit 1
+fi
+
+if ! git diff --quiet -- "${watched_files[@]}"; then
+  cat >&2 <<'EOF'
+[pre-commit] Product facts files have unstaged changes:
+EOF
+  git diff --name-only -- "${watched_files[@]}" >&2
+  cat >&2 <<'EOF'
+Stage all updated product-facts artifacts before committing so CI builds match the working tree.
+EOF
+  exit 1
+fi
