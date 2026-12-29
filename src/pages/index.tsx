@@ -12,10 +12,17 @@ import LazyVideo from '@site/src/components/LazyVideo';
 import '@site/src/css/landing.css';
 
 export default function Home(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
+  const { siteConfig, i18n } = useDocusaurusContext();
+  const isZhLocale = i18n.currentLocale.startsWith('zh');
   const pricingUrl = useBaseUrl('/pricing');
   const downloadUrl = useBaseUrl('/download');
   const betaPageUrl = useBaseUrl('/beta');
+  const windowsStoreUrl =
+    typeof siteConfig.customFields?.windowsMicrosoftStoreUrl === 'string'
+      ? siteConfig.customFields.windowsMicrosoftStoreUrl.trim()
+      : '';
+  const winMouseImageUrl = useBaseUrl(isZhLocale ? '/img/beta-win-mouse-zh.webp' : '/img/beta-win-mouse-en.webp');
+  const winFlowImageUrl = useBaseUrl(isZhLocale ? '/img/beta-win-flow-zh.webp' : '/img/beta-win-flow-en.webp');
   const betaPreviewImageUrl = useBaseUrl('/img/linguax-mouse.png');
   const betaPreviewDarkImageUrl = useBaseUrl('/img/linguax-mouse-dark.png');
   const pushToTalkGuideUrl = useBaseUrl('/docs/push-to-talk/push-to-talk-voice-typing-mac');
@@ -116,7 +123,7 @@ export default function Home(): ReactNode {
         <section className="lx-hero lx-home-hero lx-reveal">
           <div className="lx-hero-copy">
             <div className="lx-chip">
-              <Translate id="landing.home.hero.chip" description="Home hero chip">macOS 13+ · Apple Silicon &amp; Intel · Menu bar app</Translate>
+              <Translate id="landing.home.hero.chip" description="Home hero chip">macOS 13+ · Windows 10/11 (Microsoft Store) · Native app</Translate>
             </div>
             <h1>
               <Translate id="landing.home.hero.title.line1" description="Home hero title line1">Your third-party mouse.</Translate>
@@ -127,17 +134,36 @@ export default function Home(): ReactNode {
             </h1>
             <p>
               <Translate id="landing.home.hero.description" description="Home hero description">
-                LinguaX is a macOS utility for mouse enhancement, push-to-talk voice input, and automatic input-source switching — smooth scrolling, gesture and button mapping, and input source rules by app and website.
+                LinguaX is a native utility for macOS and Windows — smooth scrolling, button and gesture mapping, encrypted LAN Mac ↔ Windows Flow, push-to-talk voice input, and automatic input-source switching.
               </Translate>
             </p>
             <div className="lx-actions">
               <a
-                className="lx-btn lx-btn-primary"
+                className="lx-btn lx-btn-primary lx-btn-platform"
                 href={downloadUrl}
                 onClick={() => trackDownloadCtaClick({ source: 'home_hero', placement: 'home_hero' })}
               >
+                <svg className="lx-btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.12-.98.04-2.16.65-2.86 1.48-.63.72-1.18 1.89-1.03 3.01 1.09.08 2.2-.55 2.88-1.37z" />
+                </svg>
                 <Translate id="landing.home.cta.download" description="Home download cta">Download for macOS</Translate>
               </a>
+              {windowsStoreUrl ? (
+                <a
+                  className="lx-btn lx-btn-ghost lx-btn-win"
+                  href={windowsStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackDownloadCtaClick({ source: 'home_hero_windows', placement: 'home_hero_windows' })}
+                >
+                  <svg className="lx-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M2 3.5L10.8 2.3V11.3H2V3.5ZM12 2.1L22 0.7V11.3H12V2.1ZM2 12.5H10.8V21.5L2 20.3V12.5ZM12 12.5H22V23.1L12 21.7V12.5Z" />
+                  </svg>
+                  <Translate id="landing.home.cta.windows" description="Home Windows Microsoft Store CTA">
+                    Windows Store ↗
+                  </Translate>
+                </a>
+              ) : null}
               {betaEnabled ? (
                 <a
                   className="lx-btn lx-btn-ghost lx-btn-beta"
@@ -157,7 +183,7 @@ export default function Home(): ReactNode {
                 <Translate id="landing.home.note.trial" description="Home free trial reassurance">30-day free trial · No account or credit card required</Translate>
               </div>
               <div className="lx-home-price-note">
-                <Translate id="landing.home.note" description="Home note">$9.9 one-time purchase after trial · No subscription</Translate>
+                <Translate id="landing.home.note" description="Home note">$9.9 one-time purchase after trial · 3 devices across Mac &amp; Windows · No subscription</Translate>
               </div>
             </div>
           </div>
@@ -183,6 +209,9 @@ export default function Home(): ReactNode {
                 🖱 <Translate id="landing.home.pills.mouse" description="Home pill mouse">Mouse+ Enhancement</Translate>
               </span>
               <span className="lx-pill lx-pill-active">
+                🔀 <Translate id="landing.home.pills.flow" description="Home pill Mac and Windows Flow">Mac ↔ Windows Flow</Translate>
+              </span>
+              <span className="lx-pill">
                 🎙 <Translate id="landing.home.pills.ptt" description="Home pill ptt">Push-to-Talk Voice</Translate>
               </span>
               <span className="lx-pill">
@@ -313,6 +342,106 @@ export default function Home(): ReactNode {
                 <figcaption><Translate id="landing.home.mouseplus.video2.caption" description="Mouse+ video 2 caption">Map a side button to any action</Translate></figcaption>
               </figure>
             </div>
+          </div>
+        </section>
+
+        <section id="windows-flow" className="lx-section lx-reveal">
+          <div className="lx-section-label">
+            <Translate id="landing.home.winflow.section.label" description="Windows and Flow section label">Cross-platform</Translate>
+          </div>
+          <h2>
+            <Translate id="landing.home.winflow.title" description="Windows and Flow section title">Now on Windows — with Mac ↔ Windows Flow</Translate>
+          </h2>
+          <p className="lx-section-desc">
+            <Translate id="landing.home.winflow.description" description="Windows and Flow section description">
+              Use one lightweight native utility across macOS and Windows 10/11: 120Hz smooth scrolling, native HID++ hardware controls, and LAN cursor &amp; clipboard sharing.
+            </Translate>
+          </p>
+          <div className="lx-winflow-grid">
+            <article className="lx-winflow-card lx-stagger">
+              <div className="lx-winflow-card-head">
+                <span className="lx-winflow-badge lx-winflow-badge-live">
+                  <Translate id="landing.home.winflow.win.badge" description="Windows card live badge">Microsoft Store</Translate>
+                </span>
+                <h3>
+                  <Translate id="landing.home.winflow.win.title" description="Windows card title">LinguaX for Windows</Translate>
+                </h3>
+                <p>
+                  <Translate id="landing.home.winflow.win.desc" description="Windows card description">
+                    Native Windows 10 (22H2+) &amp; Windows 11 app built with a C++20 Win32 low-level mouse engine: 120Hz smooth scrolling, side-button &amp; gesture remapping, Logitech/Razer HID++ DPI &amp; battery, and fullscreen game auto-pause.
+                  </Translate>
+                </p>
+              </div>
+              <figure className="lx-winflow-shot">
+                <img
+                  src={winMouseImageUrl}
+                  width={992}
+                  height={661}
+                  loading="lazy"
+                  alt={translate({
+                    id: 'landing.home.winflow.win.imgAlt',
+                    message: 'LinguaX for Windows showing mouse button mapping, hardware DPI, and smooth scrolling',
+                    description: 'Alt text for Windows mouse UI screenshot',
+                  })}
+                />
+              </figure>
+              <div className="lx-winflow-actions">
+                {windowsStoreUrl ? (
+                  <a
+                    className="lx-btn lx-btn-primary"
+                    href={windowsStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackDownloadCtaClick({ source: 'home_winflow_store', placement: 'home_winflow_store' })}
+                  >
+                    <Translate id="landing.home.winflow.win.cta" description="Windows Microsoft Store CTA button">
+                      Get on Microsoft Store ↗
+                    </Translate>
+                  </a>
+                ) : null}
+                <a className="lx-btn lx-btn-ghost" href={betaPageUrl}>
+                  <Translate id="landing.home.winflow.win.more" description="Windows details link">
+                    See details →
+                  </Translate>
+                </a>
+              </div>
+            </article>
+
+            <article className="lx-winflow-card lx-stagger">
+              <div className="lx-winflow-card-head">
+                <span className="lx-winflow-badge">
+                  <Translate id="landing.home.winflow.flow.badge" description="Flow card badge">LAN · TLS 1.3</Translate>
+                </span>
+                <h3>
+                  <Translate id="landing.home.winflow.flow.title" description="Flow card title">Mac ↔ Windows Flow</Translate>
+                </h3>
+                <p>
+                  <Translate id="landing.home.winflow.flow.desc" description="Flow card description">
+                    Glide your cursor across screen edges to control up to 4 paired Mac and Windows computers with one mouse and keyboard — with instant clipboard and file sharing over local network, zero cloud relay.
+                  </Translate>
+                </p>
+              </div>
+              <figure className="lx-winflow-shot">
+                <img
+                  src={winFlowImageUrl}
+                  width={992}
+                  height={661}
+                  loading="lazy"
+                  alt={translate({
+                    id: 'landing.home.winflow.flow.imgAlt',
+                    message: 'LinguaX Flow cross-screen arrangement connecting Windows and macOS over TLS 1.3',
+                    description: 'Alt text for Flow screenshot',
+                  })}
+                />
+              </figure>
+              <div className="lx-winflow-actions">
+                <a className="lx-btn lx-btn-ghost lx-btn-beta" href={betaPageUrl}>
+                  <Translate id="landing.home.winflow.flow.cta" description="Explore Flow CTA button">
+                    Explore Flow &amp; macOS Beta →
+                  </Translate>
+                </a>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -497,6 +626,12 @@ export default function Home(): ReactNode {
                   <td className="lx-cell-yes"><Translate id="landing.home.compare.row6.lx" description="Compare row6 lx">✓ Yes</Translate></td>
                   <td className="lx-cell-no"><Translate id="landing.home.compare.row6.logi" description="Compare row6 logi">✗ No</Translate></td>
                   <td className="lx-cell-no"><Translate id="landing.home.compare.row6.macos" description="Compare row6 macos">✗ No</Translate></td>
+                </tr>
+                <tr>
+                  <td><Translate id="landing.home.compare.row8.feature" description="Compare row8 feature">Mac ↔ Windows Flow (LAN, no account)</Translate></td>
+                  <td className="lx-cell-yes"><Translate id="landing.home.compare.row8.lx" description="Compare row8 lx">✓ Yes</Translate></td>
+                  <td className="lx-cell-partial"><Translate id="landing.home.compare.row8.logi" description="Compare row8 logi">Logitech + account</Translate></td>
+                  <td className="lx-cell-no"><Translate id="landing.home.compare.row8.macos" description="Compare row8 macos">✗ Mac/iPad only</Translate></td>
                 </tr>
                 <tr>
                   <td><Translate id="landing.home.compare.row7.feature" description="Compare row7 feature">Pricing</Translate></td>
@@ -765,15 +900,32 @@ export default function Home(): ReactNode {
 
         <section id="download" className="lx-section lx-cta lx-reveal">
           <h2><Translate id="landing.home.cta.title" description="Home CTA title">Try LinguaX in your real routine</Translate></h2>
-          <p><Translate id="landing.home.cta.description" description="Home CTA description">Start with a full-feature trial. It is a one-time purchase with no subscription, and your rules stay on your Mac.</Translate></p>
+          <p><Translate id="landing.home.cta.description" description="Home CTA description">Start with a full-feature 30-day trial on macOS or Windows. One-time $9.9 license covers up to 3 devices across Mac and Windows — no subscription.</Translate></p>
           <div className="lx-actions">
             <a
-              className="lx-btn lx-btn-primary"
+              className="lx-btn lx-btn-primary lx-btn-platform"
               href={downloadUrl}
               onClick={() => trackDownloadCtaClick({ source: 'home_bottom', placement: 'home_bottom_cta' })}
             >
-              <Translate id="landing.home.cta.download2" description="Home CTA secondary download">Download Free</Translate>
+              <svg className="lx-btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.12-.98.04-2.16.65-2.86 1.48-.63.72-1.18 1.89-1.03 3.01 1.09.08 2.2-.55 2.88-1.37z" />
+              </svg>
+              <Translate id="landing.home.cta.download2" description="Home CTA secondary download">Download for macOS</Translate>
             </a>
+            {windowsStoreUrl ? (
+              <a
+                className="lx-btn lx-btn-ghost lx-btn-win"
+                href={windowsStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackDownloadCtaClick({ source: 'home_bottom_windows', placement: 'home_bottom_windows' })}
+              >
+                <svg className="lx-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2 3.5L10.8 2.3V11.3H2V3.5ZM12 2.1L22 0.7V11.3H12V2.1ZM2 12.5H10.8V21.5L2 20.3V12.5ZM12 12.5H22V23.1L12 21.7V12.5Z" />
+                </svg>
+                <Translate id="landing.home.cta.windowsBottom" description="Home bottom Windows CTA">Get for Windows ↗</Translate>
+              </a>
+            ) : null}
             <a className="lx-btn lx-btn-ghost" href={pricingUrl}>
               <Translate id="landing.home.cta.compare" description="Home CTA compare">Compare Plans</Translate>
             </a>
@@ -801,6 +953,8 @@ export default function Home(): ReactNode {
             <p><Translate id="landing.home.faq.a4" description="Home FAQ answer4">Usually no. Most users can get a useful first setup in a few minutes and refine later if needed.</Translate></p>
             <h3><Translate id="landing.home.faq.q5" description="Home FAQ question5">Does LinguaX work with any mouse, or only Logitech?</Translate></h3>
             <p><Translate id="landing.home.faq.a5" description="Home FAQ answer5">Any USB or Bluetooth mouse. No brand restriction, no driver needed.</Translate></p>
+            <h3><Translate id="landing.home.faq.q6" description="Home FAQ question6">Does LinguaX support Windows as well as macOS?</Translate></h3>
+            <p><Translate id="landing.home.faq.a6" description="Home FAQ answer6">Yes. LinguaX for Windows (Windows 10 22H2+ and Windows 11) is available on the Microsoft Store with 120Hz smooth scrolling, button remapping, HID++ peripheral controls, and LAN Mac ↔ Windows Flow. Your $9.9 lifetime license covers up to 3 devices across Mac and Windows.</Translate></p>
           </div>
         </section>
       </main>

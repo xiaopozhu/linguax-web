@@ -850,11 +850,11 @@
     "message": "다운로드 중..."
   },
   "landing.home.cta.download2": {
-    "message": "무료 체험 시작",
+    "message": "macOS용 다운로드",
     "description": "Home CTA secondary download"
   },
   "landing.home.hero.chip": {
-    "message": "macOS 13+ · Apple Silicon & Intel · 메뉴 막대 앱",
+    "message": "macOS 13+ · Windows 10/11 (Microsoft Store) · 네이티브 앱",
     "description": "Home hero chip"
   },
   "landing.home.hero.beta.kicker": {
@@ -874,11 +874,11 @@
     "description": "Home hero title line2"
   },
   "landing.home.hero.description": {
-    "message": "LinguaX는 마우스 강화, Push-to-Talk 음성 입력, 입력 소스 자동 전환을 위한 macOS 유틸리티입니다. 부드러운 스크롤, 제스처·버튼 매핑, 그리고 앱과 웹사이트별 입력 소스 규칙을 제공합니다.",
+    "message": "LinguaX는 macOS와 Windows를 위한 경량 네이티브 유틸리티입니다 — 부드러운 스크롤, 버튼·제스처 매핑, 암호화된 LAN Mac ↔ Windows Flow, 푸시투토크 음성 입력, 자동 입력 소스 전환을 지원합니다.",
     "description": "Home hero description"
   },
   "landing.home.note": {
-    "message": "체험 후 $9.9 일회성 구매 · 구독 없음",
+    "message": "체험 후 $9.9 일회성 구매 · Mac 및 Windows 최대 3대 · 구독 없음",
     "description": "Home note"
   },
   "landing.home.note.trial": {
@@ -1059,7 +1059,7 @@
     "description": "Home CTA title"
   },
   "landing.home.cta.description": {
-    "message": "모든 기능을 갖춘 체험으로 시작하세요. 구독 없는 일회성 결제이며, 설정은 전부 당신의 Mac에 남습니다.",
+    "message": "macOS 또는 Windows에서 30일 전체 기능 무료 체험을 시작하세요. $9.9 일회성 라이선스로 Mac과 Windows 최대 3대에서 구독 없이 사용할 수 있습니다.",
     "description": "Home CTA description"
   },
   "landing.home.cta.compare": {
@@ -4672,5 +4672,86 @@
   },
   "beta.hostswitch.slotReady": {
     "message": "대기 중"
+  },
+  "landing.home.cta.windows": {
+    "message": "Windows Store ↗"
+  },
+  "landing.home.cta.windowsBottom": {
+    "message": "Windows용 받기 ↗"
+  },
+  "landing.home.pills.flow": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.section.label": {
+    "message": "크로스 플랫폼"
+  },
+  "landing.home.winflow.title": {
+    "message": "이제 Windows 지원 — Mac ↔ Windows Flow 포함"
+  },
+  "landing.home.winflow.description": {
+    "message": "macOS와 Windows 10/11에서 하나의 경량 네이티브 앱으로 120Hz 부드러운 스크롤, 네이티브 HID++ 하드웨어 제어, LAN 커서·클립보드 공유를 사용하세요."
+  },
+  "landing.home.winflow.win.badge": {
+    "message": "Microsoft Store"
+  },
+  "landing.home.winflow.win.title": {
+    "message": "LinguaX for Windows"
+  },
+  "landing.home.winflow.win.desc": {
+    "message": "C++20 Win32 저수준 마우스 엔진으로 만든 네이티브 Windows 10 (22H2+) 및 Windows 11 앱: 120Hz 부드러운 스크롤, 측면 버튼·제스처 매핑, Logitech/Razer HID++ DPI 및 배터리 제어, 전체 화면 게임 자동 일시중지."
+  },
+  "landing.home.winflow.win.imgAlt": {
+    "message": "마우스 버튼 매핑, 하드웨어 DPI 및 부드러운 스크롤을 보여주는 LinguaX for Windows 화면"
+  },
+  "landing.home.winflow.win.cta": {
+    "message": "Microsoft Store에서 받기 ↗"
+  },
+  "landing.home.winflow.win.more": {
+    "message": "자세히 보기 →"
+  },
+  "landing.home.winflow.flow.badge": {
+    "message": "LAN · TLS 1.3"
+  },
+  "landing.home.winflow.flow.title": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.flow.desc": {
+    "message": "화면 가장자리로 커서를 넘겨 페어링된 최대 4대의 Mac과 Windows PC를 하나의 마우스·키보드로 제어하고, 클라우드 중계 없이 로컬 네트워크로 클립보드와 파일을 즉시 공유하세요."
+  },
+  "landing.home.winflow.flow.imgAlt": {
+    "message": "TLS 1.3으로 Windows와 macOS를 연결한 LinguaX Flow 크로스 스크린 화면"
+  },
+  "landing.home.winflow.flow.cta": {
+    "message": "Flow 및 macOS Beta 살펴보기 →"
+  },
+  "landing.home.compare.row8.feature": {
+    "message": "Mac ↔ Windows Flow (LAN, 계정 불필요)"
+  },
+  "landing.home.compare.row8.lx": {
+    "message": "✓ 지원"
+  },
+  "landing.home.compare.row8.logi": {
+    "message": "Logitech 전용 + 계정 필요"
+  },
+  "landing.home.compare.row8.macos": {
+    "message": "✗ Mac/iPad 전용"
+  },
+  "landing.home.faq.q6": {
+    "message": "LinguaX는 macOS뿐 아니라 Windows도 지원하나요?"
+  },
+  "landing.home.faq.a6": {
+    "message": "네. LinguaX for Windows(Windows 10 22H2+ 및 Windows 11)는 Microsoft Store에서 제공되며 120Hz 부드러운 스크롤, 버튼 매핑, HID++ 장치 제어, LAN Mac ↔ Windows Flow를 지원합니다. $9.9 평생 라이선스는 Mac과 Windows를 합쳐 최대 3대에서 사용할 수 있습니다."
+  },
+  "landing.download.cta.windows": {
+    "message": "Windows (Microsoft Store) ↗"
+  },
+  "landing.download.winBanner.title": {
+    "message": "Windows 10 (22H2+) 또는 Windows 11을 사용 중이신가요?"
+  },
+  "landing.download.winBanner.desc": {
+    "message": "Microsoft Store에서 LinguaX를 바로 설치하고 자동 업데이트, 120Hz 부드러운 스크롤, LAN Mac ↔ Windows Flow를 이용하세요."
+  },
+  "landing.download.winBanner.cta": {
+    "message": "Microsoft Store에서 받기 ↗"
   }
 }

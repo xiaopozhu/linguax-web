@@ -850,11 +850,11 @@
     "message": "Téléchargement…"
   },
   "landing.home.cta.download2": {
-    "message": "Essayer gratuitement",
+    "message": "Télécharger pour macOS",
     "description": "Home CTA secondary download"
   },
   "landing.home.hero.chip": {
-    "message": "macOS 13+ · Apple Silicon et Intel · appli barre de menus",
+    "message": "macOS 13+ · Windows 10/11 (Microsoft Store) · App native",
     "description": "Home hero chip"
   },
   "landing.home.hero.beta.kicker": {
@@ -874,11 +874,11 @@
     "description": "Home hero title line2"
   },
   "landing.home.hero.description": {
-    "message": "LinguaX est un utilitaire macOS qui sublime votre souris, ajoute la saisie vocale push-to-talk et change automatiquement la source de saisie : défilement fluide, gestes et boutons personnalisables, et règles par application et par site.",
+    "message": "LinguaX est un utilitaire natif pour macOS et Windows : défilement fluide, mappage des boutons et gestes, Mac ↔ Windows Flow chiffré en LAN, dictée push-to-talk et changement automatique de source de saisie.",
     "description": "Home hero description"
   },
   "landing.home.note": {
-    "message": "Achat unique de $9.9 après l’essai · Sans abonnement",
+    "message": "Achat unique 9,9 $ après essai · 3 appareils Mac & Windows · Sans abonnement",
     "description": "Home note"
   },
   "landing.home.note.trial": {
@@ -1059,7 +1059,7 @@
     "description": "Home CTA title"
   },
   "landing.home.cta.description": {
-    "message": "Démarrez avec un essai complet. C'est un achat unique, sans abonnement, et vos règles ne quittent jamais votre Mac.",
+    "message": "Essayez gratuitement toutes les fonctionnalités pendant 30 jours sur macOS ou Windows. Licence unique à 9,9 $ pour jusqu’à 3 appareils Mac et Windows — sans abonnement.",
     "description": "Home CTA description"
   },
   "landing.home.cta.compare": {
@@ -4672,5 +4672,86 @@
   },
   "beta.hostswitch.slotReady": {
     "message": "Prêt"
+  },
+  "landing.home.cta.windows": {
+    "message": "Windows Store ↗"
+  },
+  "landing.home.cta.windowsBottom": {
+    "message": "Obtenir pour Windows ↗"
+  },
+  "landing.home.pills.flow": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.section.label": {
+    "message": "Multiplateforme"
+  },
+  "landing.home.winflow.title": {
+    "message": "Désormais sur Windows — avec Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.description": {
+    "message": "Un seul utilitaire natif léger sur macOS et Windows 10/11 : défilement fluide 120 Hz, contrôles matériels HID++ et partage curseur & presse-papiers en réseau local."
+  },
+  "landing.home.winflow.win.badge": {
+    "message": "Microsoft Store"
+  },
+  "landing.home.winflow.win.title": {
+    "message": "LinguaX pour Windows"
+  },
+  "landing.home.winflow.win.desc": {
+    "message": "Application native Windows 10 (22H2+) et Windows 11 dotée d’un moteur souris bas niveau C++20 Win32 : défilement fluide 120 Hz, remappage des boutons latéraux et gestes, DPI & batterie HID++ Logitech/Razer, et pause auto en jeu plein écran."
+  },
+  "landing.home.winflow.win.imgAlt": {
+    "message": "LinguaX pour Windows affichant le mappage des boutons, le DPI matériel et le défilement fluide"
+  },
+  "landing.home.winflow.win.cta": {
+    "message": "Obtenir sur Microsoft Store ↗"
+  },
+  "landing.home.winflow.win.more": {
+    "message": "Voir les détails →"
+  },
+  "landing.home.winflow.flow.badge": {
+    "message": "LAN · TLS 1.3"
+  },
+  "landing.home.winflow.flow.title": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.flow.desc": {
+    "message": "Passez le curseur d’un bord d’écran à l’autre pour contrôler jusqu’à 4 ordinateurs Mac et Windows associés avec une seule souris et un seul clavier, avec partage instantané du presse-papiers et des fichiers en LAN sans relais cloud."
+  },
+  "landing.home.winflow.flow.imgAlt": {
+    "message": "Disposition multi-écran LinguaX Flow reliant Windows et macOS en TLS 1.3"
+  },
+  "landing.home.winflow.flow.cta": {
+    "message": "Découvrir Flow & macOS Beta →"
+  },
+  "landing.home.compare.row8.feature": {
+    "message": "Mac ↔ Windows Flow (LAN, sans compte)"
+  },
+  "landing.home.compare.row8.lx": {
+    "message": "✓ Oui"
+  },
+  "landing.home.compare.row8.logi": {
+    "message": "Logitech + compte"
+  },
+  "landing.home.compare.row8.macos": {
+    "message": "✗ Mac/iPad uniquement"
+  },
+  "landing.home.faq.q6": {
+    "message": "LinguaX fonctionne-t-il sur Windows en plus de macOS ?"
+  },
+  "landing.home.faq.a6": {
+    "message": "Oui. LinguaX pour Windows (Windows 10 22H2+ et Windows 11) est disponible sur le Microsoft Store avec défilement fluide 120 Hz, mappage des boutons, contrôles HID++ et Mac ↔ Windows Flow en LAN. Votre licence unique à 9,9 $ couvre jusqu’à 3 appareils Mac et Windows."
+  },
+  "landing.download.cta.windows": {
+    "message": "Windows (Microsoft Store) ↗"
+  },
+  "landing.download.winBanner.title": {
+    "message": "Vous utilisez Windows 10 (22H2+) ou Windows 11 ?"
+  },
+  "landing.download.winBanner.desc": {
+    "message": "Installez LinguaX directement depuis le Microsoft Store avec mises à jour automatiques, défilement fluide 120 Hz et Mac ↔ Windows Flow en LAN."
+  },
+  "landing.download.winBanner.cta": {
+    "message": "Obtenir sur Microsoft Store ↗"
   }
 }

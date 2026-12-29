@@ -850,11 +850,11 @@
     "message": "下載中⋯"
   },
   "landing.home.cta.download2": {
-    "message": "開始免費試用",
+    "message": "下載 macOS 版",
     "description": "Home CTA secondary download"
   },
   "landing.home.hero.chip": {
-    "message": "macOS 13+ · Apple Silicon 與 Intel · 功能表列應用程式",
+    "message": "macOS 13+ · Windows 10/11（Microsoft Store）· 原生應用",
     "description": "Home hero chip"
   },
   "landing.home.hero.beta.kicker": {
@@ -874,11 +874,11 @@
     "description": "Home hero title line2"
   },
   "landing.home.hero.description": {
-    "message": "LinguaX 是一款 macOS 工具，集滑鼠增強、按住說話語音輸入與輸入法自動切換於一身——平滑捲動、手勢與按鍵對應，並能依應用程式與網站套用輸入法規則。",
+    "message": "LinguaX 是專為 macOS 與 Windows 打造的輕量原生效率工具：平滑捲動、按鍵與手勢對應、區域網路加密 Mac ↔ Windows Flow 跨螢幕協同、按住說話與輸入法自動切換。",
     "description": "Home hero description"
   },
   "landing.home.note": {
-    "message": "試用後 $9.9 一次買斷 · 無訂閱",
+    "message": "試用後 $9.9 一次買斷 · 跨 Mac / Windows 共 3 台裝置 · 無訂閱",
     "description": "Home note"
   },
   "landing.home.note.trial": {
@@ -1059,7 +1059,7 @@
     "description": "Home CTA title"
   },
   "landing.home.cta.description": {
-    "message": "先從全功能試用開始。一次買斷、無訂閱，你的規則始終留在你的 Mac 上。",
+    "message": "支援 macOS 與 Windows 完整功能 30 天免費試用。$9.9 一次買斷可跨 Mac 與 Windows 啟用最多 3 台裝置，無訂閱制。",
     "description": "Home CTA description"
   },
   "landing.home.cta.compare": {
@@ -4688,5 +4688,86 @@
   "popx.create.meta.description": {
     "message": "視覺化製作、自訂、測試並匯出 LinguaX PopX 擴充套件（.linguaxext），按兩下即可安裝。",
     "description": "HTML <meta description> for /extensions/create page"
+  },
+  "landing.home.cta.windows": {
+    "message": "Windows 商店版 ↗"
+  },
+  "landing.home.cta.windowsBottom": {
+    "message": "取得 Windows 版 ↗"
+  },
+  "landing.home.pills.flow": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.section.label": {
+    "message": "跨平台協同"
+  },
+  "landing.home.winflow.title": {
+    "message": "現已支援 Windows，並帶來 Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.description": {
+    "message": "在 macOS 與 Windows 10/11 上享受一致的輕量原生體驗：120Hz 平滑捲動、原生 HID++ 硬體控制，以及區域網路跨螢幕滑鼠鍵盤與剪貼簿共享。"
+  },
+  "landing.home.winflow.win.badge": {
+    "message": "Microsoft Store"
+  },
+  "landing.home.winflow.win.title": {
+    "message": "LinguaX for Windows"
+  },
+  "landing.home.winflow.win.desc": {
+    "message": "原生 Windows 10 (22H2+) 與 Windows 11 應用程式，採用 C++20 Win32 底層滑鼠引擎：120Hz 平滑捲動、側鍵與手勢對應、Logitech/Razer HID++ DPI 與電量控制，以及全螢幕遊戲自動暫停。"
+  },
+  "landing.home.winflow.win.imgAlt": {
+    "message": "LinguaX for Windows 滑鼠按鍵對應、硬體 DPI 與平滑捲動介面"
+  },
+  "landing.home.winflow.win.cta": {
+    "message": "前往 Microsoft Store 取得 ↗"
+  },
+  "landing.home.winflow.win.more": {
+    "message": "查看詳情 →"
+  },
+  "landing.home.winflow.flow.badge": {
+    "message": "區域網路 · TLS 1.3"
+  },
+  "landing.home.winflow.flow.title": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.flow.desc": {
+    "message": "將游標移過螢幕邊緣即可用一組滑鼠鍵盤無縫控制最多 4 台配對的 Mac 與 Windows 電腦，並透過區域網路即時共享剪貼簿與檔案，不經雲端中繼。"
+  },
+  "landing.home.winflow.flow.imgAlt": {
+    "message": "LinguaX Flow 透過 TLS 1.3 連接 Windows 與 macOS 的跨螢幕排列介面"
+  },
+  "landing.home.winflow.flow.cta": {
+    "message": "探索 Flow 與 macOS Beta →"
+  },
+  "landing.home.compare.row8.feature": {
+    "message": "Mac ↔ Windows Flow（區網免帳號）"
+  },
+  "landing.home.compare.row8.lx": {
+    "message": "✓ 支援"
+  },
+  "landing.home.compare.row8.logi": {
+    "message": "限 Logitech 且需帳號"
+  },
+  "landing.home.compare.row8.macos": {
+    "message": "✗ 僅 Mac/iPad"
+  },
+  "landing.home.faq.q6": {
+    "message": "LinguaX 是否同時支援 Windows 與 macOS？"
+  },
+  "landing.home.faq.a6": {
+    "message": "是的。LinguaX for Windows（Windows 10 22H2+ 與 Windows 11）已於 Microsoft Store 上架，提供 120Hz 平滑捲動、按鍵對應、HID++ 周邊控制與區域網路 Mac ↔ Windows Flow。同一組 $9.9 終身授權可用於跨 Mac 與 Windows 最多 3 台裝置。"
+  },
+  "landing.download.cta.windows": {
+    "message": "Windows 版（Microsoft Store）↗"
+  },
+  "landing.download.winBanner.title": {
+    "message": "正在使用 Windows 10 (22H2+) 或 Windows 11？"
+  },
+  "landing.download.winBanner.desc": {
+    "message": "直接從 Microsoft Store 安裝 LinguaX，享有自動更新、120Hz 平滑捲動與區域網路 Mac ↔ Windows Flow。"
+  },
+  "landing.download.winBanner.cta": {
+    "message": "前往 Microsoft Store 取得 ↗"
   }
 }

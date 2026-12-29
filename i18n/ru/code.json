@@ -848,11 +848,11 @@
     "message": "Загрузка…"
   },
   "landing.home.cta.download2": {
-    "message": "Попробовать бесплатно",
+    "message": "Скачать для macOS",
     "description": "Home CTA secondary download"
   },
   "landing.home.hero.chip": {
-    "message": "macOS 13+ · Apple Silicon и Intel · приложение в строке меню",
+    "message": "macOS 13+ · Windows 10/11 (Microsoft Store) · Нативное приложение",
     "description": "Home hero chip"
   },
   "landing.home.hero.beta.kicker": {
@@ -872,11 +872,11 @@
     "description": "Home hero title line2"
   },
   "landing.home.hero.description": {
-    "message": "LinguaX — утилита для macOS: улучшение мыши, голосовой ввод по нажатию и автоматическое переключение источника ввода. Плавная прокрутка, настройка жестов и кнопок, правила ввода для приложений и сайтов.",
+    "message": "LinguaX — лёгкая нативная утилита для macOS и Windows: плавная прокрутка, переназначение кнопок и жестов, зашифрованный LAN Mac ↔ Windows Flow, голосовой ввод push-to-talk и автопереключение раскладки.",
     "description": "Home hero description"
   },
   "landing.home.note": {
-    "message": "После пробного периода — разовая покупка за $9.9 · Без подписки",
+    "message": "$9.9 разово после триала · 3 устройства Mac и Windows · Без подписки",
     "description": "Home note"
   },
   "landing.home.note.trial": {
@@ -1057,7 +1057,7 @@
     "description": "Home CTA title"
   },
   "landing.home.cta.description": {
-    "message": "Начните с полнофункционального пробного периода. Это разовая покупка без подписки, а ваши правила остаются на вашем Mac.",
+    "message": "Начните 30-дневный полнофункциональный пробный период на macOS или Windows. Разовая лицензия за $9.9 покрывает до 3 устройств на Mac и Windows — без подписки.",
     "description": "Home CTA description"
   },
   "landing.home.cta.compare": {
@@ -4672,5 +4672,86 @@
   },
   "beta.hostswitch.slotReady": {
     "message": "Готово"
+  },
+  "landing.home.cta.windows": {
+    "message": "Windows Store ↗"
+  },
+  "landing.home.cta.windowsBottom": {
+    "message": "Скачать для Windows ↗"
+  },
+  "landing.home.pills.flow": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.section.label": {
+    "message": "Кроссплатформенность"
+  },
+  "landing.home.winflow.title": {
+    "message": "Теперь на Windows — с Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.description": {
+    "message": "Одна лёгкая нативная утилита для macOS и Windows 10/11: плавная прокрутка 120 Гц, нативное управление HID++ и общий курсор с буфером обмена по локальной сети."
+  },
+  "landing.home.winflow.win.badge": {
+    "message": "Microsoft Store"
+  },
+  "landing.home.winflow.win.title": {
+    "message": "LinguaX для Windows"
+  },
+  "landing.home.winflow.win.desc": {
+    "message": "Нативное приложение для Windows 10 (22H2+) и Windows 11 с низкоуровневым движком мыши на C++20 Win32: плавная прокрутка 120 Гц, переназначение боковых кнопок и жестов, DPI и заряд Logitech/Razer по HID++, автопауза в полноэкранных играх."
+  },
+  "landing.home.winflow.win.imgAlt": {
+    "message": "LinguaX для Windows: переназначение кнопок мыши, аппаратный DPI и плавная прокрутка"
+  },
+  "landing.home.winflow.win.cta": {
+    "message": "Открыть в Microsoft Store ↗"
+  },
+  "landing.home.winflow.win.more": {
+    "message": "Подробнее →"
+  },
+  "landing.home.winflow.flow.badge": {
+    "message": "LAN · TLS 1.3"
+  },
+  "landing.home.winflow.flow.title": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.flow.desc": {
+    "message": "Переводите курсор за край экрана, чтобы управлять до 4 сопряжёнными компьютерами Mac и Windows одной мышью и клавиатурой, с мгновенным обменом буфером и файлами по локальной сети без облака."
+  },
+  "landing.home.winflow.flow.imgAlt": {
+    "message": "Настройка экранов LinguaX Flow между Windows и macOS по TLS 1.3"
+  },
+  "landing.home.winflow.flow.cta": {
+    "message": "Подробнее о Flow и macOS Beta →"
+  },
+  "landing.home.compare.row8.feature": {
+    "message": "Mac ↔ Windows Flow (LAN, без аккаунта)"
+  },
+  "landing.home.compare.row8.lx": {
+    "message": "✓ Да"
+  },
+  "landing.home.compare.row8.logi": {
+    "message": "Logitech + аккаунт"
+  },
+  "landing.home.compare.row8.macos": {
+    "message": "✗ Только Mac/iPad"
+  },
+  "landing.home.faq.q6": {
+    "message": "Поддерживает ли LinguaX Windows наряду с macOS?"
+  },
+  "landing.home.faq.a6": {
+    "message": "Да. LinguaX для Windows (Windows 10 22H2+ и Windows 11) доступен в Microsoft Store с плавной прокруткой 120 Гц, переназначением кнопок, управлением HID++ и LAN Mac ↔ Windows Flow. Пожизненная лицензия за $9.9 действует до 3 устройств на Mac и Windows."
+  },
+  "landing.download.cta.windows": {
+    "message": "Windows (Microsoft Store) ↗"
+  },
+  "landing.download.winBanner.title": {
+    "message": "Используете Windows 10 (22H2+) или Windows 11?"
+  },
+  "landing.download.winBanner.desc": {
+    "message": "Установите LinguaX напрямую из Microsoft Store с автообновлениями, плавной прокруткой 120 Гц и LAN Mac ↔ Windows Flow."
+  },
+  "landing.download.winBanner.cta": {
+    "message": "Открыть в Microsoft Store ↗"
   }
 }

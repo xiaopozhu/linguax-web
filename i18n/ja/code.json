@@ -850,11 +850,11 @@
     "message": "ダウンロード中..."
   },
   "landing.home.cta.download2": {
-    "message": "無料で試す",
+    "message": "macOS 版をダウンロード",
     "description": "Home CTA secondary download"
   },
   "landing.home.hero.chip": {
-    "message": "macOS 13 以降 · Apple Silicon & Intel · メニューバーアプリ",
+    "message": "macOS 13+ · Windows 10/11 (Microsoft Store) · ネイティブアプリ",
     "description": "Home hero chip"
   },
   "landing.home.hero.beta.kicker": {
@@ -874,11 +874,11 @@
     "description": "Home hero title line2"
   },
   "landing.home.hero.description": {
-    "message": "LinguaX は、マウス強化・押して話す音声入力・入力ソースの自動切り替えに対応した macOS ユーティリティです。なめらかなスクロール、ジェスチャやボタンの割り当て、アプリやサイトごとの入力ソース設定を実現します。",
+    "message": "LinguaX は macOS と Windows 向けの軽量ネイティブユーティリティ。スムーズスクロール、ボタン・ジェスチャー割り当て、LAN 暗号化 Mac ↔ Windows Flow、プッシュトゥトーク音声入力、入力ソース自動切替に対応します。",
     "description": "Home hero description"
   },
   "landing.home.note": {
-    "message": "体験終了後は $9.9 の買い切り · サブスクリプションなし",
+    "message": "試用後は $9.9 買い切り · Mac & Windows 最大 3 台 · サブスク不要",
     "description": "Home note"
   },
   "landing.home.note.trial": {
@@ -1059,7 +1059,7 @@
     "description": "Home CTA title"
   },
   "landing.home.cta.description": {
-    "message": "まずは全機能トライアルから。サブスクなしの買い切りで、ルールはすべてあなたの Mac の中に残ります。",
+    "message": "macOS と Windows で全機能 30 日間無料体験。$9.9 の買い切りライセンスで Mac・Windows 合わせて最大 3 台まで利用でき、サブスク不要です。",
     "description": "Home CTA description"
   },
   "landing.home.cta.compare": {
@@ -4672,5 +4672,86 @@
   },
   "beta.hostswitch.slotReady": {
     "message": "待機中"
+  },
+  "landing.home.cta.windows": {
+    "message": "Windows Store ↗"
+  },
+  "landing.home.cta.windowsBottom": {
+    "message": "Windows 版を入手 ↗"
+  },
+  "landing.home.pills.flow": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.section.label": {
+    "message": "クロスプラットフォーム"
+  },
+  "landing.home.winflow.title": {
+    "message": "Windows 対応 — Mac ↔ Windows Flow 搭載"
+  },
+  "landing.home.winflow.description": {
+    "message": "macOS と Windows 10/11 をひとつの軽量ネイティブツールで統一。120Hz スムーズスクロール、ネイティブ HID++ 制御、LAN 経由のカーソル＆クリップボード共有に対応。"
+  },
+  "landing.home.winflow.win.badge": {
+    "message": "Microsoft Store"
+  },
+  "landing.home.winflow.win.title": {
+    "message": "LinguaX for Windows"
+  },
+  "landing.home.winflow.win.desc": {
+    "message": "C++20 Win32 低レベルマウスエンジン採用の Windows 10 (22H2+) / Windows 11 ネイティブアプリ。120Hz スムーズスクロール、サイドボタン＆ジェスチャー割り当て、Logicool/Razer HID++ DPI・バッテリー制御、フルスクリーンゲーム自動一時停止に対応。"
+  },
+  "landing.home.winflow.win.imgAlt": {
+    "message": "LinguaX for Windows のマウスボタン割り当て、ハードウェア DPI、スムーズスクロール画面"
+  },
+  "landing.home.winflow.win.cta": {
+    "message": "Microsoft Store で入手 ↗"
+  },
+  "landing.home.winflow.win.more": {
+    "message": "詳細を見る →"
+  },
+  "landing.home.winflow.flow.badge": {
+    "message": "LAN · TLS 1.3"
+  },
+  "landing.home.winflow.flow.title": {
+    "message": "Mac ↔ Windows Flow"
+  },
+  "landing.home.winflow.flow.desc": {
+    "message": "画面端へカーソルを動かすだけで、ペアリングした最大 4 台の Mac と Windows をひとつのマウスとキーボードでシームレス操作。クラウド経由なしの LAN クリップボード＆ファイル共有も即座に使えます。"
+  },
+  "landing.home.winflow.flow.imgAlt": {
+    "message": "TLS 1.3 で Windows と macOS を接続する LinguaX Flow クロススクリーン画面"
+  },
+  "landing.home.winflow.flow.cta": {
+    "message": "Flow と macOS Beta を見る →"
+  },
+  "landing.home.compare.row8.feature": {
+    "message": "Mac ↔ Windows Flow（LAN・アカウント不要）"
+  },
+  "landing.home.compare.row8.lx": {
+    "message": "✓ 対応"
+  },
+  "landing.home.compare.row8.logi": {
+    "message": "Logicool 限定＋要アカウント"
+  },
+  "landing.home.compare.row8.macos": {
+    "message": "✗ Mac/iPad のみ"
+  },
+  "landing.home.faq.q6": {
+    "message": "LinguaX は macOS だけでなく Windows にも対応していますか？"
+  },
+  "landing.home.faq.a6": {
+    "message": "はい。LinguaX for Windows（Windows 10 22H2+ / Windows 11）は Microsoft Store で配信中で、120Hz スムーズスクロール、ボタン割り当て、HID++ 機器制御、LAN 経由の Mac ↔ Windows Flow を備えています。$9.9 買い切りライセンスは Mac と Windows 合わせて最大 3 台で使えます。"
+  },
+  "landing.download.cta.windows": {
+    "message": "Windows (Microsoft Store) ↗"
+  },
+  "landing.download.winBanner.title": {
+    "message": "Windows 10 (22H2+) または Windows 11 をお使いですか？"
+  },
+  "landing.download.winBanner.desc": {
+    "message": "Microsoft Store から直接インストールでき、自動更新、120Hz スムーズスクロール、LAN Mac ↔ Windows Flow がすぐ使えます。"
+  },
+  "landing.download.winBanner.cta": {
+    "message": "Microsoft Store で入手 ↗"
   }
 }
