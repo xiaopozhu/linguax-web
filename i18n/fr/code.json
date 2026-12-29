@@ -4753,5 +4753,11 @@
   },
   "landing.download.winBanner.cta": {
     "message": "Obtenir sur Microsoft Store ↗"
+  },
+  "landing.download.winBanner.wingetHint": {
+    "message": "Ou via le terminal :"
+  },
+  "landing.download.winBanner.wingetCopyAria": {
+    "message": "Copier la commande d’installation winget"
   }
 }

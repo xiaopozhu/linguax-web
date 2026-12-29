@@ -4753,5 +4753,11 @@
   },
   "landing.download.winBanner.cta": {
     "message": "Microsoft Store에서 받기 ↗"
+  },
+  "landing.download.winBanner.wingetHint": {
+    "message": "또는 터미널로 설치:"
+  },
+  "landing.download.winBanner.wingetCopyAria": {
+    "message": "winget 설치 명령 복사"
   }
 }

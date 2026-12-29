@@ -4769,5 +4769,11 @@
   },
   "landing.download.winBanner.cta": {
     "message": "前往 Microsoft Store 获取 ↗"
+  },
+  "landing.download.winBanner.wingetHint": {
+    "message": "或通过终端安装："
+  },
+  "landing.download.winBanner.wingetCopyAria": {
+    "message": "复制 winget 安装命令"
   }
 }

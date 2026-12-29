@@ -4753,5 +4753,11 @@
   },
   "landing.download.winBanner.cta": {
     "message": "Открыть в Microsoft Store ↗"
+  },
+  "landing.download.winBanner.wingetHint": {
+    "message": "Или через терминал:"
+  },
+  "landing.download.winBanner.wingetCopyAria": {
+    "message": "Скопировать команду установки winget"
   }
 }

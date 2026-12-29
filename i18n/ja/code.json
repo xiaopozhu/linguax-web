@@ -4753,5 +4753,11 @@
   },
   "landing.download.winBanner.cta": {
     "message": "Microsoft Store で入手 ↗"
+  },
+  "landing.download.winBanner.wingetHint": {
+    "message": "またはターミナルから："
+  },
+  "landing.download.winBanner.wingetCopyAria": {
+    "message": "winget インストールコマンドをコピー"
   }
 }

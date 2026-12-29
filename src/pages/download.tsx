@@ -11,6 +11,7 @@ import FaqSchema from '@site/src/components/StructuredData/FaqSchema';
 import '@site/src/css/landing.css';
 
 const BREW_INSTALL_COMMAND = 'brew install --cask linguax';
+const WINGET_INSTALL_COMMAND = 'winget install 9N2CNN3HBH56';
 
 export default function DownloadPage(): React.JSX.Element {
   const {siteConfig} = useDocusaurusContext();
@@ -37,8 +38,10 @@ export default function DownloadPage(): React.JSX.Element {
   const [attempted, setAttempted] = useState(false);
   const [betaFallbackDownloaded, setBetaFallbackDownloaded] = useState(false);
   const [brewCopied, setBrewCopied] = useState(false);
+  const [wingetCopied, setWingetCopied] = useState(false);
   const downloadSourceRef = useRef<string>('direct');
   const brewCopyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wingetCopyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const betaEnabled = Boolean(siteConfig.customFields?.macOSBetaDownloadEnabled);
   const windowsStoreUrl =
     typeof siteConfig.customFields?.windowsMicrosoftStoreUrl === 'string'
@@ -56,6 +59,9 @@ export default function DownloadPage(): React.JSX.Element {
     return () => {
       if (brewCopyTimerRef.current) {
         clearTimeout(brewCopyTimerRef.current);
+      }
+      if (wingetCopyTimerRef.current) {
+        clearTimeout(wingetCopyTimerRef.current);
       }
     };
   }, []);
@@ -203,6 +209,37 @@ export default function DownloadPage(): React.JSX.Element {
     }
   }, [releaseInfo]);
 
+  const handleCopyWinget = useCallback(async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(WINGET_INSTALL_COMMAND);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = WINGET_INSTALL_COMMAND;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      setWingetCopied(true);
+      if (wingetCopyTimerRef.current) {
+        clearTimeout(wingetCopyTimerRef.current);
+      }
+      wingetCopyTimerRef.current = setTimeout(() => {
+        setWingetCopied(false);
+      }, 2000);
+      trackAppDownload({
+        channel: 'winget',
+        trigger: 'copy_command',
+        source: downloadSourceRef.current,
+      });
+    } catch {
+      // Ignore clipboard failures in restricted browser contexts.
+    }
+  }, []);
+
   const stableDownloadButton = (
     <button className="lx-btn lx-btn-primary lx-btn-platform" type="button" onClick={handleStableButtonClick} disabled={loading}>
       <svg className="lx-btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -346,6 +383,36 @@ export default function DownloadPage(): React.JSX.Element {
                     Install LinguaX directly from the Microsoft Store with automatic updates, 120Hz smooth scrolling, and LAN Mac ↔ Windows Flow.
                   </Translate>
                 </span>
+                <div className="lx-download-winget-row">
+                  <span>
+                    <Translate id="landing.download.winBanner.wingetHint" description="Winget install hint in Windows banner">
+                      Or via terminal:
+                    </Translate>
+                  </span>
+                  <span className="lx-brew-command-group">
+                    <code className="lx-brew-code">{WINGET_INSTALL_COMMAND}</code>
+                    <button
+                      type="button"
+                      className={`lx-brew-copy-btn${wingetCopied ? ' lx-brew-copy-btn-copied' : ''}`}
+                      onClick={handleCopyWinget}
+                      aria-label={translate({
+                        id: 'landing.download.winBanner.wingetCopyAria',
+                        message: 'Copy winget install command',
+                        description: 'Aria label for winget copy button'
+                      })}
+                    >
+                      {wingetCopied ? translate({
+                        id: 'landing.download.hero.brewCopied',
+                        message: 'Copied',
+                        description: 'Homebrew command copied state'
+                      }) : translate({
+                        id: 'landing.download.hero.brewCopy',
+                        message: 'Copy',
+                        description: 'Homebrew command copy button text'
+                      })}
+                    </button>
+                  </span>
+                </div>
               </div>
               <a
                 className="lx-btn lx-btn-primary"

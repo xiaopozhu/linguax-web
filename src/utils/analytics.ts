@@ -1,4 +1,4 @@
-export type DownloadChannel = 'stable' | 'beta' | 'homebrew';
+export type DownloadChannel = 'stable' | 'beta' | 'homebrew' | 'winget';
 export type DownloadTrigger = 'auto' | 'manual_button' | 'copy_command';
 
 export interface TrackDownloadParams {
