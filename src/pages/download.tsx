@@ -351,81 +351,10 @@ export default function DownloadPage(): React.JSX.Element {
           <div className="lx-actions">
             {stableDownloadButton}
             {betaDownloadButton}
-            {windowsStoreUrl ? (
-              <a
-                className="lx-btn lx-btn-ghost lx-btn-win"
-                href={windowsStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg className="lx-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M2 3.5L10.8 2.3V11.3H2V3.5ZM12 2.1L22 0.7V11.3H12V2.1ZM2 12.5H10.8V21.5L2 20.3V12.5ZM12 12.5H22V23.1L12 21.7V12.5Z" />
-                </svg>
-                <Translate id="landing.download.cta.windows" description="Download page Windows Store CTA">
-                  Windows (Microsoft Store) ↗
-                </Translate>
-              </a>
-            ) : null}
             <a className="lx-btn lx-btn-ghost" href={pricingUrl}>
               <Translate id="landing.download.cta.buyLifetime" description="Buy lifetime button text">Buy Lifetime</Translate>
             </a>
           </div>
-          {windowsStoreUrl ? (
-            <div className={`lx-download-win-banner${isWindowsVisitor ? ' lx-download-win-banner-active' : ''}`}>
-              <div className="lx-download-win-banner-copy">
-                <strong>
-                  <Translate id="landing.download.winBanner.title" description="Download page Windows banner title">
-                    Using Windows 10 (22H2+) or Windows 11?
-                  </Translate>
-                </strong>
-                <span>
-                  <Translate id="landing.download.winBanner.desc" description="Download page Windows banner description">
-                    Install LinguaX directly from the Microsoft Store with automatic updates, 120Hz smooth scrolling, and LAN Mac ↔ Windows Flow.
-                  </Translate>
-                </span>
-                <div className="lx-download-winget-row">
-                  <span>
-                    <Translate id="landing.download.winBanner.wingetHint" description="Winget install hint in Windows banner">
-                      Or via terminal:
-                    </Translate>
-                  </span>
-                  <span className="lx-brew-command-group">
-                    <code className="lx-brew-code">{WINGET_INSTALL_COMMAND}</code>
-                    <button
-                      type="button"
-                      className={`lx-brew-copy-btn${wingetCopied ? ' lx-brew-copy-btn-copied' : ''}`}
-                      onClick={handleCopyWinget}
-                      aria-label={translate({
-                        id: 'landing.download.winBanner.wingetCopyAria',
-                        message: 'Copy winget install command',
-                        description: 'Aria label for winget copy button'
-                      })}
-                    >
-                      {wingetCopied ? translate({
-                        id: 'landing.download.hero.brewCopied',
-                        message: 'Copied',
-                        description: 'Homebrew command copied state'
-                      }) : translate({
-                        id: 'landing.download.hero.brewCopy',
-                        message: 'Copy',
-                        description: 'Homebrew command copy button text'
-                      })}
-                    </button>
-                  </span>
-                </div>
-              </div>
-              <a
-                className="lx-btn lx-btn-primary"
-                href={windowsStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Translate id="landing.download.winBanner.cta" description="Download page Windows banner button">
-                  Get on Microsoft Store ↗
-                </Translate>
-              </a>
-            </div>
-          ) : null}
           {error ? <p className="lx-inline-error">{error}</p> : null}
           {betaFallbackDownloaded ? (
             <p className="lx-download-beta-hint" role="status" style={{marginTop: '14px', fontSize: '13px', color: 'var(--lx-muted)'}}>
@@ -475,6 +404,65 @@ export default function DownloadPage(): React.JSX.Element {
               </button>
             </span>
           </div>
+          {windowsStoreUrl ? (
+            <div className={`lx-download-win-banner${isWindowsVisitor ? ' lx-download-win-banner-active' : ''}`}>
+              <div className="lx-download-win-banner-copy">
+                <strong>
+                  <Translate id="landing.download.winBanner.title" description="Download page Windows banner title">
+                    Using Windows 10 (22H2+) or Windows 11?
+                  </Translate>
+                </strong>
+                <span>
+                  <Translate id="landing.download.winBanner.desc" description="Download page Windows banner description">
+                    Install LinguaX directly from the Microsoft Store with automatic updates, 120Hz smooth scrolling, and LAN Mac ↔ Windows Flow.
+                  </Translate>
+                </span>
+                <div className="lx-download-winget-row">
+                  <span>
+                    <Translate id="landing.download.winBanner.wingetHint" description="Winget install hint in Windows banner">
+                      Or via terminal:
+                    </Translate>
+                  </span>
+                  <span className="lx-brew-command-group">
+                    <code className="lx-brew-code">{WINGET_INSTALL_COMMAND}</code>
+                    <button
+                      type="button"
+                      className={`lx-brew-copy-btn${wingetCopied ? ' lx-brew-copy-btn-copied' : ''}`}
+                      onClick={handleCopyWinget}
+                      aria-label={translate({
+                        id: 'landing.download.winBanner.wingetCopyAria',
+                        message: 'Copy winget install command',
+                        description: 'Aria label for winget copy button'
+                      })}
+                    >
+                      {wingetCopied ? translate({
+                        id: 'landing.download.hero.brewCopied',
+                        message: 'Copied',
+                        description: 'Homebrew command copied state'
+                      }) : translate({
+                        id: 'landing.download.hero.brewCopy',
+                        message: 'Copy',
+                        description: 'Homebrew command copy button text'
+                      })}
+                    </button>
+                  </span>
+                </div>
+              </div>
+              <a
+                className={isWindowsVisitor ? 'lx-btn lx-btn-primary lx-btn-platform' : 'lx-btn lx-btn-ghost lx-btn-win'}
+                href={windowsStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg className="lx-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2 3.5L10.8 2.3V11.3H2V3.5ZM12 2.1L22 0.7V11.3H12V2.1ZM2 12.5H10.8V21.5L2 20.3V12.5ZM12 12.5H22V23.1L12 21.7V12.5Z" />
+                </svg>
+                <Translate id="landing.download.winBanner.cta" description="Download page Windows banner button">
+                  Get on Microsoft Store ↗
+                </Translate>
+              </a>
+            </div>
+          ) : null}
         </section>
 
         <section className="lx-section lx-install-guide lx-reveal">
